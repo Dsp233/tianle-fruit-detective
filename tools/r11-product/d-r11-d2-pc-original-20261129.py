@@ -32,6 +32,8 @@ def solve(q):
   pairs=re.findall(r'得\s*(\d+)\s*分的有\s*(\d+)\s*人',q['visible'])
   assert len(pairs)>=2
   a=[(int(v),int(c)) for v,c in pairs];return ok(F(sum(v*c for v,c in a),sum(c for v,c in a)),'从实际可见人数条件读取'+str(a)+'，总得分除以总人数')
+ if '甲、乙两队人数之比' in t and '所有队员的平均分为' in t:
+  a,b,y,mean=ns;return ok(((a+b)*mean-b*y)/a,'按人数比算总积分，再减乙队，除以甲队人数份数')
  if '插入数字' in t and '最大三位数' in t:
   s=str(n(0));d=str(n(1));return ok(max(int(s[:i]+d+s[i:]) for i in range(3)),'枚举三个插入位置，保留原顺序，取最大')
  if '十位数字比个位数字大' in t and '交换' in t:
@@ -171,7 +173,7 @@ try:
    # Existing app resume handler verifies current profile; this is diagnostic,
    # not evidence of a visible learner path. No state injection or new session.
    p.evaluate('topicResume()');ready(p);x['resumeMethod']='existing guarded handler, not visible UI'
-  assert record()['sessionId']=='1795965102848-qpc0u3' and record()['id']=='COMP-45F571F9'
+  assert record()['sessionId']=='1795965102848-qpc0u3' and record()['id']=='COMP-DE2A4291' and record()['cursor']==1
   assert loc(p,'competitionPick').count() or p.locator('[data-competition-input="main"]:visible').count()
   start=record()['cursor'];assert start>=0
   for i in range(start,10):
