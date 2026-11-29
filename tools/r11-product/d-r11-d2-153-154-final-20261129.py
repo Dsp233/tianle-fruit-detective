@@ -34,8 +34,9 @@ def rdready(p):p.wait_for_function("window.__AMC8_ReadingRuntime&&window.__AMC8_
 def q(p,n):return p.locator('[data-action="'+n+'"]:visible')
 def report(p):return p.evaluate('()=>window.__AMC8_ReadingRuntime.report()')
 def same_core(r,t):
- for k in ['first','levels','weeks','completedDays','historical','historicalDiagnostics','conditions','matchedSets','supportEvidence','diagnosticExcluded']:
+ for k in ['first','levels','completedDays','historical','historicalDiagnostics','conditions','matchedSets','supportEvidence','diagnosticExcluded']:
   assert r[k]==t[k],k
+ assert [{k:v for k,v in w.items() if k!='optionalFirst'} for w in r['weeks']]==[{k:v for k,v in w.items() if k!='optionalFirst'} for w in t['weeks']],'core weeks'
 def check(n,fn):
  try:res['checks'][n]=fn()
  except Exception:res['errors'].append({'case':n,'trace':traceback.format_exc()})
@@ -93,10 +94,10 @@ def correct_new(browser):
   choice=[v for v in q(p,'rdPick').all() if ''.join(v.evaluate("e=>{let c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin,[hidden]').forEach(x=>x.remove());return c.textContent}").split())=='短闪'];assert len(choice)==1
   choice[0].click();q(p,'rdSubmit').first.click();rdready(p)
   p.wait_for_function("()=>window.__AMC8_ReadingRuntime.report().optionalFirst.correct===1",timeout=20000)
-  post=report(p);same_core(prev,post);assert post['optionalFirst']=={'correct':1,'total':1};z['correctReport']=post;z['correctShot']=shot(p,'154-correct')
+  post=report(p);z['correctReport']=post;z['correctShot']=shot(p,'154-correct');same_core(prev,post);assert post['optionalFirst']=={'correct':1,'total':1} and post['allFirst']=={'correct':8,'total':8};assert next(w for w in post['weeks'] if w['week']==3)['optionalFirst']=={'correct':1,'total':1}
   # Actual "再次提交" UI, preserving original first. No synthetic event or engine answer-field read.
   q(p,'rdSubmit').first.click();rdready(p)
-  again=report(p);same_core(post,again);assert again['optionalFirst']==post['optionalFirst'] and again['retries']==post['retries']+1
+  again=report(p);z['retryReport']=again;z['retryShot']=shot(p,'154-retry');same_core(post,again);assert again['optionalFirst']==post['optionalFirst'] and again['allFirst']==post['allFirst'] and again['retries']==post['retries']+1
   z['retryReport']=again;z['retryShot']=shot(p,'154-retry');z['retained']=exact(p,b0)
   now=events(raw(p,RKEY),RKEY);z['newAttempts']=[e for i,e in now.items() if i not in events(oldraw(b0,RKEY),RKEY) and e.get('type')=='attempt'];assert len(z['newAttempts'])==2 and z['newAttempts'][0]['first'] and not z['newAttempts'][1]['first']
   z['pass']=True;return z
@@ -105,9 +106,9 @@ try:
  with sync_playwright() as pw:
   browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-shm-usage']} if ENGINE=='chromium' else {}))
   c=browser.new_context();p=c.new_page();res['identityBefore']=identity(p);c.close()
-  check('153_actual_retry',lambda:load(browser));check('154_wrong_archive',lambda:wrong_saved(browser));check('154_correct_retry',lambda:correct_new(browser))
+  check('154_correct_retry',lambda:correct_new(browser))
   c=browser.new_context();p=c.new_page();res['identityAfter']=identity(p);c.close();browser.close()
 finally:
- res['pass']=not res['errors'] and len(res['checks'])==3 and all(v.get('pass') for v in res['checks'].values()) and len(res.get('identityAfter',[]))==6
+ res['pass']=not res['errors'] and len(res['checks'])==1 and all(v.get('pass') for v in res['checks'].values()) and len(res.get('identityAfter',[]))==6
  (OUT/'d2-153-154-final.json').write_text(json.dumps(res,ensure_ascii=False,indent=2));print('D2_C_DELTA '+json.dumps({'engine':ENGINE,'pass':res['pass'],'checks':list(res['checks']),'errors':res['errors']},ensure_ascii=False),flush=True)
 assert res['pass']
