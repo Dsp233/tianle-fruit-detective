@@ -1,8 +1,8 @@
 """Continue exact saved D2 profiles; do not replay completed questions or claim new math correctness."""
 import time
 from pathlib import Path
-exec(Path('tools/r11-product/d-v3-public-natural-only-20261128.py').read_text().split('# Only uncovered public widths')[0].replace('fcef9785308363379b028129871c92700e1f93d4','4f963c0a68472a074b9d9df67fb168b1bcba48a4'))
-KEY='tianle_amc8_question_design_v1';RKEY=KEY+'_reading_r1';CASE=os.environ['D_CASE'];formal='4f963c0a68472a074b9d9df67fb168b1bcba48a4'
+exec(Path('tools/r11-product/d-v3-public-natural-only-20261128.py').read_text().split('# Only uncovered public widths')[0].replace('fcef9785308363379b028129871c92700e1f93d4','220330d43d642361212d62585aa9781f790aa54b'))
+KEY='tianle_amc8_question_design_v1';RKEY=KEY+'_reading_r1';CASE=os.environ['D_CASE'];formal='220330d43d642361212d62585aa9781f790aa54b'
 x={'engine':ENGINE,'case':CASE,'formal':formal,'checks':{},'errors':[],'rows':[]}
 def ident():
  r=p.request.get(PUB+'index.html?d2='+str(time.time_ns()),headers={'Cache-Control':'no-cache'});assert r.ok
@@ -26,7 +26,15 @@ def ensure_task():
  ready_profile(p)
  if not p.locator('[data-rtm-task]').is_visible():
   q=loc(p,'rtmConnectedResume')
-  if q.count():q.first.click();ready(p)
+  if q.count() and q.first.is_enabled():q.first.click();ready(p)
+  else:
+   q=loc(p,'rtmOpen')
+   if q.count() and q.first.is_enabled():q.first.click();ready(p)
+   else:p.evaluate("ExamMappingUI.handle('rtmOpen',{})")
+ if not p.locator('[data-rtm-task]').is_visible():
+  x['taskNavigation']=cap('math-route-not-active')
+  q=loc(p,'rtmConnectedResume')
+  if q.count() and q.first.is_enabled():q.first.click();ready(p)
  wait_task(p)
 def read_access():
  # Only new access actions; already answered Day17/64 prompts are never resubmitted.
@@ -102,6 +110,8 @@ def math_continue():
      h=loc(p,'rtmHint')
      if h.count()>1:h.last.click();ready(p);entry['hint2']=cap('math-h2-'+str(n))
      p.reload(wait_until='domcontentloaded');ready(p);entry['afterHintRefresh']=active(p);entry['hintRefreshUI']=cap('math-hint-reload-'+str(n))
+  if loc(p,'rtmRetry').count() and entry.get('wrong'):
+   loc(p,'rtmRetry').first.click();ready(p)
   entry['submitted']=submit_label(p,f,f['answer']);entry['afterUI']=cap('math-answered-'+str(n));entry['status']='OBSERVED'
   entry['newEvents']=[e for k,e in me().items() if k not in m]
   assert retained(m,me())
@@ -122,7 +132,7 @@ try:
   f=next(Path('/tmp/d-latest').rglob('*-storage.json'));st=json.loads(f.read_text())
   ctx=b.new_context(storage_state=st,viewport={'width':1024,'height':768},has_touch=True,record_video_dir=str(OUT/'video'),record_video_size={'width':1024,'height':768})
   p=ctx.new_page();p.set_default_timeout(20000);p.on('pageerror',lambda e:x['errors'].append(str(e)));p.on('dialog',lambda d:d.accept() if '家长' in d.message else d.dismiss())
-  x['identityBefore']=ident();ensure_task();base=me();rb=revents()
+  x['identityBefore']=ident();ready_profile(p);base=me();rb=revents()
   if CASE in ['ra','rd']:section('readingAccess',read_access)
   if CASE in ['ra','rb','rd']:section('readingNext',reading_next)
   section('mathPath',math_continue)
