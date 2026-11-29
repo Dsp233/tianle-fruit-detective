@@ -16,9 +16,6 @@ jobs:
       matrix:
         include:
           - {case: network, channel: math, engine: chromium, run: 46245934439, artifact: r11-d2-day17-complete-chromium}
-          - {case: network, channel: reading, engine: chromium, run: 46245934439, artifact: r11-d2-day17-complete-chromium}
-          - {case: network, channel: reading, engine: webkit, run: 46245934439, artifact: r11-d2-day17-complete-webkit}
-          - {case: optional, channel: none, engine: chromium, run: 46247395164, artifact: r11-d2-residual-optional-chromium}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
