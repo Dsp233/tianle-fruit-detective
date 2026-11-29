@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D independent targeted acceptance
+name: AMC8 R1.1 D2 P-C remaining autonomous journey
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -7,13 +7,9 @@ permissions:
   contents: read
   actions: read
 jobs:
-  optional-correct-retry:
+  pc-original:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [webkit]
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -23,59 +19,18 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46247819674
-          name: r11-d2-shared-final-optional-none-chromium
-          path: /tmp/d-after
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 46247395164
-          name: r11-d2-residual-optional-chromium
-          path: /tmp/d-before
-      - run: |
-          python3 -m pip install --user playwright==1.57.0
-          python3 -m playwright install --with-deps ${{ matrix.engine }}
-      - env:
-          D_ENGINE: ${{ matrix.engine }}
-        run: python3 tools/r11-product/d-r11-d2-153-154-final-20261129.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: r11-d2-154-correct-retry-${{ matrix.engine }}
-          path: r11-probe-output/
-  authorized-resume:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {case: ra, engine: chromium}
-          - {case: rb, engine: chromium}
-          - {case: rc, engine: chromium}
-          - {case: rd, engine: webkit}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 46274212952
-          name: r11-d2-persona-journey-delta-${{ matrix.case }}-${{ matrix.engine }}
+          run-id: 46275485000
+          name: r11-d2-persona-authorized-resume-rc-chromium
           path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
-          python3 -m playwright install --with-deps ${{ matrix.engine }}
+          python3 -m playwright install --with-deps chromium
       - env:
-          D_ENGINE: ${{ matrix.engine }}
           D_PRODUCT: /tmp/d-product
-          D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d-r11-d2-persona-journey-20261129.py
+          D_ENGINE: chromium
+        run: python3 tools/r11-product/d-r11-d2-pc-original-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-persona-authorized-resume-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-pc-original-chromium
           path: r11-probe-output/
