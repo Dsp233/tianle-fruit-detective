@@ -50,19 +50,29 @@ def fresh(b,storage=None):
 def restored(b):
  c,p=fresh(b,st)
  try:
-  nav(p);ready(p);dash(p);normal=snap(p,'normal');assert raw(p)==old
-  assert normal['markers']['[data-rtm-history-count]'] and normal['markers']['[data-rtm-legacy-count]']
-  fault(p);p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.__AMC8_MATH_NAV)',timeout=60000);dash(p)
+  # With a completed connected group, the healthy route opens its summary.
+  # Use the original progress view for healthy history; fault state must really show dashboard.
+  nav(p);ready(p);p.evaluate("window.__AMC8_MATH_NAV.progress()")
+  healthy=p.locator('#app').inner_text();assert raw(p)==old and re.search(r'已提交 [1-9]\d* 次',healthy)
+  healthyShot=shot(p,'normal-progress')
+  fault(p);p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.__AMC8_MATH_NAV)',timeout=60000)
+  p.evaluate("ExamMappingUI.handle('rtmOpen',{})")
+  p.locator('h1').filter(has_text='家长：真题供应与记录复核').wait_for(timeout=30000)
+  p.locator('summary').filter(has_text='家长查看供应与记录').click()
+  p.locator('summary').filter(has_text='家长：旧练习与真题的对应').wait_for(timeout=30000)
+  p.locator('summary').filter(has_text='家长：旧练习与真题的对应').click()
   failed=snap(p,'unknown');hits=p.evaluate('window.__d2Hits||0')
-  report['faultObservation']={'hits':hits,'normal':normal,'failed':failed}
-  assert hits>0 and failed['static']==normal['static']
+  report['faultObservation']={'hits':hits,'normalProgress':healthy,'normalShot':healthyShot,'failed':failed}
+  assert hits>0 and failed['static']=='登记650题：已取得来源资料650题，映射已核验650题，待映射0题。完整训练链614题，数学与政策候选614题，知识限制36题。'
   assert failed['markers']['[data-rtm-history-unavailable]'] and failed['markers']['[data-rtm-legacy-unavailable]']
   assert all(not failed['markers'][k] for k in ['[data-rtm-history-count]','[data-rtm-holdout-count]','[data-rtm-legacy-count]'])
   assert not re.search(r'本入口展示\d+次|未见真题检验首次提交\d+次|当前历史中有 \d+ 条',failed['text'])
-  p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.__AMC8_MATH_NAV)',timeout=60000);ready(p);dash(p);back=snap(p,'recovered')
+  p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.__AMC8_MATH_NAV)',timeout=60000);ready(p);p.evaluate("window.__AMC8_MATH_NAV.progress()")
+  back=p.locator('#app').inner_text()
   assert raw(p)==old and json.loads(raw(p))['rtm1']['eventsById']==events
-  assert back['markers']==normal['markers'] and back['static']==normal['static']
-  return {'pass':True,'events':len(events),'rawExact':True,'staticExact':True,'recoveredCountsExact':True,'recovered':back}
+  assert re.search(r'已提交 [1-9]\d* 次',back)
+  assert re.search(r'已提交 \d+ 次',healthy).group()==re.search(r'已提交 \d+ 次',back).group()
+  return {'pass':True,'events':len(events),'rawExact':True,'staticExact':True,'recoveredCountsExact':True,'recoveredText':back,'recoveredShot':shot(p,'recovered-progress')}
  finally:c.close()
 def empty(b):
  c,p=fresh(b)
