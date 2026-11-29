@@ -1,20 +1,49 @@
-name: AMC8 R1.1 D1 remaining QA and sketch behavior
+name: AMC8 R1.1 D1 residual semantic evidence parallel batch
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
-    paths:
-      - '.github/workflows/r11-isolated-product-probe.yml'
+    paths: ['.github/workflows/r11-isolated-product-probe.yml']
 permissions:
   contents: read
   actions: read
 jobs:
   residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        include:
+          - lane: visual
+            engine: chromium
+            shard: 0
+          - lane: visual
+            engine: chromium
+            shard: 1
+          - lane: visual
+            engine: chromium
+            shard: 2
+          - lane: visual
+            engine: chromium
+            shard: 3
+          - lane: visual
+            engine: chromium
+            shard: 4
+          - lane: visual
+            engine: chromium
+            shard: 5
+          - lane: route
+            engine: chromium
+            shard: 0
+          - lane: route
+            engine: chromium
+            shard: 1
+          - lane: route
+            engine: chromium
+            shard: 2
+          - lane: route
+            engine: chromium
+            shard: 3
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -27,9 +56,11 @@ jobs:
       - env:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
-        run: python3 tools/r11-product/d1-qa-sketch-residual-20261129.py
+          D_LANE: ${{ matrix.lane }}
+          D_SHARD: ${{ matrix.shard }}
+        run: python3 tools/r11-product/d1-residual-semantic-batch-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-qa-sketch-${{ matrix.engine }}
+          name: r11-d1-residual-${{ matrix.lane }}-${{ matrix.engine }}-${{ matrix.shard }}
           path: r11-probe-output/
