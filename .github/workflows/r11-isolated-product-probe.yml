@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 guarded saved original continuation
+name: AMC8 R1.1 D2 remaining saved journeys
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -9,7 +9,7 @@ permissions:
 jobs:
   pc-saved-continuation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -19,8 +19,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46276924271
-          name: r11-d2-pc-original-chromium
+          run-id: 46277731783
+          name: r11-d2-pc-guarded-continuation
           path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
@@ -32,5 +32,49 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-pc-guarded-continuation
+          name: r11-d2-pc-cursor1-continuation
+          path: r11-probe-output/
+  parent-cross:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: ra
+            engine: chromium
+            artifact: r11-d2-persona-authorized-resume-ra-chromium
+          - case: rb
+            engine: chromium
+            artifact: r11-d2-persona-authorized-resume-rb-chromium
+          - case: rc
+            engine: chromium
+            artifact: r11-d2-persona-authorized-resume-rc-chromium
+          - case: rd
+            engine: webkit
+            artifact: r11-d2-persona-authorized-resume-rd-webkit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46275485000
+          name: ${{ matrix.artifact }}
+          path: /tmp/d-latest
+      - run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          D_PRODUCT: /tmp/d-product
+          D_ENGINE: ${{ matrix.engine }}
+          D_CASE: ${{ matrix.case }}
+        run: python3 tools/r11-product/d-r11-d2-parent-cross-delta-20261129.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-d2-parent-cross-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
