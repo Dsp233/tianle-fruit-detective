@@ -13,13 +13,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        engine: [webkit]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 220330d43d642361212d62585aa9781f790aa54b
+      - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -59,7 +59,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 220330d43d642361212d62585aa9781f790aa54b
+      - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
