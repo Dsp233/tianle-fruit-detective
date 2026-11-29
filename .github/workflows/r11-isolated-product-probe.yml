@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 remaining alternative solution method observations
+name: AMC8 R1.1 D1 targeted remaining behavior on db908d35
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -8,20 +8,19 @@ permissions:
   contents: read
   actions: read
 jobs:
-  alternative-routes:
+  behavior-delta:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product fcef9785308363379b028129871c92700e1f93d4
+      - run: git worktree add --detach /tmp/d-product db908d35e5dd4bf05f29676d23ba4343fd8be334
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
@@ -29,10 +28,10 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
-          D_SHARD: ${{ matrix.shard }}
-        run: python3 tools/r11-product/d1-rc73-alternative-route-delta-20261128.py
+          D_SHARD: 0
+        run: python3 tools/r11-product/d1-rc73-targeted-behavior-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-alternative-routes-${{ matrix.engine }}-${{ matrix.shard }}
+          name: r11-d1-behavior-delta-${{ matrix.engine }}
           path: r11-probe-output/
