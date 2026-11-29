@@ -2,48 +2,44 @@ name: AMC8 R1.1 D independent targeted acceptance
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
-    paths:
-      - '.github/workflows/r11-isolated-product-probe.yml'
+    paths: ['.github/workflows/r11-isolated-product-probe.yml']
 permissions:
   contents: read
   actions: read
 jobs:
-  persona-journey:
+  c-delta-independent:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {case: ma, engine: chromium, run: 46151424955, artifact: r11-d2-profile-ma-chromium}
-          - {case: mb, engine: webkit, run: 46151424955, artifact: r11-d2-profile-mb-webkit}
-          - {case: md, engine: webkit, run: 46151424955, artifact: r11-d2-profile-md-webkit}
-          - {case: ra, engine: chromium, run: 46247395164, artifact: r11-d2-residual-ra-chromium}
-          - {case: rb, engine: chromium, run: 46247395164, artifact: r11-d2-residual-rb-chromium}
-          - {case: rc, engine: chromium, run: 46151424955, artifact: r11-d2-profile-rc-chromium}
-          - {case: rd, engine: webkit, run: 46151424955, artifact: r11-d2-profile-rd-webkit}
+        engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 4f963c0a68472a074b9d9df67fb168b1bcba48a4
+      - run: git worktree add --detach /tmp/d-product 220330d43d642361212d62585aa9781f790aa54b
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ matrix.run }}
-          name: ${{ matrix.artifact }}
-          path: /tmp/d-latest
+          run-id: 46247819674
+          name: r11-d2-shared-final-optional-none-chromium
+          path: /tmp/d-after
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46247395164
+          name: r11-d2-residual-optional-chromium
+          path: /tmp/d-before
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
-          D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
-          D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d-r11-d2-persona-journey-20261129.py
+        run: python3 tools/r11-product/d-r11-d2-153-154-final-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-persona-journey-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-153-154-final-${{ matrix.engine }}
           path: r11-probe-output/
