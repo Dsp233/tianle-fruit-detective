@@ -6722,56 +6722,6 @@
       }
     },
     {
-      "contractId": "FIX2-STATE-04",
-      "index": 593,
-      "route": "existing-evidence-original-scope",
-      "status": "PARTIAL_RETAINED",
-      "review": "双引擎普通数字、全角数字和精确分数通过；全角分数斜杠、带百分号输入拒绝；算式1+99被接受。题面要求填写百分号前的数且当前提示明确允许算式，不能仅以拒绝百分号或接受算式定性产品缺陷；原合同对表达式与归一化的要求尚需一致性裁决。",
-      "evidence": {
-        "run": 46260495713,
-        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
-        "artifacts": [
-          {
-            "engine": "Chromium",
-            "id": 15309737372,
-            "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
-          },
-          {
-            "engine": "WebKit",
-            "id": 15309767608,
-            "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
-          }
-        ],
-        "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
-      },
-      "fullOriginalContractPass": false
-    },
-    {
-      "contractId": "Q10",
-      "index": 47,
-      "route": "rc73-phase-and-input",
-      "status": "PARTIAL_RETAINED",
-      "review": "新增I0726语音操作及状态证据；实际声音、底层请求及切题链不完整，不以控件或历史测试冒充全合同。",
-      "evidence": {
-        "run": 46260495713,
-        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
-        "artifacts": [
-          {
-            "engine": "Chromium",
-            "id": 15309737372,
-            "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
-          },
-          {
-            "engine": "WebKit",
-            "id": 15309767608,
-            "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
-          }
-        ],
-        "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
-      },
-      "fullOriginalContractPass": false
-    },
-    {
       "contractId": "R18",
       "index": 350,
       "route": "existing-evidence-original-scope",
@@ -6944,6 +6894,105 @@
             }
           }
         }
+      }
+    },
+    {
+      "contractId": "FIX2-STATE-04",
+      "index": 593,
+      "route": "existing-evidence-original-scope",
+      "status": "PARTIAL_RETAINED",
+      "review": "双引擎真实输入 I0011 50/3 正确、５０／３ invalid_input、16.6667 错误、50% invalid_input、50 错误；I0306 100、１００、1+99 正确，100% invalid_input、1 错误。题面要求百分号前数，不能据100%一项直接断定通用百分比缺陷；全角斜杠缺失确认为#155，原等价输入合同未通过，C修复发布后定向复验。旧记录批量改判未证。",
+      "evidence": {
+        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+        "run": 46260495713,
+        "artifacts": [
+          {
+            "id": 15309737372,
+            "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+          },
+          {
+            "id": 15309767608,
+            "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+          }
+        ],
+        "verifiedCRC": true,
+        "verifiedSHA256": true,
+        "issue": 155
+      },
+      "fullOriginalContractPass": false,
+      "priorReview": {
+        "contractId": "FIX2-STATE-04",
+        "index": 593,
+        "route": "existing-evidence-original-scope",
+        "status": "PARTIAL_RETAINED",
+        "review": "双引擎普通数字、全角数字和精确分数通过；全角分数斜杠、带百分号输入拒绝；算式1+99被接受。题面要求填写百分号前的数且当前提示明确允许算式，不能仅以拒绝百分号或接受算式定性产品缺陷；原合同对表达式与归一化的要求尚需一致性裁决。",
+        "evidence": {
+          "run": 46260495713,
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+          "artifacts": [
+            {
+              "engine": "Chromium",
+              "id": 15309737372,
+              "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+            },
+            {
+              "engine": "WebKit",
+              "id": 15309767608,
+              "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+            }
+          ],
+          "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
+        },
+        "fullOriginalContractPass": false
+      }
+    },
+    {
+      "contractId": "Q10",
+      "index": 47,
+      "route": "rc73-phase-and-input",
+      "status": "PARTIAL_RETAINED",
+      "review": "现有两引擎I0726 H1朗读/停止/重播/退出界面路径已观察，历史图示与数字静音证据保留。全部必要原图语义、防泄题和底层取消事件尚未闭合，不按界面状态签完整合同。",
+      "evidence": {
+        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+        "run": 46260495713,
+        "artifacts": [
+          {
+            "id": 15309737372,
+            "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+          },
+          {
+            "id": 15309767608,
+            "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+          }
+        ],
+        "verifiedCRC": true,
+        "verifiedSHA256": true
+      },
+      "fullOriginalContractPass": false,
+      "priorReview": {
+        "contractId": "Q10",
+        "index": 47,
+        "route": "rc73-phase-and-input",
+        "status": "PARTIAL_RETAINED",
+        "review": "新增I0726语音操作及状态证据；实际声音、底层请求及切题链不完整，不以控件或历史测试冒充全合同。",
+        "evidence": {
+          "run": 46260495713,
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+          "artifacts": [
+            {
+              "engine": "Chromium",
+              "id": 15309737372,
+              "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+            },
+            {
+              "engine": "WebKit",
+              "id": 15309767608,
+              "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+            }
+          ],
+          "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
+        },
+        "fullOriginalContractPass": false
       }
     }
   ],
@@ -7450,50 +7499,23 @@
         "index": 47,
         "route": "rc73-phase-and-input",
         "status": "PARTIAL_RETAINED",
-        "review": "继承284原图解码、原1530首屏图角色和既有D06数字卡静音、历史导航取消；本次I0726双引擎提示真实请求/停止/重播/退出的UI状态一致，events=null，尚缺完整原必要图、提示阶段语义及真实音频边界。",
-        "evidence": [
-          {
-            "run": 46260495713,
-            "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
-            "artifacts": [
-              {
-                "id": 15309767608,
-                "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
-              },
-              {
-                "id": 15309737372,
-                "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
-              }
-            ],
-            "members": [
-              "d1-normalization-voice-chromium.json",
-              "d1-normalization-voice-webkit.json"
-            ],
-            "cases": [
-              "M72-I0011",
-              "M72-I0306",
-              "M72-I0726"
-            ],
-            "scope": "Both ZIP CRC and SHA verified. Actual UI submissions; isolated contexts, no change to product."
-          },
-          {
-            "run": 46260495713,
-            "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
-            "artifacts": [
-              {
-                "engine": "Chromium",
-                "id": 15309737372,
-                "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
-              },
-              {
-                "engine": "WebKit",
-                "id": 15309767608,
-                "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
-              }
-            ],
-            "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
-          }
-        ],
+        "review": "现有两引擎I0726 H1朗读/停止/重播/退出界面路径已观察，历史图示与数字静音证据保留。全部必要原图语义、防泄题和底层取消事件尚未闭合，不按界面状态签完整合同。",
+        "evidence": {
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+          "run": 46260495713,
+          "artifacts": [
+            {
+              "id": 15309737372,
+              "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+            },
+            {
+              "id": 15309767608,
+              "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true
+        },
         "fullOriginalContractPass": false,
         "priorReview": {
           "contractId": "Q10",
@@ -9390,50 +9412,24 @@
         "index": 593,
         "route": "existing-evidence-original-scope",
         "status": "PARTIAL_RETAINED",
-        "review": "双引擎实测I0011 50/3正确、５０／３ invalid_input且无提交key；16.6667拒为不精确。I0306 100、１００、1+99正确，1错误，100% invalid_input（字段明确填百分号前的数，按原合同核查单位语义）。已将确定全角分数运算符缺陷交C #155，保持本合同未签、仅修后定向复验。非所有百分号输入必应通过。",
-        "evidence": [
-          {
-            "run": 46260495713,
-            "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
-            "artifacts": [
-              {
-                "id": 15309767608,
-                "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
-              },
-              {
-                "id": 15309737372,
-                "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
-              }
-            ],
-            "members": [
-              "d1-normalization-voice-chromium.json",
-              "d1-normalization-voice-webkit.json"
-            ],
-            "cases": [
-              "M72-I0011",
-              "M72-I0306",
-              "M72-I0726"
-            ],
-            "scope": "Both ZIP CRC and SHA verified. Actual UI submissions; isolated contexts, no change to product."
-          },
-          {
-            "run": 46260495713,
-            "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
-            "artifacts": [
-              {
-                "engine": "Chromium",
-                "id": 15309737372,
-                "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
-              },
-              {
-                "engine": "WebKit",
-                "id": 15309767608,
-                "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
-              }
-            ],
-            "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
-          }
-        ],
+        "review": "双引擎真实输入 I0011 50/3 正确、５０／３ invalid_input、16.6667 错误、50% invalid_input、50 错误；I0306 100、１００、1+99 正确，100% invalid_input、1 错误。题面要求百分号前数，不能据100%一项直接断定通用百分比缺陷；全角斜杠缺失确认为#155，原等价输入合同未通过，C修复发布后定向复验。旧记录批量改判未证。",
+        "evidence": {
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+          "run": 46260495713,
+          "artifacts": [
+            {
+              "id": 15309737372,
+              "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+            },
+            {
+              "id": 15309767608,
+              "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "issue": 155
+        },
         "fullOriginalContractPass": false,
         "priorReview": {
           "contractId": "FIX2-STATE-04",
@@ -9459,11 +9455,6 @@
             "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
           },
           "fullOriginalContractPass": false
-        },
-        "defect": {
-          "issue": 155,
-          "state": "OPEN",
-          "requiredRetest": "Only affected full-width normalization and percentage field semantic boundary after C publishes."
         }
       }
     },
@@ -9895,5 +9886,23 @@
     "ref": "fe4fe9ab6a3d5d01402453bd322f5ef79e894b11",
     "member": "d2-mapping-delta.json",
     "scope": "650真题与1962任务身份及7个核心字段与冻结源一致；614可用/36政策阻断；37受限理由一致。2004-19/2012-15同余别名同数学实例；仅原始D2证据共享，不重复签D2任务。"
+  },
+  "normalizationVoiceDelta": {
+    "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+    "run": 46260495713,
+    "artifacts": [
+      {
+        "id": 15309737372,
+        "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+      },
+      {
+        "id": 15309767608,
+        "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+      }
+    ],
+    "verifiedCRC": true,
+    "verifiedSHA256": true,
+    "issue155": "OPEN_C_TARGETED_REPAIR",
+    "scope": "Real controls; two browser UI speech status only; audio events unavailable."
   }
 }
