@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 exact residual QA and sketch
+name: AMC8 R1.1 D1 #155 public affected normalization
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  residual:
+  normalization:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
@@ -20,16 +20,18 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 220330d43d642361212d62585aa9781f790aa54b
+      - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
+          D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
-        run: python3 tools/r11-product/d1-exact-residual-20261129.py
+          D_SHARD: 0
+        run: python3 tools/r11-product/d1-155-public-retest-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-exact-residual-${{ matrix.engine }}
+          name: r11-d1-155-public-${{ matrix.engine }}
           path: r11-probe-output/
