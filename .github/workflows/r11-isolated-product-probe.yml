@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 I0726 two hit-test discrepancies on 4f963c0a
+name: AMC8 R1.1 D1 remaining normalization and speech controls
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -8,13 +8,13 @@ permissions:
   contents: read
   actions: read
 jobs:
-  hit-delta:
+  normalization-voice:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium]
+        engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -29,9 +29,9 @@ jobs:
           D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
           D_SHARD: 0
-        run: python3 tools/r11-product/d1-I0726-hit-delta-20261129.py
+        run: python3 tools/r11-product/d1-normalization-voice-delta-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-hit-delta-${{ matrix.engine }}
+          name: r11-d1-normalization-voice-${{ matrix.engine }}
           path: r11-probe-output/
