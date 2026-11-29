@@ -18,7 +18,7 @@ def loader(s):
     s=once(s,"function channel(name) {\n    const title","function channel(name) {\n    retry = null;\n    const title")
     return s
 def reading(s):
-    s=once(s,"function report(){const first=firstRows(),all=rows('attempt'),complete=rows('session_complete'),levels=","function report(){const first=firstRows(),coreFirst=first.filter(a=>a.purpose!=='optional-challenge'),optionalFirst=first.filter(a=>a.purpose==='optional-challenge'),all=rows('attempt'),complete=rows('session_complete'),levels=")
+    s=once(s,"function report(){const first=firstRows(),all=rows('attempt').filter(activeEvent),complete=rows('session_complete').filter(activeCompletion),history=allFirstRows().filter(e=>!activeMaterial(qs.get(e.questionId)?.m)),levels=","function report(){const first=firstRows(),coreFirst=first.filter(a=>a.purpose!=='optional-challenge'),optionalFirst=first.filter(a=>a.purpose==='optional-challenge'),all=rows('attempt').filter(activeEvent),complete=rows('session_complete').filter(activeCompletion),history=allFirstRows().filter(e=>!activeMaterial(qs.get(e.questionId)?.m)),levels=")
     s=once(s,"ratio(first.filter(a=>a.aidLevel===level&&!a.feedbackHintEver))","ratio(coreFirst.filter(a=>a.aidLevel===level&&!a.feedbackHintEver))")
     s=once(s,"const a=first.filter(x=>x.week===i+1);return {week:i+1","const a=coreFirst.filter(x=>x.week===i+1);return {week:i+1,optionalFirst:ratio(optionalFirst.filter(x=>x.week===i+1))")
     s=once(s,"hintedFirst:ratio(first.filter(a=>a.feedbackHintEver))","hintedFirst:ratio(coreFirst.filter(a=>a.feedbackHintEver))")
