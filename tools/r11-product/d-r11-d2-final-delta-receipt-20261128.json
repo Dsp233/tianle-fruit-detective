@@ -3,8 +3,8 @@
   "product": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 50,
-  "remaining": 144,
+  "incrementalScopeSignoff": 52,
+  "remaining": 142,
   "delta": [
     {
       "id": "R14",
@@ -1260,6 +1260,32 @@
           "state_reason": "completed"
         }
       ]
+    },
+    {
+      "index": 100,
+      "id": "R-R-A-03",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "恢复对应原隔离认知画像；实际新材料R2-S17-1，原文短闪1+长闪2=3→西门，独立文本证据定位；实际首答正确、aidLevel0、无拼音/朗读/家长帮助、priorExposure=false、independent=true；旧数学与阅读事件逐项不变，新事件刷新保留。仅原画像本项软件事实，不外推真人阅读能力或障碍。",
+      "evidence": {
+        "run": 46247395164,
+        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+        "artifact": 15304950742,
+        "sha256": "fc003e8d79d491a88c9e7d685dac101b0bb8e07e1e07ff49729e24b670d68ad3"
+      }
+    },
+    {
+      "index": 106,
+      "id": "R-R-B-03",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "恢复对应原隔离认知画像；实际新材料R2-S17-1，原文短闪1+长闪2=3→西门，独立文本证据定位；实际首答正确、aidLevel0、无拼音/朗读/家长帮助、priorExposure=false、independent=true；旧数学与阅读事件逐项不变，新事件刷新保留。仅原画像本项软件事实，不外推真人阅读能力或障碍。",
+      "evidence": {
+        "run": 46247395164,
+        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+        "artifact": 15305035896,
+        "sha256": "a62bf1371df406e715d3e17531dc95c1a22b0b2823f4fa9d61dd9f8389fdd60e"
+      }
     }
   ],
   "partial": [
@@ -1609,12 +1635,38 @@
       "profile": null,
       "latestDecision": {
         "status": "PARTIAL_RETAINED",
-        "review": "Three actual individual data packet interceptions (WebKit math+reading, Chromium reading; Chromium math no intercepted request), both contexts ready and same old events/attempt after return. No actual retry control, not complete packet failure/visible retry or mixed-cache assertion.",
+        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim.",
         "evidence": {
-          "run": 46128392321,
+          "runs": [
+            46247395164,
+            46247819674
+          ],
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
           "artifacts": [
-            15257300161,
-            15256237896
+            {
+              "id": 15304278318,
+              "engine": "webkit",
+              "channel": "math",
+              "sha256": "c9d37813cc686b070efca36f296c3d7793251fe9c470f2f60f7df543f26703f8"
+            },
+            {
+              "id": 15304941341,
+              "engine": "chromium",
+              "channel": "reading",
+              "sha256": "69d9a76c54d82f229a4ba2be715936c13cf0d634beb60864cea66ba58f632293"
+            },
+            {
+              "id": 15304187768,
+              "engine": "webkit",
+              "channel": "reading",
+              "sha256": "c99d9d6f760e297b8a7835f59d84a4b64bc1a723a2eb634b656201d3f77da2d1"
+            },
+            {
+              "id": 15304946353,
+              "engine": "chromium",
+              "channel": "math",
+              "sha256": "d85a9884bdfff13375eb26f44943a5b3e285b1dd4e98fabc845a75b9f7141747"
+            }
           ]
         }
       }
@@ -1842,40 +1894,6 @@
         "action": "在语境多音字处先读后听，暂停，再重复并核声调一致",
         "expected": "实际字音/节奏需真设备；DOM回调不等于可听通过",
         "minimumEvidence": "文本/多音字位置+媒体日志"
-      }
-    },
-    {
-      "id": "R-R-A-03",
-      "index": 100,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": {
-        "track": "READING",
-        "profile": "R-A",
-        "position": "3",
-        "precondition": "简单故事、语境多音字",
-        "action": "独立处理一题事实定位",
-        "expected": "依据文本事实非猜测；错误不自动判阅读障碍",
-        "minimumEvidence": "题目ID+原文证据"
-      }
-    },
-    {
-      "id": "R-R-B-03",
-      "index": 106,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": {
-        "track": "READING",
-        "profile": "R-B",
-        "position": "3",
-        "precondition": "含事实/因果问题文本",
-        "action": "独立处理一题事实定位",
-        "expected": "依据文本事实非猜测；错误不自动判阅读障碍",
-        "minimumEvidence": "题目ID+原文证据"
       }
     },
     {
@@ -2209,12 +2227,38 @@
       "profile": null,
       "latestDecision": {
         "status": "PARTIAL_RETAINED",
-        "review": "Three actual individual data packet interceptions (WebKit math+reading, Chromium reading; Chromium math no intercepted request), both contexts ready and same old events/attempt after return. No actual retry control, not complete packet failure/visible retry or mixed-cache assertion.",
+        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim.",
         "evidence": {
-          "run": 46128392321,
+          "runs": [
+            46247395164,
+            46247819674
+          ],
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
           "artifacts": [
-            15257300161,
-            15256237896
+            {
+              "id": 15304278318,
+              "engine": "webkit",
+              "channel": "math",
+              "sha256": "c9d37813cc686b070efca36f296c3d7793251fe9c470f2f60f7df543f26703f8"
+            },
+            {
+              "id": 15304941341,
+              "engine": "chromium",
+              "channel": "reading",
+              "sha256": "69d9a76c54d82f229a4ba2be715936c13cf0d634beb60864cea66ba58f632293"
+            },
+            {
+              "id": 15304187768,
+              "engine": "webkit",
+              "channel": "reading",
+              "sha256": "c99d9d6f760e297b8a7835f59d84a4b64bc1a723a2eb634b656201d3f77da2d1"
+            },
+            {
+              "id": 15304946353,
+              "engine": "chromium",
+              "channel": "math",
+              "sha256": "d85a9884bdfff13375eb26f44943a5b3e285b1dd4e98fabc845a75b9f7141747"
+            }
           ]
         }
       }
@@ -2913,12 +2957,38 @@
       "profile": null,
       "latestDecision": {
         "status": "PARTIAL_RETAINED",
-        "review": "Three actual individual data packet interceptions (WebKit math+reading, Chromium reading; Chromium math no intercepted request), both contexts ready and same old events/attempt after return. No actual retry control, not complete packet failure/visible retry or mixed-cache assertion.",
+        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim.",
         "evidence": {
-          "run": 46128392321,
+          "runs": [
+            46247395164,
+            46247819674
+          ],
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
           "artifacts": [
-            15257300161,
-            15256237896
+            {
+              "id": 15304278318,
+              "engine": "webkit",
+              "channel": "math",
+              "sha256": "c9d37813cc686b070efca36f296c3d7793251fe9c470f2f60f7df543f26703f8"
+            },
+            {
+              "id": 15304941341,
+              "engine": "chromium",
+              "channel": "reading",
+              "sha256": "69d9a76c54d82f229a4ba2be715936c13cf0d634beb60864cea66ba58f632293"
+            },
+            {
+              "id": 15304187768,
+              "engine": "webkit",
+              "channel": "reading",
+              "sha256": "c99d9d6f760e297b8a7835f59d84a4b64bc1a723a2eb634b656201d3f77da2d1"
+            },
+            {
+              "id": 15304946353,
+              "engine": "chromium",
+              "channel": "math",
+              "sha256": "d85a9884bdfff13375eb26f44943a5b3e285b1dd4e98fabc845a75b9f7141747"
+            }
           ]
         }
       }
@@ -3132,8 +3202,8 @@
     "source": "tools/r11-product/d-r11-original-contract-source-20261127.json",
     "scope": "Separate channel mapping, not additional Muse credits; historical scope reuse, not current whole-product replay. No change to global ledger.",
     "count": 49,
-    "scoped": 30,
-    "partial": 4,
+    "scoped": 33,
+    "partial": 5,
     "rows": [
       {
         "sourceIndex": "1",
@@ -3221,23 +3291,30 @@
         "contractId": "R03",
         "channel": "REMOTE",
         "status": "PARTIAL_RETAINED",
-        "review": "Both actual Day17 3/3 core completion, end screen and rdDailyOptional explicit button visible; actual optional selection and optional score separation not yet observed.",
-        "evidence": {
-          "run": 46245934439,
-          "formal": "db908d35e5dd4bf05f29676d23ba4343fd8be334",
-          "artifacts": [
-            {
-              "engine": "chromium",
-              "id": 15303659284,
-              "sha256": "ba9170c9590e181723df439b31d196343d7a7a35e71739270b4d563182c75b9f"
-            },
-            {
-              "engine": "webkit",
-              "id": 15304035713,
-              "sha256": "178d2012b43797661d37d29232eec9a4e8a87480fcad86e121a7976c6a3af407"
-            }
-          ]
-        }
+        "review": "Actual core completion inherited both engines; Chromium actual optional R2-S17-X submission, purpose optional-challenge, priorExposure true, independent false, all old events retained and completedDays 2→2. Parent original-first aggregate 7/7→7/8, no separate optional score observed; original core vs optional stats separation not signed. Functional arbitrary selection not correctness evidence.",
+        "evidence": [
+          {
+            "run": 46245934439,
+            "formal": "db908d35e5dd4bf05f29676d23ba4343fd8be334",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15303659284,
+                "sha256": "ba9170c9590e181723df439b31d196343d7a7a35e71739270b4d563182c75b9f"
+              },
+              {
+                "engine": "webkit",
+                "id": 15304035713,
+                "sha256": "178d2012b43797661d37d29232eec9a4e8a87480fcad86e121a7976c6a3af407"
+              }
+            ]
+          },
+          {
+            "run": 46247819674,
+            "artifact": 15304951367,
+            "sha256": "1cea92b04f2c0016d1217a1cba7b39fd9dfc2ba167ad1f46b1989b2eb68a9df1"
+          }
+        ]
       },
       {
         "sourceIndex": "21",
@@ -3722,7 +3799,9 @@
       }
     ],
     "pendingRun": 46247395164,
-    "instruction": "Recover actual residual profile A/B fact, persistent one packet failure, optional route outputs; no replay of Day17 core, reading backup import, earlier ten-task group, or #148."
+    "instruction": "Recover actual residual profile A/B fact, persistent one packet failure, optional route outputs; no replay of Day17 core, reading backup import, earlier ten-task group, or #148.",
+    "latestActualRun": 46247819674,
+    "remainingExact": "Remaining IDs in this receipt; no replay of signed A/B or #148; Chromium math retry observation and R03 aggregate separation outstanding."
   },
   "confirmedDefect": {
     "issue": 148,
