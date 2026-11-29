@@ -160,7 +160,19 @@ try:
   st=json.loads(next(Path('/tmp/d-latest').rglob('*-storage.json')).read_text());ctx=b.new_context(storage_state=st,viewport={'width':1024,'height':768},has_touch=True)
   p=ctx.new_page();p.set_default_timeout(20000);x['identityBefore']=idhash(p);ready_profile(p);old=me();rb=revents();oldcomp=cs();x['previousMathCount']=len(old)
   math_home(p);x['scope']=selected(p);x['sources']=raw(KEY)['topicPractice']['sourceIds'];assert x['sources']==['original'];assert set(x['scope'])<=set(TARGETS['C'])
-  x['startControls']=controls(p);click('topicResume');assert loc(p,'competitionPick').count() or p.locator('[data-competition-input="main"]:visible').count()
+  x['startControls']=controls(p)
+  x['savedOriginalSession']={k:raw(KEY)['topicPractice']['session'][k] for k in ('id','cursor','total','sourceIds')}
+  x['savedConnectedSession']=p.evaluate("()=>ExamMappingUI.exportDraft().record?.sessions?.active")
+  x['homeShot']=snap(p,'pc-resume-home')
+  q=loc(p,'topicResume')
+  if q.count() and q.first.is_enabled():q.first.click();ready(p);x['resumeMethod']='visible'
+  else:
+   assert loc(p,'rtmConnectedResume').count() and raw(KEY)['topicPractice']['session']['id']=='1795965102848-qpc0u3'
+   # Existing app resume handler verifies current profile; this is diagnostic,
+   # not evidence of a visible learner path. No state injection or new session.
+   p.evaluate('topicResume()');ready(p);x['resumeMethod']='existing guarded handler, not visible UI'
+  assert record()['sessionId']=='1795965102848-qpc0u3' and record()['id']=='COMP-45F571F9'
+  assert loc(p,'competitionPick').count() or p.locator('[data-competition-input="main"]:visible').count()
   start=record()['cursor'];assert start>=0
   for i in range(start,10):
    q=record();row={'index':i,'before':q,'beforeShot':snap(p,'pc-'+str(i)+'-before')};x['rows'].append(row);save()
