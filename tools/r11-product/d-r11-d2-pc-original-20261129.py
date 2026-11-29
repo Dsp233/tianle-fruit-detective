@@ -23,6 +23,11 @@ def solve(q):
  t=q['prompt'];ns=[F(v) for v in re.findall(r'\d+(?:\.\d+)?(?:/\d+)?',t)]
  def n(i):return int(ns[i])
  def ok(a,why):return str(F(a)),why
+ if '柱状图记录所有人的得分' in t:
+  pairs=re.findall(r'得\s*(\d+)\s*分的有\s*(\d+)\s*人',q['visible'])
+  assert len(pairs)==3,pairs
+  pairs=[(int(a),int(b)) for a,b in pairs]
+  return ok(F(sum(a*b for a,b in pairs),sum(b for a,b in pairs)),'按图中实际人数求总分再除总人数：'+str(pairs))
  if '插入数字' in t and '最大三位数' in t:
   s=str(n(0));d=str(n(1));return ok(max(int(s[:i]+d+s[i:]) for i in range(3)),'枚举三个插入位置，保留原顺序，取最大')
  if '十位数字比个位数字大' in t and '交换' in t:
@@ -150,9 +155,10 @@ try:
   b=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-shm-usage']} if ENGINE=='chromium' else {}))
   st=json.loads(next(Path('/tmp/d-latest').rglob('*-storage.json')).read_text());ctx=b.new_context(storage_state=st,viewport={'width':1024,'height':768},has_touch=True)
   p=ctx.new_page();p.set_default_timeout(20000);x['identityBefore']=idhash(p);ready_profile(p);old=me();rb=revents();oldcomp=cs();x['previousMathCount']=len(old)
-  original_home();x['scope']=selected(p);x['sources']=raw(KEY)['topicPractice']['sourceIds'];assert x['sources']==['original'];assert set(x['scope'])<=set(TARGETS['C'])
-  x['startControls']=controls(p);click('topicStart');assert loc(p,'competitionPick').count() or p.locator('[data-competition-input="main"]:visible').count()
-  for i in range(10):
+  math_home(p);x['scope']=selected(p);x['sources']=raw(KEY)['topicPractice']['sourceIds'];assert x['sources']==['original'];assert set(x['scope'])<=set(TARGETS['C'])
+  x['startControls']=controls(p);click('topicResume');assert loc(p,'competitionPick').count() or p.locator('[data-competition-input="main"]:visible').count()
+  start=record()['cursor'];assert start>=0
+  for i in range(start,10):
    q=record();row={'index':i,'before':q,'beforeShot':snap(p,'pc-'+str(i)+'-before')};x['rows'].append(row);save()
    try:
     assert q['id'] and q['cursor']==i
