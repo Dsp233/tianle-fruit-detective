@@ -71,6 +71,7 @@ jobs:
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_ENGINE: ${{ matrix.engine }}
+          D_PRODUCT: /tmp/d-product
           D_CASE: ${{ matrix.case }}
         run: python3 tools/r11-product/d-r11-d2-persona-journey-20261129.py
       - uses: actions/upload-artifact@v4
