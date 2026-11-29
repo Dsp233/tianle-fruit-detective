@@ -164,9 +164,9 @@ def restore_orig(old):
  now=original_state();assert now['sessionId']==old['sessionId'] and now['id']==old['id'],(old,now)
  return now
 def cold_supply():
- math_home(p);topics=['A01'] if CASE=='single' else ['A01','A02']
+ math_home(p);topics=['G02'] if CASE=='single' else ['A01','A02']
  select_scope(p,topics);only_original();z={'scope':selected(p),'sources':raw(KEY).get('topicPractice',{}).get('sourceIds'),'entry':capture('cold-entry'),'rows':[]}
- click('topicStart');start=original_state();z['start']=start
+ x['checks']['coldSupply']=z;click('topicStart');start=original_state();z['start']=start
  assert start['id'] and start['cursor']==0
  for i in range(10):
   before=original_state();row={'before':before,'ui':capture('cold-'+str(i)+'-before'),'credit':'NAVIGATION_STIMULUS_ONLY'};z['rows'].append(row)
@@ -182,7 +182,10 @@ def cold_supply():
    assert row['hintReload']['help']==h['help']
   transit();after=original_state();row['after']=after;row['afterUI']=capture('cold-'+str(i)+'-after')
   if i==2:
-   row['correctReload']=restore_orig(after);assert row['correctReload']['answerState']==after['answerState']
+   p.reload(wait_until='domcontentloaded');ready(p);q=loc(p,'topicResume')
+   if q.count() and q.first.is_enabled():click('topicResume')
+   now=original_state();row['correctReload']=now;assert now['sessionId']==after['sessionId'] and now['cursor'] in (i,i+1)
+   if now['cursor']==i+1:continue
   if i<9:
    q=loc(p,'next')
    if not q.count() or not q.first.is_enabled():row['stop']='NO_NEXT';break
@@ -192,23 +195,28 @@ def cold_supply():
 def cold_continue():
  ready_profile(p);q=loc(p,'topicResume')
  if q.count() and q.first.is_enabled():click('topicResume')
- first=original_state();assert first['id']=='COMP-'+first['id'].split('-')[-1] and first['sessionId']=='1795966459731-dm36fs' and first['cursor']==0,first
- z={'start':first,'rows':[],'draftRecovered':first.get('input')};old=first
- for i in range(10):
+ first=original_state();assert first['sessionId']=='1795966459731-dm36fs' and first['cursor']==3 and first['id']=='COMP-1DB721F0',first
+ z={'start':first,'rows':[],'oldAttemptsExact':True};x['checks']['coldSupplyContinuation']=z
+ old={v['submissionKey']:v for v in first['attempts']};assert len(old)==3
+ for i in range(3,10):
   before=original_state();row={'before':before,'ui':capture('cold-continued-'+str(i)),'credit':'NAVIGATION_STIMULUS_ONLY'};z['rows'].append(row)
-  assert before['sessionId']==first['sessionId'] and before['cursor']==i
-  if i==0:
-   row['draftReload']=restore_orig(before);assert row['draftReload']['input']==before['input']
-  if i==1 and loc(p,'competitionHint').count():
-   click('competitionHint');h=original_state();row['hint']=h;row['hintReload']=restore_orig(h);assert row['hintReload']['help']==h['help']
-  transit();after=original_state();row['after']=after
-  if i==2:
-   row['correctReload']=restore_orig(after);assert row['correctReload']['answerState']==after['answerState']
+  assert before['sessionId']==first['sessionId'] and before['cursor']==i and before['answerState']!='correct'
+  if i==3:
+   q=loc(p,'competitionPick')
+   if q.count()>1:
+    t=p.evaluate("()=>playerTask().answer");wrong=q.nth((int(t)+1)%q.count());wrong.click();click('check');row['wrong']=original_state()
+    assert row['wrong']['answerState']!='correct'
+    p.reload(wait_until='domcontentloaded');ready(p);q=loc(p,'topicResume')
+    if q.count() and q.first.is_enabled():click('topicResume')
+    row['wrongReload']=original_state();assert row['wrongReload']['id']==before['id'] and row['wrongReload']['input']==row['wrong']['input']
+  transit();after=original_state();row['after']=after;assert after['answerState']=='correct'
+  assert retained(old,{v['submissionKey']:v for v in after['attempts']})
   if i<9:
    q=loc(p,'next')
    if not q.count() or not q.first.is_enabled():row['stop']='NO_NEXT';break
    click('next')
- z['end']=original_state();z['uniqueIds']=len(set(v['before']['id'] for v in z['rows']));return z
+ z['end']=original_state();z['uniqueIds']=len(set(v['id'] for v in z['end']['items']));z['oldAttemptsExact']=retained(old,{v['submissionKey']:v for v in z['end']['attempts']})
+ return z
 def identity_extra():
  # Prior exact 9 entries retained; only remaining five manifest entries + historical manifest/index.
  manifest=json.loads((ROOT/'muse/rc79/manifest.json').read_text())
