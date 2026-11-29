@@ -1635,7 +1635,7 @@
       "profile": null,
       "latestDecision": {
         "status": "PARTIAL_RETAINED",
-        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim.",
+        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim. Exact isolated Chromium math-only retry also captured two failures, visible retry then disappeared; click timed out, final 15/16 loading observation. No actual recovery or product defect causality proven.",
         "evidence": {
           "runs": [
             46247395164,
@@ -1667,7 +1667,16 @@
               "channel": "math",
               "sha256": "d85a9884bdfff13375eb26f44943a5b3e285b1dd4e98fabc845a75b9f7141747"
             }
-          ]
+          ],
+          "followup": {
+            "run": 46248266717,
+            "artifact": 15305027633,
+            "sha256": "1962ef763ca44439bd7966bb7f35d36190f782425dd703e1162024e9df012c3f",
+            "status": "PARTIAL",
+            "actualFaultHits": 2,
+            "retryClick": "Locator.click timeout; button disappeared before actual click",
+            "productIdentityUnchanged": true
+          }
         }
       }
     },
@@ -2227,7 +2236,7 @@
       "profile": null,
       "latestDecision": {
         "status": "PARTIAL_RETAINED",
-        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim.",
+        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim. Exact isolated Chromium math-only retry also captured two failures, visible retry then disappeared; click timed out, final 15/16 loading observation. No actual recovery or product defect causality proven.",
         "evidence": {
           "runs": [
             46247395164,
@@ -2259,7 +2268,16 @@
               "channel": "math",
               "sha256": "d85a9884bdfff13375eb26f44943a5b3e285b1dd4e98fabc845a75b9f7141747"
             }
-          ]
+          ],
+          "followup": {
+            "run": 46248266717,
+            "artifact": 15305027633,
+            "sha256": "1962ef763ca44439bd7966bb7f35d36190f782425dd703e1162024e9df012c3f",
+            "status": "PARTIAL",
+            "actualFaultHits": 2,
+            "retryClick": "Locator.click timeout; button disappeared before actual click",
+            "productIdentityUnchanged": true
+          }
         }
       }
     },
@@ -2957,7 +2975,7 @@
       "profile": null,
       "latestDecision": {
         "status": "PARTIAL_RETAINED",
-        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim.",
+        "review": "3/4 channel-engine actual persistent packet failure with visible retry, actual click, ready and old math/reading events exact; Chromium math two intercepted failures and visible error, retry disappeared during screenshot/observation, exact retry/recovery assertion not completed. No mixed cache or all network scenarios claim. Exact isolated Chromium math-only retry also captured two failures, visible retry then disappeared; click timed out, final 15/16 loading observation. No actual recovery or product defect causality proven.",
         "evidence": {
           "runs": [
             46247395164,
@@ -2989,7 +3007,16 @@
               "channel": "math",
               "sha256": "d85a9884bdfff13375eb26f44943a5b3e285b1dd4e98fabc845a75b9f7141747"
             }
-          ]
+          ],
+          "followup": {
+            "run": 46248266717,
+            "artifact": 15305027633,
+            "sha256": "1962ef763ca44439bd7966bb7f35d36190f782425dd703e1162024e9df012c3f",
+            "status": "PARTIAL",
+            "actualFaultHits": 2,
+            "retryClick": "Locator.click timeout; button disappeared before actual click",
+            "productIdentityUnchanged": true
+          }
         }
       }
     },
@@ -3761,7 +3788,7 @@
     "scope": "Both engines read_only on secondary tab including close/reopen; exact durable bytes and prior events unchanged, writer correct verified first answer; reopened second after write exact same attempt ordinal1, all events preserved; real next integration. Controlled getItem exception exactly three hits each; acquiring with retry/export, transient zero-history view while unavailable; normal reload recovered same attempt, all old events and exact raw bytes. No actual simultaneous import/physical device claims."
   },
   "nextSavedTask": {
-    "status": "148_CLOSED_52_SCOPES_142_REMAINING",
+    "status": "148_CLOSED_52_SCOPES_142_REMAINING_NO_PENDING_RUN",
     "events": 78,
     "storageArtifactIds": [
       15303659284,
@@ -3798,9 +3825,9 @@
         "id": 15265773343
       }
     ],
-    "pendingRun": 46248266717,
-    "instruction": "Only collect pending Chromium math retry run 46248266717; do not rerun 3 confirmed engine/channel packet recoveries, optional attempt, A/B independent facts or #148. Preserve R03 statistics discrepancy and all exact unsigned rows.",
-    "latestActualRun": 46247819674,
+    "pendingRun": null,
+    "instruction": "No pending Actions. Preserve Chromium math packet recovery as partial (actual click timeout), R03 aggregate statistics discrepancy, 142 exact original remaining rows, 19 profile rows, 16 V3 remote unsigned rows. Do not replay completed #148, A/B facts, other three packet recoveries, or actual optional attempt.",
+    "latestActualRun": 46248266717,
     "remainingExact": "Remaining IDs in this receipt; no replay of signed A/B or #148; Chromium math retry observation and R03 aggregate separation outstanding.",
     "profileFactArtifactIds": [
       15304950742,
