@@ -1,8 +1,8 @@
 """Continue exact saved D2 profiles; do not replay completed questions or claim new math correctness."""
 import time
 from pathlib import Path
-exec(Path('tools/r11-product/d-v3-public-natural-only-20261128.py').read_text().split('# Only uncovered public widths')[0].replace('fcef9785308363379b028129871c92700e1f93d4','220330d43d642361212d62585aa9781f790aa54b'))
-KEY='tianle_amc8_question_design_v1';RKEY=KEY+'_reading_r1';CASE=os.environ['D_CASE'];formal='220330d43d642361212d62585aa9781f790aa54b'
+exec(Path('tools/r11-product/d-v3-public-natural-only-20261128.py').read_text().split('# Only uncovered public widths')[0].replace('fcef9785308363379b028129871c92700e1f93d4','332d77be9616b0905cc20d55faf38bd7cffecde2'))
+KEY='tianle_amc8_question_design_v1';RKEY=KEY+'_reading_r1';CASE=os.environ['D_CASE'];formal='332d77be9616b0905cc20d55faf38bd7cffecde2'
 x={'engine':ENGINE,'case':CASE,'formal':formal,'checks':{},'errors':[],'rows':[]}
 def ident():
  r=p.request.get(PUB+'index.html?d2='+str(time.time_ns()),headers={'Cache-Control':'no-cache'});assert r.ok
