@@ -66,6 +66,7 @@ def offline(browser):
   p.goto(PUB+'index.html#math',wait_until='domcontentloaded');ready(p);z={'before':retained(p),'beforeShot':shot(p,'offline-before')};x['offlineTrace']=z
   # Only force offline cold page reload; do not repeat completed math submissions.
   c.set_offline(True)
+  z['navigatorOnlineBeforeReload']=p.evaluate('navigator.onLine')
   try:
    p.reload(wait_until='domcontentloaded',timeout=20000);z['offlineBody']=p.locator('body').inner_text()[:5000];z['offlineURL']=p.url
   except Exception as e:z['navigationError']=repr(e)
