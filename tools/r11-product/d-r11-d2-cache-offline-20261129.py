@@ -80,7 +80,7 @@ def offline(browser):
    try:z['offlineShot']=shot(p,'offline-cold')
    except Exception as e:z['offlineScreenshotError']=repr(e)
   c.set_offline(False);p.goto(PUB+'index.html?online='+str(time.time_ns())+'#math',wait_until='domcontentloaded',timeout=60000);ready(p);z['mathRestored']=retained(p);z['onlineShot']=shot(p,'online-restored')
-  p.goto(PUB+'index.html#reading-parent',wait_until='domcontentloaded');rdready(p);z['readingRestored']=retained(p);z['readingShot']=shot(p,'reading-restored')
+  p.goto(PUB+'index.html?online='+str(time.time_ns())+'#reading-parent',wait_until='domcontentloaded',timeout=60000);rdready(p);z['readingRestored']=retained(p);z['readingShot']=shot(p,'reading-restored')
   z['pageErrors']=errs;z['recoveryPass']=True;return z
  finally:
   c.set_offline(False);c.close()
