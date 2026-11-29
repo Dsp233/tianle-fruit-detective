@@ -28,6 +28,10 @@ def solve(q):
   assert len(pairs)==3,pairs
   pairs=[(int(a),int(b)) for a,b in pairs]
   return ok(F(sum(a*b for a,b in pairs),sum(b for a,b in pairs)),'按图中实际人数求总分再除总人数：'+str(pairs))
+ if '柱状图记录所有人的得分' in t:
+  pairs=re.findall(r'得\s*(\d+)\s*分的有\s*(\d+)\s*人',q['visible'])
+  assert len(pairs)>=2
+  a=[(int(v),int(c)) for v,c in pairs];return ok(F(sum(v*c for v,c in a),sum(c for v,c in a)),'从实际可见人数条件读取'+str(a)+'，总得分除以总人数')
  if '插入数字' in t and '最大三位数' in t:
   s=str(n(0));d=str(n(1));return ok(max(int(s[:i]+d+s[i:]) for i in range(3)),'枚举三个插入位置，保留原顺序，取最大')
  if '十位数字比个位数字大' in t and '交换' in t:
