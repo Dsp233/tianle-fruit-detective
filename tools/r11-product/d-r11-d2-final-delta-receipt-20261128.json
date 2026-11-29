@@ -3,8 +3,8 @@
   "product": "fcef9785",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 31,
-  "remaining": 163,
+  "incrementalScopeSignoff": 42,
+  "remaining": 152,
   "delta": [
     {
       "id": "R14",
@@ -589,6 +589,337 @@
           45918996173
         ]
       }
+    },
+    {
+      "index": 38,
+      "id": "Q01",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "双浏览器实际HTTP200核对原八文件和根入口共9地址，全部本地冻结fcef9785字节一致，测试前后入口hash相同；绑定Pages 45536115835、既有12项正式资源核对45536142343。该签收仅fcef9785发布身份，db908d35后续版本单列。",
+      "evidence": [
+        {
+          "run": 46151542735,
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15265373061,
+              "sha256": "258b38cd6f1b7b64a790f8d1b52bfc633512e71026302f8746dfe189b82be0c7"
+            },
+            {
+              "engine": "webkit",
+              "id": 15265748643,
+              "sha256": "cafe98400410022a3b7b045272422342e6dbdedc0a82de1ba1e6827cdfc03134"
+            }
+          ],
+          "formal": "fcef9785308363379b028129871c92700e1f93d4"
+        },
+        {
+          "run": 45536142343,
+          "pages": 45536115835
+        }
+      ]
+    },
+    {
+      "index": 325,
+      "id": "RC79-C33",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "实际双浏览器九地址与冻结checkout逐一SHA256相等，CI/Pages源提交、原始HTTP头、HAR及前后入口散列留存；仅上述版本与入口身份范围。",
+      "evidence": [
+        {
+          "run": 46151542735,
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15265373061,
+              "sha256": "258b38cd6f1b7b64a790f8d1b52bfc633512e71026302f8746dfe189b82be0c7"
+            },
+            {
+              "engine": "webkit",
+              "id": 15265748643,
+              "sha256": "cafe98400410022a3b7b045272422342e6dbdedc0a82de1ba1e6827cdfc03134"
+            }
+          ],
+          "formal": "fcef9785308363379b028129871c92700e1f93d4"
+        },
+        {
+          "run": 45536142343,
+          "pages": 45536115835
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "id": "Q08",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "历史RC64合成备份/replay、损坏及未来store、RC79 40-slot精确升级及只读保护已有执行；Chromium实际读取导出文件再合并，55旧事件原样保留，新增2导入日志、报告完全不变，数学78事件未损。WebKit导入仍未观察，当前真实旧档案升级及全浏览器生命周期不外推。",
+      "evidence": [
+        {
+          "run": 46151542735,
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15265373061,
+              "sha256": "258b38cd6f1b7b64a790f8d1b52bfc633512e71026302f8746dfe189b82be0c7"
+            },
+            {
+              "engine": "webkit",
+              "id": 15265748643,
+              "sha256": "cafe98400410022a3b7b045272422342e6dbdedc0a82de1ba1e6827cdfc03134"
+            }
+          ],
+          "formal": "fcef9785308363379b028129871c92700e1f93d4"
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc68_history/attempt-1/legacy/history/compatibility.json",
+          "caseId": "RC64 synthetic record backup and replay; Empty, missing, corrupt and newer stores",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc79_flow/attempt-1/evidence/rc79-flow.json",
+          "caseId": "AG08-R5-synthetic-40-slot-record-exact-upgrade-and-recipe-replay",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc69_records/attempt-1/legacy/history/records.json",
+          "caseId": "Corrupt and future stores remain unchanged; Old RC68 rollback refuses to overwrite RC69 records",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        }
+      ]
+    },
+    {
+      "index": 259,
+      "id": "M73-R-D05",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "18次原维护导出独立核对七来源、两备份、无关命名空间排除、原始字节未变；已有双引擎真实quota失败后应用内存草稿实际下载、未落盘字节不变、成功重试保存一个事件。仅上述两组合成路径范围，不推断任意同时备份/未保存状态。",
+      "evidence": [
+        {
+          "run": 45526537535,
+          "artifact": 14983206044
+        },
+        {
+          "run": 46121359271,
+          "artifacts": [
+            15254017479,
+            15253267968
+          ]
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc73_export_scopes/attempt-1/evidence/export-scopes.json",
+          "caseId": "D05-backups-and-no-cross-source-leak",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        }
+      ]
+    },
+    {
+      "index": 265,
+      "id": "M73-R-E03",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "原资源调度E03 kind-and-inflight budgets、E09 configured budget reaches real node runtime均已执行PASS；E01/E02实际资源约束及零worker接纳同工件。只签历史CPU/浏览器混合任务调度逻辑，不宣称当前所有浏览器机器的压力实测。",
+      "evidence": {
+        "run": 40280729918,
+        "artifact": 12632677566,
+        "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+        "member": "cases/core/test_rc73_runner_resources/attempt-1/evidence/runner-resources.json",
+        "caseId": "E03-kind-and-inflight-budgets; E09-configured-budget-reaches-the-real-node-runtime",
+        "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+      }
+    },
+    {
+      "index": 271,
+      "id": "M73-R-F01",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "原RC72真实迁移G03与受保护fixture当前恢复、legacy-v2证明保留而非自动信任、未来主/变式原字节保护已执行；签历史RC72合成会话加载/迁移工程范围，真实全部历史记录的浏览器迁移不在此签收。",
+      "evidence": [
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+          "caseId": "G03-refresh-and-real-rc72-migration",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc73_session_contract/attempt-1/evidence/session-contract.json",
+          "caseId": "protected-fixtures-through-current-restore",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc72_protection/attempt-1/evidence/proof-protection.json",
+          "caseId": "legacy-v2-proof-kept-but-not-auto-trusted; production-future-main-and-variation-preserved-through-refresh",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        }
+      ]
+    },
+    {
+      "index": 272,
+      "id": "M73-R-F02",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "原候选表编辑/撤销需要重新核验、没有输入handler的修改仍被最终判定拒绝、重复核验幂等且有效刷新保留、上下文身份七字段保护。仅签原已执行候选证明状态机，不外推当前全部UI原生键盘/触屏。",
+      "evidence": {
+        "run": 40280729918,
+        "artifact": 12632677566,
+        "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+        "member": "cases/core/test_rc72_protection/attempt-1/evidence/proof-protection.json",
+        "caseId": "editing-table-invalidates-before-submit-and-needs-explicit-recheck; final-assessment-rejects-table-change-without-input-handler; repeat-candidate-check-is-idempotent-and-valid-refresh-remains-verified",
+        "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+      }
+    },
+    {
+      "index": 279,
+      "id": "M73-R-G03",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "原G03真实RC72迁移工程回归；当前双引擎真实已答/草稿关闭重开保留、正常刷新与历史恢复、完整旧事件对照。签组合的历史迁移和真实当前恢复软件范围，不混淆同一次真实旧版本跨站迁移。",
+      "evidence": [
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+          "caseId": "G03-refresh-and-real-rc72-migration",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        },
+        {
+          "run": 46116376695,
+          "artifact": [
+            15250999970,
+            15251319143
+          ]
+        },
+        {
+          "run": 46126915840,
+          "artifacts": [
+            15256540262,
+            15256430407
+          ]
+        }
+      ]
+    },
+    {
+      "index": 287,
+      "id": "M73-R-G11",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "原G11 success-sticky-and-corrupt-flag-recomputed 已执行PASS。原始Node工程断言是主动重试错误不会撤销已解、伪造correct重新计算，非真实浏览器全部组合。",
+      "evidence": {
+        "run": 40280729918,
+        "artifact": 12632677566,
+        "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+        "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+        "caseId": "G11-success-sticky-and-corrupt-flag-recomputed",
+        "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+      }
+    },
+    {
+      "index": 349,
+      "id": "R17",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "既有两引擎真实同attempt多标签锁、quota失败/真实未保存导出/仅一条事件重试、原记录保护；Chromium实际阅读备份幂等合并并保持原统计；历史RC64/RC69回退只读、原G03迁移/旧已解持久。仅签明确已执行的软件和历史逻辑范围；同时导入、WebKit导入、#148显示及所有真实旧档案仍需独立保留。",
+      "evidence": [
+        {
+          "run": 46151542735,
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15265373061,
+              "sha256": "258b38cd6f1b7b64a790f8d1b52bfc633512e71026302f8746dfe189b82be0c7"
+            },
+            {
+              "engine": "webkit",
+              "id": 15265748643,
+              "sha256": "cafe98400410022a3b7b045272422342e6dbdedc0a82de1ba1e6827cdfc03134"
+            }
+          ],
+          "formal": "fcef9785308363379b028129871c92700e1f93d4"
+        },
+        {
+          "run": 46121359271,
+          "artifacts": [
+            15253502648,
+            15254220997,
+            15254017479,
+            15253267968
+          ]
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc69_records/attempt-1/legacy/history/records.json",
+          "caseId": "Concurrent write protection preserves newer stored record; Upgrade backup and unknown fields retained; Old RC68 rollback refuses to overwrite RC69 records",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+          "caseId": "G03-refresh-and-real-rc72-migration; G04-durable-solved-after-detail-expiry",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        }
+      ]
+    },
+    {
+      "index": 355,
+      "id": "R23",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "实际fcef9785正式发布链及前后9公网地址散列、既有干净档案冒烟与12文件公网核对；原历史Node回滚读取新档案时只读且原记录不改。仅签正式发布与历史回滚逻辑代表范围，不宣称本轮生产实际回滚或db908d35所有入口验证。",
+      "evidence": [
+        {
+          "run": 46151542735,
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15265373061,
+              "sha256": "258b38cd6f1b7b64a790f8d1b52bfc633512e71026302f8746dfe189b82be0c7"
+            },
+            {
+              "engine": "webkit",
+              "id": 15265748643,
+              "sha256": "cafe98400410022a3b7b045272422342e6dbdedc0a82de1ba1e6827cdfc03134"
+            }
+          ],
+          "formal": "fcef9785308363379b028129871c92700e1f93d4"
+        },
+        {
+          "run": 45536142343,
+          "pages": 45536115835
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc69_records/attempt-1/legacy/history/records.json",
+          "caseId": "Old RC68 rollback refuses to overwrite RC69 records",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        }
+      ]
     }
   ],
   "partial": [
@@ -697,16 +1028,6 @@
       }
     },
     {
-      "id": "Q01",
-      "status": "PARTIAL_RETAINED",
-      "scope": "Current deployment and 12 exact file hashes inherited; original current eight URL assertion not established",
-      "evidence": {
-        "run": 45536142343,
-        "job": 138943094871,
-        "pagesRun": 45536115835
-      }
-    },
-    {
       "id": "QA-17",
       "status": "PARTIAL_RETAINED",
       "scope": "Actual dual-engine complete export retaining 78/78 original events; import and rollback not covered.",
@@ -741,6 +1062,37 @@
           15256796955
         ]
       }
+    },
+    {
+      "id": "QA-17",
+      "status": "PARTIAL_RETAINED",
+      "scope": "Dual-browser full math export 78 events; actual Chromium reading export+same archive merge and report exact, WebKit retry pending; historical Node rollback protective, current actual isolated rollback not yet observed.",
+      "evidence": [
+        {
+          "run": 46151542735,
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15265373061,
+              "sha256": "258b38cd6f1b7b64a790f8d1b52bfc633512e71026302f8746dfe189b82be0c7"
+            },
+            {
+              "engine": "webkit",
+              "id": 15265748643,
+              "sha256": "cafe98400410022a3b7b045272422342e6dbdedc0a82de1ba1e6827cdfc03134"
+            }
+          ],
+          "formal": "fcef9785308363379b028129871c92700e1f93d4"
+        },
+        {
+          "run": 40280729918,
+          "artifact": 12632677566,
+          "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+          "member": "cases/core/test_rc69_records/attempt-1/legacy/history/records.json",
+          "caseId": "Old RC68 rollback refuses to overwrite RC69 records",
+          "limit": "Historical executed Node VM or fixture scope; not native-browser result or learner mastery."
+        }
+      ]
     }
   ],
   "remainingContracts": [
@@ -846,24 +1198,6 @@
       "id": "M14",
       "index": 25,
       "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "Q01",
-      "index": 38,
-      "route": "holdout-supply-identity",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "Q08",
-      "index": 45,
-      "route": "storage-remote-resume",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
@@ -1576,32 +1910,12 @@
       "profile": null
     },
     {
-      "id": "M73-R-D05",
-      "index": 259,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "PARTIAL_RETAINED",
-        "reason": "Original action/expected not wholly supported by indexed candidate. Candidate reference retained; no inferred pass.",
-        "originalScopeRetained": true
-      },
-      "profile": null
-    },
-    {
       "id": "M73-R-D07",
       "index": 261,
       "route": "storage-remote-resume",
       "priorDecision": {
         "status": "NEEDS_SEMANTIC_ADJUDICATION",
         "reason": "run45918982988 102 JSON exact-ID join found previously unmatched reference. Compare original sketch assertions; exact ID alone not PASS."
-      },
-      "profile": null
-    },
-    {
-      "id": "M73-R-E03",
-      "index": 265,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
       },
       "profile": null
     },
@@ -1615,44 +1929,8 @@
       "profile": null
     },
     {
-      "id": "M73-R-F01",
-      "index": 271,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "M73-R-F02",
-      "index": 272,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
       "id": "M73-R-F05",
       "index": 275,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "M73-R-G03",
-      "index": 279,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "M73-R-G11",
-      "index": 287,
       "route": "storage-remote-resume",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
@@ -1706,15 +1984,6 @@
       "id": "RC79-C25",
       "index": 323,
       "route": "holdout-supply-identity",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "RC79-C33",
-      "index": 325,
-      "route": "storage-remote-resume",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
@@ -1786,26 +2055,8 @@
       "profile": null
     },
     {
-      "id": "R17",
-      "index": 349,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
       "id": "R19",
       "index": 351,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "R23",
-      "index": 355,
       "route": "storage-remote-resume",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
@@ -2945,9 +3196,14 @@
         "sourceIndex": "85",
         "contractId": "F21",
         "channel": "REMOTE",
-        "status": "PARTIAL_RETAINED",
-        "review": "Prior actual gate lock/unlock UI, full cancel boundary remains.",
-        "evidence": 45427655019
+        "status": "PASS_EXECUTION_SCOPE",
+        "review": "原数学家长门未授权时实际点击受阻，授权后可操作、重锁；本轮两浏览器实际阅读家长设置锁住、确认后启用控件，退出不保存修改并返回重锁，设置对象完全相同。签本机确认/退出保护范围，不主张真实身份强认证或不存在其他权限路线。",
+        "evidence": [
+          45428353290,
+          46151542735,
+          15265373061,
+          15265748643
+        ]
       },
       {
         "sourceIndex": "86",
@@ -2984,16 +3240,10 @@
     ]
   },
   "sharedD1": {
-    "ref": "a7d179c022dd090ef7e1ae9c3be76521c5611799",
-    "path": "tools/r11-product/d-r11-d1-final-delta-receipt-20261128.json",
-    "evidence": "E02 179 stable skills, 1432 stage IDs and 1074 observed synthetic followups; PM-09 history read/return and prior events preserved. No D1 credits duplicated.",
-    "newEvidence": {
-      "run": 46126841877,
-      "artifact": 15256435813,
-      "scope": "I0506/I0356/I0341 main H2 exact text and editing gate; no broad seed/visual or actual learner claims."
-    },
-    "latestReadRef": "7475c03815788af74f6a0a9de3654ed33d7b71df",
-    "latestReadScope": "Exact D1 scoped decisions used only as evidence; no duplicated D1 signoff."
+    "ref": "6b5989b0773fab61722f082c047d027454acd212",
+    "reusedRawRun": 40280729918,
+    "reusedRawArtifact": 12632677566,
+    "scope": "D2 exact own remaining index only; no D1 count."
   },
   "storageDelta": {
     "run": 46126915840,
@@ -3014,13 +3264,13 @@
     "scope": "Both engines read_only on secondary tab including close/reopen; exact durable bytes and prior events unchanged, writer correct verified first answer; reopened second after write exact same attempt ordinal1, all events preserved; real next integration. Controlled getItem exception exactly three hits each; acquiring with retry/export, transient zero-history view while unavailable; normal reload recovered same attempt, all old events and exact raw bytes. No actual simultaneous import/physical device claims."
   },
   "nextSavedTask": {
-    "status": "READING_RESUME_PASS_IMPORT_AND_ENTRY_IDENTITY_RUNNING",
+    "status": "CURRENT_RELEASE_CONTINUATION_AND_PARTIAL_148_RETEST_RUNNING",
     "events": 78,
     "storageArtifactIds": [
-      15265787680,
-      15265118127
+      15265373061,
+      15265748643
     ],
-    "storageFile": "d2-reading-storage.json",
+    "storageFile": "d2-read-import-storage.json",
     "profileStorageArtifacts": [
       {
         "case": "ma",
@@ -3051,8 +3301,8 @@
         "id": 15265773343
       }
     ],
-    "pendingRun": 46151542735,
-    "instruction": "Recover import/entry identity and Day17 next question projection. Continue actual next remaining contracts; do not replay Day17 first answer, 10-question group, parent export or seven successful profile paths."
+    "pendingRun": 46245467872,
+    "instruction": "Collect actual results; only Day17 q2 next, WebKit failed import and #148 targeted first-release checks; do not replay prior ten tasks, parent exports, profile journeys."
   },
   "confirmedDefect": {
     "issue": 148,
@@ -3258,5 +3508,41 @@
       }
     ],
     "scope": "Seven actual saved profile paths, three offline submits/reloads verified, six novel per-profile reading submissions across 4 profiles (4 Day15/84 inference/sequence, 2 Day64 model), old math and reading events intact; D003 existing card self-check verified without replay. No extra unique reading question regrade credit or diagnostic eligibility claim."
+  },
+  "nov29Recovered": {
+    "prior": "05d136a56c674ef7db9287e2ea21685bd7dac7df",
+    "importBatch": {
+      "run": 46151542735,
+      "artifacts": [
+        {
+          "engine": "chromium",
+          "id": 15265373061,
+          "sha256": "258b38cd6f1b7b64a790f8d1b52bfc633512e71026302f8746dfe189b82be0c7"
+        },
+        {
+          "engine": "webkit",
+          "id": 15265748643,
+          "sha256": "cafe98400410022a3b7b045272422342e6dbdedc0a82de1ba1e6827cdfc03134"
+        }
+      ],
+      "formal": "fcef9785308363379b028129871c92700e1f93d4"
+    },
+    "identity9Both": true,
+    "chromiumMerge": {
+      "old": 55,
+      "after": 57,
+      "reportExact": true,
+      "math78Exact": true
+    },
+    "webkitImport": "navigation timeout before import",
+    "gateBoth": true,
+    "currentFormal": "db908d35e5dd4bf05f29676d23ba4343fd8be334",
+    "c148": {
+      "issue": "OPEN",
+      "pages": 46151684476,
+      "public": 46151704850,
+      "scope": "first four surfaces only; additional supplyDashboard and dashboard counts outstanding"
+    },
+    "pendingRun": 46245467872
   }
 }
