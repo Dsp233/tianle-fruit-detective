@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 remaining normalization and speech controls
+name: AMC8 R1.1 D1 remaining normal navigation and hint boundaries
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  normalization-voice:
+  normal-navigation:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -29,9 +29,9 @@ jobs:
           D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
           D_SHARD: 0
-        run: python3 tools/r11-product/d1-normalization-voice-delta-20261129.py
+        run: python3 tools/r11-product/d1-normal-navigation-delta-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-normalization-voice-${{ matrix.engine }}
+          name: r11-d1-normal-nav-${{ matrix.engine }}
           path: r11-probe-output/
