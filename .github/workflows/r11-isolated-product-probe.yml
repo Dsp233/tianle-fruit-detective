@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 final residual parallel batch
+name: AMC8 R1.1 D2 saved residual continuation
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -7,9 +7,9 @@ permissions:
   contents: read
   actions: read
 jobs:
-  pc-saved-continuation:
+  pc-saved:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -19,8 +19,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46278627932
-          name: r11-d2-pc-cursor1-continuation
+          run-id: 46279077182
+          name: r11-d2-pc-original-cursor2
           path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
@@ -32,9 +32,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-pc-original-cursor2
+          name: r11-d2-pc-original-cursor6
           path: r11-probe-output/
-  saved-profile-residual:
+  profiles:
     strategy:
       fail-fast: false
       matrix:
@@ -58,8 +58,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46278627932
-          name: r11-d2-parent-cross-${{ matrix.case }}-${{ matrix.engine }}
+          run-id: 46279077182
+          name: r11-d2-final-shards-${{ matrix.case }}-${{ matrix.engine }}
           path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
@@ -68,23 +68,13 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d-r11-d2-final-shards-20261129.py
+        run: python3 tools/r11-product/d-r11-d2-parent-history-delta-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-final-shards-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-parent-history-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
-  cold-supply-identity:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - case: single
-            engine: chromium
-          - case: dual
-            engine: webkit
-          - case: identity
-            engine: chromium
+  cold-dual-saved:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -93,16 +83,22 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46279077182
+          name: r11-d2-final-shards-dual-webkit
+          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
-          python3 -m playwright install --with-deps ${{ matrix.engine }}
+          python3 -m playwright install --with-deps webkit
       - env:
           D_PRODUCT: /tmp/d-product
-          D_ENGINE: ${{ matrix.engine }}
-          D_CASE: ${{ matrix.case }}
+          D_ENGINE: webkit
+          D_CASE: dual-saved
         run: python3 tools/r11-product/d-r11-d2-final-shards-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-final-shards-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-cold-dual-saved
           path: r11-probe-output/

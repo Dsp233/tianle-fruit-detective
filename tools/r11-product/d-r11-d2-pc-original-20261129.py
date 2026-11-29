@@ -32,6 +32,9 @@ def solve(q):
   pairs=re.findall(r'得\s*(\d+)\s*分的有\s*(\d+)\s*人',q['visible'])
   assert len(pairs)>=2
   a=[(int(v),int(c)) for v,c in pairs];return ok(F(sum(v*c for v,c in a),sum(c for v,c in a)),'从实际可见人数条件读取'+str(a)+'，总得分除以总人数')
+ if '人买票' in t and '成人票' in t and '儿童票' in t and '成人有多少人' in t:
+  count,adult,child,total=ns;v=(total-count*child)/(adult-child);assert v.denominator==1 and 0<=v<=count
+  return ok(v,'全按儿童票则45元；多6元，每成人多3元，成人2人；一般式(总价−人数×儿童票价)/(成人票价−儿童票价)')
  if '甲、乙两队人数之比' in t and '所有队员的平均分为' in t:
   a,b,y,mean=ns;return ok(((a+b)*mean-b*y)/a,'按人数比算总积分，再减乙队，除以甲队人数份数')
  if '长方形围栏的宽与长之比' in t and '围栏一周长' in t:
@@ -175,7 +178,7 @@ try:
    # Existing app resume handler verifies current profile; this is diagnostic,
    # not evidence of a visible learner path. No state injection or new session.
    p.evaluate('topicResume()');ready(p);x['resumeMethod']='existing guarded handler, not visible UI'
-  assert record()['sessionId']=='1795965102848-qpc0u3' and record()['id']=='COMP-914E9C34' and record()['cursor']==2
+  assert record()['sessionId']=='1795965102848-qpc0u3' and record()['id']=='COMP-BB4AE82E' and record()['cursor']==6
   assert loc(p,'competitionPick').count() or p.locator('[data-competition-input="main"]:visible').count()
   start=record()['cursor'];assert start>=0
   for i in range(start,10):

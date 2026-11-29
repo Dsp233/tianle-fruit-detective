@@ -189,6 +189,26 @@ def cold_supply():
    click('next')
  z['end']=original_state();z['uniqueIds']=len(set(v['before']['id'] for v in z['rows']))
  return z
+def cold_continue():
+ ready_profile(p);q=loc(p,'topicResume')
+ if q.count() and q.first.is_enabled():click('topicResume')
+ first=original_state();assert first['id']=='COMP-'+first['id'].split('-')[-1] and first['sessionId']=='1795966459731-dm36fs' and first['cursor']==0,first
+ z={'start':first,'rows':[],'draftRecovered':first.get('input')};old=first
+ for i in range(10):
+  before=original_state();row={'before':before,'ui':capture('cold-continued-'+str(i)),'credit':'NAVIGATION_STIMULUS_ONLY'};z['rows'].append(row)
+  assert before['sessionId']==first['sessionId'] and before['cursor']==i
+  if i==0:
+   row['draftReload']=restore_orig(before);assert row['draftReload']['input']==before['input']
+  if i==1 and loc(p,'competitionHint').count():
+   click('competitionHint');h=original_state();row['hint']=h;row['hintReload']=restore_orig(h);assert row['hintReload']['help']==h['help']
+  transit();after=original_state();row['after']=after
+  if i==2:
+   row['correctReload']=restore_orig(after);assert row['correctReload']['answerState']==after['answerState']
+  if i<9:
+   q=loc(p,'next')
+   if not q.count() or not q.first.is_enabled():row['stop']='NO_NEXT';break
+   click('next')
+ z['end']=original_state();z['uniqueIds']=len(set(v['before']['id'] for v in z['rows']));return z
 def identity_extra():
  # Prior exact 9 entries retained; only remaining five manifest entries + historical manifest/index.
  manifest=json.loads((ROOT/'muse/rc79/manifest.json').read_text())
@@ -211,10 +231,11 @@ try:
    paths=list(Path('/tmp/d-latest').rglob('*-storage.json'));assert len(paths)==1,paths
    kw['storage_state']=json.loads(paths[0].read_text())
   ctx=b.new_context(**kw);p=ctx.new_page();p.set_default_timeout(15000);p.on('pageerror',lambda e:x['errors'].append(str(e)))
-  p.on('dialog',lambda d:d.accept() if '家长' in d.message else d.dismiss())
+  p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '家长' in d.message else d.dismiss())
   x['identityBefore']=ident()
   if CASE=='identity':step('missingPublicIdentity',identity_extra)
   elif CASE in ('single','dual'):step('coldSupply',cold_supply)
+  elif CASE=='dual-saved':step('coldSupplyContinuation',cold_continue)
   else:
    ready_profile(p);bm=events(KEY);br=events(RKEY)
    step('readingContinuation',reading_cont);step('readingLayout',access_layout);step('mathNew',math_new);step('parentScope',parent)
