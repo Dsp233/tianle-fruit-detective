@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 residual semantic evidence parallel batch
+name: AMC8 R1.1 D1 residual parallel actual interactions and source join
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -9,41 +9,50 @@ permissions:
 jobs:
   residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         include:
-          - lane: visual
+          - lane: route-ui
             engine: chromium
             shard: 0
-          - lane: visual
+          - lane: route-ui
             engine: chromium
             shard: 1
-          - lane: visual
+          - lane: route-ui
             engine: chromium
             shard: 2
-          - lane: visual
+          - lane: route-ui
             engine: chromium
             shard: 3
-          - lane: visual
-            engine: chromium
-            shard: 4
-          - lane: visual
-            engine: chromium
-            shard: 5
-          - lane: route
+          - lane: feedback
             engine: chromium
             shard: 0
-          - lane: route
+          - lane: feedback
             engine: chromium
             shard: 1
-          - lane: route
+          - lane: feedback
             engine: chromium
             shard: 2
-          - lane: route
+          - lane: feedback
             engine: chromium
             shard: 3
+          - lane: clock
+            engine: chromium
+            shard: 0
+          - lane: clock
+            engine: webkit
+            shard: 0
+          - lane: legacy
+            engine: chromium
+            shard: 0
+          - lane: legacy
+            engine: webkit
+            shard: 0
+          - lane: plan
+            engine: chromium
+            shard: 0
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -55,12 +64,13 @@ jobs:
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
+          D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
           D_LANE: ${{ matrix.lane }}
           D_SHARD: ${{ matrix.shard }}
-        run: python3 tools/r11-product/d1-residual-semantic-batch-20261129.py
+        run: python3 tools/r11-product/d1-residual-interaction-batch-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-residual-${{ matrix.lane }}-${{ matrix.engine }}-${{ matrix.shard }}
+          name: r11-d1-residual-second-${{ matrix.lane }}-${{ matrix.engine }}-${{ matrix.shard }}
           path: r11-probe-output/
