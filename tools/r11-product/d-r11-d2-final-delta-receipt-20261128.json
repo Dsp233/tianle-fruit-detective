@@ -1,10 +1,10 @@
 {
   "baseline": "b7167beedc117f289b74e6543d691b128e5382cc",
-  "product": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+  "product": "220330d43d642361212d62585aa9781f790aa54b",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 70,
-  "remaining": 124,
+  "incrementalScopeSignoff": 71,
+  "remaining": 123,
   "delta": [
     {
       "id": "R14",
@@ -2012,6 +2012,44 @@
           "artifact": 15163024080
         }
       ]
+    },
+    {
+      "index": 562,
+      "id": "FIX2-LOAD-03",
+      "status": "PASS_EXECUTION_SCOPE",
+      "scope": "Both engines actual failed required math packet, held parallel request, 12×250ms visible retry, click recovery, 78/78 math and 109/109 reading old events exact. Formal 6 public file identities before/after exact; other three channel-engine recoveries inherited.",
+      "evidence": [
+        {
+          "status": "PRODUCT_DEFECT_CONFIRMED_RETAINED",
+          "review": "#153 confirmed exact required math packet Chromium failure; surviving workers overwrite error/retry. Existing other three channel-engine successful recoveries retained. Only affected scope waits C release; unrelated assertions continue.",
+          "evidence": [
+            {
+              "issue": 153,
+              "run": 46248266717,
+              "artifact": 15305027633
+            }
+          ]
+        },
+        {
+          "run": 46274122895,
+          "formal": "220330d43d642361212d62585aa9781f790aa54b",
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15314858009,
+              "sha256": "e9fb0c57cb6825a4cfc49e2c26fe9caa9549f91327b358a319c8fab25b56f28e"
+            },
+            {
+              "engine": "webkit",
+              "id": 15314924504,
+              "sha256": "db78a714c536a992eec803597b2e744ce9bdd6de368659a8ce78ee6816b446a5"
+            }
+          ],
+          "issue": 153,
+          "comment": 7257541852,
+          "scope": "Both engines actual failed required math packet, held parallel request, 12×250ms visible retry, click recovery, 78/78 math and 109/109 reading old events exact. Formal 6 public file identities before/after exact; other three channel-engine recoveries inherited."
+        }
+      ]
     }
   ],
   "partial": [
@@ -3376,28 +3414,6 @@
       "profile": null
     },
     {
-      "id": "FIX2-LOAD-03",
-      "index": 562,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "PARTIAL_RETAINED",
-        "reason": "Controlled public index document failure actually intercepted in both engines, Chromium restored exact attempt and events; WebKit navigation timeout. This was document failure not the original individual math/reading packet failure with UI retry/HAR.",
-        "originalScopeRetained": true
-      },
-      "profile": null,
-      "latestDecision": {
-        "status": "PRODUCT_DEFECT_CONFIRMED_RETAINED",
-        "review": "#153 confirmed exact required math packet Chromium failure; surviving workers overwrite error/retry. Existing other three channel-engine successful recoveries retained. Only affected scope waits C release; unrelated assertions continue.",
-        "evidence": [
-          {
-            "issue": 153,
-            "run": 46248266717,
-            "artifact": 15305027633
-          }
-        ]
-      }
-    },
-    {
       "id": "FIX2-LOAD-04",
       "index": 563,
       "route": "storage-remote-resume",
@@ -3742,13 +3758,42 @@
         "sourceIndex": "19",
         "contractId": "R03",
         "channel": "REMOTE",
-        "status": "FAIL_CONFIRMED_PRODUCT_DEFECT",
-        "review": "Core completed2→2; optional first wrong event was mixed into headline and week3 first7/7→7/8 and L2 3/3→3/4, no separate challenge metric. Explicit original R03 separation violated. C Issue #154 open; do not replay completed challenge before C fixes.",
+        "status": "PARTIAL_RETAINED",
+        "review": "Formal C fix: archived wrong optional first core7/7, optional0/1, all7/8, week3 core7/7, L2 3/3, completed2, exact old events after reload both engines. Correct new first core7/7, optional1/1, all8/8 and core levels/weeks unchanged both engines; duplicate direct submit disabled because selection cleared. Only actual reselect-and-retry pending; not a product failure.",
         "evidence": [
+          [
+            {
+              "issue": 154,
+              "run": 46247819674,
+              "artifact": 15304951367
+            }
+          ],
           {
-            "issue": 154,
-            "run": 46247819674,
-            "artifact": 15304951367
+            "run": 46274122895,
+            "formal": "220330d43d642361212d62585aa9781f790aa54b",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15314858009,
+                "sha256": "e9fb0c57cb6825a4cfc49e2c26fe9caa9549f91327b358a319c8fab25b56f28e"
+              },
+              {
+                "engine": "webkit",
+                "id": 15314924504,
+                "sha256": "db78a714c536a992eec803597b2e744ce9bdd6de368659a8ce78ee6816b446a5"
+              }
+            ],
+            "issue": 153,
+            "comment": 7257541852,
+            "scope": "Both engines actual failed required math packet, held parallel request, 12×250ms visible retry, click recovery, 78/78 math and 109/109 reading old events exact. Formal 6 public file identities before/after exact; other three channel-engine recoveries inherited."
+          },
+          {
+            "run": 46274555967,
+            "artifacts": [
+              15315910473,
+              15315093324
+            ],
+            "scope": "Correct first and core equality observed; second submit disabled without new answer selection."
           }
         ]
       },
@@ -4506,7 +4551,7 @@
     "scope": "Both engines read_only on secondary tab including close/reopen; exact durable bytes and prior events unchanged, writer correct verified first answer; reopened second after write exact same attempt ordinal1, all events preserved; real next integration. Controlled getItem exception exactly three hits each; acquiring with retry/export, transient zero-history view while unavailable; normal reload recovered same attempt, all old events and exact raw bytes. No actual simultaneous import/physical device claims."
   },
   "nextSavedTask": {
-    "status": "THREE_MATH_PROFILES_CONTINUED_FOUR_READING_RETRY_AND_C_DELTA_RUNNING",
+    "status": "C153_CLOSED_C154_RETRY_ONLY_AND_FOUR_AUTHORIZED_RESUMES",
     "events": 78,
     "storageArtifactIds": [
       15303659284,
@@ -4543,8 +4588,8 @@
         "id": 15265773343
       }
     ],
-    "pendingRun": null,
-    "instruction": "Recover both pending runs before any new launch; no replay of completed A/B/D applications, #148, or previous fixed graph grading. C formal 220330d4 6-file publication verified; targeted independent C proofs pending.",
+    "pendingRun": 46275033674,
+    "instruction": "Recover only pending run; do not repeat #153, archived #154 wrong/correct first, or completed math/reading responses. Resume the exact retained rows, no full scan.",
     "latestActualRun": 46273610659,
     "remainingExact": "Remaining IDs in this receipt; no replay of signed A/B or #148; Chromium math retry observation and R03 aggregate separation outstanding.",
     "profileFactArtifactIds": [
@@ -4553,8 +4598,7 @@
     ],
     "optionalAttemptArtifactId": 15304951367,
     "pendingRuns": [
-      46274122895,
-      46274212952
+      46275033674
     ],
     "latestMathProfileArtifacts": [
       15315291978,
@@ -4876,10 +4920,29 @@
   "confirmedAdditionalDefects": [
     {
       "issue": 153,
-      "status": "OPEN_CONFIRMED_C_HANDOFF",
+      "status": "CLOSED_COMPLETED",
       "scope": "FIX2-LOAD-03 math worker progress overwrites fail/retry; Chromium twice actual abort and vanished control; code Promise.all concurrent workers continue message()",
       "run": 46248266717,
-      "artifact": 15305027633
+      "artifact": 15305027633,
+      "independent": {
+        "run": 46274122895,
+        "formal": "220330d43d642361212d62585aa9781f790aa54b",
+        "artifacts": [
+          {
+            "engine": "chromium",
+            "id": 15314858009,
+            "sha256": "e9fb0c57cb6825a4cfc49e2c26fe9caa9549f91327b358a319c8fab25b56f28e"
+          },
+          {
+            "engine": "webkit",
+            "id": 15314924504,
+            "sha256": "db78a714c536a992eec803597b2e744ce9bdd6de368659a8ce78ee6816b446a5"
+          }
+        ],
+        "issue": 153,
+        "comment": 7257541852,
+        "scope": "Both engines actual failed required math packet, held parallel request, 12×250ms visible retry, click recovery, 78/78 math and 109/109 reading old events exact. Formal 6 public file identities before/after exact; other three channel-engine recoveries inherited."
+      }
     },
     {
       "issue": 154,
@@ -4952,5 +5015,28 @@
       "rd"
     ],
     "scope": "All three actual new application responses correct, helpLevel0 but methodAssisted=true; round-trip/reload old events exact. No new independent correctness count."
+  },
+  "latestReadingPersonaBatch": {
+    "run": 46274212952,
+    "formal": "220330d43d642361212d62585aa9781f790aa54b",
+    "artifacts": [
+      {
+        "case": "ra",
+        "id": 15314979523
+      },
+      {
+        "case": "rb",
+        "id": 15314843413
+      },
+      {
+        "case": "rc",
+        "id": 15315751102
+      },
+      {
+        "case": "rd",
+        "id": 15315432727
+      }
+    ],
+    "scope": "RA/RB actual D17 Q2 correct, respectively L2 and L0; RA contextual 长闪 cháng request/stop; RD length contextual request/stop and D64 Q2 visible, not yet submitted. All four actual paused because earlier negative tests removed exactly one original authorized topic; no product defect, original records exact."
   }
 }
