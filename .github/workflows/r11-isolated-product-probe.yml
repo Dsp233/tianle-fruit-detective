@@ -20,12 +20,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product db908d35e5dd4bf05f29676d23ba4343fd8be334
+      - run: git worktree add --detach /tmp/d-product 4f963c0a68472a074b9d9df67fb168b1bcba48a4
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46245467872
-          name: r11-d2-nov29-delta-${{ matrix.engine }}
+          run-id: 46245934439
+          name: r11-d2-day17-complete-${{ matrix.engine }}
           path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
@@ -33,9 +33,9 @@ jobs:
       - env:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
-        run: python3 tools/r11-product/d-r11-d2-day17-complete.py
+        run: python3 tools/r11-product/d-r11-d2-148-final-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-day17-complete-${{ matrix.engine }}
+          name: r11-d2-148-final-${{ matrix.engine }}
           path: r11-probe-output/
