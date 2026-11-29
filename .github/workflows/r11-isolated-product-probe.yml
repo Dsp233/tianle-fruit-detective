@@ -8,28 +8,42 @@ permissions:
   contents: read
   actions: read
 jobs:
-  native-residual:
+  persona-journey:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        include:
+          - {case: ma, engine: chromium, run: 46151424955, artifact: r11-d2-profile-ma-chromium}
+          - {case: mb, engine: webkit, run: 46151424955, artifact: r11-d2-profile-mb-webkit}
+          - {case: md, engine: webkit, run: 46151424955, artifact: r11-d2-profile-md-webkit}
+          - {case: ra, engine: chromium, run: 46247395164, artifact: r11-d2-residual-ra-chromium}
+          - {case: rb, engine: chromium, run: 46247395164, artifact: r11-d2-residual-rb-chromium}
+          - {case: rc, engine: chromium, run: 46151424955, artifact: r11-d2-profile-rc-chromium}
+          - {case: rd, engine: webkit, run: 46151424955, artifact: r11-d2-profile-rd-webkit}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 4f963c0a68472a074b9d9df67fb168b1bcba48a4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
-        run: python3 tools/r11-product/d-r11-d2-native-residual-20261129.py
+          D_CASE: ${{ matrix.case }}
+        run: python3 tools/r11-product/d-r11-d2-persona-journey-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-native-residual-${{ matrix.engine }}
+          name: r11-d2-persona-journey-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
