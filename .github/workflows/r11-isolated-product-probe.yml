@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 remaining cache and offline behavior
+name: AMC8 R1.1 D2 P-C authorized filter correction
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -7,35 +7,30 @@ permissions:
   contents: read
   actions: read
 jobs:
-  cache-offline:
+  pc-original:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: |
-          git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
-          git worktree add --detach /tmp/d-old 4f963c0a68472a074b9d9df67fb168b1bcba48a4
+      - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46245934439
-          name: r11-d2-day17-complete-${{ matrix.engine }}
+          run-id: 46275485000
+          name: r11-d2-persona-authorized-resume-rc-chromium
           path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
-          python3 -m playwright install --with-deps ${{ matrix.engine }}
+          python3 -m playwright install --with-deps chromium
       - env:
-          D_ENGINE: ${{ matrix.engine }}
-        run: python3 tools/r11-product/d-r11-d2-cache-offline-20261129.py
+          D_PRODUCT: /tmp/d-product
+          D_ENGINE: chromium
+        run: python3 tools/r11-product/d-r11-d2-pc-original-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-cache-offline-${{ matrix.engine }}
+          name: r11-d2-pc-original-chromium
           path: r11-probe-output/
