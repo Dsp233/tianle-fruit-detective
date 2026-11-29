@@ -8,14 +8,9 @@ permissions:
   contents: read
   actions: read
 jobs:
-  residual-journey:
+  exact-mapping:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {case: network, channel: math, engine: chromium, run: 46245934439, artifact: r11-d2-day17-complete-chromium}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -25,20 +20,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ matrix.run }}
-          name: ${{ matrix.artifact }}
-          path: /tmp/d-latest
-      - run: |
-          python3 -m pip install --user playwright==1.57.0
-          python3 -m playwright install --with-deps ${{ matrix.engine }}
-      - env:
-          D_PRODUCT: /tmp/d-product
-          D_ENGINE: ${{ matrix.engine }}
-          D_CASE: ${{ matrix.case }}
-          D_CHANNEL: ${{ matrix.channel }}
-        run: python3 tools/r11-product/d-r11-d2-shared-final-20261129.py
+          run-id: 40280729918
+          name: rc79-native2-frozen
+          path: /tmp/d-source
+      - run: python3 tools/r11-product/d-r11-d2-mapping-delta-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-shared-final-${{ matrix.case }}-${{ matrix.channel }}-${{ matrix.engine }}
+          name: r11-d2-exact-mapping-delta
           path: r11-probe-output/
