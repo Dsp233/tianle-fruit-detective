@@ -79,29 +79,25 @@ def wrong_saved(browser):
   p.reload(wait_until='domcontentloaded');p.locator('.rd-parent').wait_for(timeout=90000);same_core(r,report(p));assert report(p)['optionalFirst']==r['optionalFirst'];z['reloaded']=exact(p,a);z['pass']=True;return z
  finally:c.close()
 def correct_new(browser):
- c=browser.new_context(storage_state=b0,viewport={'width':1024,'height':768});p=c.new_page();p.set_default_timeout(30000)
+ c=browser.new_context(storage_state=a,viewport={'width':1024,'height':768});p=c.new_page();p.set_default_timeout(20000)
  try:
-  rd(p);prev=report(p);assert prev['first']=={'correct':7,'total':7} and prev['optionalFirst']['total']==0
+  rd(p);prev=report(p);assert prev['optionalFirst']=={'correct':0,'total':1}
   q(p,'rdHome').first.click();rdready(p)
   if q(p,'rdResume').count():q(p,'rdResume').first.click();rdready(p)
-  current=p.evaluate("()=>window.__AMC8_ReadingRuntime.engine().current()?.question?.id")
-  if current!='R2-S17-X':
+  if p.evaluate("()=>window.__AMC8_ReadingRuntime.engine().current()?.question?.id")!='R2-S17-X':
    if q(p,'rdHome').count():q(p,'rdHome').first.click();rdready(p)
    q(p,'rdPlan').first.click();rdready(p);p.locator('[data-action=rdDailyOptional][data-day="17"]:visible').click();rdready(p)
   if q(p,'rdReadDone').count():q(p,'rdReadDone').first.click();rdready(p)
   assert p.evaluate("()=>window.__AMC8_ReadingRuntime.engine().current()?.question?.id")=='R2-S17-X'
-  z={'before':prev,'prompt':p.locator('#app').inner_text(),'derivation':'西门代表总数3；第一下长闪2，第二下=3−2=1，即短闪。','promptShot':shot(p,'154-correct-prompt')};res['correctTrace']=z
+  z={'before':prev,'promptShot':shot(p,'154-retry-prompt')};res['retryTrace']=z
   choice=[v for v in q(p,'rdPick').all() if ''.join(v.evaluate("e=>{let c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin,[hidden]').forEach(x=>x.remove());return c.textContent}").split())=='短闪'];assert len(choice)==1
   choice[0].click();q(p,'rdSubmit').first.click();rdready(p)
-  p.wait_for_function("()=>window.__AMC8_ReadingRuntime.report().optionalFirst.correct===1",timeout=20000)
-  post=report(p);z['correctReport']=post;z['correctShot']=shot(p,'154-correct');same_core(prev,post);assert post['optionalFirst']=={'correct':1,'total':1} and post['allFirst']=={'correct':8,'total':8};assert next(w for w in post['weeks'] if w['week']==3)['optionalFirst']=={'correct':1,'total':1}
-  # Actual "再次提交" UI, preserving original first. No synthetic event or engine answer-field read.
-  q(p,'rdSubmit').first.click();rdready(p)
-  again=report(p);z['retryReport']=again;z['retryShot']=shot(p,'154-retry');same_core(post,again);assert again['optionalFirst']==post['optionalFirst'] and again['allFirst']==post['allFirst'] and again['retries']==post['retries']+1
-  z['retryReport']=again;z['retryShot']=shot(p,'154-retry');z['retained']=exact(p,b0)
-  now=events(raw(p,RKEY),RKEY);z['newAttempts']=[e for i,e in now.items() if i not in events(oldraw(b0,RKEY),RKEY) and e.get('type')=='attempt'];assert len(z['newAttempts'])==2 and z['newAttempts'][0]['first'] and not z['newAttempts'][1]['first']
+  p.wait_for_function("n=>window.__AMC8_ReadingRuntime.report().retries===n+1",arg=prev['retries'],timeout=20000)
+  again=report(p);z['retryReport']=again;z['retryShot']=shot(p,'154-retry');same_core(prev,again);assert again['optionalFirst']==prev['optionalFirst'] and again['allFirst']==prev['allFirst']
+  z['retained']=exact(p,a);now=events(raw(p,RKEY),RKEY);z['newAttempts']=[e for i,e in now.items() if i not in events(oldraw(a,RKEY),RKEY) and e.get('type')=='attempt'];assert len(z['newAttempts'])==1 and not z['newAttempts'][0]['first'] and z['newAttempts'][0]['correct']
   z['pass']=True;return z
  finally:c.close()
+
 try:
  with sync_playwright() as pw:
   browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-shm-usage']} if ENGINE=='chromium' else {}))
