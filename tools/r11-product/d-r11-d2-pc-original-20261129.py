@@ -133,6 +133,16 @@ def original_home():
    q=p.locator('[data-action=sourceToggle][data-code="'+code+'"]:visible')
   assert q.count()
   if (q.first.get_attribute('aria-pressed')=='true')!=want:q.first.click();ready(p)
+ # Remove the old single AMC8 exam filter through its actual parent control.
+ if raw(KEY)['topicPractice'].get('examIds'):
+  q=loc(p,'sourceExamClear')
+  if not q.count():
+   more=p.get_by_text('细化已掌握知识 / 指定真题',exact=True)
+   if more.count():more.click();ready(p)
+   q=loc(p,'sourceExamClear')
+  assert q.count() and q.first.is_enabled(),controls(p)
+  q.first.click();ready(p)
+ assert not raw(KEY)['topicPractice'].get('examIds'),controls(p)
 def save():
  (OUT/'d2-pc-original.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
 try:
@@ -141,7 +151,7 @@ try:
   st=json.loads(next(Path('/tmp/d-latest').rglob('*-storage.json')).read_text());ctx=b.new_context(storage_state=st,viewport={'width':1024,'height':768},has_touch=True)
   p=ctx.new_page();p.set_default_timeout(20000);x['identityBefore']=idhash(p);ready_profile(p);old=me();rb=revents();oldcomp=cs();x['previousMathCount']=len(old)
   original_home();x['scope']=selected(p);x['sources']=raw(KEY)['topicPractice']['sourceIds'];assert x['sources']==['original'];assert set(x['scope'])<=set(TARGETS['C'])
-  click('topicStart');assert loc(p,'competitionPick').count() or p.locator('[data-competition-input="main"]:visible').count()
+  x['startControls']=controls(p);click('topicStart');assert loc(p,'competitionPick').count() or p.locator('[data-competition-input="main"]:visible').count()
   for i in range(10):
    q=record();row={'index':i,'before':q,'beforeShot':snap(p,'pc-'+str(i)+'-before')};x['rows'].append(row);save()
    try:
