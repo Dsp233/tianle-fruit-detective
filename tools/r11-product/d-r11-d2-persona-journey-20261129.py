@@ -36,6 +36,16 @@ def ensure_task():
   q=loc(p,'rtmConnectedResume')
   if q.count() and q.first.is_enabled():q.first.click();ready(p)
  wait_task(p)
+def restore_scope():
+ ready_profile(p);a=active(p);m=me();r=revents();targets=a['profileSnapshot']['topicIds'];old=raw(KEY)['topicPractice']['selectedTopicIds']
+ assert set(old)<set(targets) and len(set(targets)-set(old))==1,(old,targets)
+ z={'activeBefore':a,'scopeBefore':old,'paused':cap('scope-paused')}
+ math_home(p);select_scope(p,targets);z['scopeAfter']=selected(p);z['authorized']=cap('scope-restored')
+ assert set(raw(KEY)['topicPractice']['selectedTopicIds'])==set(targets)
+ ensure_task();z['activeAfter']=active(p);z['resumed']=cap('scope-resumed')
+ assert z['activeAfter']['attemptId']==a['attemptId'] and retained(m,me()) and retained(r,revents())
+ z['oldMathExact']=True;z['oldReadingExact']=True
+ return z
 def read_access():
  # Only new access actions; already answered Day17/64 prompts are never resubmitted.
  reading_home(p);b=revents();z={'start':cap('reading-entry')}
@@ -68,7 +78,7 @@ def reading_next():
  z={'id':qid,'before':rcap('next-reading'),'prior':qid in prior}
  if qid in prior:return z
  # Only known frozen independent text reasoning, not authored answers.
- rules={'R2-S17-2':('不能；短长与长短都能得到 3。','1+2=2+1=3；仅凭总数无法确定顺序。'),'R2-S17-3':('长闪、长闪','总数4只有2+2，两次长闪。')}
+ rules={'R2-S64-2':('5 厘米','3+4−2=5 厘米。'),'R2-S17-2':('不能；短长与长短都能得到 3。','1+2=2+1=3；仅凭总数无法确定顺序。'),'R2-S17-3':('长闪、长闪','总数4只有2+2，两次长闪。')}
  if qid in rules:
   val,why=rules[qid];q=[v for v in loc(p,'rdPick').all() if norm(rdclean(v))==norm(val)]
   if len(q)==1:
@@ -133,9 +143,9 @@ try:
   ctx=b.new_context(storage_state=st,viewport={'width':1024,'height':768},has_touch=True,record_video_dir=str(OUT/'video'),record_video_size={'width':1024,'height':768})
   p=ctx.new_page();p.set_default_timeout(20000);p.on('pageerror',lambda e:x['errors'].append(str(e)));p.on('dialog',lambda d:d.accept() if '家长' in d.message else d.dismiss())
   x['identityBefore']=ident();ready_profile(p);base=me();rb=revents()
-  if CASE in ['ra','rd']:section('readingAccess',read_access)
-  if CASE in ['ra','rb','rd']:section('readingNext',reading_next)
-  section('mathPath',math_continue)
+  if CASE=='rd':section('readingNext',reading_next)
+  section('restoreScope',restore_scope)
+  if x['checks'].get('restoreScope',{}).get('oldMathExact'):section('mathPath',math_continue)
   ready_profile(p);x['final']={'mathBefore':len(base),'mathAfter':len(me()),'oldMathExact':retained(base,me()),'oldReadingExact':retained(rb,revents()),'active':active(p),'newReading':[e for k,e in revents().items() if k not in rb]}
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-persona-journey-storage.json'));ctx.close();b.close()
 finally:
