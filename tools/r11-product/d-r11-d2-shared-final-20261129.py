@@ -23,9 +23,9 @@ def one_packet():
  oldr=next(v['value'] for o in st['origins'] for v in o['localStorage'] if v['name']==RKEY)
  base=json.loads(old)['rtm1']['eventsById'];rb={v['id']:v for v in json.loads(oldr)['events']}
  cfg=config((ROOT/'index.html').read_text());target=cfg[channel]['data'][0]['parts'][0]
- hits=[];req=[];fail=[]
+ hits=[];req=[];fail=[];allow=[False]
  def block(route):
-  if target in route.request.url:
+  if target in route.request.url and not allow[0]:
    hits.append(route.request.url);route.abort()
   else:route.continue_()
  p.on('request',lambda r:req.append(r.url));p.on('requestfailed',lambda r:fail.append({'url':r.url,'failure':r.failure}))
@@ -38,10 +38,16 @@ def one_packet():
    if q.count():q.first.click()
   retry=p.get_by_role('button',name=re.compile('重试'))
   retry.first.wait_for(timeout=50000)
-  z['failedText']=p.locator('body').inner_text();z['shot']=snap(p,channel+'-error')
-  assert hits and retry.first.is_visible()
+  z['failedText']=p.locator('body').inner_text();assert hits
+  # Release the fault on the actual user's retry click, not during the screenshot.
+  # The route remains installed, but the first request after the click can proceed.
+  p.expose_binding('d2AllowRetry',lambda source: allow.__setitem__(0,True))
+  p.evaluate("""()=>{document.addEventListener('click',e=>{if(e.target.closest('button')?.textContent.includes('重试'))window.d2AllowRetry()},true)}""")
+  retry.first.click(timeout=20000);z['actualRetry']=True
+  z['shot']=snap(p,channel+'-retry-clicked')
+  if channel=='math':ready(p)
+  else:rdready(p)
  finally:ctx.unroute('**/'+target+'*',block)
- retry.first.click();z['actualRetry']=True
  if channel=='math':ready(p)
  else:rdready(p)
  z['recoveryShot']=snap(p,channel+'-recovery');z['ready']=True
