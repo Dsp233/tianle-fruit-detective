@@ -3,9 +3,9 @@ import json,hashlib,os,time,traceback
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path('/tmp/d-product');OUT=Path('r11-probe-output');OUT.mkdir(exist_ok=True)
-ENGINE=os.environ['D_ENGINE'];FORMAL='220330d43d642361212d62585aa9781f790aa54b'
+ENGINE=os.environ['D_ENGINE'];FORMAL='332d77be9616b0905cc20d55faf38bd7cffecde2'
 PUB='https://dsp233.github.io/tianle-fruit-detective/';KEY='tianle_amc8_question_design_v1';RKEY=KEY+'_reading_r1'
-files=['index.html','amc8/index.html','source/index.html','assets/g1-runtime/5b371c34907cd5aa094300e866f9bde2221204ee68bafb25cf8794097ec1e6d0.js','assets/final-integration/8ff4aa7dcaf4057c013e22dd18587b26b247e6863f9ef794c20e9db24aa99556.json','assets/final-integration/0a2729a40f48820d0f915d0bdf858d2c1a2c0efb919e5ab78433617c5e061319.json']
+files=['assets/final-integration/2e50943360ea281d8c1e0f19d7ae465422d4394d1ed36cf7b6d8602263596551.json','index.html','amc8/index.html','source/index.html','assets/g1-runtime/5b371c34907cd5aa094300e866f9bde2221204ee68bafb25cf8794097ec1e6d0.js','assets/final-integration/8ff4aa7dcaf4057c013e22dd18587b26b247e6863f9ef794c20e9db24aa99556.json','assets/final-integration/0a2729a40f48820d0f915d0bdf858d2c1a2c0efb919e5ab78433617c5e061319.json']
 a=json.loads(next(Path('/tmp/d-after').rglob('d2-shared-final-storage.json')).read_text());b0=json.loads(next(Path('/tmp/d-before').rglob('d2-shared-residual-storage.json')).read_text())
 res={'engine':ENGINE,'formal':FORMAL,'checks':{},'errors':[]}
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -105,6 +105,6 @@ try:
   check('154_correct_retry',lambda:correct_new(browser))
   c=browser.new_context();p=c.new_page();res['identityAfter']=identity(p);c.close();browser.close()
 finally:
- res['pass']=not res['errors'] and len(res['checks'])==1 and all(v.get('pass') for v in res['checks'].values()) and len(res.get('identityAfter',[]))==6
+ res['pass']=not res['errors'] and len(res['checks'])==1 and all(v.get('pass') for v in res['checks'].values()) and len(res.get('identityAfter',[]))==7
  (OUT/'d2-153-154-final.json').write_text(json.dumps(res,ensure_ascii=False,indent=2));print('D2_C_DELTA '+json.dumps({'engine':ENGINE,'pass':res['pass'],'checks':list(res['checks']),'errors':res['errors']},ensure_ascii=False),flush=True)
 assert res['pass']
