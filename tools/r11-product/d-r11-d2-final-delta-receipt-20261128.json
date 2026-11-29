@@ -3,8 +3,8 @@
   "product": "332d77be9616b0905cc20d55faf38bd7cffecde2",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 77,
-  "remaining": 117,
+  "incrementalScopeSignoff": 80,
+  "remaining": 114,
   "delta": [
     {
       "id": "R14",
@@ -2602,6 +2602,168 @@
         }
       ],
       "fullOriginalContractPass": false
+    },
+    {
+      "index": 50,
+      "id": "Q13",
+      "status": "PASS_EXECUTION_SCOPE",
+      "scope": "继承原公开路径无阻断错误与#153双引擎实测稳定重试；本轮双引擎故意注入跨版本旧包，严格拒绝错误资源且不执行旧runtime，实际重试、热刷新、强制刷新成功，公网六文件HTTP200且散列与正式包一致。正常恢复无pageErrors。只签测试覆盖的公开路径及跨版本保护，不泛称全站所有资源永不404。",
+      "evidence": [
+        {
+          "run": 46276787850,
+          "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15316686793,
+              "sha256": "5f7f3859a8dbfa704e15b7023140bc36a20e93c150e15b3ecf6b3c5ccd9bc287",
+              "oldReading": 94
+            },
+            {
+              "engine": "webkit",
+              "id": 15316506658,
+              "sha256": "8b05fffface907047d02f19d4c26dadf2fb9ade354ab09a463cd92b4e39a7fb1",
+              "oldReading": 81
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "scope": "Both actual old reading script packets injected in new exact URLs; length mismatch, runtime absent, visible retry, click success, warm reload and cache-busting preserve math78 and reading94/81 events exact; 6 public files before/after identical. Legacy academy actual loaded V11.0 and current return old events exact; explicit legacy label not proven."
+        },
+        {
+          "run": 46277052899,
+          "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15315939778,
+              "sha256": "31a1f573209e38969df3764dde1ff6850d9bbd3eea31c74e07d194b670da8c3c"
+            },
+            {
+              "engine": "webkit",
+              "id": 15316716306,
+              "sha256": "cdbb9a14183b668552dffd2779edcc363f3317c0cd82abd120beb41b8c6c75a6"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "scope": "navigator.onLine=false before cold reload both; Chromium net::ERR_INTERNET_DISCONNECTED, WebKit internal browser error; no app save success; true network restored, cache-busting navigation to math then reading, math78 and reading94/81 old event objects exact, zero pageErrors. Browser error page is not product full offline support."
+        },
+        {
+          "issue": 153,
+          "status": "CLOSED_COMPLETED",
+          "scope": "FIX2-LOAD-03 math worker progress overwrites fail/retry; Chromium twice actual abort and vanished control; code Promise.all concurrent workers continue message()",
+          "run": 46248266717,
+          "artifact": 15305027633,
+          "independent": {
+            "run": 46274122895,
+            "formal": "220330d43d642361212d62585aa9781f790aa54b",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15314858009,
+                "sha256": "e9fb0c57cb6825a4cfc49e2c26fe9caa9549f91327b358a319c8fab25b56f28e"
+              },
+              {
+                "engine": "webkit",
+                "id": 15314924504,
+                "sha256": "db78a714c536a992eec803597b2e744ce9bdd6de368659a8ce78ee6816b446a5"
+              }
+            ],
+            "issue": 153,
+            "comment": 7257541852,
+            "scope": "Both engines actual failed required math packet, held parallel request, 12×250ms visible retry, click recovery, 78/78 math and 109/109 reading old events exact. Formal 6 public file identities before/after exact; other three channel-engine recoveries inherited."
+          }
+        }
+      ],
+      "fullOriginalContractPass": false
+    },
+    {
+      "index": 212,
+      "id": "QA-14",
+      "status": "PASS_EXECUTION_SCOPE",
+      "scope": "已加载离线提交/刷新原证据继承；本轮两个浏览器实际旧包缓存拒绝、点击重试及热/强制刷新、真实冷断网再联网数学/阅读恢复，原事件逐对象一致。仅签测试范围的缓存更新和在线恢复；离线冷启动本身为浏览器错误，不伪称离线应用可用。",
+      "evidence": [
+        {
+          "run": 46276787850,
+          "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15316686793,
+              "sha256": "5f7f3859a8dbfa704e15b7023140bc36a20e93c150e15b3ecf6b3c5ccd9bc287",
+              "oldReading": 94
+            },
+            {
+              "engine": "webkit",
+              "id": 15316506658,
+              "sha256": "8b05fffface907047d02f19d4c26dadf2fb9ade354ab09a463cd92b4e39a7fb1",
+              "oldReading": 81
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "scope": "Both actual old reading script packets injected in new exact URLs; length mismatch, runtime absent, visible retry, click success, warm reload and cache-busting preserve math78 and reading94/81 events exact; 6 public files before/after identical. Legacy academy actual loaded V11.0 and current return old events exact; explicit legacy label not proven."
+        },
+        {
+          "run": 46277052899,
+          "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15315939778,
+              "sha256": "31a1f573209e38969df3764dde1ff6850d9bbd3eea31c74e07d194b670da8c3c"
+            },
+            {
+              "engine": "webkit",
+              "id": 15316716306,
+              "sha256": "cdbb9a14183b668552dffd2779edcc363f3317c0cd82abd120beb41b8c6c75a6"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "scope": "navigator.onLine=false before cold reload both; Chromium net::ERR_INTERNET_DISCONNECTED, WebKit internal browser error; no app save success; true network restored, cache-busting navigation to math then reading, math78 and reading94/81 old event objects exact, zero pageErrors. Browser error page is not product full offline support."
+        },
+        {
+          "run": 45428353290,
+          "scope": "Inherited loaded-page offline work"
+        }
+      ],
+      "fullOriginalContractPass": false
+    },
+    {
+      "index": 559,
+      "id": "FIX2-AG00-04",
+      "status": "PASS_EXECUTION_SCOPE",
+      "scope": "故意将4f963c0a两旧阅读包返回当前332d77be精确资源URL，双引擎长度不符拒绝、runtime不启动、错误可见、点击正确重试；普通刷新及强制cache-busting重新验证旧事件；6文件实际HTTP200 hash与正式相同。先前发布漂移实际阻断身份检查继承，签已测旧包污染及漂移停止。",
+      "evidence": [
+        {
+          "run": 46276787850,
+          "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+          "artifacts": [
+            {
+              "engine": "chromium",
+              "id": 15316686793,
+              "sha256": "5f7f3859a8dbfa704e15b7023140bc36a20e93c150e15b3ecf6b3c5ccd9bc287",
+              "oldReading": 94
+            },
+            {
+              "engine": "webkit",
+              "id": 15316506658,
+              "sha256": "8b05fffface907047d02f19d4c26dadf2fb9ade354ab09a463cd92b4e39a7fb1",
+              "oldReading": 81
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "scope": "Both actual old reading script packets injected in new exact URLs; length mismatch, runtime absent, visible retry, click success, warm reload and cache-busting preserve math78 and reading94/81 events exact; 6 public files before/after identical. Legacy academy actual loaded V11.0 and current return old events exact; explicit legacy label not proven."
+        },
+        {
+          "run": 46275033674,
+          "scope": "Actual version change at identityAfter blocked final signoff; reading exact config join separately recorded."
+        }
+      ],
+      "fullOriginalContractPass": false
     }
   ],
   "partial": [
@@ -2844,35 +3006,40 @@
       "profile": null
     },
     {
-      "id": "Q13",
-      "index": 50,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "PARTIAL_RETAINED",
-        "reason": "No pageerrors observed on tested public journey; full resource and mixed-cache assertions not completed",
-        "originalScopeRetained": true
-      },
-      "profile": null,
-      "latestDecision": {
-        "status": "PRODUCT_DEFECT_CONFIRMED_RETAINED",
-        "review": "#153 confirmed exact required math packet Chromium failure; surviving workers overwrite error/retry. Existing other three channel-engine successful recoveries retained. Only affected scope waits C release; unrelated assertions continue.",
-        "evidence": [
-          {
-            "issue": 153,
-            "run": 46248266717,
-            "artifact": 15305027633
-          }
-        ]
-      }
-    },
-    {
       "id": "Q15",
       "index": 52,
       "route": "storage-remote-resume",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Both actual academy V11.0→current, record keys and 78+94/81 events exact; explicit legacy wording absent in captured page.",
+        "evidence": [
+          {
+            "run": 46276787850,
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15316686793,
+                "sha256": "5f7f3859a8dbfa704e15b7023140bc36a20e93c150e15b3ecf6b3c5ccd9bc287",
+                "oldReading": 94
+              },
+              {
+                "engine": "webkit",
+                "id": 15316506658,
+                "sha256": "8b05fffface907047d02f19d4c26dadf2fb9ade354ab09a463cd92b4e39a7fb1",
+                "oldReading": 81
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Both actual old reading script packets injected in new exact URLs; length mismatch, runtime absent, visible retry, click success, warm reload and cache-busting preserve math78 and reading94/81 events exact; 6 public files before/after identical. Legacy academy actual loaded V11.0 and current return old events exact; explicit legacy label not proven."
+          }
+        ]
+      }
     },
     {
       "id": "Q16",
@@ -3280,28 +3447,6 @@
       "profile": null
     },
     {
-      "id": "QA-14",
-      "index": 212,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "PARTIAL_RETAINED",
-        "reason": "Prior loaded-page offline answer/reload inherited; controlled public document error recovered Chromium, WebKit timed out. Mixed cache version and both-engine error recovery remain.",
-        "originalScopeRetained": true
-      },
-      "profile": null,
-      "latestDecision": {
-        "status": "PRODUCT_DEFECT_CONFIRMED_RETAINED",
-        "review": "#153 confirmed exact required math packet Chromium failure; surviving workers overwrite error/retry. Existing other three channel-engine successful recoveries retained. Only affected scope waits C release; unrelated assertions continue.",
-        "evidence": [
-          {
-            "issue": 153,
-            "run": 46248266717,
-            "artifact": 15305027633
-          }
-        ]
-      }
-    },
-    {
       "id": "QA-15",
       "index": 213,
       "route": "storage-remote-resume",
@@ -3502,7 +3647,29 @@
         "reason": "两浏览器数学→阅读诊断/课程/可选卡→刷新记录保真；36变式授权恢复精准。跨模块补练的完整同attempt回流路径仍缺。",
         "originalScopeRetained": true
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Persisted original session coexists with RTM resume; original group cannot be reached by visible topicResume on homepage, exact original saved data remains; no loss confirmed. Current cross-module/normal visible return gap retained.",
+        "evidence": [
+          {
+            "run": 46276924271,
+            "artifact": 15316526518,
+            "sha256": "c0cc51ca92b79f18f2f06dda539ed52ab6a4edeb617b5a448551817e33651fb6",
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "session": "1795965102848-qpc0u3",
+            "task": "COMP-45F571F9",
+            "state": "editing, cursor0, session size10, original source only",
+            "derivation": "visible counts 3×2+2×4+3×6=32; 8 people; average4. No actual submission.",
+            "subsequent": {
+              "run": 46277185414,
+              "artifact": 15316642641,
+              "sha256": "ba539102989891182cc132e5092724fe200deaa613bb107bb5c1f7598e47c083",
+              "status": "partial: homepage topicResume hidden; rtmConnectedResume visible. Saved original group remains persisted, no result claimed."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "V12-UI-03",
@@ -3574,7 +3741,29 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Persisted original session coexists with RTM resume; original group cannot be reached by visible topicResume on homepage, exact original saved data remains; no loss confirmed. Current cross-module/normal visible return gap retained.",
+        "evidence": [
+          {
+            "run": 46276924271,
+            "artifact": 15316526518,
+            "sha256": "c0cc51ca92b79f18f2f06dda539ed52ab6a4edeb617b5a448551817e33651fb6",
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "session": "1795965102848-qpc0u3",
+            "task": "COMP-45F571F9",
+            "state": "editing, cursor0, session size10, original source only",
+            "derivation": "visible counts 3×2+2×4+3×6=32; 8 people; average4. No actual submission.",
+            "subsequent": {
+              "run": 46277185414,
+              "artifact": 15316642641,
+              "sha256": "ba539102989891182cc132e5092724fe200deaa613bb107bb5c1f7598e47c083",
+              "status": "partial: homepage topicResume hidden; rtmConnectedResume visible. Saved original group remains persisted, no result claimed."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "RC72-CASE-M72-H-PRE-01",
@@ -3751,7 +3940,29 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Persisted original session coexists with RTM resume; original group cannot be reached by visible topicResume on homepage, exact original saved data remains; no loss confirmed. Current cross-module/normal visible return gap retained.",
+        "evidence": [
+          {
+            "run": 46276924271,
+            "artifact": 15316526518,
+            "sha256": "c0cc51ca92b79f18f2f06dda539ed52ab6a4edeb617b5a448551817e33651fb6",
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "session": "1795965102848-qpc0u3",
+            "task": "COMP-45F571F9",
+            "state": "editing, cursor0, session size10, original source only",
+            "derivation": "visible counts 3×2+2×4+3×6=32; 8 people; average4. No actual submission.",
+            "subsequent": {
+              "run": 46277185414,
+              "artifact": 15316642641,
+              "sha256": "ba539102989891182cc132e5092724fe200deaa613bb107bb5c1f7598e47c083",
+              "status": "partial: homepage topicResume hidden; rtmConnectedResume visible. Saved original group remains persisted, no result claimed."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "V13-PATH-15",
@@ -3762,13 +3973,48 @@
       },
       "profile": null,
       "latestDecision": {
-        "status": "PRODUCT_DEFECT_CONFIRMED_RETAINED",
-        "review": "#153 confirmed exact required math packet Chromium failure; surviving workers overwrite error/retry. Existing other three channel-engine successful recoveries retained. Only affected scope waits C release; unrelated assertions continue.",
+        "status": "PARTIAL_RETAINED",
+        "review": "Mixed packet/slow error and offline cold recovery dual verified; actual speech absence explicit earlier, no real audio; other original path boundaries remain as applicable.",
         "evidence": [
           {
-            "issue": 153,
-            "run": 46248266717,
-            "artifact": 15305027633
+            "run": 46276787850,
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15316686793,
+                "sha256": "5f7f3859a8dbfa704e15b7023140bc36a20e93c150e15b3ecf6b3c5ccd9bc287",
+                "oldReading": 94
+              },
+              {
+                "engine": "webkit",
+                "id": 15316506658,
+                "sha256": "8b05fffface907047d02f19d4c26dadf2fb9ade354ab09a463cd92b4e39a7fb1",
+                "oldReading": 81
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Both actual old reading script packets injected in new exact URLs; length mismatch, runtime absent, visible retry, click success, warm reload and cache-busting preserve math78 and reading94/81 events exact; 6 public files before/after identical. Legacy academy actual loaded V11.0 and current return old events exact; explicit legacy label not proven."
+          },
+          {
+            "run": 46277052899,
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15315939778,
+                "sha256": "31a1f573209e38969df3764dde1ff6850d9bbd3eea31c74e07d194b670da8c3c"
+              },
+              {
+                "engine": "webkit",
+                "id": 15316716306,
+                "sha256": "cdbb9a14183b668552dffd2779edcc363f3317c0cd82abd120beb41b8c6c75a6"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "navigator.onLine=false before cold reload both; Chromium net::ERR_INTERNET_DISCONNECTED, WebKit internal browser error; no app save success; true network restored, cache-busting navigation to math then reading, math78 and reading94/81 old event objects exact, zero pageErrors. Browser error page is not product full offline support."
           }
         ]
       }
@@ -3883,22 +4129,59 @@
       "profile": null
     },
     {
-      "id": "FIX2-AG00-04",
-      "index": 559,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
       "id": "FIX2-LOAD-04",
       "index": 563,
       "route": "storage-remote-resume",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Dual cold offline browser-level failure; both reconnect recover all old events and ready pages; actual continue answer after cold recovery not yet observed. Existing loaded-page offline answer proof retained, no false offline support.",
+        "evidence": [
+          {
+            "run": 46276787850,
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15316686793,
+                "sha256": "5f7f3859a8dbfa704e15b7023140bc36a20e93c150e15b3ecf6b3c5ccd9bc287",
+                "oldReading": 94
+              },
+              {
+                "engine": "webkit",
+                "id": 15316506658,
+                "sha256": "8b05fffface907047d02f19d4c26dadf2fb9ade354ab09a463cd92b4e39a7fb1",
+                "oldReading": 81
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Both actual old reading script packets injected in new exact URLs; length mismatch, runtime absent, visible retry, click success, warm reload and cache-busting preserve math78 and reading94/81 events exact; 6 public files before/after identical. Legacy academy actual loaded V11.0 and current return old events exact; explicit legacy label not proven."
+          },
+          {
+            "run": 46277052899,
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15315939778,
+                "sha256": "31a1f573209e38969df3764dde1ff6850d9bbd3eea31c74e07d194b670da8c3c"
+              },
+              {
+                "engine": "webkit",
+                "id": 15316716306,
+                "sha256": "cdbb9a14183b668552dffd2779edcc363f3317c0cd82abd120beb41b8c6c75a6"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "navigator.onLine=false before cold reload both; Chromium net::ERR_INTERNET_DISCONNECTED, WebKit internal browser error; no app save success; true network restored, cache-busting navigation to math then reading, math78 and reading94/81 old event objects exact, zero pageErrors. Browser error page is not product full offline support."
+          }
+        ]
+      }
     },
     {
       "id": "FIX2-LOAD-05",
@@ -4071,8 +4354,8 @@
     "source": "tools/r11-product/d-r11-original-contract-source-20261127.json",
     "scope": "Separate channel mapping, not additional Muse credits; historical scope reuse, not current whole-product replay. No change to global ledger.",
     "count": 49,
-    "scoped": 40,
-    "partial": 6,
+    "scoped": 41,
+    "partial": 5,
     "rows": [
       {
         "sourceIndex": "1",
@@ -5009,23 +5292,53 @@
         "sourceIndex": "89",
         "contractId": "F25",
         "channel": "REMOTE",
-        "status": "PARTIAL_RETAINED",
-        "review": "Current actual product identity before/after verified, no full mixed cache or fresh regression claim.",
-        "evidence": 46126706113
+        "status": "PASS_EXECUTION_SCOPE",
+        "review": "Actual final 332d77be six public files before/after dual exact, deliberate old reading cache rejected and retry recovery, warm/bypass reload, real previous drift blocked; share D1 fresh isolated #155 exact input defect verification 6/6 with 2/2 public file identity, current unchanged main state. Sign specific mixed-cache/version and fresh critical defect recheck, no new overall grading.",
+        "evidence": [
+          {
+            "run": 46276787850,
+            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+            "artifacts": [
+              {
+                "engine": "chromium",
+                "id": 15316686793,
+                "sha256": "5f7f3859a8dbfa704e15b7023140bc36a20e93c150e15b3ecf6b3c5ccd9bc287",
+                "oldReading": 94
+              },
+              {
+                "engine": "webkit",
+                "id": 15316506658,
+                "sha256": "8b05fffface907047d02f19d4c26dadf2fb9ade354ab09a463cd92b4e39a7fb1",
+                "oldReading": 81
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Both actual old reading script packets injected in new exact URLs; length mismatch, runtime absent, visible retry, click success, warm reload and cache-busting preserve math78 and reading94/81 events exact; 6 public files before/after identical. Legacy academy actual loaded V11.0 and current return old events exact; explicit legacy label not proven."
+          },
+          {
+            "run": 46275524443,
+            "artifacts": [
+              15316210553,
+              15315268990
+            ],
+            "ref": "0ff9d2686cdb334ad5aee366403092f772a64657"
+          }
+        ]
       }
     ]
   },
   "sharedD1": {
-    "ref": "b47cd21afa6a92c0b5f49a7181024f4336b9f48f",
+    "ref": "0ff9d2686cdb334ad5aee366403092f772a64657",
     "reusedRawRun": 40280729918,
     "reusedRawArtifact": 12632677566,
     "additionalNative": 12634212567,
     "source": 12631263617,
-    "scope": "Exact shared raw proof only, not D1 count; no duplicate old identity or mathematics checks.",
+    "scope": "D1 targeted #155 exact fresh case reused only F25; no repeat math.",
     "newlyReused": [
-      "V12-DATA-10",
-      "RC79-C21",
-      "V12-OPS-05"
+      "FIX2-STATE-04",
+      "M73-R-C03",
+      "M73-R-D08"
     ]
   },
   "storageDelta": {
@@ -5047,7 +5360,7 @@
     "scope": "Both engines read_only on secondary tab including close/reopen; exact durable bytes and prior events unchanged, writer correct verified first answer; reopened second after write exact same attempt ordinal1, all events preserved; real next integration. Controlled getItem exception exactly three hits each; acquiring with retry/export, transient zero-history view while unavailable; normal reload recovered same attempt, all old events and exact raw bytes. No actual simultaneous import/physical device claims."
   },
   "nextSavedTask": {
-    "status": "C153_C154_CLOSED_FOUR_AUTHORIZED_RESUMES_ACTUAL",
+    "status": "MIXED_CACHE_AND_OFFLINE_RECOVERY_ACTUAL_PC_ORIGINAL_VISIBLE_RESUME_GAP",
     "events": 78,
     "storageArtifactIds": [
       15303659284,
@@ -5085,8 +5398,8 @@
       }
     ],
     "pendingRun": null,
-    "instruction": "No repetition #148/#153/#154; recover four latest saved profiles. Actual related A/B/D and fresh C integration completed. Continue only exact remaining tasks; real audio/human separate. Last next_task missed actual resume after refresh; use actual resume control before next. One redundant WebKit retry was triggered before prior artifact surfaced, not credited.",
-    "latestActualRun": 46275485000,
+    "instruction": "Reuse exact mixed cache and offline recovery no repetition; P-C original saved group remains at COMP-45F571F9 first editing; explicit visible original resume missing when RTM resume present. Keep prior product closed issues; preserve original session and no re-start. Do not equate handler invocation with visible route. Continue original residual contracts.",
+    "latestActualRun": 46277052899,
     "remainingExact": "Remaining IDs in this receipt; no replay of signed A/B or #148; Chromium math retry observation and R03 aggregate separation outstanding.",
     "profileFactArtifactIds": [
       15304950742,
@@ -5116,7 +5429,8 @@
         "case": "rd",
         "id": 15315668938
       }
-    ]
+    ],
+    "pcOriginalSavedArtifact": 15316526518
   },
   "confirmedDefect": {
     "issue": 148,
@@ -5651,5 +5965,63 @@
       }
     ],
     "scope": "All four actual parent-authorized restore of exactly one previously revoked topic, same old attempt, first response next actual training, all four outcome_only help0 methodAssisted=false; A/B/D relatedPractice and priorExposure=true, C fresh local integration priorExposure=false; all math and reading prior events and new events exact through parent/reading roundtrip and reload. Not 4 independent complex holdout, not full P-C ten, not actual TTS."
+  },
+  "cacheOfflineDelta": {
+    "mixed": {
+      "run": 46276787850,
+      "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+      "artifacts": [
+        {
+          "engine": "chromium",
+          "id": 15316686793,
+          "sha256": "5f7f3859a8dbfa704e15b7023140bc36a20e93c150e15b3ecf6b3c5ccd9bc287",
+          "oldReading": 94
+        },
+        {
+          "engine": "webkit",
+          "id": 15316506658,
+          "sha256": "8b05fffface907047d02f19d4c26dadf2fb9ade354ab09a463cd92b4e39a7fb1",
+          "oldReading": 81
+        }
+      ],
+      "verifiedCRC": true,
+      "verifiedSHA256": true,
+      "scope": "Both actual old reading script packets injected in new exact URLs; length mismatch, runtime absent, visible retry, click success, warm reload and cache-busting preserve math78 and reading94/81 events exact; 6 public files before/after identical. Legacy academy actual loaded V11.0 and current return old events exact; explicit legacy label not proven."
+    },
+    "offline": {
+      "run": 46277052899,
+      "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+      "artifacts": [
+        {
+          "engine": "chromium",
+          "id": 15315939778,
+          "sha256": "31a1f573209e38969df3764dde1ff6850d9bbd3eea31c74e07d194b670da8c3c"
+        },
+        {
+          "engine": "webkit",
+          "id": 15316716306,
+          "sha256": "cdbb9a14183b668552dffd2779edcc363f3317c0cd82abd120beb41b8c6c75a6"
+        }
+      ],
+      "verifiedCRC": true,
+      "verifiedSHA256": true,
+      "scope": "navigator.onLine=false before cold reload both; Chromium net::ERR_INTERNET_DISCONNECTED, WebKit internal browser error; no app save success; true network restored, cache-busting navigation to math then reading, math78 and reading94/81 old event objects exact, zero pageErrors. Browser error page is not product full offline support."
+    },
+    "pc": {
+      "run": 46276924271,
+      "artifact": 15316526518,
+      "sha256": "c0cc51ca92b79f18f2f06dda539ed52ab6a4edeb617b5a448551817e33651fb6",
+      "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
+      "session": "1795965102848-qpc0u3",
+      "task": "COMP-45F571F9",
+      "state": "editing, cursor0, session size10, original source only",
+      "derivation": "visible counts 3×2+2×4+3×6=32; 8 people; average4. No actual submission.",
+      "subsequent": {
+        "run": 46277185414,
+        "artifact": 15316642641,
+        "sha256": "ba539102989891182cc132e5092724fe200deaa613bb107bb5c1f7598e47c083",
+        "status": "partial: homepage topicResume hidden; rtmConnectedResume visible. Saved original group remains persisted, no result claimed."
+      }
+    }
   }
 }
