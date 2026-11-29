@@ -7,7 +7,7 @@
   "counts": {
     "assigned": 214,
     "newScoped": 126,
-    "partialRetainedThisDelta": 34,
+    "partialRetainedThisDelta": 37,
     "remaining": 88,
     "byRoute": {
       "existing-evidence-original-scope": {
@@ -4976,27 +4976,32 @@
       "index": 22,
       "route": "rc73-phase-and-input",
       "status": "PARTIAL_RETAINED",
-      "review": "已核D01-R03原生耗尽来源不重复及D2原R13记录保护；历史12项selection原始通过；仍未取得当前所有别名/跨语言和复习入口重新供题全组合。",
+      "review": "D2冻结源身份、37受限理由及已审跨年别名一致；历史原逻辑断言证明跨修订math key与已解排除。保留当前全别名/跨语言/复习入口真实供题组合未覆盖。",
       "evidence": [
         {
-          "run": 40280729918,
-          "artifact": 12634212567,
-          "sha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
-          "member": "rc79-fix-native.json",
-          "memberSha256": "350f719362168d612befe16d26a652a232a2804b3f7315eb879848cfaba0e9f5",
-          "scope": "historical executed native controls; explicit synthetic fixtures, no real child or audio acceptance",
-          "caseId": "RC79-FIX-D01-R03",
-          "rawMember": "cases/browser/performance/attempt-1/evidence/RC79-FIX-D01-R03.json",
-          "rawMemberSha256": "45c655337d418f7d74a1c05e029e9cf6c56d9031123095fcf6aa6a30724e2ec7"
+          "run": 46259817463,
+          "artifact": 15309274591,
+          "sha256": "1e5cf3b550926bbfc19564e5bbb47a5316734c355b46cba2bee39f9a5509fd9a",
+          "ref": "fe4fe9ab6a3d5d01402453bd322f5ef79e894b11",
+          "member": "d2-mapping-delta.json",
+          "scope": "650真题与1962任务身份及7个核心字段与冻结源一致；614可用/36政策阻断；37受限理由一致。2004-19/2012-15同余别名同数学实例；仅原始D2证据共享，不重复签D2任务。"
         },
         {
           "run": 40280729918,
           "artifact": 12632677566,
           "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-          "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
-          "memberSha256": "a0316ade1172084778431e055d3e753757f4705bbf9101e5f959d8739ff664db",
-          "caseIds": "G01–G12",
-          "scope": "historical actual Node VM software behavior only"
+          "member": "cases/core/test_rtm1_runtime/attempt-1/stdout.log",
+          "memberSha256": "be1e8ebfc67b2a8bccda8019d7dd710b01e22c61960bbc6bd27d42549f8f7708",
+          "scope": "原始38项实际Node测试通过；仅原逻辑断言，不冒充当前全入口浏览器复跑",
+          "caseIds": [
+            "math-key-does-not-change-with-wording-or-revision",
+            "solved-instance-excluded-in-every-entry",
+            "empty-supply-does-not-replay-solved",
+            "reviewed-cross-year-alias-preserves-choice-grading-and-legacy-exclusion",
+            "new-entry-correct-is-excluded-by-old-normal-selector",
+            "knowledge-uses-one-complete-route",
+            "negative-products-stay-policy-blocked-with-all-skills"
+          ]
         }
       ],
       "fullOriginalContractPass": false,
@@ -5005,14 +5010,44 @@
         "index": 22,
         "route": "rc73-phase-and-input",
         "status": "PARTIAL_RETAINED",
-        "review": "历史12型去重包含等价别名和主变式分域，新候选不补已解；跨语言和当前复习全场景仍缺。",
-        "evidence": {
-          "run": 40280729918,
-          "artifact": 12632677566,
-          "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-          "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
-          "detail": "G01-G12",
-          "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+        "review": "已核D01-R03原生耗尽来源不重复及D2原R13记录保护；历史12项selection原始通过；仍未取得当前所有别名/跨语言和复习入口重新供题全组合。",
+        "evidence": [
+          {
+            "run": 40280729918,
+            "artifact": 12634212567,
+            "sha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
+            "member": "rc79-fix-native.json",
+            "memberSha256": "350f719362168d612befe16d26a652a232a2804b3f7315eb879848cfaba0e9f5",
+            "scope": "historical executed native controls; explicit synthetic fixtures, no real child or audio acceptance",
+            "caseId": "RC79-FIX-D01-R03",
+            "rawMember": "cases/browser/performance/attempt-1/evidence/RC79-FIX-D01-R03.json",
+            "rawMemberSha256": "45c655337d418f7d74a1c05e029e9cf6c56d9031123095fcf6aa6a30724e2ec7"
+          },
+          {
+            "run": 40280729918,
+            "artifact": 12632677566,
+            "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+            "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+            "memberSha256": "a0316ade1172084778431e055d3e753757f4705bbf9101e5f959d8739ff664db",
+            "caseIds": "G01–G12",
+            "scope": "historical actual Node VM software behavior only"
+          }
+        ],
+        "fullOriginalContractPass": false,
+        "priorReview": {
+          "contractId": "M11",
+          "index": 22,
+          "route": "rc73-phase-and-input",
+          "status": "PARTIAL_RETAINED",
+          "review": "历史12型去重包含等价别名和主变式分域，新候选不补已解；跨语言和当前复习全场景仍缺。",
+          "evidence": {
+            "run": 40280729918,
+            "artifact": 12632677566,
+            "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+            "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+            "detail": "G01-G12",
+            "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+          }
         }
       }
     },
@@ -5021,27 +5056,32 @@
       "index": 48,
       "route": "rc73-phase-and-input",
       "status": "PARTIAL_RETAINED",
-      "review": "历史D01-R03原生声明不足/耗尽来源不重复，完整替代链允许且不静默扩展；当前组及历史12项选择行为继承。原全正常入口公平/去重尚未补齐。",
+      "review": "D2源身份及历史完整路线、受限政策与耗尽不重复的原始断言已关联；当前所有正常入口供应公平与去重的组合仍未完，不以静态身份验证替代。",
       "evidence": [
         {
-          "run": 40280729918,
-          "artifact": 12634212567,
-          "sha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
-          "member": "rc79-fix-native.json",
-          "memberSha256": "350f719362168d612befe16d26a652a232a2804b3f7315eb879848cfaba0e9f5",
-          "scope": "historical executed native controls; explicit synthetic fixtures, no real child or audio acceptance",
-          "caseId": "RC79-FIX-D01-R03",
-          "rawMember": "cases/browser/performance/attempt-1/evidence/RC79-FIX-D01-R03.json",
-          "rawMemberSha256": "45c655337d418f7d74a1c05e029e9cf6c56d9031123095fcf6aa6a30724e2ec7"
+          "run": 46259817463,
+          "artifact": 15309274591,
+          "sha256": "1e5cf3b550926bbfc19564e5bbb47a5316734c355b46cba2bee39f9a5509fd9a",
+          "ref": "fe4fe9ab6a3d5d01402453bd322f5ef79e894b11",
+          "member": "d2-mapping-delta.json",
+          "scope": "650真题与1962任务身份及7个核心字段与冻结源一致；614可用/36政策阻断；37受限理由一致。2004-19/2012-15同余别名同数学实例；仅原始D2证据共享，不重复签D2任务。"
         },
         {
           "run": 40280729918,
           "artifact": 12632677566,
           "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-          "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
-          "memberSha256": "a0316ade1172084778431e055d3e753757f4705bbf9101e5f959d8739ff664db",
-          "caseIds": "G01–G12",
-          "scope": "historical actual Node VM software behavior only"
+          "member": "cases/core/test_rtm1_runtime/attempt-1/stdout.log",
+          "memberSha256": "be1e8ebfc67b2a8bccda8019d7dd710b01e22c61960bbc6bd27d42549f8f7708",
+          "scope": "原始38项实际Node测试通过；仅原逻辑断言，不冒充当前全入口浏览器复跑",
+          "caseIds": [
+            "math-key-does-not-change-with-wording-or-revision",
+            "solved-instance-excluded-in-every-entry",
+            "empty-supply-does-not-replay-solved",
+            "reviewed-cross-year-alias-preserves-choice-grading-and-legacy-exclusion",
+            "new-entry-correct-is-excluded-by-old-normal-selector",
+            "knowledge-uses-one-complete-route",
+            "negative-products-stay-policy-blocked-with-all-skills"
+          ]
         }
       ],
       "fullOriginalContractPass": false,
@@ -5050,25 +5090,55 @@
         "index": 48,
         "route": "rc73-phase-and-input",
         "status": "PARTIAL_RETAINED",
-        "review": "历史12型去重、6个新实例不补足与空范围不补未学已证；当前所有正常入口实际供应及公平性未覆盖。",
+        "review": "历史D01-R03原生声明不足/耗尽来源不重复，完整替代链允许且不静默扩展；当前组及历史12项选择行为继承。原全正常入口公平/去重尚未补齐。",
         "evidence": [
           {
             "run": 40280729918,
-            "artifact": 12632677566,
-            "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-            "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
-            "detail": "G01-G12",
-            "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+            "artifact": 12634212567,
+            "sha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
+            "member": "rc79-fix-native.json",
+            "memberSha256": "350f719362168d612befe16d26a652a232a2804b3f7315eb879848cfaba0e9f5",
+            "scope": "historical executed native controls; explicit synthetic fixtures, no real child or audio acceptance",
+            "caseId": "RC79-FIX-D01-R03",
+            "rawMember": "cases/browser/performance/attempt-1/evidence/RC79-FIX-D01-R03.json",
+            "rawMemberSha256": "45c655337d418f7d74a1c05e029e9cf6c56d9031123095fcf6aa6a30724e2ec7"
           },
           {
             "run": 40280729918,
             "artifact": 12632677566,
-            "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-            "member": "cases/core/test_rc79_periodic/attempt-1/evidence/rc79-periodic.json",
-            "detail": "C19 six-qualified,empty scope",
-            "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+            "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+            "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+            "memberSha256": "a0316ade1172084778431e055d3e753757f4705bbf9101e5f959d8739ff664db",
+            "caseIds": "G01–G12",
+            "scope": "historical actual Node VM software behavior only"
           }
-        ]
+        ],
+        "fullOriginalContractPass": false,
+        "priorReview": {
+          "contractId": "Q11",
+          "index": 48,
+          "route": "rc73-phase-and-input",
+          "status": "PARTIAL_RETAINED",
+          "review": "历史12型去重、6个新实例不补足与空范围不补未学已证；当前所有正常入口实际供应及公平性未覆盖。",
+          "evidence": [
+            {
+              "run": 40280729918,
+              "artifact": 12632677566,
+              "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+              "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+              "detail": "G01-G12",
+              "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+            },
+            {
+              "run": 40280729918,
+              "artifact": 12632677566,
+              "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+              "member": "cases/core/test_rc79_periodic/attempt-1/evidence/rc79-periodic.json",
+              "detail": "C19 six-qualified,empty scope",
+              "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+            }
+          ]
+        }
       }
     },
     {
@@ -5506,19 +5576,23 @@
       "index": 246,
       "route": "rc73-phase-and-input",
       "status": "PARTIAL_RETAINED",
-      "review": "历史D06数字卡静音、非数字仅主动请求、键盘停止和导航取消；当前D2原请求停止观察继承。仍缺同一题完整重播→切题的直接当前记录；真实可听音独立UAT。",
+      "review": "新增I0726朗读→停止→重播→退出实际控件与WebKit状态；退出仍同题，底层请求日志因采集器注入未执行而为空；保留完整重播切题及真人可听音未签。",
       "evidence": {
-        "run": 40280729918,
-        "artifact": 12634212567,
-        "artifactSha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
-        "member": "rc79-fix-native.json",
-        "memberSha256": "350f719362168d612befe16d26a652a2804b3f7315eb879848cfaba0e9f5",
-        "caseIds": [
-          "RC79-FIX-D06-R01",
-          "RC79-FIX-D06-R02",
-          "RC79-FIX-D06-R03"
+        "run": 46260495713,
+        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+        "artifacts": [
+          {
+            "engine": "Chromium",
+            "id": 15309737372,
+            "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+          },
+          {
+            "engine": "WebKit",
+            "id": 15309767608,
+            "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+          }
         ],
-        "scope": "Historical actual native controls on synthetic isolated profiles"
+        "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
       },
       "fullOriginalContractPass": false,
       "priorReview": {
@@ -5526,59 +5600,80 @@
         "index": 246,
         "route": "rc73-phase-and-input",
         "status": "PARTIAL_RETAINED",
-        "review": "历史D06数字卡静音、非数字发起朗读及导航停止、键盘可选；D2实际朗读操作继承。当前同题重播及切题完整组合未证，真实发声未证。",
-        "evidence": [
-          {
-            "run": 40280729918,
-            "artifact": 12634212567,
-            "artifactSha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
-            "member": "cases/browser/performance/attempt-1/evidence/rc79-fix-native.json",
-            "detail": "D06-R01,R02,R03",
-            "scope": "历史真实工件原范围，不冒充当前浏览器复跑"
-          },
-          {
-            "ref": "971d012d014ba08ffa92cb24cefc86cbab64069f",
-            "artifacts": [
-              15265787680,
-              15265118127,
-              15265903200,
-              15265422846,
-              15265957839,
-              15265608588,
-              15265962984,
-              15265078675,
-              15265773343
-            ],
-            "scope": "D2实际双引擎续跑/跨模块/离线及画像，非D1重跑"
-          }
-        ],
+        "review": "历史D06数字卡静音、非数字仅主动请求、键盘停止和导航取消；当前D2原请求停止观察继承。仍缺同一题完整重播→切题的直接当前记录；真实可听音独立UAT。",
+        "evidence": {
+          "run": 40280729918,
+          "artifact": 12634212567,
+          "artifactSha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
+          "member": "rc79-fix-native.json",
+          "memberSha256": "350f719362168d612befe16d26a652a2804b3f7315eb879848cfaba0e9f5",
+          "caseIds": [
+            "RC79-FIX-D06-R01",
+            "RC79-FIX-D06-R02",
+            "RC79-FIX-D06-R03"
+          ],
+          "scope": "Historical actual native controls on synthetic isolated profiles"
+        },
+        "fullOriginalContractPass": false,
         "priorReview": {
           "contractId": "M73-R-B10",
           "index": 246,
           "route": "rc73-phase-and-input",
           "status": "PARTIAL_RETAINED",
-          "review": "历史hint-narration-stops-and-numeric-options-silent逻辑通过；D2有语音请求与停止，未完整验证当前同题重播及切题，实际声音需真人设备。",
-          "evidence": {
-            "historical": {
+          "review": "历史D06数字卡静音、非数字发起朗读及导航停止、键盘可选；D2实际朗读操作继承。当前同题重播及切题完整组合未证，真实发声未证。",
+          "evidence": [
+            {
               "run": 40280729918,
-              "artifact": 12632677566,
-              "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-              "sourceArtifact": 12631263617,
-              "sourceSha256": "df3dcc1394c7fe1578f11fb5f074fb00276eacc46972491bd2b697106139255b",
-              "build": "847890a5ef2f4d81edf5ad7e9fd2c53794dda834559f27f5513c956ecada61ec",
-              "scope": "历史原始已执行工程/Node VM fixture，不等同当前真实浏览器或独立教学验收",
-              "member": "test_rc73_session_contract/session-contract.json"
+              "artifact": 12634212567,
+              "artifactSha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
+              "member": "cases/browser/performance/attempt-1/evidence/rc79-fix-native.json",
+              "detail": "D06-R01,R02,R03",
+              "scope": "历史真实工件原范围，不冒充当前浏览器复跑"
             },
-            "shared": {
-              "ref": "b7167beedc117f289b74e6543d691b128e5382cc",
-              "runs": [
-                46126706113,
-                46126915840,
-                46128392321,
-                46128661682,
-                46128933458
+            {
+              "ref": "971d012d014ba08ffa92cb24cefc86cbab64069f",
+              "artifacts": [
+                15265787680,
+                15265118127,
+                15265903200,
+                15265422846,
+                15265957839,
+                15265608588,
+                15265962984,
+                15265078675,
+                15265773343
               ],
-              "scope": "只复用原始实际行为，D2 ID不重复签收，#148显示缺陷仍开放"
+              "scope": "D2实际双引擎续跑/跨模块/离线及画像，非D1重跑"
+            }
+          ],
+          "priorReview": {
+            "contractId": "M73-R-B10",
+            "index": 246,
+            "route": "rc73-phase-and-input",
+            "status": "PARTIAL_RETAINED",
+            "review": "历史hint-narration-stops-and-numeric-options-silent逻辑通过；D2有语音请求与停止，未完整验证当前同题重播及切题，实际声音需真人设备。",
+            "evidence": {
+              "historical": {
+                "run": 40280729918,
+                "artifact": 12632677566,
+                "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+                "sourceArtifact": 12631263617,
+                "sourceSha256": "df3dcc1394c7fe1578f11fb5f074fb00276eacc46972491bd2b697106139255b",
+                "build": "847890a5ef2f4d81edf5ad7e9fd2c53794dda834559f27f5513c956ecada61ec",
+                "scope": "历史原始已执行工程/Node VM fixture，不等同当前真实浏览器或独立教学验收",
+                "member": "test_rc73_session_contract/session-contract.json"
+              },
+              "shared": {
+                "ref": "b7167beedc117f289b74e6543d691b128e5382cc",
+                "runs": [
+                  46126706113,
+                  46126915840,
+                  46128392321,
+                  46128661682,
+                  46128933458
+                ],
+                "scope": "只复用原始实际行为，D2 ID不重复签收，#148显示缺陷仍开放"
+              }
             }
           }
         }
@@ -6733,6 +6828,72 @@
         },
         "fullOriginalContractPass": false
       }
+    },
+    {
+      "contractId": "FIX2-STATE-04",
+      "index": 593,
+      "route": "existing-evidence-original-scope",
+      "status": "PARTIAL_RETAINED",
+      "review": "双引擎普通数字、全角数字和精确分数通过；全角分数斜杠、带百分号输入拒绝；算式1+99被接受。题面要求填写百分号前的数且当前提示明确允许算式，不能仅以拒绝百分号或接受算式定性产品缺陷；原合同对表达式与归一化的要求尚需一致性裁决。",
+      "evidence": {
+        "run": 46260495713,
+        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+        "artifacts": [
+          {
+            "engine": "Chromium",
+            "id": 15309737372,
+            "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+          },
+          {
+            "engine": "WebKit",
+            "id": 15309767608,
+            "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+          }
+        ],
+        "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
+      },
+      "fullOriginalContractPass": false
+    },
+    {
+      "contractId": "Q10",
+      "index": 47,
+      "route": "rc73-phase-and-input",
+      "status": "PARTIAL_RETAINED",
+      "review": "新增I0726语音操作及状态证据；实际声音、底层请求及切题链不完整，不以控件或历史测试冒充全合同。",
+      "evidence": {
+        "run": 46260495713,
+        "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+        "artifacts": [
+          {
+            "engine": "Chromium",
+            "id": 15309737372,
+            "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+          },
+          {
+            "engine": "WebKit",
+            "id": 15309767608,
+            "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+          }
+        ],
+        "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
+      },
+      "fullOriginalContractPass": false
+    },
+    {
+      "contractId": "R18",
+      "index": 350,
+      "route": "existing-evidence-original-scope",
+      "status": "PARTIAL_RETAINED",
+      "review": "D2原冻结来源身份、核心字段及限制理由一致；双教材原页直接对应仍缺，不把来源身份对照冒充原页验收。",
+      "evidence": {
+        "run": 46259817463,
+        "artifact": 15309274591,
+        "sha256": "1e5cf3b550926bbfc19564e5bbb47a5316734c355b46cba2bee39f9a5509fd9a",
+        "ref": "fe4fe9ab6a3d5d01402453bd322f5ef79e894b11",
+        "member": "d2-mapping-delta.json",
+        "scope": "650真题与1962任务身份及7个核心字段与冻结源一致；614可用/36政策阻断；37受限理由一致。2004-19/2012-15同余别名同数学实例；仅原始D2证据共享，不重复签D2任务。"
+      },
+      "fullOriginalContractPass": false
     }
   ],
   "remaining": [
@@ -6988,27 +7149,32 @@
         "index": 22,
         "route": "rc73-phase-and-input",
         "status": "PARTIAL_RETAINED",
-        "review": "已核D01-R03原生耗尽来源不重复及D2原R13记录保护；历史12项selection原始通过；仍未取得当前所有别名/跨语言和复习入口重新供题全组合。",
+        "review": "D2冻结源身份、37受限理由及已审跨年别名一致；历史原逻辑断言证明跨修订math key与已解排除。保留当前全别名/跨语言/复习入口真实供题组合未覆盖。",
         "evidence": [
           {
-            "run": 40280729918,
-            "artifact": 12634212567,
-            "sha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
-            "member": "rc79-fix-native.json",
-            "memberSha256": "350f719362168d612befe16d26a652a232a2804b3f7315eb879848cfaba0e9f5",
-            "scope": "historical executed native controls; explicit synthetic fixtures, no real child or audio acceptance",
-            "caseId": "RC79-FIX-D01-R03",
-            "rawMember": "cases/browser/performance/attempt-1/evidence/RC79-FIX-D01-R03.json",
-            "rawMemberSha256": "45c655337d418f7d74a1c05e029e9cf6c56d9031123095fcf6aa6a30724e2ec7"
+            "run": 46259817463,
+            "artifact": 15309274591,
+            "sha256": "1e5cf3b550926bbfc19564e5bbb47a5316734c355b46cba2bee39f9a5509fd9a",
+            "ref": "fe4fe9ab6a3d5d01402453bd322f5ef79e894b11",
+            "member": "d2-mapping-delta.json",
+            "scope": "650真题与1962任务身份及7个核心字段与冻结源一致；614可用/36政策阻断；37受限理由一致。2004-19/2012-15同余别名同数学实例；仅原始D2证据共享，不重复签D2任务。"
           },
           {
             "run": 40280729918,
             "artifact": 12632677566,
             "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-            "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
-            "memberSha256": "a0316ade1172084778431e055d3e753757f4705bbf9101e5f959d8739ff664db",
-            "caseIds": "G01–G12",
-            "scope": "historical actual Node VM software behavior only"
+            "member": "cases/core/test_rtm1_runtime/attempt-1/stdout.log",
+            "memberSha256": "be1e8ebfc67b2a8bccda8019d7dd710b01e22c61960bbc6bd27d42549f8f7708",
+            "scope": "原始38项实际Node测试通过；仅原逻辑断言，不冒充当前全入口浏览器复跑",
+            "caseIds": [
+              "math-key-does-not-change-with-wording-or-revision",
+              "solved-instance-excluded-in-every-entry",
+              "empty-supply-does-not-replay-solved",
+              "reviewed-cross-year-alias-preserves-choice-grading-and-legacy-exclusion",
+              "new-entry-correct-is-excluded-by-old-normal-selector",
+              "knowledge-uses-one-complete-route",
+              "negative-products-stay-policy-blocked-with-all-skills"
+            ]
           }
         ],
         "fullOriginalContractPass": false,
@@ -7017,14 +7183,44 @@
           "index": 22,
           "route": "rc73-phase-and-input",
           "status": "PARTIAL_RETAINED",
-          "review": "历史12型去重包含等价别名和主变式分域，新候选不补已解；跨语言和当前复习全场景仍缺。",
-          "evidence": {
-            "run": 40280729918,
-            "artifact": 12632677566,
-            "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-            "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
-            "detail": "G01-G12",
-            "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+          "review": "已核D01-R03原生耗尽来源不重复及D2原R13记录保护；历史12项selection原始通过；仍未取得当前所有别名/跨语言和复习入口重新供题全组合。",
+          "evidence": [
+            {
+              "run": 40280729918,
+              "artifact": 12634212567,
+              "sha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
+              "member": "rc79-fix-native.json",
+              "memberSha256": "350f719362168d612befe16d26a652a232a2804b3f7315eb879848cfaba0e9f5",
+              "scope": "historical executed native controls; explicit synthetic fixtures, no real child or audio acceptance",
+              "caseId": "RC79-FIX-D01-R03",
+              "rawMember": "cases/browser/performance/attempt-1/evidence/RC79-FIX-D01-R03.json",
+              "rawMemberSha256": "45c655337d418f7d74a1c05e029e9cf6c56d9031123095fcf6aa6a30724e2ec7"
+            },
+            {
+              "run": 40280729918,
+              "artifact": 12632677566,
+              "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+              "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+              "memberSha256": "a0316ade1172084778431e055d3e753757f4705bbf9101e5f959d8739ff664db",
+              "caseIds": "G01–G12",
+              "scope": "historical actual Node VM software behavior only"
+            }
+          ],
+          "fullOriginalContractPass": false,
+          "priorReview": {
+            "contractId": "M11",
+            "index": 22,
+            "route": "rc73-phase-and-input",
+            "status": "PARTIAL_RETAINED",
+            "review": "历史12型去重包含等价别名和主变式分域，新候选不补已解；跨语言和当前复习全场景仍缺。",
+            "evidence": {
+              "run": 40280729918,
+              "artifact": 12632677566,
+              "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+              "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+              "detail": "G01-G12",
+              "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+            }
           }
         }
       }
@@ -7198,7 +7394,31 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "incrementalReview": null
+      "incrementalReview": {
+        "contractId": "Q10",
+        "index": 47,
+        "route": "rc73-phase-and-input",
+        "status": "PARTIAL_RETAINED",
+        "review": "新增I0726语音操作及状态证据；实际声音、底层请求及切题链不完整，不以控件或历史测试冒充全合同。",
+        "evidence": {
+          "run": 46260495713,
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+          "artifacts": [
+            {
+              "engine": "Chromium",
+              "id": 15309737372,
+              "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+            },
+            {
+              "engine": "WebKit",
+              "id": 15309767608,
+              "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+            }
+          ],
+          "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
+        },
+        "fullOriginalContractPass": false
+      }
     },
     {
       "contractId": "Q11",
@@ -7212,27 +7432,32 @@
         "index": 48,
         "route": "rc73-phase-and-input",
         "status": "PARTIAL_RETAINED",
-        "review": "历史D01-R03原生声明不足/耗尽来源不重复，完整替代链允许且不静默扩展；当前组及历史12项选择行为继承。原全正常入口公平/去重尚未补齐。",
+        "review": "D2源身份及历史完整路线、受限政策与耗尽不重复的原始断言已关联；当前所有正常入口供应公平与去重的组合仍未完，不以静态身份验证替代。",
         "evidence": [
           {
-            "run": 40280729918,
-            "artifact": 12634212567,
-            "sha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
-            "member": "rc79-fix-native.json",
-            "memberSha256": "350f719362168d612befe16d26a652a232a2804b3f7315eb879848cfaba0e9f5",
-            "scope": "historical executed native controls; explicit synthetic fixtures, no real child or audio acceptance",
-            "caseId": "RC79-FIX-D01-R03",
-            "rawMember": "cases/browser/performance/attempt-1/evidence/RC79-FIX-D01-R03.json",
-            "rawMemberSha256": "45c655337d418f7d74a1c05e029e9cf6c56d9031123095fcf6aa6a30724e2ec7"
+            "run": 46259817463,
+            "artifact": 15309274591,
+            "sha256": "1e5cf3b550926bbfc19564e5bbb47a5316734c355b46cba2bee39f9a5509fd9a",
+            "ref": "fe4fe9ab6a3d5d01402453bd322f5ef79e894b11",
+            "member": "d2-mapping-delta.json",
+            "scope": "650真题与1962任务身份及7个核心字段与冻结源一致；614可用/36政策阻断；37受限理由一致。2004-19/2012-15同余别名同数学实例；仅原始D2证据共享，不重复签D2任务。"
           },
           {
             "run": 40280729918,
             "artifact": 12632677566,
             "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-            "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
-            "memberSha256": "a0316ade1172084778431e055d3e753757f4705bbf9101e5f959d8739ff664db",
-            "caseIds": "G01–G12",
-            "scope": "historical actual Node VM software behavior only"
+            "member": "cases/core/test_rtm1_runtime/attempt-1/stdout.log",
+            "memberSha256": "be1e8ebfc67b2a8bccda8019d7dd710b01e22c61960bbc6bd27d42549f8f7708",
+            "scope": "原始38项实际Node测试通过；仅原逻辑断言，不冒充当前全入口浏览器复跑",
+            "caseIds": [
+              "math-key-does-not-change-with-wording-or-revision",
+              "solved-instance-excluded-in-every-entry",
+              "empty-supply-does-not-replay-solved",
+              "reviewed-cross-year-alias-preserves-choice-grading-and-legacy-exclusion",
+              "new-entry-correct-is-excluded-by-old-normal-selector",
+              "knowledge-uses-one-complete-route",
+              "negative-products-stay-policy-blocked-with-all-skills"
+            ]
           }
         ],
         "fullOriginalContractPass": false,
@@ -7241,25 +7466,55 @@
           "index": 48,
           "route": "rc73-phase-and-input",
           "status": "PARTIAL_RETAINED",
-          "review": "历史12型去重、6个新实例不补足与空范围不补未学已证；当前所有正常入口实际供应及公平性未覆盖。",
+          "review": "历史D01-R03原生声明不足/耗尽来源不重复，完整替代链允许且不静默扩展；当前组及历史12项选择行为继承。原全正常入口公平/去重尚未补齐。",
           "evidence": [
             {
               "run": 40280729918,
-              "artifact": 12632677566,
-              "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-              "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
-              "detail": "G01-G12",
-              "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+              "artifact": 12634212567,
+              "sha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
+              "member": "rc79-fix-native.json",
+              "memberSha256": "350f719362168d612befe16d26a652a232a2804b3f7315eb879848cfaba0e9f5",
+              "scope": "historical executed native controls; explicit synthetic fixtures, no real child or audio acceptance",
+              "caseId": "RC79-FIX-D01-R03",
+              "rawMember": "cases/browser/performance/attempt-1/evidence/RC79-FIX-D01-R03.json",
+              "rawMemberSha256": "45c655337d418f7d74a1c05e029e9cf6c56d9031123095fcf6aa6a30724e2ec7"
             },
             {
               "run": 40280729918,
               "artifact": 12632677566,
-              "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-              "member": "cases/core/test_rc79_periodic/attempt-1/evidence/rc79-periodic.json",
-              "detail": "C19 six-qualified,empty scope",
-              "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+              "sha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+              "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+              "memberSha256": "a0316ade1172084778431e055d3e753757f4705bbf9101e5f959d8739ff664db",
+              "caseIds": "G01–G12",
+              "scope": "historical actual Node VM software behavior only"
             }
-          ]
+          ],
+          "fullOriginalContractPass": false,
+          "priorReview": {
+            "contractId": "Q11",
+            "index": 48,
+            "route": "rc73-phase-and-input",
+            "status": "PARTIAL_RETAINED",
+            "review": "历史12型去重、6个新实例不补足与空范围不补未学已证；当前所有正常入口实际供应及公平性未覆盖。",
+            "evidence": [
+              {
+                "run": 40280729918,
+                "artifact": 12632677566,
+                "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+                "member": "cases/core/test_rc73_selection/attempt-1/evidence/selection.json",
+                "detail": "G01-G12",
+                "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+              },
+              {
+                "run": 40280729918,
+                "artifact": 12632677566,
+                "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+                "member": "cases/core/test_rc79_periodic/attempt-1/evidence/rc79-periodic.json",
+                "detail": "C19 six-qualified,empty scope",
+                "scope": "历史原始已执行工程证据；仅签所对应逻辑断言"
+              }
+            ]
+          }
         }
       }
     },
@@ -7520,19 +7775,23 @@
         "index": 246,
         "route": "rc73-phase-and-input",
         "status": "PARTIAL_RETAINED",
-        "review": "历史D06数字卡静音、非数字仅主动请求、键盘停止和导航取消；当前D2原请求停止观察继承。仍缺同一题完整重播→切题的直接当前记录；真实可听音独立UAT。",
+        "review": "新增I0726朗读→停止→重播→退出实际控件与WebKit状态；退出仍同题，底层请求日志因采集器注入未执行而为空；保留完整重播切题及真人可听音未签。",
         "evidence": {
-          "run": 40280729918,
-          "artifact": 12634212567,
-          "artifactSha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
-          "member": "rc79-fix-native.json",
-          "memberSha256": "350f719362168d612befe16d26a652a2804b3f7315eb879848cfaba0e9f5",
-          "caseIds": [
-            "RC79-FIX-D06-R01",
-            "RC79-FIX-D06-R02",
-            "RC79-FIX-D06-R03"
+          "run": 46260495713,
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+          "artifacts": [
+            {
+              "engine": "Chromium",
+              "id": 15309737372,
+              "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+            },
+            {
+              "engine": "WebKit",
+              "id": 15309767608,
+              "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+            }
           ],
-          "scope": "Historical actual native controls on synthetic isolated profiles"
+          "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
         },
         "fullOriginalContractPass": false,
         "priorReview": {
@@ -7540,59 +7799,80 @@
           "index": 246,
           "route": "rc73-phase-and-input",
           "status": "PARTIAL_RETAINED",
-          "review": "历史D06数字卡静音、非数字发起朗读及导航停止、键盘可选；D2实际朗读操作继承。当前同题重播及切题完整组合未证，真实发声未证。",
-          "evidence": [
-            {
-              "run": 40280729918,
-              "artifact": 12634212567,
-              "artifactSha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
-              "member": "cases/browser/performance/attempt-1/evidence/rc79-fix-native.json",
-              "detail": "D06-R01,R02,R03",
-              "scope": "历史真实工件原范围，不冒充当前浏览器复跑"
-            },
-            {
-              "ref": "971d012d014ba08ffa92cb24cefc86cbab64069f",
-              "artifacts": [
-                15265787680,
-                15265118127,
-                15265903200,
-                15265422846,
-                15265957839,
-                15265608588,
-                15265962984,
-                15265078675,
-                15265773343
-              ],
-              "scope": "D2实际双引擎续跑/跨模块/离线及画像，非D1重跑"
-            }
-          ],
+          "review": "历史D06数字卡静音、非数字仅主动请求、键盘停止和导航取消；当前D2原请求停止观察继承。仍缺同一题完整重播→切题的直接当前记录；真实可听音独立UAT。",
+          "evidence": {
+            "run": 40280729918,
+            "artifact": 12634212567,
+            "artifactSha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
+            "member": "rc79-fix-native.json",
+            "memberSha256": "350f719362168d612befe16d26a652a2804b3f7315eb879848cfaba0e9f5",
+            "caseIds": [
+              "RC79-FIX-D06-R01",
+              "RC79-FIX-D06-R02",
+              "RC79-FIX-D06-R03"
+            ],
+            "scope": "Historical actual native controls on synthetic isolated profiles"
+          },
+          "fullOriginalContractPass": false,
           "priorReview": {
             "contractId": "M73-R-B10",
             "index": 246,
             "route": "rc73-phase-and-input",
             "status": "PARTIAL_RETAINED",
-            "review": "历史hint-narration-stops-and-numeric-options-silent逻辑通过；D2有语音请求与停止，未完整验证当前同题重播及切题，实际声音需真人设备。",
-            "evidence": {
-              "historical": {
+            "review": "历史D06数字卡静音、非数字发起朗读及导航停止、键盘可选；D2实际朗读操作继承。当前同题重播及切题完整组合未证，真实发声未证。",
+            "evidence": [
+              {
                 "run": 40280729918,
-                "artifact": 12632677566,
-                "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
-                "sourceArtifact": 12631263617,
-                "sourceSha256": "df3dcc1394c7fe1578f11fb5f074fb00276eacc46972491bd2b697106139255b",
-                "build": "847890a5ef2f4d81edf5ad7e9fd2c53794dda834559f27f5513c956ecada61ec",
-                "scope": "历史原始已执行工程/Node VM fixture，不等同当前真实浏览器或独立教学验收",
-                "member": "test_rc73_session_contract/session-contract.json"
+                "artifact": 12634212567,
+                "artifactSha256": "e8a25182a676fcb123640f878cd66282790348805debaa818e1a60235d734199",
+                "member": "cases/browser/performance/attempt-1/evidence/rc79-fix-native.json",
+                "detail": "D06-R01,R02,R03",
+                "scope": "历史真实工件原范围，不冒充当前浏览器复跑"
               },
-              "shared": {
-                "ref": "b7167beedc117f289b74e6543d691b128e5382cc",
-                "runs": [
-                  46126706113,
-                  46126915840,
-                  46128392321,
-                  46128661682,
-                  46128933458
+              {
+                "ref": "971d012d014ba08ffa92cb24cefc86cbab64069f",
+                "artifacts": [
+                  15265787680,
+                  15265118127,
+                  15265903200,
+                  15265422846,
+                  15265957839,
+                  15265608588,
+                  15265962984,
+                  15265078675,
+                  15265773343
                 ],
-                "scope": "只复用原始实际行为，D2 ID不重复签收，#148显示缺陷仍开放"
+                "scope": "D2实际双引擎续跑/跨模块/离线及画像，非D1重跑"
+              }
+            ],
+            "priorReview": {
+              "contractId": "M73-R-B10",
+              "index": 246,
+              "route": "rc73-phase-and-input",
+              "status": "PARTIAL_RETAINED",
+              "review": "历史hint-narration-stops-and-numeric-options-silent逻辑通过；D2有语音请求与停止，未完整验证当前同题重播及切题，实际声音需真人设备。",
+              "evidence": {
+                "historical": {
+                  "run": 40280729918,
+                  "artifact": 12632677566,
+                  "artifactSha256": "8fb844215fc46e0243f33b494e1cd10719bd9289bb9e8c53acfc19c4f5380226",
+                  "sourceArtifact": 12631263617,
+                  "sourceSha256": "df3dcc1394c7fe1578f11fb5f074fb00276eacc46972491bd2b697106139255b",
+                  "build": "847890a5ef2f4d81edf5ad7e9fd2c53794dda834559f27f5513c956ecada61ec",
+                  "scope": "历史原始已执行工程/Node VM fixture，不等同当前真实浏览器或独立教学验收",
+                  "member": "test_rc73_session_contract/session-contract.json"
+                },
+                "shared": {
+                  "ref": "b7167beedc117f289b74e6543d691b128e5382cc",
+                  "runs": [
+                    46126706113,
+                    46126915840,
+                    46128392321,
+                    46128661682,
+                    46128933458
+                  ],
+                  "scope": "只复用原始实际行为，D2 ID不重复签收，#148显示缺陷仍开放"
+                }
               }
             }
           }
@@ -8173,7 +8453,22 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "incrementalReview": null
+      "incrementalReview": {
+        "contractId": "R18",
+        "index": 350,
+        "route": "existing-evidence-original-scope",
+        "status": "PARTIAL_RETAINED",
+        "review": "D2原冻结来源身份、核心字段及限制理由一致；双教材原页直接对应仍缺，不把来源身份对照冒充原页验收。",
+        "evidence": {
+          "run": 46259817463,
+          "artifact": 15309274591,
+          "sha256": "1e5cf3b550926bbfc19564e5bbb47a5316734c355b46cba2bee39f9a5509fd9a",
+          "ref": "fe4fe9ab6a3d5d01402453bd322f5ef79e894b11",
+          "member": "d2-mapping-delta.json",
+          "scope": "650真题与1962任务身份及7个核心字段与冻结源一致；614可用/36政策阻断；37受限理由一致。2004-19/2012-15同余别名同数学实例；仅原始D2证据共享，不重复签D2任务。"
+        },
+        "fullOriginalContractPass": false
+      }
     },
     {
       "contractId": "R20",
@@ -9104,7 +9399,31 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "incrementalReview": null
+      "incrementalReview": {
+        "contractId": "FIX2-STATE-04",
+        "index": 593,
+        "route": "existing-evidence-original-scope",
+        "status": "PARTIAL_RETAINED",
+        "review": "双引擎普通数字、全角数字和精确分数通过；全角分数斜杠、带百分号输入拒绝；算式1+99被接受。题面要求填写百分号前的数且当前提示明确允许算式，不能仅以拒绝百分号或接受算式定性产品缺陷；原合同对表达式与归一化的要求尚需一致性裁决。",
+        "evidence": {
+          "run": 46260495713,
+          "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+          "artifacts": [
+            {
+              "engine": "Chromium",
+              "id": 15309737372,
+              "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+            },
+            {
+              "engine": "WebKit",
+              "id": 15309767608,
+              "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+            }
+          ],
+          "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
+        },
+        "fullOriginalContractPass": false
+      }
     },
     {
       "contractId": "FIX2-STATE-06",
@@ -9495,5 +9814,30 @@
       }
     ],
     "scope": "Original dual-browser Day12/24 upgrade and rollback each preserved 11 events and one completed day; old Day12 draft exact original archived, Day24 draft preserved. Same raw member reused in both archives, not counted twice. 336 course questions/504 art bindings, protected 2620 paths. Historical W1 scope only."
+  },
+  "normalizationVoiceRun": {
+    "run": 46260495713,
+    "formal": "4f963c0a68472a074b9d9df67fb168b1bcba48a4",
+    "artifacts": [
+      {
+        "engine": "Chromium",
+        "id": 15309737372,
+        "sha256": "8aa03f9c191aa586c8c7c8bd90832b56d8e1ebcff0a371df5da70f1f2067c53d"
+      },
+      {
+        "engine": "WebKit",
+        "id": 15309767608,
+        "sha256": "f32ae60e3b4af01dc6d2cda8adde0061f26f4a37241c12a96ffbccb7e47f0ed8"
+      }
+    ],
+    "scope": "实际双引擎20次输入试验；I0011 50/3 correct, ５０／３ invalid_input, 16.6667 incorrect, 50% invalid_input, 50 incorrect；I0306 100/１００/1+99 correct, 100% invalid_input, 1 incorrect。主问题仅用既有冻结答案到达变式，不新增数学正确性签收。I0726提示朗读、停止、重播和退出控件真实操作；WebKit观察正在尝试朗读、朗读已停止、朗读已结束；退出后仍同题。底层语音日志为空，注入脚本箭头函数未执行，属于采集器缺陷，不证明实际发声或完整切题。"
+  },
+  "sourceIdentitySharedDelta": {
+    "run": 46259817463,
+    "artifact": 15309274591,
+    "sha256": "1e5cf3b550926bbfc19564e5bbb47a5316734c355b46cba2bee39f9a5509fd9a",
+    "ref": "fe4fe9ab6a3d5d01402453bd322f5ef79e894b11",
+    "member": "d2-mapping-delta.json",
+    "scope": "650真题与1962任务身份及7个核心字段与冻结源一致；614可用/36政策阻断；37受限理由一致。2004-19/2012-15同余别名同数学实例；仅原始D2证据共享，不重复签D2任务。"
   }
 }
