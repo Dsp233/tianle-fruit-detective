@@ -1,0 +1,65 @@
+name: AMC8 R1.1 C #160 targeted regression
+on:
+  push:
+    branches: [codex/r11-c-160-20261129]
+    paths: ['.github/workflows/r11-c-160.yml','tools/final-integration/r11_c_160_fixes.py','tools/final-integration/r11_c_160_test.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage frozen product and compile exact delta
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c-base" "$RUNNER_TEMP/c-candidate" c-evidence
+          git archive 332d77be9616b0905cc20d55faf38bd7cffecde2 | tar -x -C "$RUNNER_TEMP/c-base"
+          cp -a "$RUNNER_TEMP/c-base/." "$RUNNER_TEMP/c-candidate/"
+          python3 tools/final-integration/r11_c_160_fixes.py --site "$RUNNER_TEMP/c-candidate" --out c-evidence
+          python3 - <<'PY'
+          import base64,json
+          from pathlib import Path
+          r=json.loads(Path('c-evidence/candidate-manifest.json').read_text())
+          for name in sorted(r['files']):
+              encoded=base64.b64encode((Path('c-evidence/overlay')/name).read_bytes()).decode()
+              for i in range(0,len(encoded),4000):
+                  print('C_DELTA_BLOB '+json.dumps({'path':name,'offset':i,'data':encoded[i:i+4000]},separators=(',',':')),flush=True)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46276924271
+          github-token: ${{ github.token }}
+          name: r11-d2-pc-original-chromium
+          path: d2-original
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46277731783
+          github-token: ${{ github.token }}
+          name: r11-d2-pc-guarded-continuation
+          path: d2-continuation
+      - name: Install established browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps chromium webkit
+      - name: Targeted Chromium and WebKit regression
+        run: |
+          set -euo pipefail
+          for browser in chromium webkit; do
+            python3 tools/final-integration/r11_c_160_test.py --base "$RUNNER_TEMP/c-base" --candidate "$RUNNER_TEMP/c-candidate" --out c-evidence --fixture d2-original --fixture2 d2-continuation --browser "$browser" > "c-evidence/$browser.log" 2>&1 &
+          done
+          fail=0
+          for pid in $(jobs -p); do wait "$pid" || fail=1; done
+          cat c-evidence/chromium.log c-evidence/webkit.log
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-c-160-targeted
+          path: c-evidence
+          if-no-files-found: error
