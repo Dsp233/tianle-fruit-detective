@@ -44,6 +44,15 @@ def protect(old,new,original=True,connected=True):
             assert new['original'].get(k)==old['original'].get(k),('original',k)
 def original_visible(p):
     return p.evaluate("()=>({id:topicSession()?.id,cursor:topicSession()?.cursor,task:playerTask()?.id})")
+def guard_dialogs(page,row):
+    row['dialogs']=[]
+    def handle(d):
+        row['dialogs'].append({'type':d.type,'message':d.message})
+        if d.type=='beforeunload' or (d.type=='confirm' and '草稿' in d.message):
+            d.accept()
+        else:
+            d.dismiss()
+    page.on('dialog',handle)
 def original_id(s):
     v=s['original'];return {'id':v['id'],'cursor':v['cursor'],'task':v['items'][v['cursor']]['taskId']}
 def math_from_return(p,label):
@@ -79,27 +88,34 @@ try:
             oldctx=context(b,fixture,bu);oldp=oldctx.new_page();home(oldp,bu)
             assert loc(oldp,'rtmConnectedResume').count()==1 and loc(oldp,'topicResume').count()==0
             baseline=state(oldp);row['baseline']=snapshot(oldp,label+'-baseline');oldctx.close()
-            ctx=context(b,fixture,cu);page=ctx.new_page();home(page,cu);both(page)
+            ctx=context(b,fixture,cu);page=ctx.new_page();guard_dialogs(page,row);home(page,cu);both(page)
             before=state(page);protect(baseline,before)
             row['home']=snapshot(page,label+'-both')
             # Original group: actual visible entry, exit, refresh, repeat; no new answer.
             click(page,'topicResume');assert original_visible(page)==original_id(before)
             row['original']=snapshot(page,label+'-original')
             # Enter a non-empty draft using the actual UI (no submission).
-            pick=loc(page,'competitionPick');assert pick.count()>0
-            pick.first.click();ready(page)
+            pick=loc(page,'competitionPick')
+            if pick.count():pick.first.click()
+            else:
+                field=page.locator('#app [data-competition-input="main"]:visible')
+                assert field.count()==1
+                field.fill('123')
+            ready(page)
             row['draftEntered']=snapshot(page,label+'-draft-entered')
             click(page,'topicExit');math_from_return(page,label+'-first-return');both(page);after=state(page)
             protect(before,after,original=False)
             assert original_id(after)==original_id(before)
             item=after['original']['items'][after['original']['cursor']]
             w=item['draft']['work']['scopes']['main']
-            assert w['input']['selectedOptionId'] is not None, 'draft choice not persisted'
+            assert w['input']['selectedOptionId'] is not None or w['input']['raw']=='123', 'draft not persisted'
             row['draftInput']=w['input']
             # Resume same persisted draft after refresh, without touching the other group.
             page.reload(wait_until='domcontentloaded');ready(page)
             if not loc(page,'topicResume').count():home(page,cu)
             both(page);click(page,'topicResume');assert original_visible(page)==original_id(after)
+            restored=page.evaluate("()=>JSON.parse(JSON.stringify(draft.work.scopes.main.input))")
+            assert restored==w['input'],('draft restored',restored,w['input'])
             click(page,'topicExit');math_from_return(page,label+'-second-return');both(page);after2=state(page);protect(after,after2)
             # True-exam route may be scope-paused because original-only was declared by D2.
             # Existing scope/eligibility check must be preserved, never bypassed.
