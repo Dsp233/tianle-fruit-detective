@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 missing specific assertions on db908d35
+name: AMC8 R1.1 D1 remaining identity and accessibility clauses on 4f963c0a
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -8,7 +8,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  missing-assertions:
+  identity-viewport:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product db908d35e5dd4bf05f29676d23ba4343fd8be334
+      - run: git worktree add --detach /tmp/d-product 4f963c0a68472a074b9d9df67fb168b1bcba48a4
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
@@ -29,9 +29,9 @@ jobs:
           D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
           D_SHARD: 0
-        run: python3 tools/r11-product/d1-rc73-missing-assertions-20261129.py
+        run: python3 tools/r11-product/d1-identity-viewport-missing-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-missing-assertions-${{ matrix.engine }}
+          name: r11-d1-identity-viewport-${{ matrix.engine }}
           path: r11-probe-output/
