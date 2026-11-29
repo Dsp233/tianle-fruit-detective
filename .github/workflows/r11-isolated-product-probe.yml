@@ -15,11 +15,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: ra, engine: chromium, run: 46151424955, artifact: r11-d2-profile-ra-chromium}
-          - {case: rb, engine: chromium, run: 46151424955, artifact: r11-d2-profile-rb-chromium}
-          - {case: network, engine: chromium, run: 46245934439, artifact: r11-d2-day17-complete-chromium}
-          - {case: network, engine: webkit, run: 46245934439, artifact: r11-d2-day17-complete-webkit}
-          - {case: optional, engine: chromium, run: 46245934439, artifact: r11-d2-day17-complete-chromium}
+          - {case: network, channel: math, engine: chromium, run: 46245934439, artifact: r11-d2-day17-complete-chromium}
+          - {case: network, channel: reading, engine: chromium, run: 46245934439, artifact: r11-d2-day17-complete-chromium}
+          - {case: network, channel: reading, engine: webkit, run: 46245934439, artifact: r11-d2-day17-complete-webkit}
+          - {case: optional, channel: none, engine: chromium, run: 46247395164, artifact: r11-d2-residual-optional-chromium}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -39,9 +38,10 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d-r11-d2-shared-residual-20261129.py
+          D_CHANNEL: ${{ matrix.channel }}
+        run: python3 tools/r11-product/d-r11-d2-shared-final-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-residual-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-shared-final-${{ matrix.case }}-${{ matrix.channel }}-${{ matrix.engine }}
           path: r11-probe-output/
