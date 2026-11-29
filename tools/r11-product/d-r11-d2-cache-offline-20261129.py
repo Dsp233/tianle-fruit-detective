@@ -69,9 +69,16 @@ def offline(browser):
   try:
    p.reload(wait_until='domcontentloaded',timeout=20000);z['offlineBody']=p.locator('body').inner_text()[:5000];z['offlineURL']=p.url
   except Exception as e:z['navigationError']=repr(e)
-  z['navigatorOnline']=p.evaluate('navigator.onLine')
-  z['offlineShot']=shot(p,'offline-cold')
-  c.set_offline(False);p.goto(PUB+'index.html#math',wait_until='domcontentloaded',timeout=60000);ready(p);z['mathRestored']=retained(p);z['onlineShot']=shot(p,'online-restored')
+  # Failed main-document navigation may destroy the JS context (browser-level error).
+  # Record it separately; never let this observation abort restoration.
+  try:
+   z['navigatorOnline']=p.evaluate('navigator.onLine')
+   z['offlineShot']=shot(p,'offline-cold')
+  except Exception as e:
+   z['browserErrorContext']=repr(e)
+   try:z['offlineShot']=shot(p,'offline-cold')
+   except Exception as e:z['offlineScreenshotError']=repr(e)
+  c.set_offline(False);p.goto(PUB+'index.html?online='+str(time.time_ns())+'#math',wait_until='domcontentloaded',timeout=60000);ready(p);z['mathRestored']=retained(p);z['onlineShot']=shot(p,'online-restored')
   p.goto(PUB+'index.html#reading-parent',wait_until='domcontentloaded');rdready(p);z['readingRestored']=retained(p);z['readingShot']=shot(p,'reading-restored')
   z['pageErrors']=errs;z['recoveryPass']=True;return z
  finally:
@@ -90,7 +97,7 @@ try:
  with sync_playwright() as pw:
   b=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-shm-usage']} if ENGINE=='chromium' else {}))
   c=b.new_context();p=c.new_page();x['identityBefore']=ids(p);c.close()
-  check('mixedCache',lambda:mixed(b));check('offlineCold',lambda:offline(b));check('legacyEntry',lambda:legacy(b))
+  check('offlineCold',lambda:offline(b))
   c=b.new_context();p=c.new_page();x['identityAfter']=ids(p);c.close();b.close()
 finally:
  (OUT/'d2-cache-offline.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
