@@ -8,24 +8,28 @@ permissions:
   contents: read
   actions: read
 jobs:
-  exact-mapping:
+  native-residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 4f963c0a68472a074b9d9df67fb168b1bcba48a4
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 40280729918
-          name: rc79-native2-frozen
-          path: /tmp/d-source
-      - run: python3 tools/r11-product/d-r11-d2-mapping-delta-20261129.py
+      - run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          D_PRODUCT: /tmp/d-product
+          D_ENGINE: ${{ matrix.engine }}
+        run: python3 tools/r11-product/d-r11-d2-native-residual-20261129.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-exact-mapping-delta
+          name: r11-d2-native-residual-${{ matrix.engine }}
           path: r11-probe-output/
