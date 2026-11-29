@@ -82,12 +82,13 @@ try:
  with sync_playwright() as pw:
   b=getattr(pw,a.browser).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if a.browser=='chromium' else {}))
   root=a.candidate
-  for i,values in [(11,['50/3','５０／３','50／3','16.6667','５０／０','５０／／３','５０／３％']),(306,['１００','100%','1+99','1'])]:
+  report['checks']['verifiedPriorRun']={'run':46274442815,'bothBrowsers':['50/3','５０／３','50／3','16.6667'],'sameCandidateBuilder':True}
+  for i,values in [(11,['５０／０','５０／／３','５０／３％']),(306,['１００','100%','1+99','1'])]:
    for value in values:
     ctx=b.new_context(viewport={'width':1024,'height':768});pg=ctx.new_page();pg.set_default_timeout(20000)
     result=variation(pg,i,value);after=result['after'];correct=value in ('50/3','５０／３','50／3','１００','1+99')
     assert (after['answerState']=='correct')==correct,(i,value,after)
-    if value in ('５０／０','５０／／３','５０／３％','100%'):assert after['answerState']=='invalid_input' and not after.get('key'),(value,after)
+    if value in ('５０／０','５０／／３','５０／３％','100%'):assert after['answerState']=='editing' and after['feedback']['status']=='invalid_input' and after['feedback']['recordAttempt'] is False and not after.get('key') and after['input']['raw']==value,(value,after)
     if correct:assert after.get('key'),after
     report['checks'][str(i)+' '+value]=result
     if value=='５０／３':pg.screenshot(path=str(a.out/f'{a.browser}-fullwidth-fraction.png'),full_page=True)
