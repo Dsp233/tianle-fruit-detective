@@ -46,9 +46,20 @@ def original_visible(p):
     return p.evaluate("()=>({id:topicSession()?.id,cursor:topicSession()?.cursor,task:playerTask()?.id})")
 def original_id(s):
     v=s['original'];return {'id':v['id'],'cursor':v['cursor'],'task':v['items'][v['cursor']]['taskId']}
+def math_from_return(p,label):
+    # open('home') may return to the learning portal, not the math selection page.
+    # Use only real navigation controls; never use a direct resume handler.
+    if not loc(p,'topicParentUnlock').count():
+        h=p.locator('[data-home-hub] [data-action=home]:visible')
+        if h.count():h.first.click();ready(p)
+        elif loc(p,'hubHome').count():
+            click(p,'hubHome')
+            p.locator('[data-home-hub] [data-action=home]:visible').first.click();ready(p)
+    snapshot(p,label)
+    assert loc(p,'topicParentUnlock').count(),('return-not-math',p.url,p.locator('#app').inner_text()[:1500])
 def both(p):
     for action,word in [('topicResume','原创'),('rtmConnectedResume','真题')]:
-        q=loc(p,action);assert q.count()==1 and q.first.is_enabled() and word in q.first.inner_text(),action
+        q=loc(p,action);q.first.wait_for(timeout=10000);assert q.count()==1 and q.first.is_enabled() and word in q.first.inner_text(),(action,p.url,p.locator('#app').inner_text()[:1500])
 def snapshot(p,name):
     f=a.out/(a.browser+'-'+name+'.png');p.screenshot(path=str(f),full_page=True)
     return {'file':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
@@ -74,14 +85,22 @@ try:
             # Original group: actual visible entry, exit, refresh, repeat; no new answer.
             click(page,'topicResume');assert original_visible(page)==original_id(before)
             row['original']=snapshot(page,label+'-original')
-            click(page,'topicExit');both(page);after=state(page)
+            # Enter a non-empty draft using the actual UI (no submission).
+            pick=loc(page,'competitionPick');assert pick.count()>0
+            pick.first.click();ready(page)
+            row['draftEntered']=snapshot(page,label+'-draft-entered')
+            click(page,'topicExit');math_from_return(page,label+'-first-return');both(page);after=state(page)
             protect(before,after,original=False)
             assert original_id(after)==original_id(before)
+            item=after['original']['items'][after['original']['cursor']]
+            w=item['draft']['work']['scopes']['main']
+            assert w['input']['selectedOptionId'] is not None, 'draft choice not persisted'
+            row['draftInput']=w['input']
             # Resume same persisted draft after refresh, without touching the other group.
             page.reload(wait_until='domcontentloaded');ready(page)
             if not loc(page,'topicResume').count():home(page,cu)
             both(page);click(page,'topicResume');assert original_visible(page)==original_id(after)
-            click(page,'topicExit');both(page);after2=state(page);protect(after,after2)
+            click(page,'topicExit');math_from_return(page,label+'-second-return');both(page);after2=state(page);protect(after,after2)
             # True-exam route may be scope-paused because original-only was declared by D2.
             # Existing scope/eligibility check must be preserved, never bypassed.
             click(page,'rtmConnectedResume')
@@ -91,7 +110,7 @@ try:
             assert during['active']['attemptId']==before['active']['attemptId']
             assert during['active']['id']==before['active']['id']
             row['connected']=snapshot(page,label+'-connected')
-            click(page,'rtmBack');both(page);end=state(page)
+            click(page,'rtmBack');math_from_return(page,label+'-true-return');both(page);end=state(page)
             protect(after2,end,connected=False)
             assert end['connected']==after2['connected']
             assert end['active']==after2['active']
@@ -101,7 +120,7 @@ try:
             page.locator('[data-rtm-task], [data-action=rtmBack]:visible').first.wait_for(timeout=15000)
             last=state(page);protect(end,last,connected=False)
             assert last['connected']==end['connected'] and last['active']==end['active']
-            click(page,'rtmBack');both(page);final=state(page);protect(end,final)
+            click(page,'rtmBack');math_from_return(page,label+'-true-second-return');both(page);final=state(page);protect(end,final)
             row.update(status='PASS',originalId=original_id(final),connectedId=final['connected']['groupId'],connectedAttempt=final['active']['attemptId'],historicalMath=len(final['events']),historicalReading=len(final['reading']))
             ctx.close()
         b.close()
