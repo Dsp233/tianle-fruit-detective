@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 frozen profiles unexposed variant only
+name: AMC8 R1.1 D1 frozen profile independent variation residual
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -9,15 +9,15 @@ permissions:
 jobs:
   residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
           - {profile: A, engine: chromium, run: 46344223308, artifact: r11-d1-persona-A-chromium}
           - {profile: B, engine: webkit, run: 46344223308, artifact: r11-d1-persona-B-webkit}
-          - {profile: C, engine: chromium, run: 46331297381, artifact: r11-d2-residual-pc-chromium}
           - {profile: D, engine: webkit, run: 46344223308, artifact: r11-d1-persona-D-webkit}
+          - {profile: C, engine: chromium, run: 46331297381, artifact: r11-d2-residual-pc-chromium}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -37,9 +37,9 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_PROFILE: ${{ matrix.profile }}
-        run: python3 tools/r11-product/d1-frozen-profile-variant-delta-20261130.py
+        run: python3 tools/r11-product/d1-archived-variation-residual-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-variant-${{ matrix.profile }}-${{ matrix.engine }}
+          name: r11-d1-archived-variation-${{ matrix.profile }}-${{ matrix.engine }}
           path: r11-probe-output/
