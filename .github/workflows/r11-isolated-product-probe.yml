@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 exact residual parser boundaries
+name: AMC8 R1.1 D1 exact residual judgment boundaries
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -17,9 +17,9 @@ jobs:
       - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
       - env:
           D_PRODUCT: /tmp/d-product
-        run: python3 tools/r11-product/d1-parser-boundaries-residual-20261130.py
+        run: python3 tools/r11-product/d1-judgment-boundaries-residual-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-parser-boundaries
+          name: r11-d1-judgment-boundaries
           path: r11-probe-output/
