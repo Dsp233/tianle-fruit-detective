@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 99,
-  "remaining": 95,
+  "incrementalScopeSignoff": 101,
+  "remaining": 93,
   "delta": [
     {
       "id": "R14",
@@ -3898,6 +3898,61 @@
           ]
         }
       ]
+    },
+    {
+      "id": "RD-02",
+      "scope": "Exact source ID reconciliation: retained legacy R1 252 unique materials and 840 unique questions, current active ordinary 168/336, reserve 13/27, diagnostic 13 sets/104 materials/208 questions; no conflation of historical and current denominators. Original diagnostic runtime 208/208 inherited. No claim all 252/840 are active or re-rendered.",
+      "evidence": [
+        {
+          "run": 46335361277,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15339423555,
+              "case": "packet-chromium",
+              "sha256": "116dd401b06f89dfa644b2ff7d2dcf2d119be2274f572d4ae3598ee251998a8e"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true
+        },
+        {
+          "artifact": 15316034319,
+          "member": "reading-plan-data.json",
+          "sha256": "768eba9f6f5cdd9c2629fea5e3e102688aae587633488fabbde4f336002895af",
+          "comparison": "exact JSON equality"
+        }
+      ],
+      "index": 181,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false
+    },
+    {
+      "id": "V13-PATH-10",
+      "scope": "Representative actual internal software gate: both engines pre-hint and post-collapse hint-speech control count zero; Chromium actual question speech request contains question only and opened H1 request contains H1 only; cancellation and state persistence observed; no new attempts. Not actual acoustic or permission regrant evidence.",
+      "evidence": [
+        {
+          "run": 46335361277,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15339524023,
+              "case": "gate-webkit",
+              "sha256": "59066c338f32973249f3b9e677d6d2843b1465649a4d28b218085ce4c830b61b"
+            },
+            {
+              "id": 15339358816,
+              "case": "gate-chromium",
+              "sha256": "cce9c466c5d3e750bc1b27e117d8cd7f9ce020a9351288887611c52c2bc78f2e"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true
+        }
+      ],
+      "index": 538,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false
     }
   ],
   "partial": [
@@ -4040,7 +4095,12 @@
         "reason": "208/208 diagnostic submissions and 104 materials are now complete; original 252/840 ordinary course counts remain inconsistent with current 168/336. Preserve scope and reconcile historical contract, no new reading regrade.",
         "originalScopeRetained": true
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence": {
+        "run": 46335361277,
+        "status": "PARTIAL_RETAINED",
+        "review": "Exact historical/current count reconciliation complete; actual legacy full rendering remains distinct."
+      }
     },
     {
       "id": "C02",
@@ -4476,17 +4536,6 @@
       }
     },
     {
-      "id": "RD-02",
-      "index": 181,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "PARTIAL_RETAINED",
-        "reason": "208/208 diagnostic question IDs, 104/104 materials, 13/13 sets, 52/52 forms exact; old W1 168 course materials/336 tasks exact. Original historical 252/840 not silently replaced.",
-        "originalScopeRetained": true
-      },
-      "profile": null
-    },
-    {
       "id": "RD-03",
       "index": 182,
       "route": "reading-profile-support",
@@ -4642,6 +4691,11 @@
           ],
           "sharedD1": "363c047f00c9b9913c3f773027a4ce8aeec0e54a"
         }
+      },
+      "nov30InternalEvidence": {
+        "run": 46335361277,
+        "status": "PARTIAL_RETAINED",
+        "review": "Both engines five widths without overflow, Tab focus sampled; full contrast, zoom, accessible names not all checked."
       }
     },
     {
@@ -4709,7 +4763,12 @@
         "status": "NEEDS_SEMANTIC_ADJUDICATION",
         "reason": "run45918982988 102 JSON exact-ID join found previously unmatched reference. Compare original sketch assertions; exact ID alone not PASS."
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence": {
+        "run": 46335361277,
+        "status": "PARTIAL_RETAINED",
+        "review": "Exact saved graph archive recovered; default QA navigation changed active identity, so download/reload/download not yet demonstrated."
+      }
     },
     {
       "id": "RC79-C09",
@@ -4796,7 +4855,12 @@
         "reason": "W1原2856个文本字段的汉字覆盖和注音检查，504旧对象完全一致。当前pinyinMap/pinyinTexts全局表及新增329对象和新运行时尚未完整精确核对，不签当前全部逐字覆盖。",
         "originalScopeRetained": true
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence": {
+        "run": 46335361277,
+        "status": "PARTIAL_RETAINED",
+        "review": "196998 mapped Hanzi positions, zero missing; runtime per-character alignment and contextual correctness not inferred."
+      }
     },
     {
       "id": "V12-MATH-04",
@@ -5120,7 +5184,12 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence": {
+        "run": 46335361277,
+        "status": "PARTIAL_RETAINED",
+        "review": "Actual hint gate and Chromium speech request verified on representative case; all figure and accessibility leak channels not closed."
+      }
     },
     {
       "id": "V13-VNL-10",
@@ -5244,53 +5313,6 @@
       "id": "V13-PATH-09",
       "index": 537,
       "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null,
-      "latestDecision": {
-        "status": "PARTIAL_RETAINED",
-        "review": "Verified software access/permission scope only. No real audio, pause/resume while playing or permission regrant evidence; VNL-10 answered review still distinct. R-A intentionally not replayed.",
-        "evidence": [
-          {
-            "run": 46331678718,
-            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
-            "artifacts": [
-              {
-                "id": 15338491250,
-                "case": "voice-webkit",
-                "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
-              },
-              {
-                "id": 15337988056,
-                "case": "model-chromium",
-                "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
-              },
-              {
-                "id": 15337529274,
-                "case": "ra-chromium",
-                "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
-              },
-              {
-                "id": 15337104972,
-                "case": "rd-webkit",
-                "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
-              }
-            ],
-            "verifiedCRC": true,
-            "verifiedSHA256": true,
-            "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
-          },
-          {
-            "status": "NEEDS_EXACT_ASSOCIATION"
-          }
-        ]
-      }
-    },
-    {
-      "id": "V13-PATH-10",
-      "index": 538,
-      "route": "parent-history-scope",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
@@ -5459,7 +5481,12 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence": {
+        "run": 46335361277,
+        "status": "PARTIAL_RETAINED",
+        "review": "Two saved reading profiles retain exact old events; no three-source unresolved sample."
+      }
     },
     {
       "id": "FIX2-FAMILY-02",
@@ -7972,5 +7999,77 @@
     "verifiedCRC": true,
     "verifiedSHA256": true,
     "scope": "Both original first-response archive profiles actual note edit, eliminate/reverse, leave confirmation dismissed, identical full draft same task, reload note and main scope input/elimination/attempt/hint exact; actual previous cursor1→0 COMP-45F571F9; actual theme remove S02, reload exact declaration, restore S02, original session identity and all RTM/reading/attempt events exact. Public receipt and runtime identities exact before/after; zero errors; no extra answer."
+  },
+  "nov30InternalBatch1": {
+    "run": 46335361277,
+    "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+    "artifacts": [
+      {
+        "id": 15339961968,
+        "case": "parent-webkit",
+        "sha256": "7c45fdc601bebf1a161cb5aa90c5658a763ef2d845acee790bc88028830c27ac"
+      },
+      {
+        "id": 15339722657,
+        "case": "parent-chromium",
+        "sha256": "b4b9ce8f30fb6e5b922be53c8e5698c767ce94094f62abba42191cec6ff2df25"
+      },
+      {
+        "id": 15339703596,
+        "case": "viewport-webkit",
+        "sha256": "2754f717c4f383d17019431997e9cc6b7d07b0564a8d30a7d5b5b6fd87a53e5f"
+      },
+      {
+        "id": 15339663401,
+        "case": "sketch-chromium",
+        "sha256": "a070ebfb9aa218abf626bb16c0e68ff19559b23ff075363aaf9de5761aa55552"
+      },
+      {
+        "id": 15339524023,
+        "case": "gate-webkit",
+        "sha256": "59066c338f32973249f3b9e677d6d2843b1465649a4d28b218085ce4c830b61b"
+      },
+      {
+        "id": 15339483359,
+        "case": "reading-chromium",
+        "sha256": "8ce1ea41f8caccc7d3917a828c40917f3975bfed62a73ea69ca04036eff77125"
+      },
+      {
+        "id": 15339423555,
+        "case": "packet-chromium",
+        "sha256": "116dd401b06f89dfa644b2ff7d2dcf2d119be2274f572d4ae3598ee251998a8e"
+      },
+      {
+        "id": 15339358854,
+        "case": "viewport-chromium",
+        "sha256": "e9c806bf75c7abe09b9f02e82410790dc386a05241d9c22e931bfd44259fecee"
+      },
+      {
+        "id": 15339358816,
+        "case": "gate-chromium",
+        "sha256": "cce9c466c5d3e750bc1b27e117d8cd7f9ce020a9351288887611c52c2bc78f2e"
+      },
+      {
+        "id": 15339014432,
+        "case": "reading-webkit",
+        "sha256": "3242b2125c57b679e22414f1510558a30abe128452fc32d94d49f301b1318f3b"
+      }
+    ],
+    "verifiedCRC": true,
+    "verifiedSHA256": true,
+    "observations": {
+      "counts": "legacy252/840; active168/336; reserve13/27; current diagnostic104/208; historical actual full rendering still open C01",
+      "pinyin": "11297 field occurrences,196998 Hanzi positions;78530 exact-position and118468 fallback; no missing mapping; not semantic correctness or complete runtime alignment",
+      "parent": "R-A/R-D old RTM and reading events exact; no three-source unresolved sample",
+      "viewport": "two engines five widths, no horizontal overflow; focus sampled, not full contrast/AT",
+      "reading": "new unattempted R-A day4/R-D day1, no answer replay, old events exact; no audible output confirmed",
+      "sketch": "restored archive but QA default route replaced active task before download; test precondition failure, not product defect"
+    },
+    "signed": [
+      "RD-02",
+      "V13-PATH-10"
+    ],
+    "remainingInternal": 80,
+    "limits": "No full original contract promotion, no repeated answers, no formal product changes."
   }
 }
