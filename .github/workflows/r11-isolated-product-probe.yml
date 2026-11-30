@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 archived incomplete cursor unattempted variation residual
+name: AMC8 R1.1 D1 exact independent integrated process residual
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -9,34 +9,28 @@ permissions:
 jobs:
   residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {profile: C, engine: chromium, run: 46279077182, artifact: r11-d2-pc-original-cursor2}
+        engine: [chromium, webkit]
+        case: [mean-admission, score-training, length-border, perimeter-fence]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ matrix.run }}
-          name: ${{ matrix.artifact }}
-          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
-          D_PROFILE: ${{ matrix.profile }}
-        run: python3 tools/r11-product/d1-archived-variation-residual-20261130.py
+          D_CASE: ${{ matrix.case }}
+        run: python3 tools/r11-product/d1-integrated-process-residual-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-archived-variation-${{ matrix.profile }}-${{ matrix.engine }}
+          name: r11-d1-process-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
