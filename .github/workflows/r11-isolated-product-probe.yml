@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 residual speech cancellation only
+name: AMC8 R1.1 D1 cold scaffold and speech residual
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -6,26 +6,28 @@ on:
 permissions:
   contents: read
 jobs:
-  speech:
+  residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
+        case: [numberAppend, polygonTurn, chartAverage]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
-      - run: python3 -m pip install playwright && python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - run: pip install playwright && python -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
-        run: python3 tools/r11-product/d1-voice-cancel-residual-20261130.py
+          D_CASE: ${{ matrix.case }}
+        run: python3 tools/r11-product/d1-cold-scaffold-residual-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-voice-cancel-${{ matrix.engine }}
+          name: r11-d1-cold-scaffold-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
