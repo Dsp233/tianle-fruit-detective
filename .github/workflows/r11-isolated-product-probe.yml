@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 frozen profile independent variation residual
+name: AMC8 R1.1 D1 archived incomplete cursor unattempted variation residual
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -14,10 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {profile: A, engine: chromium, run: 46344223308, artifact: r11-d1-persona-A-chromium}
-          - {profile: B, engine: webkit, run: 46344223308, artifact: r11-d1-persona-B-webkit}
-          - {profile: D, engine: webkit, run: 46344223308, artifact: r11-d1-persona-D-webkit}
-          - {profile: C, engine: chromium, run: 46331297381, artifact: r11-d2-residual-pc-chromium}
+          - {profile: A, engine: chromium, run: 46343994741, artifact: r11-d1-persona-A-chromium}
+          - {profile: B, engine: webkit, run: 46343994741, artifact: r11-d1-persona-B-webkit}
+          - {profile: D, engine: webkit, run: 46343994741, artifact: r11-d1-persona-D-webkit}
+          - {profile: C, engine: chromium, run: 46279077182, artifact: r11-d2-pc-original-chromium}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
