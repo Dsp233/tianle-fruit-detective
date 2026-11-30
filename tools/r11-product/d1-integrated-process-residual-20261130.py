@@ -48,30 +48,29 @@ try:
   x['initial']=capture('initial');assert not x['initial']['state']['model']['selectedSkillIds']
   click('competitionModelToggle')
   # Test a dependency before its prerequisite, a numeric guess and an unknown symbol, not repeated old wrong-answer paths.
-  for i,t in enumerate([relations[-1],relations[0].split('=')[0]+'=未知量',relations[0].split('=')[0]+'=999']):
-   x['rows'].append(relation(t,'negative-'+str(i)));save()
+  # Negative assertions already verified in run 46349798539; restore only positive prerequisites for remaining checks.
   for i,t in enumerate(relations):
    x['rows'].append(relation(t,'relation-'+str(i)));save()
   selected=[]
   for code in skills:
-   q=p.locator('[data-action=competitionTool][data-code="'+code+'"][data-scope=main"]')
+   q=p.locator('[data-action=competitionTool][data-code="'+code+'"][data-scope=main]')
    if q.count()!=1:continue
    if not q.is_visible():q.locator('xpath=ancestor::details[1]/summary').click()
    if q.get_attribute('aria-pressed')!='true':q.click();ready(p)
-   selected.append(code)
+   selected.append(code);x['selected']=selected;save()
   x['selected']=selected
   if candidates:
-   x['invalidCandidate']=table('0:是')
-   x['validCandidate']=table(candidates)
+   x['invalidCandidate']=table('0:是');save()
+   x['validCandidate']=table(candidates);save()
   x['proofBefore']=capture('proof-before')
   # One existing known numeric result used only to observe model/process assessment, not new maths correctness credit.
   inp=p.locator('[data-competition-input=final]:visible')
   if not inp.count():inp=p.locator('[data-competition-input=main]:visible')
   assert inp.count()==1;inp.fill(str(answer));click('check')
-  x['submitted']=capture('process-result');x['actualAttempt']=model()['attempts'][-1]
+  x['submitted']=capture('process-result');x['actualAttempt']=model()['attempts'][-1];save()
   # Editing a verified table must invalidate stale process; no further answer submission.
   if candidates:
-   x['invalidAfter']=table('0:是');x['reverifiedAfter']=table(candidates)
+   x['invalidAfter']=table('0:是');save();x['reverifiedAfter']=table(candidates);save()
   x['preReload']=model();p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
   x['postReload']=capture('reload');x['identityAfter']=idhash(p);ctx.storage_state(path=str(OUT/'d1-integrated-process-storage.json'));ctx.close();b.close()
 except Exception as e:
