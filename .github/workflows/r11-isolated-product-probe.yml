@@ -12,14 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: oldapi, engine: chromium, run: 46336248402, artifact: 'r11-d2-final-internal-parent-chromium'}
-          - {case: oldapi, engine: webkit, run: 46335361277, artifact: 'r11-d2-final-internal-parent-webkit'}
-          - {case: identity, engine: chromium, run: 0, artifact: ''}
-          - {case: identity, engine: webkit, run: 0, artifact: ''}
-          - {case: zoom, engine: chromium, run: 46335361277, artifact: 'r11-d2-final-internal-reading-chromium'}
-          - {case: zoom, engine: webkit, run: 46335361277, artifact: 'r11-d2-final-internal-reading-webkit'}
-          - {case: isolation, engine: chromium, run: 0, artifact: ''}
-          - {case: isolation, engine: webkit, run: 0, artifact: ''}
+          - {case: dx, engine: chromium, run: 46342701091, artifact: 'r11-d2-final-internal-due-chromium'}
+          - {case: dx, engine: webkit, run: 46342701091, artifact: 'r11-d2-final-internal-due-webkit'}
+          - {case: source, engine: chromium, run: 0, artifact: ''}
+          - {case: source, engine: webkit, run: 0, artifact: ''}
+          - {case: markers, engine: chromium, run: 0, artifact: ''}
+          - {case: markers, engine: webkit, run: 0, artifact: ''}
+          - {case: family, engine: chromium, run: 0, artifact: ''}
+          - {case: family, engine: webkit, run: 0, artifact: ''}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
