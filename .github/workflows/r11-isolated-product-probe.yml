@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 saved A B D exact cursor continuation
+name: AMC8 R1.1 D1 four saved profiles fresh variation only
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -14,9 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {profile: A, engine: chromium, artifact: r11-d1-persona-A-chromium}
-          - {profile: B, engine: webkit, artifact: r11-d1-persona-B-webkit}
-          - {profile: D, engine: webkit, artifact: r11-d1-persona-D-webkit}
+          - {profile: A, engine: chromium, run: 46344223308, artifact: r11-d1-persona-A-chromium}
+          - {profile: B, engine: webkit, run: 46344223308, artifact: r11-d1-persona-B-webkit}
+          - {profile: D, engine: webkit, run: 46344223308, artifact: r11-d1-persona-D-webkit}
+          - {profile: C, engine: chromium, run: 46336248402, artifact: r11-d2-final-internal-parent-chromium}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -26,7 +27,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46343994741
+          run-id: ${{ matrix.run }}
           name: ${{ matrix.artifact }}
           path: /tmp/d-latest
       - run: |
@@ -36,9 +37,9 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_PROFILE: ${{ matrix.profile }}
-        run: python3 tools/r11-product/d1-persona-normal-residual-20261130.py
+        run: python3 tools/r11-product/d1-saved-variant-delta-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-persona-${{ matrix.profile }}-${{ matrix.engine }}
+          name: r11-d1-variant-${{ matrix.profile }}-${{ matrix.engine }}
           path: r11-probe-output/
