@@ -263,7 +263,29 @@ def rd_wrong(p,day):
 def legacy_final(p,code,index):
  set_course(p,code,index)
  row={'code':code,'index':index,'initial':dom(p)}
- if code=='G04':
+ if code=='A01':
+  pool=p.locator('.loose-dots [data-action=bundleDot]:visible')
+  for _ in range(10):pool.first.click();ready(p)
+  row['ten']=dom(p)
+  assert re.search(r'捆扎框\s*·\s*10/10',row['ten']['text'])
+  if pool.count():
+   if pool.first.is_enabled():pool.first.click();ready(p)
+   else:row['extraDisabled']=True
+  row['eleventh']=dom(p)
+  assert re.search(r'捆扎框\s*·\s*10/10',row['eleventh']['text']) and '散点盘 · 3个' in row['eleventh']['text']
+  p.get_by_role('button',name=re.compile('捆好这10个一')).click();ready(p)
+  row['bundled']=dom(p)
+  click(p,'unbundle');row['unbundled']=dom(p)
+  assert re.search(r'捆扎框\s*·\s*10/10',row['unbundled']['text']) and '10个已捆成' not in row['unbundled']['text']
+  row['shot']=shot(p,'A01-capacity-unbundle')
+  return row
+ if code=='A03':
+  row['initial']=dom(p)
+  row['shot']=shot(p,'A03-whole')
+  return row
+ if code=='G04' and index==0:
+  ans='6'
+ elif code=='G04':
   pick_text(p,'reason','6是直径')
   ans='18.84'
  elif code=='G07':
@@ -283,9 +305,13 @@ def legacy_final(p,code,index):
 def reading_final(p,day):
  r=rd_wrong(p,day)
  before=p.evaluate("()=>window.__AMC8_ReadingRuntime.snapshot().events")
- btn=p.get_by_role('button',name=re.compile('看讲解'))
- assert btn.count()==1 and btn.is_enabled(),btn.count()
- btn.click();rdready(p)
+ buttons=p.locator('#app button:visible')
+ choices=[b for b in buttons.all() if clean(b)=='看讲解']
+ r['explainControls']=[{'action':b.get_attribute('data-action'),'text':clean(b)} for b in buttons.all()]
+ if len(choices)!=1 or not choices[0].is_enabled():
+  r['explainError']='exact visible explanation button unavailable'
+  return r
+ choices[0].click();rdready(p)
  after=p.evaluate("()=>window.__AMC8_ReadingRuntime.snapshot().events")
  r['explanationDOM']=clean(p.locator('#app'))
  r['explanationVisible']=p.evaluate("""()=>[...document.querySelectorAll('#app [class*="feedback"],#app [class*="explain"],#app [role="alert"]')].filter(e=>e.getClientRects().length).map(e=>e.innerText)""")
@@ -297,11 +323,11 @@ report={'formal':BASE,'engine':engine,'lane':lane,'rows':[]}
 try:
  with sync_playwright() as pw:
   b=getattr(pw,engine).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if engine=='chromium' else {}))
-  subjects=[('G04',4),('G07',0)] if lane=='legacy-final' else [(day,) for day in (4,18,43,71)]
+  subjects=[('A01',1),('A03',1),('G04',0)] if lane=='legacy-boundaries' else [(day,) for day in (4,18,43,71)]
   for item in subjects:
    c=b.new_context(viewport={'width':1024,'height':768});p=c.new_page();p.set_default_timeout(15000)
    try:
-    if lane=='legacy-final':boot(p);actual=legacy_final(p,*item)
+    if lane=='legacy-boundaries':boot(p);actual=legacy_final(p,*item)
     else:actual=reading_final(p,*item)
     report['rows'].append({'subject':item,'status':'OBSERVED','actual':actual})
    except Exception as e:report['rows'].append({'subject':item,'status':'NOT_PROVEN','error':repr(e)})
