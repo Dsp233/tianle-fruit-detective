@@ -1,0 +1,84 @@
+name: C163-164 published exact target verification
+on:
+  push:
+    branches: [codex/r11-c-163-164-20261201]
+    paths: ['.github/workflows/r11-c-163-164-public.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage published exact commit
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c-published" c-public-evidence
+          git archive 2cd04c699904ed252a774f4f2cb2dc211f6da4c3 | tar -x -C "$RUNNER_TEMP/c-published"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46347819456
+          github-token: ${{ github.token }}
+          name: r11-d1-original-visual-${{ matrix.engine }}
+          path: d1-visual
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46449160368
+          github-token: ${{ github.token }}
+          name: r11-d1-rotation-voice-rotation-${{ matrix.engine }}
+          path: d1-rotation
+      - name: Install established browser dependencies
+        run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Verify release receipt and all candidate public bytes
+        env:
+          FORMAL: 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
+          ROOT: https://dsp233.github.io/tianle-fruit-detective/
+          SITE: ${{ runner.temp }}/c-published
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,time,urllib.request
+          from pathlib import Path
+          root=os.environ['ROOT'];site=Path(os.environ['SITE'])
+          files=['index.html','qa/index.html','amc8/index.html','source/index.html',
+          'assets/final-integration/c15735a4901c2af902f3be304bf3ae97e928fd3f4c2a03fc2333e568c9242ddd.json',
+          'assets/final-integration/9ba68dd4f37110f047a0cdaeb6a7f7fbb824c5bb08a7104d7cdfb821c5d8f20c.json',
+          'assets/final-integration/9e8b96295463b46b5b716b1318ce67c3cc23a78cd880aa4e53a75f97985b94f3.json',
+          'assets/final-integration/311c9cea597ef295583a735e53db36a619b5a613e26e2e4be71658894350aa4c.json']
+          def get(path):
+              req=urllib.request.Request(root+path+'?c163164='+str(time.time_ns()),headers={'Cache-Control':'no-cache'})
+              return urllib.request.urlopen(req,timeout=15).read()
+          for i in range(30):
+              try:
+                  r=json.loads(get('amc8-g1-release.json'))
+                  assert r['sourceSha']==os.environ['FORMAL'],r
+                  break
+              except Exception as e:
+                  if i==29:raise
+                  time.sleep(10)
+          report={'receipt':r,'files':{}}
+          for path in files:
+              actual=hashlib.sha256(get(path)).hexdigest()
+              assert actual==hashlib.sha256((site/path).read_bytes()).hexdigest(),path
+              report['files'][path]=actual
+          Path('c-public-evidence/public-identity.json').write_text(json.dumps(report,indent=2))
+          print('PUBLIC_IDENTITY_PASS',json.dumps(report))
+          PY
+      - name: C group actual public browser targeted verification
+        run: python3 tools/final-integration/r11_c_163_164_test.py --site "$RUNNER_TEMP/c-published" --out c-public-evidence --visual d1-visual --rotation d1-rotation --engine ${{ matrix.engine }} --public https://dsp233.github.io/tianle-fruit-detective/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-c-163-164-public-${{ matrix.engine }}
+          path: c-public-evidence
+          if-no-files-found: error
