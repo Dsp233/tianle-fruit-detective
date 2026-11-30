@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 101,
-  "remaining": 93,
+  "incrementalScopeSignoff": 102,
+  "remaining": 92,
   "delta": [
     {
       "id": "R14",
@@ -3953,6 +3953,33 @@
       "index": 538,
       "status": "PASS_EXECUTION_SCOPE",
       "fullOriginalContractPass": false
+    },
+    {
+      "id": "FIX2-FAMILY-05",
+      "index": 572,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "Actual persisted R-A Chromium and R-D WebKit source attempts RTM-2000-24-DECISION (70° wrong→valid) and RTM-2016-09-DECISION (multiplicity sum wrong→valid) ordinal1 INCORRECT, ordinal2 VERIFIED; after fresh browser restored the saved learner archive, actual parent history explicitly retains wrong first and corrected latest, actual unresolved RTM queue empty; all old math/reading records exact. Representative corrected RTM linked-training items only; no new/repeated answers, no three-source claim.",
+      "evidence": [
+        {
+          "run": 46335361277,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15339722657,
+              "engine": "chromium",
+              "sha256": "b4b9ce8f30fb6e5b922be53c8e5698c767ce94094f62abba42191cec6ff2df25"
+            },
+            {
+              "id": 15339961968,
+              "engine": "webkit",
+              "sha256": "7c45fdc601bebf1a161cb5aa90c5658a763ef2d845acee790bc88028830c27ac"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true
+        }
+      ]
     }
   ],
   "partial": [
@@ -4142,6 +4169,11 @@
           ],
           "sharedD1": "363c047f00c9b9913c3f773027a4ce8aeec0e54a"
         }
+      },
+      "nov30InternalEvidence2": {
+        "run": 46336248402,
+        "status": "PARTIAL_RETAINED",
+        "review": "24 actual weekly browser samples/72 viewport checks; no overflow. All text/graphic semantic and per-character hit/spacing conditions not fully closed."
       }
     },
     {
@@ -4564,7 +4596,12 @@
         "reason": "原W1 144实际公网布局及2856字段汉字覆盖检查保留；当前运行时hash变化，不能据内容对象相同推定全部换行字距显示相同。",
         "originalScopeRetained": true
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence2": {
+        "run": 46336248402,
+        "status": "PARTIAL_RETAINED",
+        "review": "3627 position observations including repeated widths; both initial sample pinyin spans empty before toggles, no blanket per-character layout claim."
+      }
     },
     {
       "id": "RD-06",
@@ -4768,6 +4805,11 @@
         "run": 46335361277,
         "status": "PARTIAL_RETAINED",
         "review": "Exact saved graph archive recovered; default QA navigation changed active identity, so download/reload/download not yet demonstrated."
+      },
+      "nov30InternalEvidence2": {
+        "run": 46336248402,
+        "status": "PARTIAL_RETAINED",
+        "review": "Exact restored QA task, nodes/edges/attempts unchanged; no download action on player page, maintenance path remains required."
       }
     },
     {
@@ -4860,6 +4902,11 @@
         "run": 46335361277,
         "status": "PARTIAL_RETAINED",
         "review": "196998 mapped Hanzi positions, zero missing; runtime per-character alignment and contextual correctness not inferred."
+      },
+      "nov30InternalEvidence2": {
+        "run": 46336248402,
+        "status": "PARTIAL_RETAINED",
+        "review": "Packet full mapping plus sampled display; first sample pinyin rendering state remains not fully adjudicated, not all active fields verified."
       }
     },
     {
@@ -5486,6 +5533,11 @@
         "run": 46335361277,
         "status": "PARTIAL_RETAINED",
         "review": "Two saved reading profiles retain exact old events; no three-source unresolved sample."
+      },
+      "nov30InternalEvidence2": {
+        "run": 46336248402,
+        "status": "PARTIAL_RETAINED",
+        "review": "Actual P-C two source counts and dual single source counts; no three-source nonzero unresolved queue evidence."
       }
     },
     {
@@ -5501,15 +5553,6 @@
       "id": "FIX2-FAMILY-04",
       "index": 571,
       "route": "parent-history-scope",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "FIX2-FAMILY-05",
-      "index": 572,
-      "route": "storage-remote-resume",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
@@ -8071,5 +8114,49 @@
     ],
     "remainingInternal": 80,
     "limits": "No full original contract promotion, no repeated answers, no formal product changes."
+  },
+  "nov30InternalBatch2": {
+    "run": 46336248402,
+    "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+    "artifacts": [
+      {
+        "id": 15340560451,
+        "case": "parent-webkit",
+        "sha256": "ffe405f7df4ac32ac8dc9ebe03912df2212426d3abaa27f1c62b99db84b69c7a"
+      },
+      {
+        "id": 15340171205,
+        "case": "sketch-chromium",
+        "sha256": "6369df27fef487467175a73f3e357473287447933fd469dfc26ad26cb73a747b"
+      },
+      {
+        "id": 15339948774,
+        "case": "layout-chromium",
+        "sha256": "c052083a6bcd06e1f53b1e416d4c1ab74faada9e2eb5ae885e8fef3f68503137"
+      },
+      {
+        "id": 15339784020,
+        "case": "parent-chromium",
+        "sha256": "25255636aa4b96f77cb32d71161378468a53b2e17d66afafbd45aa832f150877"
+      },
+      {
+        "id": 15339749320,
+        "case": "layout-webkit",
+        "sha256": "c3638f97c146fe8f49b617047b8ac67016e37c3fe47b346ea65877548ef27a41"
+      }
+    ],
+    "verifiedCRC": true,
+    "verifiedSHA256": true,
+    "observations": {
+      "layout": "24 week/engine samples,72 viewport observations 390/820/1180,3627 visible character/viewport positions; 72/72 no horizontal overflow; 24 pinyin toggle pairs. Initial first sample in each engine pinyin span empty, despite label state; after toggle captured screenshot/text. No claim all glyph semantic correctness or device zoom.",
+      "sketch": "Exact QA URL outsideAngle seed1 revision3 restored COMP-BA0EDF2F; 2 nodes and edge preserved, no attempts changed; actual answering page has no sketch download action; original maintenance export chain still required.",
+      "parent": "P-C actual separated competition10 and RTM11 submissions, dual archive separated competition11/RTM0; both old math/reading events exact; no three-source active nonzero case.",
+      "family05": "Both R-A and R-D corrected linked-training attempts demonstrated from first batch raw event and current parent DOM in fresh archived browser; historical wrong retained, unresolved RTM queue empty."
+    },
+    "signed": [
+      "FIX2-FAMILY-05"
+    ],
+    "remainingInternal": 79,
+    "limits": "Scope signoff only; no full 82 internal completion. Remaining 79 internal are not external UAT. No product/public ledger edits."
   }
 }
