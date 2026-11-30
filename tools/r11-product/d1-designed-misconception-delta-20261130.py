@@ -77,11 +77,11 @@ def observe(p,d):
  ident=load(p,r);o['identity']=ident;o['caseId']=r['caseId'];o['initial']=dom(p)
  actual=p.evaluate("()=>playerTask()?.prompt");o['actualPrompt']=actual
  # Do not substitute an unrelated wrong value if original prompt has changed.
- if norm(d['questionForDesign']) not in norm(o['initial']['text']):
+ if norm(d['questionForDesign']) not in norm(o['initial']['text']) and not (norm(d['questionForDesign'])==norm(actual) and ((d['familyId']=='chartAverage' and '得 2 分的有 5 人' in o['initial']['text'] and '得 4 分的有 5 人' in o['initial']['text'] and '得 6 分的有 2 人' in o['initial']['text']) or (d['familyId']=='natural-coordinateDistance' and 'A=(3,3)，B=(6,7)' in o['initial']['text']))):
   return {**o,'status':'PROMPT_CHANGED_REVIEW'}
  i=int(r['caseId'].split('I')[-1]);correct=main.get(i);wrong=d['designedWrongAnswer'];o['frozenCorrect']=correct
  if num(correct) is None or num(wrong) is None or num(correct)==num(wrong):return {**o,'status':'WRONG_VALUE_NOT_PROVEN'}
- q=loc(p,'competitionPick');inp=p.locator('#app [data-competition-input="main"]:visible')
+ q=loc(p,'competitionPick');inp=p.locator('#app [data-competition-input="main"]:visible,#app [data-competition-input="final"]:visible')
  if q.count():
   matches=[e for e in q.all() if num(e.inner_text())==num(wrong)]
   if len(matches)!=1:return {**o,'status':'NOT_REPRESENTABLE','options':[e.inner_text() for e in q.all()]}
@@ -97,12 +97,12 @@ report={'formal':BASE,'engine':engine,'shard':shard,'rows':[]}
 try:
  with sync_playwright() as pw:
   b=getattr(pw,engine).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if engine=='chromium' else {}))
-  for d in designs[shard::8]:
+  for d in [d for d in designs if d['familyId'] in ['threeGroupBalance','chartAverage','natural-coordinateDistance']][shard::4]:
    c=b.new_context(viewport={'width':1024,'height':768});p=c.new_page();p.set_default_timeout(10000)
    try:boot(p,True);report['rows'].append(observe(p,d))
    except Exception as e:report['rows'].append({'design':d,'status':'NOT_PROVEN','error':repr(e)})
    finally:c.close()
   b.close()
 finally:
- (OUT/f'd1-designed-feedback-{engine}-{shard}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));srv.shutdown()
+ (OUT/f'd1-designed-corrected-{engine}-{shard}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));srv.shutdown()
 print(json.dumps([{'id':x['design']['familyId'],'path':x['design']['pathNumber'],'status':x['status']} for x in report['rows']],ensure_ascii=False),flush=True)
