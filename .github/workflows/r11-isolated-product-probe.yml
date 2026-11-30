@@ -12,8 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: dueind, engine: chromium, run: 45523250855, artifact: 'r11-d-diagnostic-remaining-runtime', day: 1, archive: W01}
-          - {case: pdprev, engine: webkit, run: 46350257865, artifact: 'r11-d2-final-internal-variantrefresh-webkit-0', day: 0, archive: ''}
+          - {case: readretry, engine: chromium, run: 46402984057, artifact: 'r11-d2-final-internal-dueind-chromium-1', day: 8, archive: ''}
+          - {case: supportdiag, engine: chromium, run: 46401287345, artifact: 'r11-d2-final-internal-supportprojection-chromium-0', day: 0, archive: ''}
+          - {case: supportdiag, engine: webkit, run: 46401287345, artifact: 'r11-d2-final-internal-supportprojection-webkit-0', day: 0, archive: ''}
+          - {case: rolepath, engine: chromium, run: 0, artifact: '', day: 0, archive: ''}
+          - {case: rolepath, engine: webkit, run: 0, artifact: '', day: 0, archive: ''}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
