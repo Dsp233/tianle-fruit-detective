@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 exact remaining legacy and feedback assertions
+name: AMC8 R1.1 D1 remaining submission and explanation assertions
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -15,13 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        lane: [legacy-missing, reading-feedback]
+        lane: [legacy-final, reading-explanation]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
+      - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
@@ -31,9 +31,9 @@ jobs:
           D_ENGINE: ${{ matrix.engine }}
           D_LANE: ${{ matrix.lane }}
           D_SHARD: 0
-        run: python3 tools/r11-product/d1-remaining-legacy-feedback-20261129.py
+        run: python3 tools/r11-product/d1-remaining-submit-explanation-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-missing-${{ matrix.lane }}-${{ matrix.engine }}
+          name: r11-d1-final-${{ matrix.lane }}-${{ matrix.engine }}
           path: r11-probe-output/
