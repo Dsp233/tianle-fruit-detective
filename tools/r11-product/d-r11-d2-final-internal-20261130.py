@@ -1103,6 +1103,96 @@ def pd_cross_parent():
  finally:q.close()
  p.reload(wait_until='domcontentloaded');ready(p);z['after']=cap('pd-cross-final')
  now=raw(KEY);z['sessionExact']=now['topicPractice']['session']['id']==z['oldSession'];z['attemptsExact']=now['competition']['attempts']==old['competition']['attempts'] and now['competition']['extensions']==old['competition']['extensions'];z['oldMathExact']=retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY));z['oldReadingExact']=retained(r0,events(RKEY));return z
+def geometry_counter():
+ # F09 original geometry skill. Independent folding-frame derivation from visible task geometry, no grading oracle or forced gates.
+ from collections import deque
+ p.goto(PUB+'index.html#math',wait_until='domcontentloaded');ready(p)
+ z={'roles':[]}
+ def btn(a,**attrs):
+  sel='[data-action="'+a+'"]'+''.join('[data-'+k+'="'+str(v)+'"]' for k,v in attrs.items())
+  q=p.locator('#app button'+sel+':visible')
+  if not q.count():q=p.locator('#app '+sel+':visible')
+  assert q.count(),(a,attrs);q.first.click();ready(p)
+ def entry(role):
+  if loc(p,'knowledge').count()==0:
+   q=p.locator('#app summary').filter(has_text='家长查看').first
+   if q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+  if loc(p,'knowledge').count():click('knowledge')
+  q=p.locator('[data-action=network][data-code=G07]:visible')
+  if q.count():q.first.click();ready(p)
+  q=p.locator('[data-action=networkSkill][data-code="G07.02"]:visible')
+  if q.count():q.first.click();ready(p)
+  btn('joint',code='J-G07-02-'+role)
+ def frames(net):
+  fr={0:((0,0,1),(1,0,0),(0,1,0))};order=[0]
+  neg=lambda a:tuple(-x for x in a)
+  for i in order:
+   n,u,v=fr[i]
+   for j,xy in enumerate(net):
+    if j in fr:continue
+    dx,dy=xy[0]-net[i][0],xy[1]-net[i][1]
+    if abs(dx)+abs(dy)!=1:continue
+    fr[j]=(u,neg(n),v) if dx==1 else (neg(u),n,v) if dx==-1 else (v,u,neg(n)) if dy==1 else (neg(v),u,n)
+    order.append(j)
+  assert len(fr)==6 and len(set(f[0] for f in fr.values()))==6,(net,fr)
+  return fr,order
+ for role in ('G','I1','I2','C'):
+  d={'role':role};z['roles'].append(d)
+  try:
+   entry(role)
+   t=p.evaluate("()=>{let t=taskNow();return t&&{id:t.id,kind:t.kind,mode:t.mode,nets:t.nets,asked:t.asked,prompt:t.prompt,joint:{kind:t.joint.kind,params:t.joint.params}}}")
+   assert t and t['id']=='J-G07-02-'+role and t['mode']=='solidLab',t
+   d['task']=t;d['before']=cap('geom-'+role+'-initial');letters='ABCDEF'
+   frs=[];opposites=[];qty=0
+   for net in t['nets']:
+    fr,order=frames(net);frs.append((fr,order));pairs={}
+    for i,f in fr.items():pairs[letters[i]]=letters[next(j for j,g in fr.items() if tuple(-x for x in f[0])==g[0])]
+    opposites.append(pairs)
+    if t['kind']=='opposite':qty+=sum(letters.index(pairs[k])+1 for k in t['asked'])
+    elif t['kind']=='match':qty+=letters.index(pairs['A'])+1
+    else:raise AssertionError(t['kind'])
+   d['derivation']={'normals':[a for a,o in frs],'oppositeFaces':opposites,'quantity':qty}
+   qp=t['joint']['params'];cost=lambda pp,ff:qty*pp+ff if qty else 0
+   op=qp['operator'];vals={'quantity':qty}
+   if op=='extended-cover':
+    packs=(qty+qp['capacity']-1)//qp['capacity'];vals.update(packages=packs,unused=packs*qp['capacity']-qty)
+   elif op=='extended-offers':
+    plan=min(qp['plans'],key=lambda a:cost(a['unitPrice'],a['fee']));vals.update(plan=plan['id'],cost=cost(plan['unitPrice'],plan['fee']))
+   elif op=='extended-counter':vals.update(cost=cost(qp['unitPrice'],qp['fee']),reason='conditions')
+   else:vals.update(cost=cost(qp['unitPrice'],qp['fee']))
+   d['derivation']['invoice']=vals
+   # Save independent geometry and calculations before any native feedback.
+   (OUT/'geometry-derivation.json').write_text(json.dumps(z,ensure_ascii=False,indent=2))
+   for i,(fr,order) in enumerate(frs):
+    for k in order[1:]:
+     for _ in range(3):btn('solidFold',index=i,id=letters[k],delta=30)
+   for _ in range(8):btn('solidTurn',delta=1)
+   btn('solidFlip')
+   for _ in range(8):btn('solidTurn',delta=1)
+   for i,pairs in enumerate(opposites):
+    if t['kind']=='match':
+     for k in letters:btn('solidFace',index=i,side='net',id=k);btn('solidFace',index=i,side='solid',id=k)
+    else:
+     for k in t['asked']:btn('solidFace',index=i,side='solid',id=k);btn('solidFace',index=i,side='solid',id=pairs[k])
+   for k,v in vals.items():
+    if k=='plan':btn('jointPlan',value=v)
+    elif k=='reason':continue
+    else:
+     q=p.locator('[data-joint-field="'+k+'"]:visible');assert q.count()==1,(k,vals);q.fill(str(v));ready(p)
+   base=raw(KEY);n=len(base.get('attempts',[]))
+   if role=='C':
+    opts=loc(p,'jointExtendedReason').all();d['reasonOptions']=[{'value':q.get_attribute('data-value'),'text':q.inner_text()} for q in opts]
+    bad=[q for q in opts if q.get_attribute('data-value')!='conditions'];assert bad
+    bad[0].click();ready(p);click('check');d['badFeedback']=cap('geom-C-wrong-reason');d['badRecords']=raw(KEY).get('attempts',[])[n:]
+    assert d['badRecords'] and d['badRecords'][-1]['gradingResult']=='incorrect',d['badRecords']
+    btn('jointExtendedReason',value='conditions')
+   d['ready']=cap('geom-'+role+'-ready');click('check')
+   d['records']=raw(KEY).get('attempts',[])[n:];d['feedback']=cap('geom-'+role+'-feedback')
+   assert d['records'] and d['records'][-1]['gradingResult']=='correct',d['records']
+   if loc(p,'next').count():click('next')
+  except Exception as e:
+   d['error']=repr(e);d['last']=cap('geom-'+role+'-error');break
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -1131,7 +1221,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact,'proofnative':invariant_proof_native,'f19remain':f19_remaining,'delaygate':delayed_role_gate,'pdcross':pd_cross_parent}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact,'proofnative':invariant_proof_native,'f19remain':f19_remaining,'delaygate':delayed_role_gate,'pdcross':pd_cross_parent,'geometry':geometry_counter}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
