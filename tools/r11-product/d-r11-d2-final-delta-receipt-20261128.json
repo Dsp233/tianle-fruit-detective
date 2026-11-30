@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 112,
-  "remaining": 82,
+  "incrementalScopeSignoff": 116,
+  "remaining": 78,
   "delta": [
     {
       "id": "R14",
@@ -4189,6 +4189,169 @@
           "scope": "Both engines four distinct synthetic namespace sentinels, actual entries and return, nonactive raw stores unchanged."
         }
       ]
+    },
+    {
+      "id": "FIX2-LOAD-06",
+      "index": 565,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "双引擎缺失Web Locks的双页面实际提交冲突、关闭另一页面后刷新恢复、唯一首答保存；继承原双源并发导入，不外推任意同时写入竞态",
+      "evidence": [
+        {
+          "run": 46343402737,
+          "artifacts": [
+            15343381374,
+            15343336003,
+            15342619216,
+            15343590975
+          ],
+          "scope": "D1 native distinct backups 161+159+69, 389 unique; 25 attempts, repeat adds no attempt; conflict/retry; old math exact."
+        },
+        {
+          "run": 46343174810,
+          "artifacts": [
+            15343665246,
+            15343266286
+          ],
+          "scope": "Missing Web Locks fallback, ready store and exact archive; not same-session concurrent answer."
+        },
+        {
+          "run": 46349532867,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15345339472,
+              "sha256": "92416a204e8102268b54daea577aeff7453ab8dd5c77c1d36a855fb60aeb24b5"
+            },
+            {
+              "id": 15344979297,
+              "sha256": "cbb0df546ec4b94ef8e761bd4f3897bcc5235e73143965f846d96bf876974997"
+            }
+          ],
+          "scope": "Both engines ZIP CRC/SHA verified; navigator.locks undefined in both open tabs; both native check clicks executed sequentially while tabs coexisted; conflict message on first tab, 0 attempts there; one actual wrong first attempt in other tab; close other + reload first gives canPersist true and exact same one attempt, task COMP-98ECA33E. Not a simultaneous commit race or all browsers."
+        }
+      ]
+    },
+    {
+      "id": "FIX2-FAMILY-01",
+      "index": 568,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "双引擎同档案实际旧路线、竞赛及RTM三来源各一错答；家长分源计数1+1+1、来源对应及未完成组不计独立首答；只读投影不改源记录",
+      "evidence": [
+        {
+          "runs": [
+            46347497961,
+            46347935215
+          ],
+          "artifacts": [
+            15344936500,
+            15344233497,
+            15345330736,
+            15344712820
+          ],
+          "scope": "Actual competition wrong retained; legacy sample not visible; RTM unlock timeout; parent progress control absent."
+        },
+        {
+          "run": 46350257865,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15345927287,
+              "sha256": "2338ab4002bd041a77adec9c8a8a2a06e03b72341819832332fdb98fd4d620da"
+            },
+            {
+              "id": 15345992423,
+              "sha256": "a61290ac9ebf0f1be12ec8176191bc6c56e72b5f2bfd7c1e496a62fa5d6fea18"
+            }
+          ],
+          "scope": "Both engines ZIP CRC/SHA verified; retained actual wrong COMP-E3BFBF87 and RTM-2023-01-DECISION, native legacy counterBuild T-A01-01-1 one dot then check wrong. Parent displays one submission per source, each wrong, exact RTM review IDs (chromium rtm-1796010671216-0qhqhjjo; webkit rtm-1796010727231-gcmfs3bj); incomplete RTM group not credited independent; legacy guided transfer not independent; parent read leaves sources exact; old competition and RTM stores exact before/after. No common queue for all sources claimed."
+        }
+      ]
+    },
+    {
+      "id": "PM-03",
+      "index": 151,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "首次无历史浏览器阅读入口到D001两次点击；原档案续入数学，家长展开/确认/两项已学选择/开始等六次点击到实际首题；仅软件操作路径及家长依赖，不替代真实儿童观察",
+      "evidence": [
+        {
+          "run": 46347935215,
+          "artifacts": [
+            15344289836,
+            15345043015
+          ],
+          "scope": "Actual footer and release index, ten receipts HTTP 200; manifest W1 f935008b, formal release SHA 16798186."
+        },
+        {
+          "run": 46349532867,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            15345851536,
+            15345881531
+          ],
+          "scope": "Fresh profiles native portal→reading module→D001 start, screenshots and stored new session/material_open, no reading attempt. Subsequent wait for hub timed out; resumed only unfinished math branch."
+        },
+        {
+          "run": 46350257865,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15346002453,
+              "sha256": "7f02aeccafd95f2c614bdb6ec71ca847c82d98ab2f56a30279e6e01cd33dfeb6"
+            },
+            {
+              "id": 15345772949,
+              "sha256": "926b8c186e8f6060b177bc7220f12f9a0fb5c69d8f98a0454c8892bc5c9799e7"
+            }
+          ],
+          "scope": "Same engine archives, real math portal→parent details→knowledge confirmation→select A01 and A02→start→8+4×2 first task; 5 logged stages / 6 native clicks, reading route 2 clicks. No child observation or actual math submission."
+        }
+      ]
+    },
+    {
+      "id": "M-P-C-08",
+      "index": 85,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "原P-C同档案15边形逐顶点外角→奇数顶点约束下累计转角，新增整数边界与累计目标，T2独立首答实际正确；因数最大和及一串差错答保留，未声称T3",
+      "evidence": [
+        {
+          "runs": [
+            46343994741,
+            46344223308
+          ],
+          "artifacts": [
+            15343317360,
+            15343576376,
+            15343900300,
+            15343053404,
+            15343781019,
+            15343073484
+          ],
+          "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
+        },
+        {
+          "run": 46347935215,
+          "artifacts": [
+            15345475376,
+            15345162544
+          ],
+          "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
+        },
+        {
+          "run": 46349028951,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15345551772,
+              "sha256": "29eff35a5f93b54833a83f52f54d69c8322ca868a0c31d5fdeede8ebdde80dd6"
+            }
+          ],
+          "scope": "D1 exact original P-C session 1795965102848-qpc0u3, native archived incomplete cursor. COMP-BB3602BF main 360/15=24°, prior clean first true; change goal from per-turn to accumulated turn and add odd-count boundary: (15−1)/2=7 vertices, 7×24=168°, actual correct first independent variant, no hint or main solution. T2 based on new integer boundary/accumulation judgment, not just parameter scaling; no T3 claimed. COMP-A843B538 min 5+6=11→max 1+30=31 correct independent target reversal (not necessary to count as second T2). COMP-58B3BAF5 wrong 78 vs72 preserved, not credited. Old main events exact; no replay of 40 main first answers."
+        }
+      ]
     }
   ],
   "partial": [
@@ -4564,6 +4727,27 @@
             "scope": "Prior signed 52 actual distinct contexts and 1379 geometry observations; no re-execution."
           }
         ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "One actual task/accessibility and request sample only; retain each prior exact remaining assertion.",
+        "evidence": [
+          {
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345388938,
+                "sha256": "77b11cb06f730f5f8afb1105868757e70df37f46491f46ea1e6bda9118ee1e9a"
+              },
+              {
+                "id": 15345148787,
+                "sha256": "4c4c0a6604627e830dd7fede048dde5ea57a319e6ca015dca97002e2f5ede31f"
+              }
+            ],
+            "scope": "Both actual outsideAngle seed3 pre-hint accessibility names show question/options without answer marker; 20 Tabs reached math controls, 59 requests each; Chromium heap available, WebKit unavailable. Not full accessibility, contrast or device memory."
+          }
+        ]
       }
     },
     {
@@ -4626,78 +4810,6 @@
               15343073484
             ],
             "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
-          }
-        ]
-      }
-    },
-    {
-      "id": "M-P-C-08",
-      "index": 85,
-      "route": "math-profile-transfer",
-      "priorDecision": {
-        "status": "PARTIAL_RETAINED",
-        "reason": "已有综合应用链但不构成指定独立T2/T3，正常原创供题待验。",
-        "originalScopeRetained": true
-      },
-      "profile": {
-        "track": "MATH",
-        "profile": "P-C",
-        "position": "8",
-        "precondition": "含至少两种合法综合结构；正常来源符合知识范围",
-        "action": "完成主变题，独立评估条件变化和T0-T3",
-        "expected": "仅T2/T3可称实质结构迁移；P-C至少一条有效T2/T3",
-        "minimumEvidence": "主/变任务+差异+新推导"
-      },
-      "latestDecision": {
-        "status": "PARTIAL_RETAINED",
-        "review": "Original P-C current actual first independent original chart average correct; guarded handler diagnostic access only, pending ten-task independent chain and exact transfer. Do not duplicate first.",
-        "evidence": [
-          {
-            "run": 46277731783,
-            "artifact": 15316887803,
-            "sha256": "7bd629c434a55f031f43db8f6e4bceaa950b43c0ce45513424c8591b9c5391a7",
-            "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
-            "session": "1795965102848-qpc0u3",
-            "resume": "Existing guarded handler, not visible UI; #160 confirmed",
-            "actualNew": "COMP-45F571F9",
-            "derivation": "3×2+2×4+3×6=32; 32/8=4, or equal count of 2 and 6 balanced around 4, remaining two scores4, average4.",
-            "observedCorrectFirst": true,
-            "strategyIndependent": true,
-            "help": [],
-            "oldMathExact": true,
-            "oldReadingExact": true,
-            "next": "COMP-DE2A4291",
-            "nextDerivation": "Ratio1:2, total3份×15=45; subtract2×16=32, result13. Unsubmitted."
-          }
-        ]
-      },
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "首答及变式分域保持",
-        "missing": "P-C同档案真实T2/T3独立迁移",
-        "evidence": [
-          {
-            "runs": [
-              46343994741,
-              46344223308
-            ],
-            "artifacts": [
-              15343317360,
-              15343576376,
-              15343900300,
-              15343053404,
-              15343781019,
-              15343073484
-            ],
-            "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
-          },
-          {
-            "run": 46347935215,
-            "artifacts": [
-              15345475376,
-              15345162544
-            ],
-            "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
           }
         ]
       }
@@ -5234,41 +5346,6 @@
       }
     },
     {
-      "id": "PM-03",
-      "index": 151,
-      "route": "parent-history-scope",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null,
-      "latestDecision": {
-        "status": "PARTIAL_RETAINED",
-        "reason": "实际已保存学习档案家长/数学入口可解释，不是首次无历史儿童自然启动。",
-        "evidence": {
-          "runs": [
-            46278627932,
-            46279077182
-          ],
-          "sharedD1": "363c047f00c9b9913c3f773027a4ce8aeec0e54a"
-        }
-      },
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "当前真实首页及模块按钮可见",
-        "missing": "首次启动到第一任务的操作数及必要家长步骤完整记录",
-        "evidence": [
-          {
-            "run": 46347935215,
-            "artifacts": [
-              15344289836,
-              15345043015
-            ],
-            "scope": "Actual footer and release index, ten receipts HTTP 200; manifest W1 f935008b, formal release SHA 16798186."
-          }
-        ]
-      }
-    },
-    {
       "id": "RD-05",
       "index": 184,
       "route": "reading-profile-support",
@@ -5479,6 +5556,23 @@
             "scope": "Current packet original text and exact historical W1 reviewed material. Current packet SHA256 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e."
           }
         ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "60 additional semantic answers verified; 120 strict blind denominator not closed because historical key summaries visible, and full original distractor/evidence-sentence scope not independently verified.",
+        "evidence": [
+          {
+            "run": 46349844908,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15346290213,
+                "sha256": "27a18be24b71073d42cce5afaa3e1919e46fd77e93f304a01ee00f95778ab4f6"
+              }
+            ],
+            "scope": "60 distinct new course IDs, frozen derivations commit 86ea5602497af1d775469a586451cc7e3f4e0f12 before current key comparison. 60/60 match, 58 direct + sequence/strip equivalent. Historical W1 summaries visible to reviewer; strictBlind=false. Exclude grid answer leak R2-S68-1, replace R2-S76-1. No learner credit."
+          }
+        ]
       }
     },
     {
@@ -5514,6 +5608,11 @@
             "scope": "Both engines fresh week5 reserve Q1, new diagnostic four first answers each, refresh and course-week history."
           }
         ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "No new archive with eligible historic wrong-trigger cross-week independent transfer observed; retain prior exact missing assertion. Do not force time/eligibility.",
+        "evidence": []
       }
     },
     {
@@ -5577,6 +5676,27 @@
             "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
           }
         ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "One actual task/accessibility and request sample only; retain each prior exact remaining assertion.",
+        "evidence": [
+          {
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345388938,
+                "sha256": "77b11cb06f730f5f8afb1105868757e70df37f46491f46ea1e6bda9118ee1e9a"
+              },
+              {
+                "id": 15345148787,
+                "sha256": "4c4c0a6604627e830dd7fede048dde5ea57a319e6ca015dca97002e2f5ede31f"
+              }
+            ],
+            "scope": "Both actual outsideAngle seed3 pre-hint accessibility names show question/options without answer marker; 20 Tabs reached math controls, 59 requests each; Chromium heap available, WebKit unavailable. Not full accessibility, contrast or device memory."
+          }
+        ]
       }
     },
     {
@@ -5629,6 +5749,27 @@
               15342559876
             ],
             "scope": "Prior signed 52 actual distinct contexts and 1379 geometry observations; no re-execution."
+          }
+        ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "One actual task/accessibility and request sample only; retain each prior exact remaining assertion.",
+        "evidence": [
+          {
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345388938,
+                "sha256": "77b11cb06f730f5f8afb1105868757e70df37f46491f46ea1e6bda9118ee1e9a"
+              },
+              {
+                "id": 15345148787,
+                "sha256": "4c4c0a6604627e830dd7fede048dde5ea57a319e6ca015dca97002e2f5ede31f"
+              }
+            ],
+            "scope": "Both actual outsideAngle seed3 pre-hint accessibility names show question/options without answer marker; 20 Tabs reached math controls, 59 requests each; Chromium heap available, WebKit unavailable. Not full accessibility, contrast or device memory."
           }
         ]
       }
@@ -5880,6 +6021,23 @@
               14980315562
             ],
             "scope": "Current packet original text and exact historical W1 reviewed material. Current packet SHA256 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e."
+          }
+        ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "60 additional semantic answers verified; 120 strict blind denominator not closed because historical key summaries visible, and full original distractor/evidence-sentence scope not independently verified.",
+        "evidence": [
+          {
+            "run": 46349844908,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15346290213,
+                "sha256": "27a18be24b71073d42cce5afaa3e1919e46fd77e93f304a01ee00f95778ab4f6"
+              }
+            ],
+            "scope": "60 distinct new course IDs, frozen derivations commit 86ea5602497af1d775469a586451cc7e3f4e0f12 before current key comparison. 60/60 match, 58 direct + sequence/strip equivalent. Historical W1 summaries visible to reviewer; strictBlind=false. Exclude grid answer leak R2-S68-1, replace R2-S76-1. No learner credit."
           }
         ]
       }
@@ -6433,6 +6591,37 @@
             "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
           }
         ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "P-D same archive independent correct variant first answer demonstrated by D1; post-answer native refresh of same variant not observed at cursor0.",
+        "evidence": [
+          {
+            "runs": [
+              46348502974,
+              46349028951
+            ],
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              15345072498,
+              15344654802,
+              15345551772,
+              15344724446
+            ],
+            "scope": "D1 13 first independent variant submissions, 12 correct and one genuine incorrect; four P-D correct independent variants, no main solution exposure; shared raw ZIP verified, no duplicate main replay."
+          },
+          {
+            "run": 46350257865,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345494178,
+                "sha256": "309c6b10084ac4b65932f20250f2bbad55119b83d3e919693502ef6bd7eb34c7"
+              }
+            ],
+            "scope": "D1 P-D original session 1796007506254-qo5vc3 native entry reached cursor0 editing, no next action available; no post-variant refresh observed; do not replay main or mutate cursor."
+          }
+        ]
       }
     },
     {
@@ -6538,6 +6727,27 @@
             "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
           }
         ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "One actual task/accessibility and request sample only; retain each prior exact remaining assertion.",
+        "evidence": [
+          {
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345388938,
+                "sha256": "77b11cb06f730f5f8afb1105868757e70df37f46491f46ea1e6bda9118ee1e9a"
+              },
+              {
+                "id": 15345148787,
+                "sha256": "4c4c0a6604627e830dd7fede048dde5ea57a319e6ca015dca97002e2f5ede31f"
+              }
+            ],
+            "scope": "Both actual outsideAngle seed3 pre-hint accessibility names show question/options without answer marker; 20 Tabs reached math controls, 59 requests each; Chromium heap available, WebKit unavailable. Not full accessibility, contrast or device memory."
+          }
+        ]
       }
     },
     {
@@ -6566,6 +6776,27 @@
               15337104972
             ],
             "scope": "Actual no_voice/access events, prehint audio request, hint persistence; no acoustic claim."
+          }
+        ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "One actual task/accessibility and request sample only; retain each prior exact remaining assertion.",
+        "evidence": [
+          {
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345388938,
+                "sha256": "77b11cb06f730f5f8afb1105868757e70df37f46491f46ea1e6bda9118ee1e9a"
+              },
+              {
+                "id": 15345148787,
+                "sha256": "4c4c0a6604627e830dd7fede048dde5ea57a319e6ca015dca97002e2f5ede31f"
+              }
+            ],
+            "scope": "Both actual outsideAngle seed3 pre-hint accessibility names show question/options without answer marker; 20 Tabs reached math controls, 59 requests each; Chromium heap available, WebKit unavailable. Not full accessibility, contrast or device memory."
           }
         ]
       }
@@ -6924,6 +7155,11 @@
             "scope": "Actual footer and release index, ten receipts HTTP 200; manifest W1 f935008b, formal release SHA 16798186."
           }
         ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "Prior live current W1 manifest vs formal 16798186 conflict retained; no authorized unique precedence adjudication.",
+        "evidence": []
       }
     },
     {
@@ -6957,95 +7193,25 @@
             "scope": "Missing Web Locks fallback, ready store and exact archive; not same-session concurrent answer."
           }
         ]
-      }
-    },
-    {
-      "id": "FIX2-LOAD-06",
-      "index": 565,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null,
-      "nov30InternalEvidence4": {
+      "nov30TargetedClosure": {
         "status": "PARTIAL_RETAINED",
-        "runs": [
-          46342701091,
-          46343174810,
-          46342210379
-        ],
-        "review": "Shared D1 rollback and import reviewed; no concurrent merge pass."
-      },
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "D1实际双源并发导入冲突重试恢复389唯一记录；双引擎旧API回退正常；重复导入不重复计答",
-        "missing": "原双页面答题提交与模拟API缺失条件下的同链冲突、恢复和首答去重",
+        "missing": "One actual task/accessibility and request sample only; retain each prior exact remaining assertion.",
         "evidence": [
           {
-            "run": 46343402737,
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
             "artifacts": [
-              15343381374,
-              15343336003,
-              15342619216,
-              15343590975
+              {
+                "id": 15345388938,
+                "sha256": "77b11cb06f730f5f8afb1105868757e70df37f46491f46ea1e6bda9118ee1e9a"
+              },
+              {
+                "id": 15345148787,
+                "sha256": "4c4c0a6604627e830dd7fede048dde5ea57a319e6ca015dca97002e2f5ede31f"
+              }
             ],
-            "scope": "D1 native distinct backups 161+159+69, 389 unique; 25 attempts, repeat adds no attempt; conflict/retry; old math exact."
-          },
-          {
-            "run": 46343174810,
-            "artifacts": [
-              15343665246,
-              15343266286
-            ],
-            "scope": "Missing Web Locks fallback, ready store and exact archive; not same-session concurrent answer."
-          }
-        ]
-      }
-    },
-    {
-      "id": "FIX2-FAMILY-01",
-      "index": 568,
-      "route": "holdout-supply-identity",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null,
-      "nov30InternalEvidence": {
-        "run": 46335361277,
-        "status": "PARTIAL_RETAINED",
-        "review": "Two saved reading profiles retain exact old events; no three-source unresolved sample."
-      },
-      "nov30InternalEvidence2": {
-        "run": 46336248402,
-        "status": "PARTIAL_RETAINED",
-        "review": "Actual P-C two source counts and dual single source counts; no three-source nonzero unresolved queue evidence."
-      },
-      "nov30InternalEvidence4": {
-        "status": "PARTIAL_RETAINED",
-        "runs": [
-          46342701091,
-          46343174810,
-          46342210379
-        ],
-        "review": "Restored parent histories; nonzero unresolved all-three-source association not demonstrated."
-      },
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "真实竞赛错误持久保存，未重复提交",
-        "missing": "旧路线sample不可见，RTM解锁超时，家长progress未到达；三来源未解决错题ID和统计未联合验证",
-        "evidence": [
-          {
-            "runs": [
-              46347497961,
-              46347935215
-            ],
-            "artifacts": [
-              15344936500,
-              15344233497,
-              15345330736,
-              15344712820
-            ],
-            "scope": "Actual competition wrong retained; legacy sample not visible; RTM unlock timeout; parent progress control absent."
+            "scope": "Both actual outsideAngle seed3 pre-hint accessibility names show question/options without answer marker; 20 Tabs reached math controls, 59 requests each; Chromium heap available, WebKit unavailable. Not full accessibility, contrast or device memory."
           }
         ]
       }
@@ -7077,6 +7243,27 @@
             "scope": "Actual competition wrong retained; legacy sample not visible; RTM unlock timeout; parent progress control absent."
           }
         ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "Three-source regular projection proved; support-only and malformed input boundary not tested in same parent route.",
+        "evidence": [
+          {
+            "run": 46350257865,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345927287,
+                "sha256": "2338ab4002bd041a77adec9c8a8a2a06e03b72341819832332fdb98fd4d620da"
+              },
+              {
+                "id": 15345992423,
+                "sha256": "a61290ac9ebf0f1be12ec8176191bc6c56e72b5f2bfd7c1e496a62fa5d6fea18"
+              }
+            ],
+            "scope": "Both engines ZIP CRC/SHA verified; retained actual wrong COMP-E3BFBF87 and RTM-2023-01-DECISION, native legacy counterBuild T-A01-01-1 one dot then check wrong. Parent displays one submission per source, each wrong, exact RTM review IDs (chromium rtm-1796010671216-0qhqhjjo; webkit rtm-1796010727231-gcmfs3bj); incomplete RTM group not credited independent; legacy guided transfer not independent; parent read leaves sources exact; old competition and RTM stores exact before/after. No common queue for all sources claimed."
+          }
+        ]
       }
     },
     {
@@ -7104,6 +7291,27 @@
               15344712820
             ],
             "scope": "Actual competition wrong retained; legacy sample not visible; RTM unlock timeout; parent progress control absent."
+          }
+        ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "Three-source regular projection proved; support-only and malformed input boundary not tested in same parent route.",
+        "evidence": [
+          {
+            "run": 46350257865,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345927287,
+                "sha256": "2338ab4002bd041a77adec9c8a8a2a06e03b72341819832332fdb98fd4d620da"
+              },
+              {
+                "id": 15345992423,
+                "sha256": "a61290ac9ebf0f1be12ec8176191bc6c56e72b5f2bfd7c1e496a62fa5d6fea18"
+              }
+            ],
+            "scope": "Both engines ZIP CRC/SHA verified; retained actual wrong COMP-E3BFBF87 and RTM-2023-01-DECISION, native legacy counterBuild T-A01-01-1 one dot then check wrong. Parent displays one submission per source, each wrong, exact RTM review IDs (chromium rtm-1796010671216-0qhqhjjo; webkit rtm-1796010727231-gcmfs3bj); incomplete RTM group not credited independent; legacy guided transfer not independent; parent read leaves sources exact; old competition and RTM stores exact before/after. No common queue for all sources claimed."
           }
         ]
       }
@@ -7530,7 +7738,7 @@
     "scope": "Separate channel mapping, not additional Muse credits; historical scope reuse, not current whole-product replay. No change to global ledger.",
     "count": 49,
     "scoped": 43,
-    "partial": 4,
+    "partial": 5,
     "rows": [
       {
         "sourceIndex": "1",
@@ -8334,9 +8542,37 @@
         "sourceIndex": "83",
         "contractId": "F19",
         "channel": "REMOTE",
-        "status": "PENDING_ORIGINAL_SCOPE",
-        "review": "No additional exact D2 adjudication; preserve original remote requirement and any existing valid evidence.",
-        "evidence": null
+        "status": "PARTIAL_RETAINED",
+        "review": "D015/D064/D084 real first correct with pinyin aid1, D068 native grid control discovered but no submission; three-panel DOM and screenshots observed, images not fully decoded in Chromium metadata snapshot; D002 historical evidence retained. Independent and complete image proof not met; no replay of answered questions.",
+        "evidence": [
+          {
+            "run": 46350257865,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15346440054,
+                "sha256": "644cff1ed0640d2c9511a5a5cfe55b146eb3c51961f38ec1fe6f369c8f67d902"
+              },
+              {
+                "id": 15345449362,
+                "sha256": "f9eefc6a8aff10ec9da5020324cf401633458d7b0e155dbebc0f2f7c5a8766b1"
+              },
+              {
+                "id": 15346470100,
+                "sha256": "aaab6913edf8f758e6f9bd0f5c4da7b5646ac13814d018c8b4988260f2fc8c5c"
+              },
+              {
+                "id": 15345449498,
+                "sha256": "6d94bab40e7d9accb842804864a41e9963bc2eb92fc1048c5f52196822870a25"
+              }
+            ],
+            "scope": "Four real story/three panel DOM and screenshots; D015 order, D064 strip, D084 choice correct first, no answer exposure but pinyin aidLevel1, independent=false; D068 mirror control actual rdWpCell discovered, selector failed before submission; Chromium natural image size=0 at capture before decode, no image completion inferred. Preserve D002 old evidence. No full F19 signature."
+          },
+          {
+            "run": 45394777995,
+            "scope": "D002 historic actual first correct and self-check; no current repeat."
+          }
+        ]
       },
       {
         "sourceIndex": "84",
@@ -13327,5 +13563,279 @@
     ],
     "remoteNote": "F13 representative execution scope only; other six original channels retained.",
     "limitations": "No governance or product changes. Scope signoff does not mean full original contract pass. Internal incomplete assertions remain internal; no invented external blockers. Some source/entry locators failed; no inference of product defect. Current candidate manifest mismatch explicitly retained."
+  },
+  "nov30TargetedClosure": {
+    "base": "73b15e60bab19101f0c7304e09f8465f68b2233f",
+    "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+    "runs": [
+      46349532867,
+      46349844908,
+      46350257865
+    ],
+    "sharedD1": {
+      "runs": [
+        46348502974,
+        46349028951
+      ],
+      "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+      "artifacts": [
+        15345072498,
+        15344654802,
+        15345551772,
+        15344724446
+      ],
+      "scope": "D1 13 first independent variant submissions, 12 correct and one genuine incorrect; four P-D correct independent variants, no main solution exposure; shared raw ZIP verified, no duplicate main replay.",
+      "newIssue": 163,
+      "issue": "pairedSum even variant H1/H2 displays 1..10 instead of only evens; D1 confirms; only related figure assertions blocked pending correction; do not undo math correctness"
+    },
+    "signed": [
+      {
+        "id": "FIX2-LOAD-06",
+        "scope": "双引擎缺失Web Locks的双页面实际提交冲突、关闭另一页面后刷新恢复、唯一首答保存；继承原双源并发导入，不外推任意同时写入竞态",
+        "evidence": [
+          {
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345339472,
+                "sha256": "92416a204e8102268b54daea577aeff7453ab8dd5c77c1d36a855fb60aeb24b5"
+              },
+              {
+                "id": 15344979297,
+                "sha256": "cbb0df546ec4b94ef8e761bd4f3897bcc5235e73143965f846d96bf876974997"
+              }
+            ],
+            "scope": "Both engines ZIP CRC/SHA verified; navigator.locks undefined in both open tabs; both native check clicks executed sequentially while tabs coexisted; conflict message on first tab, 0 attempts there; one actual wrong first attempt in other tab; close other + reload first gives canPersist true and exact same one attempt, task COMP-98ECA33E. Not a simultaneous commit race or all browsers."
+          }
+        ]
+      },
+      {
+        "id": "FIX2-FAMILY-01",
+        "scope": "双引擎同档案实际旧路线、竞赛及RTM三来源各一错答；家长分源计数1+1+1、来源对应及未完成组不计独立首答；只读投影不改源记录",
+        "evidence": [
+          {
+            "run": 46350257865,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345927287,
+                "sha256": "2338ab4002bd041a77adec9c8a8a2a06e03b72341819832332fdb98fd4d620da"
+              },
+              {
+                "id": 15345992423,
+                "sha256": "a61290ac9ebf0f1be12ec8176191bc6c56e72b5f2bfd7c1e496a62fa5d6fea18"
+              }
+            ],
+            "scope": "Both engines ZIP CRC/SHA verified; retained actual wrong COMP-E3BFBF87 and RTM-2023-01-DECISION, native legacy counterBuild T-A01-01-1 one dot then check wrong. Parent displays one submission per source, each wrong, exact RTM review IDs (chromium rtm-1796010671216-0qhqhjjo; webkit rtm-1796010727231-gcmfs3bj); incomplete RTM group not credited independent; legacy guided transfer not independent; parent read leaves sources exact; old competition and RTM stores exact before/after. No common queue for all sources claimed."
+          }
+        ]
+      },
+      {
+        "id": "PM-03",
+        "scope": "首次无历史浏览器阅读入口到D001两次点击；原档案续入数学，家长展开/确认/两项已学选择/开始等六次点击到实际首题；仅软件操作路径及家长依赖，不替代真实儿童观察",
+        "evidence": [
+          {
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              15345851536,
+              15345881531
+            ],
+            "scope": "Fresh profiles native portal→reading module→D001 start, screenshots and stored new session/material_open, no reading attempt. Subsequent wait for hub timed out; resumed only unfinished math branch."
+          },
+          {
+            "run": 46350257865,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15346002453,
+                "sha256": "7f02aeccafd95f2c614bdb6ec71ca847c82d98ab2f56a30279e6e01cd33dfeb6"
+              },
+              {
+                "id": 15345772949,
+                "sha256": "926b8c186e8f6060b177bc7220f12f9a0fb5c69d8f98a0454c8892bc5c9799e7"
+              }
+            ],
+            "scope": "Same engine archives, real math portal→parent details→knowledge confirmation→select A01 and A02→start→8+4×2 first task; 5 logged stages / 6 native clicks, reading route 2 clicks. No child observation or actual math submission."
+          }
+        ]
+      },
+      {
+        "id": "M-P-C-08",
+        "scope": "原P-C同档案15边形逐顶点外角→奇数顶点约束下累计转角，新增整数边界与累计目标，T2独立首答实际正确；因数最大和及一串差错答保留，未声称T3",
+        "evidence": [
+          {
+            "run": 46349028951,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345551772,
+                "sha256": "29eff35a5f93b54833a83f52f54d69c8322ca868a0c31d5fdeede8ebdde80dd6"
+              }
+            ],
+            "scope": "D1 exact original P-C session 1795965102848-qpc0u3, native archived incomplete cursor. COMP-BB3602BF main 360/15=24°, prior clean first true; change goal from per-turn to accumulated turn and add odd-count boundary: (15−1)/2=7 vertices, 7×24=168°, actual correct first independent variant, no hint or main solution. T2 based on new integer boundary/accumulation judgment, not just parameter scaling; no T3 claimed. COMP-A843B538 min 5+6=11→max 1+30=31 correct independent target reversal (not necessary to count as second T2). COMP-58B3BAF5 wrong 78 vs72 preserved, not credited. Old main events exact; no replay of 40 main first answers."
+          }
+        ]
+      }
+    ],
+    "remainingInternal": 65,
+    "realUAT": 13,
+    "courseReview": {
+      "run": 46349844908,
+      "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+      "artifacts": [
+        {
+          "id": 15346290213,
+          "sha256": "27a18be24b71073d42cce5afaa3e1919e46fd77e93f304a01ee00f95778ab4f6"
+        }
+      ],
+      "scope": "60 distinct new course IDs, frozen derivations commit 86ea5602497af1d775469a586451cc7e3f4e0f12 before current key comparison. 60/60 match, 58 direct + sequence/strip equivalent. Historical W1 summaries visible to reviewer; strictBlind=false. Exclude grid answer leak R2-S68-1, replace R2-S76-1. No learner credit."
+    },
+    "remoteF19": {
+      "run": 46350257865,
+      "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+      "artifacts": [
+        {
+          "id": 15346440054,
+          "sha256": "644cff1ed0640d2c9511a5a5cfe55b146eb3c51961f38ec1fe6f369c8f67d902"
+        },
+        {
+          "id": 15345449362,
+          "sha256": "f9eefc6a8aff10ec9da5020324cf401633458d7b0e155dbebc0f2f7c5a8766b1"
+        },
+        {
+          "id": 15346470100,
+          "sha256": "aaab6913edf8f758e6f9bd0f5c4da7b5646ac13814d018c8b4988260f2fc8c5c"
+        },
+        {
+          "id": 15345449498,
+          "sha256": "6d94bab40e7d9accb842804864a41e9963bc2eb92fc1048c5f52196822870a25"
+        }
+      ],
+      "scope": "Four real story/three panel DOM and screenshots; D015 order, D064 strip, D084 choice correct first, no answer exposure but pinyin aidLevel1, independent=false; D068 mirror control actual rdWpCell discovered, selector failed before submission; Chromium natural image size=0 at capture before decode, no image completion inferred. Preserve D002 old evidence. No full F19 signature."
+    },
+    "targeted": [
+      {
+        "ids": [
+          "V12-READ-02",
+          "RD-10"
+        ],
+        "evidence": [
+          {
+            "run": 46349844908,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15346290213,
+                "sha256": "27a18be24b71073d42cce5afaa3e1919e46fd77e93f304a01ee00f95778ab4f6"
+              }
+            ],
+            "scope": "60 distinct new course IDs, frozen derivations commit 86ea5602497af1d775469a586451cc7e3f4e0f12 before current key comparison. 60/60 match, 58 direct + sequence/strip equivalent. Historical W1 summaries visible to reviewer; strictBlind=false. Exclude grid answer leak R2-S68-1, replace R2-S76-1. No learner credit."
+          }
+        ],
+        "missing": "60 additional semantic answers verified; 120 strict blind denominator not closed because historical key summaries visible, and full original distractor/evidence-sentence scope not independently verified."
+      },
+      {
+        "ids": [
+          "RC72-CASE-M72-H-VAR-08"
+        ],
+        "evidence": [
+          {
+            "runs": [
+              46348502974,
+              46349028951
+            ],
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              15345072498,
+              15344654802,
+              15345551772,
+              15344724446
+            ],
+            "scope": "D1 13 first independent variant submissions, 12 correct and one genuine incorrect; four P-D correct independent variants, no main solution exposure; shared raw ZIP verified, no duplicate main replay."
+          },
+          {
+            "run": 46350257865,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345494178,
+                "sha256": "309c6b10084ac4b65932f20250f2bbad55119b83d3e919693502ef6bd7eb34c7"
+              }
+            ],
+            "scope": "D1 P-D original session 1796007506254-qo5vc3 native entry reached cursor0 editing, no next action available; no post-variant refresh observed; do not replay main or mutate cursor."
+          }
+        ],
+        "missing": "P-D same archive independent correct variant first answer demonstrated by D1; post-answer native refresh of same variant not observed at cursor0."
+      },
+      {
+        "ids": [
+          "FIX2-FAMILY-02",
+          "FIX2-FAMILY-04"
+        ],
+        "evidence": [
+          {
+            "run": 46350257865,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345927287,
+                "sha256": "2338ab4002bd041a77adec9c8a8a2a06e03b72341819832332fdb98fd4d620da"
+              },
+              {
+                "id": 15345992423,
+                "sha256": "a61290ac9ebf0f1be12ec8176191bc6c56e72b5f2bfd7c1e496a62fa5d6fea18"
+              }
+            ],
+            "scope": "Both engines ZIP CRC/SHA verified; retained actual wrong COMP-E3BFBF87 and RTM-2023-01-DECISION, native legacy counterBuild T-A01-01-1 one dot then check wrong. Parent displays one submission per source, each wrong, exact RTM review IDs (chromium rtm-1796010671216-0qhqhjjo; webkit rtm-1796010727231-gcmfs3bj); incomplete RTM group not credited independent; legacy guided transfer not independent; parent read leaves sources exact; old competition and RTM stores exact before/after. No common queue for all sources claimed."
+          }
+        ],
+        "missing": "Three-source regular projection proved; support-only and malformed input boundary not tested in same parent route."
+      },
+      {
+        "ids": [
+          "Q16",
+          "QA-11",
+          "QA-13",
+          "V13-VNL-01",
+          "V13-VNL-07",
+          "FIX2-LOAD-05"
+        ],
+        "evidence": [
+          {
+            "run": 46349532867,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15345388938,
+                "sha256": "77b11cb06f730f5f8afb1105868757e70df37f46491f46ea1e6bda9118ee1e9a"
+              },
+              {
+                "id": 15345148787,
+                "sha256": "4c4c0a6604627e830dd7fede048dde5ea57a319e6ca015dca97002e2f5ede31f"
+              }
+            ],
+            "scope": "Both actual outsideAngle seed3 pre-hint accessibility names show question/options without answer marker; 20 Tabs reached math controls, 59 requests each; Chromium heap available, WebKit unavailable. Not full accessibility, contrast or device memory."
+          }
+        ],
+        "missing": "One actual task/accessibility and request sample only; retain each prior exact remaining assertion."
+      },
+      {
+        "ids": [
+          "RD-17"
+        ],
+        "evidence": [],
+        "missing": "No new archive with eligible historic wrong-trigger cross-week independent transfer observed; retain prior exact missing assertion. Do not force time/eligibility."
+      },
+      {
+        "ids": [
+          "FIX2-AG00-03"
+        ],
+        "evidence": [],
+        "missing": "Prior live current W1 manifest vs formal 16798186 conflict retained; no authorized unique precedence adjudication."
+      }
+    ],
+    "limits": "Only actual verified execution scopes signed. Existing 76 adjudication records retained. No global ledger/formal product change, no internal contract moved to external/UAT. No claim all internal work complete. No repeat of already signed assertions."
   }
 }
