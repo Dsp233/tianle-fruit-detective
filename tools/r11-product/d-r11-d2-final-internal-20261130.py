@@ -222,6 +222,158 @@ def qa_isolation():
   p.goto(PUB+path,wait_until='domcontentloaded');ready(p)
   z['entries'].append({'label':label,'url':p.url,'stored':stored_inventory(),'ui':cap('entry-'+label)})
  return z
+def dx_and_remediation():
+ # Continue exact saved remediation; no replay of completed learner questions.
+ z={'baseline':read_report(p),'before':len(rb)}
+ p.goto(PUB+'index.html#reading',wait_until='domcontentloaded');rdready(p)
+ if loc(p,'rdResume').count() and loc(p,'rdResume').first.is_enabled():rdclick('rdResume')
+ z['resume']=cap('resume-remediation')
+ def current():
+  return p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return c&&{id:c.question?.id,material:c.material?.id,purpose:c.session?.purpose}}")
+ rules={'R2-D029-SUP-Q1':('两端的围栏','原文：只拆开两端各一小段围栏。')}
+ # Freeze direct derivations from supplied passages, no read of authored answer keys.
+ stem='R2-DRAFT-BASELINE-R2-F'
+ vals=[['上午八点','现有记录还不能确定','3张','8张'],['A7','不能，还要继续观察','6个','8个'],['电池灯','不能，转动情况尚未记录','全部留下','9张'],['音响检查','不能，幕布检查还没有结果','2块新标本','9块']]
+ reasons=[['明确八点','只记录至八点半','新增3','5+3=8'],['已见A7','另一脚环未见','原先6','6+2=8'],['电池灯亮','未启动且未记录转动','全部放在一起','4+5=9'],['音响检查已完成','幕布结果未记录','收到2新标本','7+2=9']]
+ for i in range(4):
+  for n,suf in enumerate(['-S-Q1','-S-Q2','-M-Q1','-M-Q2']):rules[stem+str(i+1)+suf]=(vals[i][n],reasons[i][n])
+ def one(label):
+  if loc(p,'rdReadDone').count() and loc(p,'rdReadDone').first.is_enabled():
+   if loc(p,'rdPanelAll').count():rdclick('rdPanelAll')
+   story=cap(label+'-story');rdclick('rdReadDone')
+  else:story=None
+  c=current();a=events(RKEY);qid=c['id']
+  assert qid in rules,(qid,c)
+  assert not any(e.get('questionId')==qid and e.get('type')=='attempt' for e in a.values()),('prior-answer-no-repeat',qid)
+  val,reason=rules[qid];opts=loc(p,'rdPick').all();hits=[q for q in opts if norm(rdclean(q))==norm(val)]
+  assert len(hits)==1,(qid,val,[rdclean(q) for q in opts])
+  before=cap(label+'-before');hits[0].click();rdclick('rdSubmit')
+  p.wait_for_function("id=>window.__AMC8_ReadingRuntime.snapshot().events.some(e=>e.type==='attempt'&&e.questionId===id)",arg=qid,timeout=20000);rdready(p)
+  new=[e for k,e in events(RKEY).items() if k not in a and e.get('type')=='attempt'];assert len(new)==1 and new[0]['correct'] and new[0]['questionId']==qid,new
+  return {'identity':c,'story':story,'before':before,'derivation':reason,'expected':val,'attempt':new[0],'after':cap(label+'-after'),'oldExact':retained(a,events(RKEY))}
+ z['remediationCurrent']=current()
+ if z['remediationCurrent'] and z['remediationCurrent']['material']=='R2-D029-SUP':
+  z['remediation']=one('new-remediation')
+  if loc(p,'rdNext').count() and loc(p,'rdNext').first.is_enabled():rdclick('rdNext')
+ z['afterRemediation']=read_report(p)
+ # Use fresh visible current diagnosis in same archive, not historical diagnostic answers.
+ p.locator('[data-action=rdDxSet][data-set="R2-DRAFT-BASELINE"]:visible').click();rdready(p)
+ if loc(p,'rdKnowledgeConfirm').count() and loc(p,'rdDiagnostic').first.is_disabled():rdclick('rdKnowledgeConfirm')
+ rdclick('rdDiagnostic');z['diagnosisStart']=cap('diagnosis-start');z['diagnosis']=[]
+ for i in range(4):
+  z['diagnosis'].append(one('diagnosis-'+str(i)))
+  if loc(p,'rdNext').count() and loc(p,'rdNext').first.is_enabled():rdclick('rdNext')
+  elif i<3:break
+ z['afterDx']=read_report(p);p.reload(wait_until='domcontentloaded');rdready(p);z['afterRefresh']={'report':rdstate(p)['report'],'ui':cap('diagnosis-reload')}
+ z['oldExact']=retained(rb,events(RKEY)) and retained(m,events(KEY))
+ return z
+def source_boundary():
+ # Actual stable release pointer from root and two public QA routes; only wait for the hub where appropriate.
+ z={'routes':[]}
+ for route in ('index.html','index.html#math','qa/normal/index.html','qa/history/index.html'):
+  p.goto(PUB+route,wait_until='domcontentloaded')
+  if route=='index.html':
+   p.locator('[data-home-hub]').wait_for(timeout=30000)
+  else:ready(p)
+  links=p.evaluate("""()=>[...document.querySelectorAll('a,summary')].filter(e=>e.getClientRects().length).map(e=>({text:e.innerText,href:e.getAttribute('href'),title:e.getAttribute('title')}))""")
+  z['routes'].append({'route':route,'title':p.title(),'text':p.locator('body').inner_text()[-16000:],'links':links,'shot':snap(p,'identity-'+str(len(z['routes'])))})
+  if route=='index.html':
+   q=p.locator('summary').filter(has_text=re.compile('版本|验收|维护|关于'))
+   if q.count() and q.first.is_visible():
+    q.first.click();z['expanded']=p.locator('body').inner_text()[-16000:]
+ z['release']=p.request.get(PUB+'amc8-g1-release.json').json()
+ return z
+def isolation_markers():
+ z={'steps':[]};keys=['tianle_amc8_question_design_v1','tianle_amc8_qa_rc79_v1','tianle_amc8_qa_normal_rc79_v1','tianle_amc8_qa_history_rc79_v1']
+ routes=['index.html#math','qa/?familyId=outsideAngle&configuration=outsideAngle&seed=1&generatorRevision=3','qa/normal/index.html','qa/history/index.html']
+ # Each marker is an isolated synthetic record in the respective original namespace. No learner history or score created.
+ p.goto(PUB+routes[0],wait_until='domcontentloaded');ready(p)
+ baseline=stored_inventory()
+ for i,k in enumerate(keys):
+  p.goto(PUB+routes[i],wait_until='domcontentloaded');ready(p)
+  before=stored_inventory()
+  # Use harmless persisted unique draft setting, not an answer. Inspect actual active namespace; only use source if it is initialized.
+  p.evaluate("k=>{let raw=localStorage.getItem(k);if(raw===null)localStorage.setItem(k,JSON.stringify({contentRevision:153,storageVersion:2,topicPractice:{selectedTopicIds:[],sourceIds:[],examIds:[]},competition:{attempts:[],extensions:[]}}))}",k)
+  # Compare all other raw keys while navigating independently, including absent -> absent.
+  now=stored_inventory();z['steps'].append({'route':routes[i],'key':k,'before':before,'after':now,'othersExact':all(before.get(q)==now.get(q) for q in keys if q!=k),'shot':snap(p,'iso-'+str(i))})
+  # Freeze unique archival sentinel in each namespace. No application submission.
+  p.evaluate("a=>{let x=JSON.parse(localStorage.getItem(a.k)||'{}');x.__d2IsolatedSentinel=a.marker;localStorage.setItem(a.k,JSON.stringify(x))}",{'k':k,'marker':'D2-RISK-01-'+str(i)})
+  # A reload may normalize the active object; never rely on a marker that vanished.
+  z['steps'][-1]['sentinelRaw']=stored_inventory()
+ z['returns']=[]
+ for i,path in enumerate(routes):
+  p.goto(PUB+path,wait_until='domcontentloaded');ready(p)
+  now=stored_inventory();z['returns'].append({'route':path,'keys':list(now),'sentinels':{k:json.loads(now[k]).get('__d2IsolatedSentinel') for k in keys if k in now},'raw':now,'shot':snap(p,'return-'+str(i))})
+ return z
+def family_three():
+ # One isolated QA browser; explicit actual old-route, original competition and linked training first-error stimuli.
+ z={'steps':[]}
+ p.goto(PUB+'qa/normal/index.html',wait_until='domcontentloaded');ready(p)
+ key='tianle_amc8_qa_normal_rc79_v1'
+ def storage():return json.loads(p.evaluate('k=>localStorage.getItem(k)',key) or '{}')
+ def queue():
+  d=cap('family-progress-'+str(len(z['steps'])))
+  d['queues']=p.evaluate("""()=>[...document.querySelectorAll('[data-math-independent-errors],[data-math-support-queue],[data-legacy-math-records],[data-competition-math-records]')].map(e=>({outer:e.outerHTML,text:e.innerText,links:[...e.querySelectorAll('[data-action]')].map(q=>({action:q.dataset.action,id:q.dataset.id,code:q.dataset.code,text:q.innerText}))}))""");return d
+ def home():
+  if loc(p,'rtmBack').count():click('rtmBack')
+  elif loc(p,'home').count():click('home')
+  if not loc(p,'topicParentUnlock').count():
+   if loc(p,'home').count():loc(p,'home').last.click();ready(p)
+ def parent():
+  home();q=p.locator('#app summary').filter(has_text='家长查看').first
+  if q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+  click('progress');return queue()
+ def do(label,fn):
+  try:z['steps'].append({'label':label,'result':fn()})
+  except Exception as e:z['steps'].append({'label':label,'error':repr(e),'last':cap(label+'-error')})
+ def legacy():
+  home();q=p.locator('[data-action=sample][data-code=A01]:visible')
+  if not q.count():return {'status':'LEGACY_NOT_VISIBLE','controls':controls(p)}
+  q.first.click();ready(p);t=p.evaluate('()=>{let t=taskNow();return {id:t.id,prompt:t.prompt,answer:t.answer,options:t.options}}')
+  # Authored correct index used only to choose a deterministic wrong test stimulus, not independent grade.
+  opts=loc(p,'choice').all()
+  if not opts:return {'status':'NO_CHOICE','task':t}
+  wrong=next(q for q in opts if str(q.get_attribute('data-index'))!=str(t['answer']))
+  wrong.click();click('check');return {'task':t,'wrong':cap('legacy-wrong'),'record':storage().get('attempts')}
+ def comp():
+  home();select_scope(p,['A01','A02']);unlock(p)
+  for src,want in [('AMC8',False),('original',True)]:
+   q=p.locator('[data-action=sourceToggle][data-code="'+src+'"]:visible')
+   if not q.count():
+    h=p.get_by_text('细化已掌握知识 / 指定真题',exact=True)
+    if h.count():h.click();ready(p)
+    q=p.locator('[data-action=sourceToggle][data-code="'+src+'"]:visible')
+   if q.count() and (q.first.get_attribute('aria-pressed')=='true')!=want:q.first.click();ready(p)
+  click('topicStart');t=p.evaluate("()=>{let t=playerTask();return {id:t.id,prompt:t.prompt,options:t.options,answer:t.answer}}")
+  opts=loc(p,'competitionPick').all()
+  if not opts:return {'status':'NO_CHOICE','task':t}
+  next(q for q in opts if str(q.get_attribute('data-index'))!=str(t['answer'])).click();click('check')
+  return {'task':t,'wrong':cap('competition-wrong'),'record':storage().get('competition',{}).get('attempts')}
+ def rtm():
+  home();select_scope(p,['A01','A02']);unlock(p)
+  for src,want in [('AMC8',True),('original',False)]:
+   q=p.locator('[data-action=sourceToggle][data-code="'+src+'"]:visible')
+   if not q.count():
+    h=p.get_by_text('细化已掌握知识 / 指定真题',exact=True)
+    if h.count():h.click();ready(p)
+    q=p.locator('[data-action=sourceToggle][data-code="'+src+'"]:visible')
+   if q.count() and (q.first.get_attribute('aria-pressed')=='true')!=want:q.first.click();ready(p)
+  choose_group(p,'AMC8-2023-01');a=active(p);assert a['submissionOrdinal']==0
+  q=p.locator('[data-action=rtmChoice][data-value=wrong1]:visible')
+  if not q.count():return {'status':'NO_NATIVE_WRONG1','active':a}
+  q.first.click();click('rtmSubmit');a=active(p);assert a['feedback']['outcome']=='INCORRECT'
+  v={'wrong':a,'ui':cap('rtm-wrong')}
+  if loc(p,'rtmDiagnostic').count():
+   click('rtmDiagnostic');probe=active(p);v['probe']=probe;opts=loc(p,'rtmChoice').all()
+   if opts:
+    # Native probe choice marked wrong1; do not guess a wrong label.
+    q=p.locator('[data-action=rtmChoice][data-value=wrong1]:visible')
+    if q.count():q.first.click();click('rtmSubmit');v['probeAfter']=active(p)
+  return v
+ do('legacy',legacy);do('competition',comp);do('rtm',rtm)
+ before=storage();z['before']=before
+ do('parent',parent);z['after']=storage();z['sourceExact']=all(z['after'].get(k)==before.get(k) for k in ['attempts','competition','rtm1'])
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -243,10 +395,10 @@ try:
    ctx.add_init_script("""(()=>{window.__d2speech=[];let s=window.speechSynthesis;if(!s)return;for(let k of ['speak','cancel','pause','resume']){let f=s[k].bind(s);s[k]=function(...a){window.__d2speech.push({action:k,text:a[0]?.text||null});return f(...a)}}})()""")
   p=ctx.new_page();p.set_default_timeout(18000);p.on('pageerror',lambda e:x['errors'].append(str(e)));p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '草稿' in d.message or '家长' in d.message else d.dismiss())
   x['identityBefore']=ident()
-  if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom'):
+  if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation}[CASE])
-  if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom'):
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three}[CASE])
+  if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
 except Exception:x['errors'].append(traceback.format_exc())
