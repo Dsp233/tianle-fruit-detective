@@ -1,5 +1,5 @@
 """Only current confirmation of archived rotation wording and exit speech cancellation."""
-import os,json,hashlib,subprocess,time,traceback
+import os,json,hashlib,subprocess,time,traceback,re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(os.environ['D_PRODUCT']);BASE='167981868986a3ee8c63de294565c6055daa9b5e'
@@ -45,6 +45,7 @@ def voice(p):
  q.first.click();ready(p)
  z['initial']=cap(p,'normal-task');save()
  q=p.locator('#app [data-action=competitionRead]:visible,#app [data-action=speak]:visible,#app [data-action=rtmSpeak]:visible')
+ if not q.count():q=p.get_by_role('button',name=re.compile('朗读题目'))
  assert q.count(),z['initial']['text'];q.first.click()
  z['afterSpeak']=p.evaluate('window.__d1Voice')
  assert any(x['action']=='speak' for x in z['afterSpeak'])
