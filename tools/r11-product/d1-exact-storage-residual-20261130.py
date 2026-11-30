@@ -1,7 +1,7 @@
 """D1 original C34 R5 rollback / C23 concurrent native reading import delta.
 Only isolated archived synthetic histories; no formal product writes or answer submissions.
 """
-import os,json,hashlib,threading,functools,subprocess,traceback,asyncio
+import os,json,hashlib,threading,functools,subprocess,traceback,asyncio,time
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from playwright.async_api import async_playwright
@@ -30,12 +30,13 @@ def events(r):
 async def status(p):
  return await p.evaluate("()=>({math:typeof progressStore==='undefined'?null:progressStore.getStatus(),reading:window.__AMC8_ReadingRuntime?.engine()?.status?.(),visible:document.querySelector('#app')?.innerText.slice(0,3000),controls:[...document.querySelectorAll('#app [data-action]')].filter(e=>e.getClientRects().length).map(e=>({action:e.dataset.action,text:e.innerText,disabled:e.disabled}))})")
 async def boot(p,old=False):
- resp=await p.goto(url+'#math',wait_until='domcontentloaded',timeout=90000);assert resp and resp.ok
+ target=url+'?d1='+str(time.time_ns())
+ resp=await p.request.get(target,timeout=90000);assert resp.ok
  h=hashlib.sha256(await resp.body()).hexdigest(); expected=hashlib.sha256(((OLD if old else ROOT)/'index.html').read_bytes()).hexdigest();assert h==expected,(h,expected)
+ nav=await p.goto(target+'#math',wait_until='domcontentloaded',timeout=90000);assert nav and nav.ok
  await p.wait_for_function("typeof progressStore!=='undefined'&&['ready','read_only','conflict','unavailable','error','write_error'].includes(progressStore.getStatus())",timeout=60000)
  return h
 async def rollback(ctx,p):
- st=await raw(p)
  x['checks']['current']={'identity':await boot(p),'view':await status(p),'shot':await shot(p,'current')}
  before=await raw(p); x['checks']['initialKeyHashes']={k:digest(v) for k,v in before.items()}
  assert KEY in before
@@ -86,7 +87,13 @@ async def concurrent_import(ctx,p):
  await p.wait_for_timeout(800)
  x['checks']['post']=[{'view':await status(t),'shot':await shot(t,'post-'+str(i))} for i,t in enumerate((p,q))]
  after=await raw(p);x['checks']['integrity']={'oldReadingEventsRetained':retained(events(before),events(after)),'beforeCount':len(events(before)),'afterCount':len(events(after)),'mathRawExact':before.get(KEY)==after.get(KEY)}
- await q.close();await p.reload(wait_until='domcontentloaded');reopened=await raw(p)
+ (OUT/'before-raw.json').write_text(json.dumps(before,ensure_ascii=False));(OUT/'after-raw.json').write_text(json.dumps(after,ensure_ascii=False))
+ # Actual protection notice requires export before leaving; capture the protected draft.
+ protected=p.get_by_role('button',name='导出阅读草稿',exact=True)
+ if await protected.count():
+  async with p.expect_download() as dl2:await protected.first.click()
+  f2=OUT/'protected-reading-draft.json';await (await dl2.value).save_as(str(f2));x['checks']['protectedDraftExport']=hashlib.sha256(f2.read_bytes()).hexdigest()
+ await q.close();await p.reload(wait_until='domcontentloaded',timeout=90000);reopened=await raw(p)
  x['checks']['reopen']={'oldReadingEventsRetained':retained(events(after),events(reopened)),'count':len(events(reopened)),'mathRawExact':before.get(KEY)==reopened.get(KEY),'shot':await shot(p,'reopen')}
  for n,r in [('before',before),('after',after),('reopen',reopened)]: (OUT/(n+'-raw.json')).write_text(json.dumps(r,ensure_ascii=False))
 async def main():
@@ -97,9 +104,9 @@ async def main():
   for o in s['origins']:o['origin']=origin
   ctx=await b.new_context(storage_state=s,viewport={'width':1024,'height':768},accept_downloads=True);p=await ctx.new_page()
   p.on('pageerror',lambda e:x['errors'].append(str(e)))
-  p.on('dialog',lambda d:d.accept() if '合并' in d.message or '家长' in d.message else d.dismiss())
+  p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '合并' in d.message or '家长' in d.message else d.dismiss())
   try:
-   await boot(p)
+   if case!='rollback':await boot(p)
    await (rollback(ctx,p) if case=='rollback' else concurrent_import(ctx,p))
    x['status']='OBSERVED'
   except Exception as e:
