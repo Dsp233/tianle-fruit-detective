@@ -770,6 +770,60 @@ def pd_back_from_completion():
  z['after']=cur;z['shot']=snap(p,'pd-variant-after-reload');z['scopeExact']=cur['id']==z['before']['id'] and cur['scopes'][z['before']['active']]==z['before']['scopes'][z['before']['active']]
  z['oldExact']=oldext==raw(KEY)['competition']['extensions'] and oldmain==raw(KEY)['competition']['attempts'] and retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY)) and retained(r0,events(RKEY))
  return z
+def due_wrong_independent():
+ # Resume original W01 archive before unsubmitted D008, keep authentic historic error times and choose no pinyin before task.
+ p.goto(PUB+'index.html#reading',wait_until='domcontentloaded');rdready(p)
+ prior=events(RKEY);wrong=[e for e in prior.values() if e.get('type')=='attempt' and e.get('correct') is False]
+ assert wrong and all(e.get('week')==1 and e.get('errorType')=='information' for e in wrong)
+ assert not any(e.get('questionId')=='R2-D008-SUP-Q1' and e.get('type')=='attempt' for e in prior.values())
+ z={'wrong':wrong,'now':int(time.time()*1000),'beforeReport':rdstate(p)['report']}
+ reading_home(p);rdclick('rdParent')
+ q=loc(p,'rdSettingsUnlock')
+ if q.count() and q.first.is_enabled():q.first.click();rdready(p)
+ q=[v for v in p.locator('#app button:visible').all() if rdclean(v)=='无拼音'];assert len(q)==1 and q[0].is_enabled(),controls(p)
+ q[0].click();rdready(p)
+ z['settings']=rdstate(p)['snapshot']['settings'];z['settingsUI']=cap('no-pinyin-before-remediation')
+ reading_home(p);rdclick('rdParent');z['recommendation']=rdstate(p)['report']['recommendation']
+ assert z['recommendation']['materialId']=='R2-D008-SUP' and z['recommendation']['errorType']=='information'
+ rdclick('rdRemediate')
+ if loc(p,'rdPanelAll').count():rdclick('rdPanelAll')
+ z['story']=cap('new-week2-story')
+ if loc(p,'rdReadDone').count():rdclick('rdReadDone')
+ c=p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return {id:c.question?.id,material:c.material?.id,week:c.material?.week}}");assert c['id']=='R2-D008-SUP-Q1' and c['week']==2,c
+ z['identity']=c;z['prompt']=cap('new-week2-question');z['derivation']='原文：用圆点标出饮水处，用方框标出教室。圆点表示饮水处；教室对应方框；未说走廊终点。'
+ q=[a for a in loc(p,'rdPick').all() if rdclean(a)=='饮水处'];assert len(q)==1
+ q[0].click();rdclick('rdSubmit');rdready(p)
+ a=[e for k,e in events(RKEY).items() if k not in prior and e.get('type')=='attempt'];assert len(a)==1 and a[0]['correct'] and a[0]['questionId']==c['id'],a
+ z['attempt']=a[0];z['after']=cap('new-week2-correct');z['oldExact']=retained(prior,events(RKEY));z['reportAfter']=rdstate(p)['report']
+ return z
+def pd_previous_exact():
+ ready_profile(p);old=raw(KEY);r0=events(RKEY);s=old['topicPractice']['session'];oldext=old['competition']['extensions'];oldmain=old['competition']['attempts']
+ z={'session':s['id'],'cursor':s['cursor'],'steps':[]};assert s['id']=='1796007506254-qo5vc3' and len(s['items'])==6
+ wanted='COMP-A09CC160'
+ def find_variant(label):
+  math_home(p);q=loc(p,'topicResume');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
+  for i in range(6):
+   cur=p.evaluate("()=>playerTask()?.id||null");z['steps'].append({'label':label,'id':cur})
+   if cur==wanted:
+    v=work()
+    if not v['active'].startswith('variation:') and loc(p,'competitionIndependentVariation').count():click('competitionIndependentVariation');v=work()
+    assert v['scopes']['variation:condition-transfer']['answerState']=='correct',v
+    return v
+   q=loc(p,'topicPrevious');assert q.count() and q.first.is_enabled(),controls(p)
+   q.first.click();ready(p)
+  raise AssertionError('saved variant not reached')
+ z['before']=find_variant('before');z['beforeShot']=snap(p,'pd-before-refresh')
+ p.reload(wait_until='domcontentloaded');ready(p)
+ # Normal resume can return to first incomplete task; re-open the exact previously answered variant via visible previous only.
+ v=p.evaluate("()=>typeof playerTask==='function'?playerTask()?.id:null")
+ if v==wanted:
+  z['after']=work()
+  if not z['after']['active'].startswith('variation:') and loc(p,'competitionIndependentVariation').count():click('competitionIndependentVariation');z['after']=work()
+ else:z['after']=find_variant('after')
+ z['afterShot']=snap(p,'pd-after-refresh')
+ z['scopeExact']=z['before']['id']==z['after']['id'] and z['before']['scopes']['variation:condition-transfer']==z['after']['scopes']['variation:condition-transfer']
+ z['eventsExact']=oldext==raw(KEY)['competition']['extensions'] and oldmain==raw(KEY)['competition']['attempts'] and retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY)) and retained(r0,events(RKEY))
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -785,10 +839,10 @@ try:
   kw={'viewport':{'width':1024,'height':768},'has_touch':True,'accept_downloads':True}
   q=list(Path('/tmp/d-latest').rglob('*-storage.json'))
   if q:
-   if CASE=='duewrong':
+   if CASE in ('duewrong','dueind'):
     q=[a for a in q if a.name==os.environ['D_ARCHIVE']+'-storage.json']
    assert len(q)==1,q;kw['storage_state']=json.loads(q[0].read_text())
-   if CASE=='duewrong':
+   if CASE in ('duewrong','dueind'):
     for origin in kw['storage_state']['origins']:
      assert origin['origin'].startswith('http://127.0.0.1:');origin['origin']='https://dsp233.github.io'
   ctx=browser.new_context(**kw)
@@ -798,7 +852,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
