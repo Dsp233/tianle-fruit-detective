@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 residual evidence parallel
+name: AMC8 R1.1 D2 remaining actual controls retry
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,10 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: pc, engine: chromium, run: 46279796813, artifact: r11-d2-pc-original-cursor6}
-          - {case: dual, engine: webkit, run: 46280408285, artifact: r11-d2-cold-dual-cursor3}
-          - {case: ra, engine: chromium, run: 46279796813, artifact: r11-d2-parent-history-ra-chromium}
-          - {case: rd, engine: webkit, run: 46279796813, artifact: r11-d2-parent-history-rd-webkit}
+          - {case: ra, engine: chromium, run: 46331297381, artifact: r11-d2-residual-ra-chromium}
+          - {case: rd, engine: webkit, run: 46331297381, artifact: r11-d2-residual-rd-webkit}
           - {case: model, engine: chromium, run: 0, artifact: none}
           - {case: voice, engine: webkit, run: 0, artifact: none}
     runs-on: ubuntu-24.04
@@ -44,5 +42,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-residual-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-residual2-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/

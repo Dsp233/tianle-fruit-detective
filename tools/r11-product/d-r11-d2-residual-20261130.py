@@ -52,30 +52,29 @@ def parent_queue():
  z['record']=state_report(p);z['oldMathExact']=retained(m,events(KEY));z['oldReadingExact']=retained(rb,events(RKEY))
  assert z['oldMathExact'] and z['oldReadingExact'];return z
 def access_new():
- reading_home(p)
- # Continue current session if available; otherwise new day preview only, no repeat submission.
- q=loc(p,'rdResume');z={'home':cap('reading-entry')}
- if q.count() and q.first.is_enabled():rdclick('rdResume')
- else:
-  q=loc(p,'rdPlan')
-  if q.count() and q.first.is_enabled():rdclick('rdPlan')
- z['before']=cap('access-before');b=events(RKEY)
- # If at a completed session, open a different visible day through its actual map button.
- if not loc(p,'rdChar').count():
-  days=p.locator('#app button:visible').filter(has_text=re.compile(r'第\s*\d+\s*天'))
-  for d in days.all():
-   if d.is_enabled():
-    d.click();rdready(p)
-    if loc(p,'rdChar').count():break
- z['afterOpen']=cap('access-open')
+ reading_home(p);z={'home':cap('reading-entry')};b=events(RKEY)
+ prior={e.get('day') for e in b.values() if e.get('type')=='attempt'}
+ if not loc(p,'rdStart').count() and loc(p,'rdPlan').count():rdclick('rdPlan')
+ # Start an unattempted visible day; do not replay any completed question.
+ ds=loc(p,'rdStart').all();choices=[(int(v.get_attribute('data-day') or 0),v) for v in ds if v.is_enabled() and v.get_attribute('data-day')]
+ hit=next(((day,q) for day,q in choices if day not in prior and day>0),None)
+ assert hit is not None,('no unattempted visible day',[(d) for d,q in choices],prior)
+ day,q=hit;q.click();rdready(p);z['day']=day;z['before']=cap('new-reading-day')
+ assert loc(p,'rdChar').count()
  chars=[q for q in loc(p,'rdChar').all() if rdclean(q) in ('长','重','行','还','数','只')]
  if chars:
   v=chars[0];z['char']={'text':rdclean(v),'context':v.evaluate('e=>e.parentElement.textContent'),'html':v.evaluate('e=>e.outerHTML')};v.click();rdready(p);z['charClicked']=cap('polyphonic')
  z['speech']=[]
- for label in ('听全文','暂停朗读','停止朗读','再听一次','停止朗读'):
-  q=p.get_by_role('button',name=label,exact=True)
-  if q.count() and q.first.is_enabled():q.first.click();rdready(p);z['speech'].append({'action':label,'ui':cap('speech-'+str(len(z['speech'])))})
+ if loc(p,'rdSpeakSentence').count():rdclick('rdSpeakSentence');z['speech'].append({'action':'rdSpeakSentence','ui':cap('sentence-request')})
+ if loc(p,'rdSpeakAll').count():rdclick('rdSpeakAll');z['speech'].append({'action':'rdSpeakAll','ui':cap('full-request')})
+ h=p.locator('#app details summary').filter(has_text='更多阅读帮助')
+ if h.count() and not h.first.evaluate('e=>e.parentElement.open'):h.first.click();rdready(p)
+ for action in ('rdVoicePause','rdVoiceResume','rdVoiceRepeat','rdVoiceStop'):
+  q=loc(p,action)
+  if q.count() and q.first.is_enabled():rdclick(action);z['speech'].append({'action':action,'ui':cap('speech-'+str(len(z['speech'])))})
+ if loc(p,'rdPanelNext').count() and loc(p,'rdPanelNext').first.is_enabled():rdclick('rdPanelNext');z['nextPanel']=cap('next-panel')
  z['newReadingEvents']=[e for k,e in events(RKEY).items() if k not in b];z['oldReadingExact']=retained(rb,events(RKEY));z['oldMathExact']=retained(m,events(KEY));assert z['oldReadingExact'] and z['oldMathExact']
+ assert not any(e.get('type')=='attempt' for e in z['newReadingEvents'])
  return z
 def qa():
  p.goto(PUB+'qa/index.html',wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
@@ -85,7 +84,7 @@ def qa():
 def work():
  return p.evaluate("""()=>{let w=competitionState(),t=playerTask();return {id:t.id,active:w.activeScopeId,scopes:Object.fromEntries(Object.entries(w.scopes).map(([k,v])=>[k,{input:v.input,help:v.help,answerState:v.answerState,key:v.lastSubmissionKey,sketch:v.sketch}])),attempts:saved.competition?.attempts||[]}}""")
 def model():
- z={'qa':qa(p),'initial':work()};click('learnerSketchOpen')
+ z={'qa':qa(),'initial':work()};click('learnerSketchOpen')
  box=p.locator('[data-sketch-scope=main]:visible').first
  for label,val in [('已知甲','12'),('已知乙','8')]:
   box.locator('[data-learner-sketch-input=labelInput]').fill(label);box.locator('[data-learner-sketch-input=valueInput]').fill(val)
@@ -109,7 +108,7 @@ def model():
  new=work();assert new['id']==old['id'] and new['scopes']['main']['sketch']['nodes']==old['scopes']['main']['sketch']['nodes'] and new['scopes']['main']['sketch']['edges']==old['scopes']['main']['sketch']['edges'] and new['attempts']==old['attempts']
  z['afterReload']=new;z['oldAttemptsExact']=True;return z
 def voice_gate():
- z={'qa':qa(p),'before':work(),'initial':cap('voice-before')}
+ z={'qa':qa(),'before':work(),'initial':cap('voice-before')}
  # Capture visible/accessible content before opening hints, actual speech request and stop.
  z['preSpeechControls']=p.evaluate("""()=>[...document.querySelectorAll('#app button,#app [aria-label],#app svg title,#app svg desc,#app img')].filter(e=>e.getClientRects().length||e.tagName==='title'||e.tagName==='desc').map(e=>({tag:e.tagName,text:e.textContent,aria:e.getAttribute('aria-label'),alt:e.getAttribute('alt'),action:e.dataset.action}))""")
  q=loc(p,'competitionRead')
@@ -136,7 +135,7 @@ try:
   else:
    ready_profile(p);m=events(KEY);rb=events(RKEY)
    if CASE in ('pc','dual'):section('scopeAudit',scope_audit)
-   else:section('parentQueue',parent_queue);section('access',access_new)
+   else:section('access',access_new)
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-residual-storage.json'));ctx.close();b.close()
 except Exception:x['errors'].append(traceback.format_exc())
