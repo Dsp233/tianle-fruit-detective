@@ -9394,6 +9394,12 @@
         "status": "PARTIAL_RETAINED",
         "review": "D2 R-A/R-D actual new reading access and pinyin controls retained; no audible sound or cancellation equivalence demonstrated.",
         "fullOriginalContractPass": false
+      },
+      "nov30FinalStorageReview": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Chromium actual prehint speech request with unchanged work; no full cancellation or actual audible output proof.",
+        "evidenceRef": "nov30FinalStorageDelta.voice",
+        "fullOriginalContractPass": false
       }
     },
     {
@@ -9516,6 +9522,12 @@
         "ref": "nov30StorageAndPlanDelta",
         "status": "PARTIAL_RETAINED",
         "review": "All 84 actual core and optional prompts and prerequisites audited. Three stages: modeling 22/28/43, prerequisite days 15/19/20, median text 177.5/152/142.5; content revisits earlier structures under new constraints. All 84 goals generic, difficulty field null, week review policy generic and no explicit daily review scheduling. Retain precise review arrangement/explicit difficulty criteria gap rather than claim full RD-01.",
+        "fullOriginalContractPass": false
+      },
+      "nov30FinalStorageReview": {
+        "status": "PARTIAL_RETAINED",
+        "review": "84 daily entries and weekly progression reviewed; no explicit difficulty and daily review schedule, retained.",
+        "evidenceRef": "nov30FinalStorageDelta.readingPlan",
         "fullOriginalContractPass": false
       }
     },
@@ -10044,6 +10056,12 @@
         "ref": "nov30StorageAndPlanDelta",
         "status": "PARTIAL_RETAINED",
         "review": "Both browsers two real reading tabs actual same backup import, 71 prior reading events retained exactly, math raw unchanged, reopened 71 events intact. Prior actual same-attempt submit writer protection inherited. Different backup/new distinct event concurrent merge not proven, and reading import not full math import.",
+        "fullOriginalContractPass": false
+      },
+      "nov30FinalStorageReview": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Both engines actual import clicks and conflict protection, original 71 events and math retained after reopening. Full successful concurrent merge and propagation remain unproven.",
+        "evidenceRef": "nov30FinalStorageDelta.importing",
         "fullOriginalContractPass": false
       }
     },
@@ -11558,7 +11576,7 @@
       }
     }
   ],
-  "finalStatus": "INCOMPLETE_INTERNAL_REMAINING",
+  "finalStatus": "INCOMPLETE",
   "limitations": "No full-contract claim. Existing internal work remains; not recategorized as external or human UAT. No shared ledger or formal product change.",
   "h2Run": {
     "run": 46126841877,
@@ -16292,5 +16310,112 @@
     ],
     "remaining": 49,
     "limits": "Not full D1 completion. Only exact C34 rollback scope signed; other internal obligations remain."
+  },
+  "nov30FinalStorageDelta": {
+    "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+    "run": 46342210379,
+    "previousRun": 46341947117,
+    "verifiedCRC": true,
+    "verifiedSHA256": true,
+    "rollback": {
+      "artifacts": [
+        {
+          "engine": "chromium",
+          "id": 15342103617,
+          "sha256": "15684ebd176de32ce9c832af42cc6241c51c1bc341fdb74b812db985626262eb"
+        },
+        {
+          "engine": "webkit",
+          "id": 15342384217,
+          "sha256": "3fe22fd7e7af86bc4eda60ddeaeeefb1a93f6a1cf809a33e0f6804d7f207a021"
+        }
+      ],
+      "old": "18c6885b4a0d585d486c031b629d7a7129187939",
+      "currentIndexSHA256": "281378a66c727d73a2082b27f7be49f2f68c09e9cc4817e93e7b213470c27476",
+      "oldIndexSHA256": "ea85d2ec1fb590788a1599b2e0121bfde80f2a44fec907e11cf6fb984c890404",
+      "rawEquality": "before-raw.json = r5-raw.json = after-raw.json for all three stored keys in both engines",
+      "oldState": "read_only",
+      "returnState": "ready",
+      "readingEvents": 67,
+      "competitionAttempts": 10,
+      "correctAttempts": 10,
+      "rtmEvents": 32,
+      "workingMathDrafts": 10,
+      "scope": "Actual new candidate -> exact R5 -> candidate protected rollback on shared D2 archive. Existing correct events only, no mathematical retest."
+    },
+    "importing": {
+      "artifacts": [
+        {
+          "engine": "chromium",
+          "id": 15342333133,
+          "sha256": "72bcd82dd5919109cf29be7ddec6d03d5c0a6a4ff85a0a27559a42f99e942965"
+        },
+        {
+          "engine": "webkit",
+          "id": 15342013956,
+          "sha256": "2de13cc629625673bbd3a236325319a2c00e46274dc57e6162be27d406350f08"
+        }
+      ],
+      "actualClicks": 4,
+      "readingEventsBefore": 71,
+      "readingEventsAfter": 71,
+      "readingEventsReopen": 71,
+      "mathExact": true,
+      "oldEventsRetained": true,
+      "limit": "Both engines conflict protection and reopen observed; second post-click view invalid JSON, so successful concurrent merge, scope propagation and full idempotency not signed. No product defect inferred from the incomplete action sequence."
+    },
+    "voice": {
+      "run": 46341906083,
+      "artifacts": [
+        15342840051,
+        15342611911,
+        15342641564,
+        15342636882
+      ],
+      "scope": "Chromium actual prehint speechSynthesis speak with unchanged work; WebKit no observed speak. Full cancellation across navigation and actual audio not proven. Import setup timeout not a product defect."
+    },
+    "sharedD2": {
+      "commit": "d9de0e7f5ca2cb448a991ff6a3edb8377a6630dc",
+      "runs": [
+        46335361277,
+        46336248402
+      ],
+      "artifacts": [
+        15339961968,
+        15339722657,
+        15339703596,
+        15339663401,
+        15339524023,
+        15339483359,
+        15339423555,
+        15339358854,
+        15339358816,
+        15339014432,
+        15340560451,
+        15340171205,
+        15339948774,
+        15339784020,
+        15339749320
+      ],
+      "verifiedCRC": true,
+      "verifiedSHA256": true,
+      "scope": "Read both batches; 72 viewports, 3627 character positions, 24 pinyin toggle pairs; parent source split and preserved archives; sketch recovery not export. No new independent math or whole-profile credit."
+    },
+    "readingPlan": {
+      "artifact": 15339423555,
+      "days": 84,
+      "weeks": 12,
+      "minutesPerDay": 15,
+      "coreQuestions": 252,
+      "optionalQuestions": 84,
+      "reserveMaterials": 13,
+      "choice": 224,
+      "nonChoice": 28,
+      "scope": "Reviewed actual daily titles, reading length, question ability/type and weekly subject progression. No explicit difficulty field for core materials or fixed daily review schedule; adaptive weekly policy is not proof of daily execution. RD-01 remains partial."
+    },
+    "newScopeSignoff": [
+      "RC79-C34"
+    ],
+    "limits": "No closure of the other remaining internal contracts; no external recategorization or whole-persona claim."
   }
 }
