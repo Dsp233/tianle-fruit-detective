@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 residual valid merge and concurrent recovery
+name: AMC8 R1.1 D1 saved A B D normal continuation
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -9,12 +9,14 @@ permissions:
 jobs:
   residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 16
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
-        case: [single, concurrent]
+        include:
+          - {profile: A, engine: chromium, artifact: r11-d2-persona-journey-ma-chromium}
+          - {profile: B, engine: webkit, artifact: r11-d2-persona-journey-mb-webkit}
+          - {profile: D, engine: webkit, artifact: r11-d2-persona-journey-md-webkit}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -24,30 +26,19 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46336248402
-          name: r11-d2-final-internal-parent-chromium
-          path: /tmp/base
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 46335361277
-          name: r11-d2-final-internal-reading-chromium
-          path: /tmp/sourceA
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 46335361277
-          name: r11-d2-final-internal-reading-webkit
-          path: /tmp/sourceB
+          run-id: 46273610659
+          name: ${{ matrix.artifact }}
+          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
+          D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
-          D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d1-valid-merge-residual-20261130.py
+          D_PROFILE: ${{ matrix.profile }}
+        run: python3 tools/r11-product/d1-persona-normal-residual-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-merge-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d1-persona-${{ matrix.profile }}-${{ matrix.engine }}
           path: r11-probe-output/
