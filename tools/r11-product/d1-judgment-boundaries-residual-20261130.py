@@ -40,7 +40,7 @@ for(let grant of [true,false]){let x=JudgmentEvidence.task({answerContract:c,gra
 console.log(JSON.stringify(rows));
 '''
 src="\n".join(mods[k]["source"] for k in ["ProblemState","JudgmentEvidence"])+"\n"+js
-res=subprocess.run(["node","-"],input=src,text=True,capture_output=True)
+res=subprocess.run(["node","-e","require('vm').runInNewContext(require('fs').readFileSync(0,'utf8'),{console})"],input=src,text=True,capture_output=True)
 if res.returncode:raise RuntimeError(res.stderr)
 rows=json.loads(res.stdout)
 report={"formal":formal,"modules":{k:{a:b for a,b in v.items() if a!="source"} for k,v in mods.items()},"rows":rows,"counts":{"total":len(rows),"passed":sum(x["pass"] for x in rows)},"scope":"Exact source independent judgment evaluator, synthetic rational/set/vector/choice contracts. No learner regrading or full browser route assertion."}
