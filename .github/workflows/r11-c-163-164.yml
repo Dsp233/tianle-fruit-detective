@@ -1,0 +1,51 @@
+name: AMC8 R1.1 C #163 #164 targeted candidate
+on:
+  push:
+    branches: [codex/r11-c-163-164-20261201]
+    paths: ['.github/workflows/r11-c-163-164.yml','tools/final-integration/r11_c_163_164_fixes.py','tools/final-integration/r11_c_163_164_test.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage exact frozen product and compile targeted delta
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c-candidate" c-evidence
+          git archive 167981868986a3ee8c63de294565c6055daa9b5e | tar -x -C "$RUNNER_TEMP/c-candidate"
+          python3 tools/final-integration/r11_c_163_164_fixes.py --site "$RUNNER_TEMP/c-candidate" --out c-evidence
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46347819456
+          github-token: ${{ github.token }}
+          name: r11-d1-original-visual-${{ matrix.engine }}
+          path: d1-visual
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46449160368
+          github-token: ${{ github.token }}
+          name: r11-d1-rotation-voice-rotation-${{ matrix.engine }}
+          path: d1-rotation
+      - name: Install established browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Targeted original reproduction paths
+        run: python3 tools/final-integration/r11_c_163_164_test.py --site "$RUNNER_TEMP/c-candidate" --out c-evidence --visual d1-visual --rotation d1-rotation --engine ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-c-163-164-${{ matrix.engine }}
+          path: c-evidence
+          if-no-files-found: error
