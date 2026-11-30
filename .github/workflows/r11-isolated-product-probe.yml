@@ -23,6 +23,7 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
+          D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
         run: python3 tools/r11-product/d1-cold-scaffold-residual-20261130.py
