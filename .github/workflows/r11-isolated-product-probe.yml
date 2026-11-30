@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 exact residual judgment boundaries VM
+name: AMC8 R1.1 D1 residual speech cancellation only
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -6,20 +6,26 @@ on:
 permissions:
   contents: read
 jobs:
-  parser:
+  speech:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
+      - run: python3 -m pip install playwright && python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
-        run: python3 tools/r11-product/d1-judgment-boundaries-residual-20261130.py
+          D_ENGINE: ${{ matrix.engine }}
+        run: python3 tools/r11-product/d1-voice-cancel-residual-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-judgment-boundaries
+          name: r11-d1-voice-cancel-${{ matrix.engine }}
           path: r11-probe-output/
