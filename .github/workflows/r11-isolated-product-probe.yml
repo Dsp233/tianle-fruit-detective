@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 exact storage residual identity and protected recovery
+name: AMC8 R1.1 D1 residual valid merge and concurrent recovery
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -8,36 +8,46 @@ permissions:
   actions: read
 jobs:
   residual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        case: [rollback, import]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+        case: [single, concurrent]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: |
-          git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
-          git worktree add --detach /tmp/d-r5 18c6885b4a0d585d486c031b629d7a7129187939
+      - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
           run-id: 46336248402
           name: r11-d2-final-internal-parent-chromium
-          path: /tmp/d-latest
+          path: /tmp/base
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46335361277
+          name: r11-d2-final-internal-reading-chromium
+          path: /tmp/sourceA
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46335361277
+          name: r11-d2-final-internal-reading-webkit
+          path: /tmp/sourceB
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d1-exact-storage-residual-20261130.py
+        run: python3 tools/r11-product/d1-valid-merge-residual-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-storage-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d1-merge-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
