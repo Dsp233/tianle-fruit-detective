@@ -1193,6 +1193,39 @@ def geometry_counter():
   except Exception as e:
    d['error']=repr(e);d['last']=cap('geom-'+role+'-error');break
  return z
+def pd_final_chain():
+ # Same original P-D archive after parent/read-only cross-tab journey. Finish actual graphic variant return, no re-answer.
+ ready_profile(p);base=raw(KEY);r0=events(RKEY);rstart=raw(RKEY)['session'];sid=base['topicPractice']['session']['id'];assert sid=='1796007506254-qo5vc3'
+ wanted='COMP-1B5050FB'
+ z={'session':sid,'readingSession':rstart['id'],'steps':[]}
+ def reach(label):
+  math_home(p);q=loc(p,'topicResume');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
+  for _ in range(8):
+   v=work();z['steps'].append({'label':label,'id':v['id'],'scope':v['active']})
+   if v['id']==wanted:
+    if not v['active'].startswith('variation:') and loc(p,'competitionIndependentVariation').count():click('competitionIndependentVariation');v=work()
+    assert v['active'].startswith('variation:') and v['scopes'][v['active']]['answerState']=='correct',v
+    return v
+   q=loc(p,'topicPrevious');assert q.count() and q.first.is_enabled(),controls(p);q.first.click();ready(p)
+  raise AssertionError('target not reached via native previous')
+ def figure():
+  return p.evaluate("""()=>[...document.querySelectorAll('#app svg')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,text:e.textContent,rect:e.getBoundingClientRect().toJSON()}))""")
+ z['before']=reach('first');z['beforeFigure']=figure();z['beforeUI']=cap('pd-saved-graphic-before')
+ click('topicExit')
+ z['exit']=cap('pd-native-exit')
+ # Child resumes the previously started remedial reading session, not a replay of completed items.
+ reading_home(p);q=loc(p,'rdResume');assert q.count() and q.first.is_enabled();q.first.click();rdready(p)
+ z['readingResume']=cap('pd-child-review-resumed');s=rdstate(p)['snapshot']['session'];assert s['id']==rstart['id'];z['readingRestored']=s
+ q=loc(p,'home');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
+ z['mathReturn']=cap('pd-math-native-return')
+ z['after']=reach('second');z['afterFigure']=figure();z['afterUI']=cap('pd-saved-graphic-after')
+ # Refresh already answered state and re-open without new submission.
+ p.reload(wait_until='domcontentloaded');ready(p);z['refresh']=reach('refresh')
+ z['refreshFigure']=figure();z['refreshUI']=cap('pd-saved-graphic-refresh')
+ scope=z['before']['active'];z['scopeExact']=z['before']['scopes'][scope]==z['after']['scopes'][scope]==z['refresh']['scopes'][scope]
+ z['stable']=all(z['before']['scopes'][scope].get(k)==z['after']['scopes'][scope].get(k)==z['refresh']['scopes'][scope].get(k) for k in ('input','help','answerState','lastSubmissionKey','attemptIds'))
+ z['oldMathExact']=retained(base.get('rtm1',{}).get('eventsById',{}),events(KEY));z['oldReadingExact']=retained(r0,events(RKEY));z['attemptsExact']=base['competition']['attempts']==raw(KEY)['competition']['attempts'] and base['competition']['extensions']==raw(KEY)['competition']['extensions']
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -1214,6 +1247,7 @@ try:
    if CASE in ('duewrong','dueind'):
     for origin in kw['storage_state']['origins']:
      assert origin['origin'].startswith('http://127.0.0.1:');origin['origin']='https://dsp233.github.io'
+  if CASE=='pdchain':kw.update(record_video_dir=str(OUT/'video'),record_video_size={'width':1024,'height':768})
   ctx=browser.new_context(**kw)
   if CASE=='gate':
    ctx.add_init_script("""(()=>{window.__d2speech=[];let s=window.speechSynthesis;if(!s)return;for(let k of ['speak','cancel','pause','resume']){let f=s[k].bind(s);s[k]=function(...a){window.__d2speech.push({action:k,text:a[0]?.text||null});return f(...a)}}})()""")
@@ -1221,7 +1255,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact,'proofnative':invariant_proof_native,'f19remain':f19_remaining,'delaygate':delayed_role_gate,'pdcross':pd_cross_parent,'geometry':geometry_counter}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact,'proofnative':invariant_proof_native,'f19remain':f19_remaining,'delaygate':delayed_role_gate,'pdcross':pd_cross_parent,'geometry':geometry_counter,'pdchain':pd_final_chain}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
