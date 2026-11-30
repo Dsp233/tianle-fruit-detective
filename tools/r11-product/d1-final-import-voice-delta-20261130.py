@@ -27,11 +27,16 @@ async def ready(p):
 async def rdready(p):
  await p.wait_for_function("Boolean(window.__AMC8_ReadingRuntime)&&['ready','read_only','conflict'].includes(window.__AMC8_ReadingRuntime.engine().status().status)",timeout=60000)
 async def open_parent(p):
- await p.goto(PUB+'index.html#reading-parent',wait_until='domcontentloaded');await ready(p);await rdready(p)
+ await p.goto(PUB,wait_until='domcontentloaded');await p.wait_for_function("Boolean(document.querySelector('[data-home-hub]')||window.__AMC8_ReadingRuntime)",timeout=45000)
+ q=p.locator('[data-home-hub] [data-action=reading]:visible,#app [data-action=reading]:visible')
+ if await q.count():await q.first.click()
+ await rdready(p)
+ h=p.locator('#app [data-action=rdHome]:visible')
+ if await h.count() and not await p.locator('#app [data-action=rdPlan]:visible').count():await h.first.click();await rdready(p)
  for a in ['rdParent','rdParentConfirm','rdParentGate','rdParentUnlock']:
   q=p.locator('#app [data-action='+a+']:visible')
-  if await q.count() and not await p.locator('#app [data-action=rdImport]:visible').count() and await q.first.is_enabled():
-   await q.first.click();await rdready(p)
+  if await q.count() and not await p.locator('#app [data-action=rdImport]:visible').count() and await q.last.is_enabled():
+   await q.last.click();await rdready(p)
 async def identity(p):
  r=await p.request.get(PUB+'index.html?d1='+str(time.time_ns()),headers={'Cache-Control':'no-cache'})
  h=hashlib.sha256(await r.body()).hexdigest()
@@ -41,8 +46,7 @@ async def identity(p):
 def retain(old,new):
  return all(new.get(k)==v for k,v in old.items())
 async def import_two(ctx,p):
- q=ctx.new_page
- q=await q()
+ q=await ctx.new_page();q.set_default_timeout(15000);q.on('dialog',lambda d:asyncio.create_task(d.accept() if '家长' in d.message or d.type=='beforeunload' else d.dismiss()))
  await open_parent(p);await open_parent(q)
  z={'first':await cap(p,'first-parent'),'second':await cap(q,'second-parent')};report['checks']['import']=z
  base=await raw(p,RKEY);math=await raw(p,KEY)
@@ -95,13 +99,13 @@ async def voice_stop(ctx,p):
  z['workUnchanged']=z['afterStop']==old
  # Actual module switch must cancel an old utterance; no need to answer or view hints.
  await q.first.click()
- home=p.locator('#app [data-action=home]:visible,#app [data-action=hubHome]:visible,#app [data-action=topicBack]:visible')
+ home=p.locator('#app [data-action=home]:visible,#app [data-action=hubHome]:visible,#app [data-action=topicBack]:visible,#app [data-action=topicExit]:visible')
  z['switchControls']=await home.count()
  if await home.count():
   await home.first.click();z['switch']=await cap(p,'voice-switch')
  else:
-  await p.goto(PUB+'index.html#reading',wait_until='domcontentloaded');await rdready(p);z['switch']=await cap(p,'voice-switch')
- z['voiceCallsAfterSwitch']=await p.evaluate('()=>window.__voiceCalls')
+  z['switchUnavailable']=True
+ z['voiceCallsAfterSwitch']=await p.evaluate('()=>window.__voiceCalls');z['sameDocument']=await p.evaluate('()=>Boolean(window.__voiceCalls?.some(v=>v.action==="speak"))')
  z['scope']='Actual speech synthesis API requests/cancel and state, not real sound or iPad output.'
 async def main():
  async with async_playwright() as pw:
