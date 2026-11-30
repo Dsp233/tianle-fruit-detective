@@ -12,12 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: f19resume, engine: webkit, run: 46350257865, artifact: 'r11-d2-final-internal-f19-webkit-68', day: 68}
-          - {case: pdresume, engine: webkit, run: 46350257865, artifact: 'r11-d2-final-internal-variantrefresh-webkit-0', day: 0}
-          - {case: themeclose, engine: chromium, run: 46332070063, artifact: 'r11-d2-navigation-nav-chromium', day: 0}
-          - {case: themeclose, engine: webkit, run: 46332070063, artifact: 'r11-d2-navigation-nav-webkit', day: 0}
-          - {case: supportprojection, engine: chromium, run: 46350257865, artifact: 'r11-d2-final-internal-familyresume-chromium-0', day: 0}
-          - {case: supportprojection, engine: webkit, run: 46350257865, artifact: 'r11-d2-final-internal-familyresume-webkit-0', day: 0}
+          - {case: pdback, engine: webkit, run: 46401287345, artifact: 'r11-d2-final-internal-pdresume-webkit-0', day: 0, archive: ''}
+          - {case: duewrong, engine: chromium, run: 45523250855, artifact: 'r11-d-diagnostic-remaining-runtime', day: 1, archive: W01}
+          - {case: duewrong, engine: webkit, run: 45523250855, artifact: 'r11-d-diagnostic-remaining-runtime', day: 3, archive: W03}
+          - {case: duewrong, engine: chromium, run: 45523250855, artifact: 'r11-d-diagnostic-remaining-runtime', day: 7, archive: W07}
+          - {case: duewrong, engine: webkit, run: 45523250855, artifact: 'r11-d-diagnostic-remaining-runtime', day: 11, archive: W11}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -41,6 +40,7 @@ jobs:
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
           D_DAY: ${{ matrix.day }}
+          D_ARCHIVE: ${{ matrix.archive }}
         run: python3 tools/r11-product/d-r11-d2-final-internal-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
