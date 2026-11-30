@@ -12,15 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: familyresume, engine: chromium, run: 46349844908, artifact: 'r11-d2-final-internal-familyresume-chromium', day: 0}
-          - {case: familyresume, engine: webkit, run: 46349844908, artifact: 'r11-d2-final-internal-familyresume-webkit', day: 0}
-          - {case: firstmath, engine: chromium, run: 46349532867, artifact: 'r11-d2-final-internal-firsttask-chromium', day: 0}
-          - {case: firstmath, engine: webkit, run: 46349532867, artifact: 'r11-d2-final-internal-firsttask-webkit', day: 0}
-          - {case: variantrefresh, engine: webkit, run: 46348502974, artifact: 'r11-d1-archived-variation-D-webkit', day: 0}
-          - {case: f19, engine: chromium, run: 0, artifact: '', day: 15}
-          - {case: f19, engine: chromium, run: 0, artifact: '', day: 64}
-          - {case: f19, engine: webkit, run: 0, artifact: '', day: 68}
-          - {case: f19, engine: webkit, run: 0, artifact: '', day: 84}
+          - {case: f19resume, engine: webkit, run: 46350257865, artifact: 'r11-d2-final-internal-f19-webkit-68', day: 68}
+          - {case: pdresume, engine: webkit, run: 46350257865, artifact: 'r11-d2-final-internal-variantrefresh-webkit-0', day: 0}
+          - {case: themeclose, engine: chromium, run: 46332070063, artifact: 'r11-d2-navigation-nav-chromium', day: 0}
+          - {case: themeclose, engine: webkit, run: 46332070063, artifact: 'r11-d2-navigation-nav-webkit', day: 0}
+          - {case: supportprojection, engine: chromium, run: 46350257865, artifact: 'r11-d2-final-internal-familyresume-chromium-0', day: 0}
+          - {case: supportprojection, engine: webkit, run: 46350257865, artifact: 'r11-d2-final-internal-familyresume-webkit-0', day: 0}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
