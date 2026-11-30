@@ -5,7 +5,7 @@ import collections
 def shot_controls():
  return p.evaluate("""()=>[...document.querySelectorAll('#app [data-action],#app a[download],#app [aria-label],#app svg title,#app svg desc')].filter(e=>e.getClientRects().length||e.tagName==='title'||e.tagName==='desc').map(e=>({action:e.dataset.action,code:e.dataset.code,text:e.innerText||e.textContent,aria:e.getAttribute('aria-label'),disabled:e.disabled}))""")
 def routeqa():
- p.goto(PUB+'qa/index.html',wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+ p.goto(PUB+'qa/?familyId=outsideAngle&configuration=outsideAngle&seed=1&generatorRevision=3',wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
  return p.evaluate('()=>AMC8_QA.current()')
 def reading_access():
  reading_home(p);z={'entry':cap('entry')};prior={e.get('day') for e in events(RKEY).values() if e.get('type')=='attempt'}
@@ -69,6 +69,23 @@ def viewport():
  z['after']=work();assert z['before']['attempts']==z['after']['attempts'];return z
 def parent():
  z=parent_queue();z['sourceEvents']=list(events(KEY).values());z['readingEvents']=list(events(RKEY).values());return z
+def reading_layout():
+ z={'weeks':[]};prior={e.get('day') for e in rb.values() if e.get('type')=='attempt'}
+ for week in range(1,13):
+  reading_home(p);rdclick('rdPlan')
+  choices=[(int(q.get_attribute('data-day') or 0),q) for q in loc(p,'rdStart').all() if q.is_enabled() and q.get_attribute('data-day')]
+  hit=next(((d,q) for d,q in choices if 7*(week-1)<d<=7*week and d not in prior),None)
+  if hit is None:z['weeks'].append({'week':week,'status':'no-unattempted-visible-day'});continue
+  d,q=hit;q.click();rdready(p);a={'week':week,'day':d,'widths':[]}
+  for w,h in [(390,844),(820,1180),(1180,820)]:
+   p.set_viewport_size({'width':w,'height':h})
+   a['widths'].append(p.evaluate("""()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,chars:[...document.querySelectorAll('#app [data-action=rdChar]')].filter(e=>e.getClientRects().length).map(e=>({text:e.innerText,html:e.outerHTML,rect:e.getBoundingClientRect().toJSON(),size:getComputedStyle(e).fontSize}))})"""))
+  if loc(p,'rdPinyin').count():
+   rdclick('rdPinyin');a['toggleOff']=cap('week-'+str(week)+'-toggle-off');rdclick('rdPinyin')
+  a['visible']=cap('week-'+str(week));z['weeks'].append(a)
+  p.set_viewport_size({'width':1024,'height':768})
+ assert not any(e.get('type')=='attempt' for k,e in events(RKEY).items() if k not in rb)
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -90,10 +107,10 @@ try:
    ctx.add_init_script("""(()=>{window.__d2speech=[];let s=window.speechSynthesis;if(!s)return;for(let k of ['speak','cancel','pause','resume']){let f=s[k].bind(s);s[k]=function(...a){window.__d2speech.push({action:k,text:a[0]?.text||null});return f(...a)}}})()""")
   p=ctx.new_page();p.set_default_timeout(18000);p.on('pageerror',lambda e:x['errors'].append(str(e)));p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '草稿' in d.message or '家长' in d.message else d.dismiss())
   x['identityBefore']=ident()
-  if CASE in ('reading','parent'):
+  if CASE in ('reading','parent','layout'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet}[CASE])
-  if CASE in ('reading','parent'):
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout}[CASE])
+  if CASE in ('reading','parent','layout'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
 except Exception:x['errors'].append(traceback.format_exc())
