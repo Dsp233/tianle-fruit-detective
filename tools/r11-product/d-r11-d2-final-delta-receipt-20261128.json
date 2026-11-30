@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 120,
-  "remaining": 74,
+  "incrementalScopeSignoff": 122,
+  "remaining": 72,
   "delta": [
     {
       "id": "R14",
@@ -4549,6 +4549,163 @@
           "release": "b14d0669c1c60abb80ab049faf968b68c662d379"
         }
       ]
+    },
+    {
+      "id": "RD-08",
+      "index": 187,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "实际同一新阅读理解题无辅助首次作答错误，之后实际朗读请求及反馈帮助，再正确复答；原首次记录保留且不冒充独立正确首答。仅软件记录行为，不签实际音频听辨或儿童学习效果。",
+      "evidence": [
+        {
+          "run": 46331678718,
+          "artifacts": [
+            15338491250,
+            15337529274,
+            15337104972
+          ],
+          "scope": "Actual no_voice/access events, prehint audio request, hint persistence; no acoustic claim."
+        },
+        {
+          "runs": [
+            46343994741,
+            46344223308
+          ],
+          "artifacts": [
+            15343317360,
+            15343576376,
+            15343900300,
+            15343053404,
+            15343781019,
+            15343073484
+          ],
+          "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
+        },
+        {
+          "run": 46444763921,
+          "artifact": 15391811564,
+          "sha256": "eea35985415bb06c9310c0736a39cf79d91f611f9e71b849d74962a09e41eae2",
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "question": "R2-S08-1",
+          "first": {
+            "id": "mx3e8esg-cwkx5ftj-10",
+            "at": 1796050734042,
+            "correct": false,
+            "first": true,
+            "aidLevel": 0,
+            "independent": true,
+            "selected": 1
+          },
+          "retry": {
+            "id": "mx3e8esg-cwkx5ftj-16",
+            "at": 1796050734966,
+            "correct": true,
+            "first": false,
+            "aidLevel": 2,
+            "independent": false,
+            "voiceEver": true,
+            "selected": 2,
+            "feedbackHintEver": true
+          },
+          "oldExact": true,
+          "scope": "Actual fresh normal reading question first deliberate incorrect stimulus without help, request voice after first, corrected retry. No human/acoustic claim or learner first correct credit. Prerequisites false, ordinary practice only."
+        }
+      ]
+    },
+    {
+      "id": "RC72-CASE-M72-H-PRE-03",
+      "index": 438,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "原正常P-C十题档案逐题关联共享数量/约束及既有真实首答记录，复用D1四类综合题实际过程验证。此为正常档案逐题关系语义与代表过程能力范围，不宣称P-C本人执行全部中间关系或所有配置。",
+      "evidence": [
+        {
+          "runs": [
+            46343994741,
+            46344223308
+          ],
+          "artifacts": [
+            15343317360,
+            15343576376,
+            15343900300,
+            15343053404,
+            15343781019,
+            15343073484
+          ],
+          "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
+        },
+        {
+          "run": 46331297381,
+          "artifact": 15338156677,
+          "sha256": "30cab359fdd7365615980db862deb9b870523049dbc01a0c6502e82e6567058b",
+          "session": "1795965102848-qpc0u3",
+          "uniqueTasks": 10,
+          "legalRoutes": 10,
+          "relations": [
+            [
+              "COMP-45F571F9",
+              "人数频数→总分与总人数：柱高3,2,3决定每档人数、总人数8与加权总分；平均量同时使用两者。"
+            ],
+            [
+              "COMP-DE2A4291",
+              "人数比例1:2约束两队人数；总人数份数3与总平均15决定总分份数，扣除乙队2份×16；共用人数份数。"
+            ],
+            [
+              "COMP-914E9C34",
+              "宽长比1:4及宽7确定长，长宽同时进入周长；共用宽及由比例导出的长。"
+            ],
+            [
+              "COMP-A843B538",
+              "乘积30约束所有正整数因数对；在同一可行对比较和，不能把最小单一因数当作最小和。"
+            ],
+            [
+              "COMP-BB3602BF",
+              "闭合一圈总转角360与15个等转角共同约束每次转角；同一顶点数也约束等分关系。"
+            ],
+            [
+              "COMP-58B3BAF5",
+              "相邻项差构成共享端点，前项终点即后项起点；端点抵消与等差段数两种表示共同基于序列。"
+            ],
+            [
+              "COMP-BB4AE82E",
+              "成人数与儿童数总和9；两类票价与51元总价共同约束同一人数变量。"
+            ],
+            [
+              "COMP-5A936CCC",
+              "每边加两格；外圈面积差与边缘格计数共享原边长11和外边长13，角格不得重计。"
+            ],
+            [
+              "COMP-8777A00F",
+              "等腰底角相同与内角和180确定底角；邻接外角与该底角构成平角，两个关系共享底角。"
+            ],
+            [
+              "COMP-54899363",
+              "添0使原数×10；差594等于新数减原数，两关系共享原数。"
+            ]
+          ]
+        },
+        {
+          "run": 46401034937,
+          "artifacts": [
+            15370455068,
+            15370305337,
+            15370020643,
+            15369299595,
+            15369249787,
+            15369204440,
+            15368819695,
+            15368604523
+          ],
+          "verifiedCRC": 8,
+          "verifiedSHA256": 8,
+          "relations": 68,
+          "invalidRejects": 24,
+          "verifiedProcess": 8,
+          "exactReload": 8,
+          "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+        }
+      ]
     }
   ],
   "partial": [
@@ -4833,6 +4990,211 @@
             "scope": "Current packet original text and exact historical W1 reviewed material. Current packet SHA256 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "sourceArtifact": 15339423555,
+            "packetSha256": "071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e",
+            "materials": 641,
+            "questionFields": 1619,
+            "selected": [
+              "R-D004-S2",
+              "R-D006-S1",
+              "R-D007-S1",
+              "R-D008-S1",
+              "R-D008-S2",
+              "R-D009-S2",
+              "R-D010-S1",
+              "R-D013-S1",
+              "R-D013-M",
+              "R-D014-S1",
+              "R-D015-M",
+              "R-D017-S2",
+              "R-D018-S1",
+              "R-D020-S1",
+              "R-D022-M",
+              "R-D024-S1",
+              "R-D025-M",
+              "R-D028-S2",
+              "R-D029-S2",
+              "R-D031-S1",
+              "R-D033-S1",
+              "R-D033-M",
+              "R-D036-S2",
+              "R-D038-S1",
+              "R-D040-S1",
+              "R-D040-S2",
+              "R-D044-M",
+              "R-D045-S1",
+              "R-D048-S2",
+              "R-D049-S2",
+              "R-D051-S1",
+              "R-D051-M",
+              "R-D052-S1",
+              "R-D055-M",
+              "R-D055-S2",
+              "R-D056-S1",
+              "R-D056-M",
+              "R-D057-S1",
+              "R-D058-S1",
+              "R-D058-S2",
+              "R-D060-S1",
+              "R-D061-S2",
+              "R-D062-S2",
+              "R-D063-S1",
+              "R-D064-M",
+              "R-D066-S2",
+              "R-D067-S2",
+              "R-D068-S1",
+              "R-D069-S1",
+              "R-D069-S2",
+              "R-D070-S1",
+              "R-D070-S2",
+              "R-D071-S1",
+              "R-D076-S1",
+              "R-D080-S1",
+              "R-D081-S1",
+              "R2-D006-CORE",
+              "R2-D006-EXTRA",
+              "R2-D008-CORE",
+              "R2-D008-EXTRA",
+              "R2-D010-CORE",
+              "R2-D010-EXTRA",
+              "R2-D012-CORE",
+              "R2-D012-EXTRA",
+              "R2-D013-CORE",
+              "R2-D013-EXTRA",
+              "R2-D014-CORE",
+              "R2-D014-EXTRA",
+              "R2-D016-CORE",
+              "R2-D016-EXTRA",
+              "R2-D017-CORE",
+              "R2-D017-EXTRA",
+              "R2-D019-CORE",
+              "R2-D019-EXTRA",
+              "R2-D022-CORE",
+              "R2-D022-EXTRA",
+              "R2-D024-CORE",
+              "R2-D024-EXTRA",
+              "R2-D027-CORE",
+              "R2-D027-EXTRA",
+              "R2-D028-CORE",
+              "R2-D028-EXTRA",
+              "R2-D030-CORE",
+              "R2-D030-EXTRA",
+              "R2-D033-CORE",
+              "R2-D033-EXTRA",
+              "R2-D034-CORE",
+              "R2-D050-CORE",
+              "R2-D050-EXTRA",
+              "R2-D069-CORE",
+              "R2-D070-CORE",
+              "R2-D070-EXTRA",
+              "R2-D078-CORE",
+              "R2-D080-CORE",
+              "R2-D082-CORE",
+              "R2-D082-EXTRA",
+              "R2-D083-CORE",
+              "R2-D083-EXTRA",
+              "R2-D084-CORE",
+              "R2-D029-SUP",
+              "R2-D066-SUP",
+              "DX-BASELINE-F1-M",
+              "DX-BASELINE-F3-S",
+              "DX-BASELINE-F4-S",
+              "DX-BASELINE-F4-M",
+              "DX-W01-F3-S",
+              "DX-W04-F3-S",
+              "DX-W05-F1-S",
+              "DX-W05-F2-S",
+              "DX-W06-F2-S",
+              "DX-W06-F4-M",
+              "DX-W07-F1-M",
+              "DX-W07-F3-S",
+              "DX-W08-F1-M",
+              "DX-W09-F2-S",
+              "DX-W09-F4-S",
+              "DX-W10-F2-S",
+              "DX-W11-F1-S",
+              "DX-W12-F4-M",
+              "R2-DRAFT-BASELINE-R2-F3-S",
+              "R2-DRAFT-W01-R2-F1-S",
+              "R2-DRAFT-W01-R2-F3-M",
+              "R2-DRAFT-W03-R2-F3-S",
+              "R2-DRAFT-W03-R2-F4-S",
+              "R2-DRAFT-W06-R2-F2-S",
+              "R2-DRAFT-W06-R2-F4-S",
+              "R2-DRAFT-W07-R2-F1-M",
+              "R2-DRAFT-W08-R2-F2-S",
+              "R2-DRAFT-W08-R2-F3-S",
+              "R2-DRAFT-W09-R2-F3-M",
+              "R2-DRAFT-W10-R2-F1-S",
+              "R2-DRAFT-W11-R2-F2-M",
+              "R2-DRAFT-W12-R2-F1-S"
+            ],
+            "selectedCount": 133,
+            "uniqueSelectedPassages": 112,
+            "associatedQuestionCount": 335,
+            "notSelected": 508,
+            "screen": "Targeted lexical screening of material title/text and question prompt/options/explanation/evidence. Read selected passage and relevant question/explanation contexts; not blind review, no full all-option and image review claim.",
+            "findings": [
+              {
+                "ids": [
+                  "R-D014-S1",
+                  "R-D062-S2"
+                ],
+                "risk": "Historical mains plug example; R-D014-S1 depicts child plugging device in without adult supervision; R-D062-S2 says plug not connected but no new insertion. Safety wording/adult boundary requires review; not infer current active lesson defect."
+              },
+              {
+                "ids": [
+                  "R-D071-S1",
+                  "DX-W01-F3-S",
+                  "DX-W11-F1-S"
+                ],
+                "risk": "Historical electrical toy and circuit checks; distinguish low-voltage toy battery from mains or unknown wiring; adult assistance boundary not explicit for all actions."
+              },
+              {
+                "ids": [
+                  "R-D006-S1",
+                  "R-D080-S1",
+                  "R-D069-S1"
+                ],
+                "risk": "Historical water edge retrieval and food cutting wording; adult context not explicit; not a confirmed active product defect."
+              },
+              {
+                "ids": [
+                  "R2-D013-CORE",
+                  "R2-D013-EXTRA",
+                  "R2-D008-CORE",
+                  "R2-D008-EXTRA"
+                ],
+                "risk": "Fictional constrained plan requires adult ground check, lightning pause; no generalized real-world outdoor safety clearance inferred from absence of visible lightning. Roof option rejected in actual answer."
+              },
+              {
+                "ids": [
+                  "R-D066-S2",
+                  "R2-D066-SUP"
+                ],
+                "risk": "Glass cup activity explicitly teacher-guided, light tapping; active reserve preserves teacher supervision."
+              },
+              {
+                "ids": [
+                  "R2-D024-CORE",
+                  "R2-D024-EXTRA",
+                  "R2-D027-CORE",
+                  "R2-D027-EXTRA",
+                  "R2-D030-CORE",
+                  "R2-D030-EXTRA"
+                ],
+                "risk": "Staff confirms road conditions; closed or unknown route excluded; repair by staff."
+              }
+            ],
+            "decision": "PARTIAL_RETAINED: review findings recorded, safety boundary follow-up and full risk association remain; do not classify as harmless by default or claim entire corpus safe."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -4895,6 +5257,22 @@
             "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46349028951,
+            "artifacts": [
+              15345072498,
+              15344654802,
+              15345551772,
+              15344724446
+            ],
+            "scope": "D1 13 first variant events, 12 correct, T2 correct 4 / T2 wrong 1 / T1 correct 8, T3 none, elapsed 2596055–43938436ms, no >=24h."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -5009,6 +5387,46 @@
             "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46151274810,
+            "artifacts": [
+              15266270087,
+              15266017572,
+              15265947937,
+              15265828037,
+              15265508874,
+              15265478747,
+              15265163401,
+              15265078559
+            ],
+            "scope": "D1 69 configuration alternative method backcheck, 140 routes, 280 engine observations; no same P-C two learner submissions implied."
+          },
+          {
+            "run": 46401034937,
+            "artifacts": [
+              15370455068,
+              15370305337,
+              15370020643,
+              15369299595,
+              15369249787,
+              15369204440,
+              15368819695,
+              15368604523
+            ],
+            "verifiedCRC": 8,
+            "verifiedSHA256": 8,
+            "relations": 68,
+            "invalidRejects": 24,
+            "verifiedProcess": 8,
+            "exactReload": 8,
+            "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -5188,6 +5606,32 @@
             "scope": "Same archived graph and attempts exact after reading entry, plan, reload and math return."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46401034937,
+            "artifacts": [
+              15370455068,
+              15370305337,
+              15370020643,
+              15369299595,
+              15369249787,
+              15369204440,
+              15368819695,
+              15368604523
+            ],
+            "verifiedCRC": 8,
+            "verifiedSHA256": 8,
+            "relations": 68,
+            "invalidRejects": 24,
+            "verifiedProcess": 8,
+            "exactReload": 8,
+            "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -5246,6 +5690,47 @@
             "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46349028951,
+            "artifacts": [
+              15345072498,
+              15344654802,
+              15345551772,
+              15344724446
+            ],
+            "scope": "D1 13 first variant events, 12 correct, T2 correct 4 / T2 wrong 1 / T1 correct 8, T3 none, elapsed 2596055–43938436ms, no >=24h."
+          },
+          {
+            "run": 46401034937,
+            "artifacts": [
+              15370455068,
+              15370305337,
+              15370020643,
+              15369299595,
+              15369249787,
+              15369204440,
+              15368819695,
+              15368604523
+            ],
+            "verifiedCRC": 8,
+            "verifiedSHA256": 8,
+            "relations": 68,
+            "invalidRejects": 24,
+            "verifiedProcess": 8,
+            "exactReload": 8,
+            "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+          },
+          {
+            "run": 46402984057,
+            "artifact": 15370637037,
+            "scope": "W01→D008 reserve first correct L0, elapsed about 5.4 days; reading transfer not math transfer."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -5298,6 +5783,32 @@
             "scope": "Actual competition wrong retained; legacy sample not visible; RTM unlock timeout; parent progress control absent."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46401034937,
+            "artifacts": [
+              15370455068,
+              15370305337,
+              15370020643,
+              15369299595,
+              15369249787,
+              15369204440,
+              15368819695,
+              15368604523
+            ],
+            "verifiedCRC": 8,
+            "verifiedSHA256": 8,
+            "relations": 68,
+            "invalidRejects": 24,
+            "verifiedProcess": 8,
+            "exactReload": 8,
+            "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -5369,6 +5880,32 @@
             "scope": "Actual no_voice/access events, prehint audio request, hint persistence; no acoustic claim."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46401034937,
+            "artifacts": [
+              15370455068,
+              15370305337,
+              15370020643,
+              15369299595,
+              15369249787,
+              15369204440,
+              15368819695,
+              15368604523
+            ],
+            "verifiedCRC": 8,
+            "verifiedSHA256": 8,
+            "relations": 68,
+            "invalidRejects": 24,
+            "verifiedProcess": 8,
+            "exactReload": 8,
+            "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -5416,6 +5953,42 @@
             "scope": "Same archived graph and attempts exact after reading entry, plan, reload and math return."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46401034937,
+            "artifacts": [
+              15370455068,
+              15370305337,
+              15370020643,
+              15369299595,
+              15369249787,
+              15369204440,
+              15368819695,
+              15368604523
+            ],
+            "verifiedCRC": 8,
+            "verifiedSHA256": 8,
+            "relations": 68,
+            "invalidRejects": 24,
+            "verifiedProcess": 8,
+            "exactReload": 8,
+            "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+          },
+          {
+            "run": 46349028951,
+            "artifacts": [
+              15345072498,
+              15344654802,
+              15345551772,
+              15344724446
+            ],
+            "scope": "D1 13 first variant events, 12 correct, T2 correct 4 / T2 wrong 1 / T1 correct 8, T3 none, elapsed 2596055–43938436ms, no >=24h."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -5656,46 +6229,6 @@
       }
     },
     {
-      "id": "RD-08",
-      "index": 187,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null,
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "请求语音未改作答、独立首答证据",
-        "missing": "同题独立首答后辅助后重答的原链",
-        "evidence": [
-          {
-            "run": 46331678718,
-            "artifacts": [
-              15338491250,
-              15337529274,
-              15337104972
-            ],
-            "scope": "Actual no_voice/access events, prehint audio request, hint persistence; no acoustic claim."
-          },
-          {
-            "runs": [
-              46343994741,
-              46344223308
-            ],
-            "artifacts": [
-              15343317360,
-              15343576376,
-              15343900300,
-              15343053404,
-              15343781019,
-              15343073484
-            ],
-            "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
-          }
-        ]
-      }
-    },
-    {
       "id": "RD-10",
       "index": 189,
       "route": "reading-profile-support",
@@ -5758,6 +6291,211 @@
             "scope": "Current packet original text and exact historical W1 reviewed material. Current packet SHA256 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "sourceArtifact": 15339423555,
+            "packetSha256": "071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e",
+            "materials": 641,
+            "questionFields": 1619,
+            "selected": [
+              "R-D004-S2",
+              "R-D006-S1",
+              "R-D007-S1",
+              "R-D008-S1",
+              "R-D008-S2",
+              "R-D009-S2",
+              "R-D010-S1",
+              "R-D013-S1",
+              "R-D013-M",
+              "R-D014-S1",
+              "R-D015-M",
+              "R-D017-S2",
+              "R-D018-S1",
+              "R-D020-S1",
+              "R-D022-M",
+              "R-D024-S1",
+              "R-D025-M",
+              "R-D028-S2",
+              "R-D029-S2",
+              "R-D031-S1",
+              "R-D033-S1",
+              "R-D033-M",
+              "R-D036-S2",
+              "R-D038-S1",
+              "R-D040-S1",
+              "R-D040-S2",
+              "R-D044-M",
+              "R-D045-S1",
+              "R-D048-S2",
+              "R-D049-S2",
+              "R-D051-S1",
+              "R-D051-M",
+              "R-D052-S1",
+              "R-D055-M",
+              "R-D055-S2",
+              "R-D056-S1",
+              "R-D056-M",
+              "R-D057-S1",
+              "R-D058-S1",
+              "R-D058-S2",
+              "R-D060-S1",
+              "R-D061-S2",
+              "R-D062-S2",
+              "R-D063-S1",
+              "R-D064-M",
+              "R-D066-S2",
+              "R-D067-S2",
+              "R-D068-S1",
+              "R-D069-S1",
+              "R-D069-S2",
+              "R-D070-S1",
+              "R-D070-S2",
+              "R-D071-S1",
+              "R-D076-S1",
+              "R-D080-S1",
+              "R-D081-S1",
+              "R2-D006-CORE",
+              "R2-D006-EXTRA",
+              "R2-D008-CORE",
+              "R2-D008-EXTRA",
+              "R2-D010-CORE",
+              "R2-D010-EXTRA",
+              "R2-D012-CORE",
+              "R2-D012-EXTRA",
+              "R2-D013-CORE",
+              "R2-D013-EXTRA",
+              "R2-D014-CORE",
+              "R2-D014-EXTRA",
+              "R2-D016-CORE",
+              "R2-D016-EXTRA",
+              "R2-D017-CORE",
+              "R2-D017-EXTRA",
+              "R2-D019-CORE",
+              "R2-D019-EXTRA",
+              "R2-D022-CORE",
+              "R2-D022-EXTRA",
+              "R2-D024-CORE",
+              "R2-D024-EXTRA",
+              "R2-D027-CORE",
+              "R2-D027-EXTRA",
+              "R2-D028-CORE",
+              "R2-D028-EXTRA",
+              "R2-D030-CORE",
+              "R2-D030-EXTRA",
+              "R2-D033-CORE",
+              "R2-D033-EXTRA",
+              "R2-D034-CORE",
+              "R2-D050-CORE",
+              "R2-D050-EXTRA",
+              "R2-D069-CORE",
+              "R2-D070-CORE",
+              "R2-D070-EXTRA",
+              "R2-D078-CORE",
+              "R2-D080-CORE",
+              "R2-D082-CORE",
+              "R2-D082-EXTRA",
+              "R2-D083-CORE",
+              "R2-D083-EXTRA",
+              "R2-D084-CORE",
+              "R2-D029-SUP",
+              "R2-D066-SUP",
+              "DX-BASELINE-F1-M",
+              "DX-BASELINE-F3-S",
+              "DX-BASELINE-F4-S",
+              "DX-BASELINE-F4-M",
+              "DX-W01-F3-S",
+              "DX-W04-F3-S",
+              "DX-W05-F1-S",
+              "DX-W05-F2-S",
+              "DX-W06-F2-S",
+              "DX-W06-F4-M",
+              "DX-W07-F1-M",
+              "DX-W07-F3-S",
+              "DX-W08-F1-M",
+              "DX-W09-F2-S",
+              "DX-W09-F4-S",
+              "DX-W10-F2-S",
+              "DX-W11-F1-S",
+              "DX-W12-F4-M",
+              "R2-DRAFT-BASELINE-R2-F3-S",
+              "R2-DRAFT-W01-R2-F1-S",
+              "R2-DRAFT-W01-R2-F3-M",
+              "R2-DRAFT-W03-R2-F3-S",
+              "R2-DRAFT-W03-R2-F4-S",
+              "R2-DRAFT-W06-R2-F2-S",
+              "R2-DRAFT-W06-R2-F4-S",
+              "R2-DRAFT-W07-R2-F1-M",
+              "R2-DRAFT-W08-R2-F2-S",
+              "R2-DRAFT-W08-R2-F3-S",
+              "R2-DRAFT-W09-R2-F3-M",
+              "R2-DRAFT-W10-R2-F1-S",
+              "R2-DRAFT-W11-R2-F2-M",
+              "R2-DRAFT-W12-R2-F1-S"
+            ],
+            "selectedCount": 133,
+            "uniqueSelectedPassages": 112,
+            "associatedQuestionCount": 335,
+            "notSelected": 508,
+            "screen": "Targeted lexical screening of material title/text and question prompt/options/explanation/evidence. Read selected passage and relevant question/explanation contexts; not blind review, no full all-option and image review claim.",
+            "findings": [
+              {
+                "ids": [
+                  "R-D014-S1",
+                  "R-D062-S2"
+                ],
+                "risk": "Historical mains plug example; R-D014-S1 depicts child plugging device in without adult supervision; R-D062-S2 says plug not connected but no new insertion. Safety wording/adult boundary requires review; not infer current active lesson defect."
+              },
+              {
+                "ids": [
+                  "R-D071-S1",
+                  "DX-W01-F3-S",
+                  "DX-W11-F1-S"
+                ],
+                "risk": "Historical electrical toy and circuit checks; distinguish low-voltage toy battery from mains or unknown wiring; adult assistance boundary not explicit for all actions."
+              },
+              {
+                "ids": [
+                  "R-D006-S1",
+                  "R-D080-S1",
+                  "R-D069-S1"
+                ],
+                "risk": "Historical water edge retrieval and food cutting wording; adult context not explicit; not a confirmed active product defect."
+              },
+              {
+                "ids": [
+                  "R2-D013-CORE",
+                  "R2-D013-EXTRA",
+                  "R2-D008-CORE",
+                  "R2-D008-EXTRA"
+                ],
+                "risk": "Fictional constrained plan requires adult ground check, lightning pause; no generalized real-world outdoor safety clearance inferred from absence of visible lightning. Roof option rejected in actual answer."
+              },
+              {
+                "ids": [
+                  "R-D066-S2",
+                  "R2-D066-SUP"
+                ],
+                "risk": "Glass cup activity explicitly teacher-guided, light tapping; active reserve preserves teacher supervision."
+              },
+              {
+                "ids": [
+                  "R2-D024-CORE",
+                  "R2-D024-EXTRA",
+                  "R2-D027-CORE",
+                  "R2-D027-EXTRA",
+                  "R2-D030-CORE",
+                  "R2-D030-EXTRA"
+                ],
+                "risk": "Staff confirms road conditions; closed or unknown route excluded; repair by staff."
+              }
+            ],
+            "decision": "PARTIAL_RETAINED: review findings recorded, safety boundary follow-up and full risk association remain; do not classify as harmless by default or claim entire corpus safe."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -6028,6 +6766,27 @@
             "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46402984057,
+            "artifact": 15369917869,
+            "scope": "P-D exact saved variant first state and reload; no new main, no graphic-specific exit scope."
+          },
+          {
+            "run": 46349028951,
+            "artifacts": [
+              15345072498,
+              15344654802,
+              15345551772,
+              15344724446
+            ],
+            "scope": "D1 13 first variant events, 12 correct, T2 correct 4 / T2 wrong 1 / T1 correct 8, T3 none, elapsed 2596055–43938436ms, no >=24h."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -6059,6 +6818,16 @@
             "scope": "Historical 420 native roles; unchanged math correctness reuse."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46150701685,
+            "scope": "D1 151 pairs main+variant; H2 wording generic, issue163 pending, no blanket graphic pass."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -6193,6 +6962,17 @@
             "scope": "Both engines fresh week5 reserve Q1, new diagnostic four first answers each, refresh and course-week history."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46402984057,
+            "artifact": 15370637037,
+            "scope": "W01→D008 reserve first correct L0, elapsed about 5.4 days; reading transfer not math transfer."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -6265,6 +7045,22 @@
             "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46349028951,
+            "artifacts": [
+              15345072498,
+              15344654802,
+              15345551772,
+              15344724446
+            ],
+            "scope": "D1 13 first variant events, 12 correct, T2 correct 4 / T2 wrong 1 / T1 correct 8, T3 none, elapsed 2596055–43938436ms, no >=24h."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -6475,87 +7271,6 @@
         "status": "PARTIAL_RETAINED",
         "covered": "PC十独立正确首答",
         "missing": "单主题原场景连续十次，而非多主题记录",
-        "evidence": [
-          {
-            "runs": [
-              46343994741,
-              46344223308
-            ],
-            "artifacts": [
-              15343317360,
-              15343576376,
-              15343900300,
-              15343053404,
-              15343781019,
-              15343073484
-            ],
-            "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
-          }
-        ]
-      }
-    },
-    {
-      "id": "RC72-CASE-M72-H-PRE-03",
-      "index": 438,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null,
-      "latestDecision": {
-        "status": "PARTIAL_RETAINED",
-        "review": "10+10 saved actual task identities and exact legal routes now verified. Retain distinct original condition: single theme ten tasks, 20/exhaustion, semantic structure or transfer not inferred.",
-        "evidence": [
-          {
-            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
-            "run": 46331297381,
-            "verifiedCRC": true,
-            "verifiedSHA256": true,
-            "pc": {
-              "artifact": 15338156677,
-              "sha256": "30cab359fdd7365615980db862deb9b870523049dbc01a0c6502e82e6567058b",
-              "passed": 10,
-              "uniqueMath": 10,
-              "legal": 10
-            },
-            "dual": {
-              "artifact": 15338121982,
-              "sha256": "259c9c366cfa8038e78abd943e95516d43ba314ae63ca9c7062aa050d3936c1f",
-              "passed": 10,
-              "uniqueMath": 10,
-              "legal": 10
-            },
-            "scope": "Exact saved 10+10 recipe regeneration, stored taskId equality, explicit allowed route and every required skill independently checked within declaredSkillIds. P-C tickets L02 uses arithmetic N01 route, squareBorder A05 uses G01 perimeter/count route, dual twoCoins L02 requires only A01.01/A02.01. No extra first-answer submissions. PC archived actual ten independent first correct, dual authored stimuli only."
-          },
-          {
-            "status": "PARTIAL_RETAINED",
-            "review": "Original P-C current actual first independent original chart average correct; guarded handler diagnostic access only, pending ten-task independent chain and exact transfer. Do not duplicate first.",
-            "evidence": [
-              {
-                "run": 46277731783,
-                "artifact": 15316887803,
-                "sha256": "7bd629c434a55f031f43db8f6e4bceaa950b43c0ce45513424c8591b9c5391a7",
-                "formal": "332d77be9616b0905cc20d55faf38bd7cffecde2",
-                "session": "1795965102848-qpc0u3",
-                "resume": "Existing guarded handler, not visible UI; #160 confirmed",
-                "actualNew": "COMP-45F571F9",
-                "derivation": "3×2+2×4+3×6=32; 32/8=4, or equal count of 2 and 6 balanced around 4, remaining two scores4, average4.",
-                "observedCorrectFirst": true,
-                "strategyIndependent": true,
-                "help": [],
-                "oldMathExact": true,
-                "oldReadingExact": true,
-                "next": "COMP-DE2A4291",
-                "nextDerivation": "Ratio1:2, total3份×15=45; subtract2×16=32, result13. Unsubmitted."
-              }
-            ]
-          }
-        ]
-      },
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "已提交的首答与任务recipe",
-        "missing": "逐题两种关系共享数量/约束的过程证据",
         "evidence": [
           {
             "runs": [
@@ -6999,6 +7714,17 @@
             "scope": "Same archived graph and attempts exact after reading entry, plan, reload and math return."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46402984057,
+            "artifact": 15369917869,
+            "scope": "P-D exact saved variant first state and reload; no new main, no graphic-specific exit scope."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -7286,6 +8012,20 @@
             "scope": "Both engines ZIP CRC/SHA verified; retained actual wrong COMP-E3BFBF87 and RTM-2023-01-DECISION, native legacy counterBuild T-A01-01-1 one dot then check wrong. Parent displays one submission per source, each wrong, exact RTM review IDs (chromium rtm-1796010671216-0qhqhjjo; webkit rtm-1796010727231-gcmfs3bj); incomplete RTM group not credited independent; legacy guided transfer not independent; parent read leaves sources exact; old competition and RTM stores exact before/after. No common queue for all sources claimed."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46444763921,
+            "artifacts": [
+              15391197503,
+              15389619421
+            ],
+            "scope": "Saved guided local decision returned from readonly review; actual rtmDiagnostic unavailable in both; no support-only probe credit."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -7620,6 +8360,42 @@
             "scope": "Seed77 outsideAngle, wrong variant stimulus 118, actual result incorrect, main editing, both engines refresh retained scope and submission key; not independent correct answer."
           }
         ]
+      },
+      "nov30SharedContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "run": 46401034937,
+            "artifacts": [
+              15370455068,
+              15370305337,
+              15370020643,
+              15369299595,
+              15369249787,
+              15369204440,
+              15368819695,
+              15368604523
+            ],
+            "verifiedCRC": 8,
+            "verifiedSHA256": 8,
+            "relations": 68,
+            "invalidRejects": 24,
+            "verifiedProcess": 8,
+            "exactReload": 8,
+            "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+          },
+          {
+            "run": 46349028951,
+            "artifacts": [
+              15345072498,
+              15344654802,
+              15345551772,
+              15344724446
+            ],
+            "scope": "D1 13 first variant events, 12 correct, T2 correct 4 / T2 wrong 1 / T1 correct 8, T3 none, elapsed 2596055–43938436ms, no >=24h."
+          }
+        ],
+        "originalMissingRetained": true
       }
     },
     {
@@ -14004,5 +14780,290 @@
     },
     "issue163": "OPEN; formal product unchanged",
     "limitations": "13 shards; no complete internal closure; PD preliminary navigation discarded in favor of original saved archive; no formal product or public ledger changes."
+  },
+  "nov30D2FinalContinuation": {
+    "base": "938775ae7d07c3b755f2ac0fcab2aa820eca9203",
+    "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+    "sharedD1": {
+      "raw": {
+        "run": 46401034937,
+        "artifacts": [
+          15370455068,
+          15370305337,
+          15370020643,
+          15369299595,
+          15369249787,
+          15369204440,
+          15368819695,
+          15368604523
+        ],
+        "verifiedCRC": 8,
+        "verifiedSHA256": 8,
+        "relations": 68,
+        "invalidRejects": 24,
+        "verifiedProcess": 8,
+        "exactReload": 8,
+        "scope": "D1 four configurations both engines actual synthetic QA process; no normal profile-specific process implied."
+      },
+      "method": {
+        "run": 46151274810,
+        "artifacts": [
+          15266270087,
+          15266017572,
+          15265947937,
+          15265828037,
+          15265508874,
+          15265478747,
+          15265163401,
+          15265078559
+        ],
+        "scope": "D1 69 configuration alternative method backcheck, 140 routes, 280 engine observations; no same P-C two learner submissions implied."
+      },
+      "transfer": {
+        "run": 46349028951,
+        "artifacts": [
+          15345072498,
+          15344654802,
+          15345551772,
+          15344724446
+        ],
+        "scope": "D1 13 first variant events, 12 correct, T2 correct 4 / T2 wrong 1 / T1 correct 8, T3 none, elapsed 2596055–43938436ms, no >=24h."
+      }
+    },
+    "reusedD2": {
+      "due": {
+        "run": 46402984057,
+        "artifact": 15370637037,
+        "scope": "W01→D008 reserve first correct L0, elapsed about 5.4 days; reading transfer not math transfer."
+      },
+      "pd": {
+        "run": 46402984057,
+        "artifact": 15369917869,
+        "scope": "P-D exact saved variant first state and reload; no new main, no graphic-specific exit scope."
+      }
+    },
+    "newSignoffs": [
+      "RD-08",
+      "RC72-CASE-M72-H-PRE-03"
+    ],
+    "riskReview": {
+      "sourceArtifact": 15339423555,
+      "packetSha256": "071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e",
+      "materials": 641,
+      "questionFields": 1619,
+      "selected": [
+        "R-D004-S2",
+        "R-D006-S1",
+        "R-D007-S1",
+        "R-D008-S1",
+        "R-D008-S2",
+        "R-D009-S2",
+        "R-D010-S1",
+        "R-D013-S1",
+        "R-D013-M",
+        "R-D014-S1",
+        "R-D015-M",
+        "R-D017-S2",
+        "R-D018-S1",
+        "R-D020-S1",
+        "R-D022-M",
+        "R-D024-S1",
+        "R-D025-M",
+        "R-D028-S2",
+        "R-D029-S2",
+        "R-D031-S1",
+        "R-D033-S1",
+        "R-D033-M",
+        "R-D036-S2",
+        "R-D038-S1",
+        "R-D040-S1",
+        "R-D040-S2",
+        "R-D044-M",
+        "R-D045-S1",
+        "R-D048-S2",
+        "R-D049-S2",
+        "R-D051-S1",
+        "R-D051-M",
+        "R-D052-S1",
+        "R-D055-M",
+        "R-D055-S2",
+        "R-D056-S1",
+        "R-D056-M",
+        "R-D057-S1",
+        "R-D058-S1",
+        "R-D058-S2",
+        "R-D060-S1",
+        "R-D061-S2",
+        "R-D062-S2",
+        "R-D063-S1",
+        "R-D064-M",
+        "R-D066-S2",
+        "R-D067-S2",
+        "R-D068-S1",
+        "R-D069-S1",
+        "R-D069-S2",
+        "R-D070-S1",
+        "R-D070-S2",
+        "R-D071-S1",
+        "R-D076-S1",
+        "R-D080-S1",
+        "R-D081-S1",
+        "R2-D006-CORE",
+        "R2-D006-EXTRA",
+        "R2-D008-CORE",
+        "R2-D008-EXTRA",
+        "R2-D010-CORE",
+        "R2-D010-EXTRA",
+        "R2-D012-CORE",
+        "R2-D012-EXTRA",
+        "R2-D013-CORE",
+        "R2-D013-EXTRA",
+        "R2-D014-CORE",
+        "R2-D014-EXTRA",
+        "R2-D016-CORE",
+        "R2-D016-EXTRA",
+        "R2-D017-CORE",
+        "R2-D017-EXTRA",
+        "R2-D019-CORE",
+        "R2-D019-EXTRA",
+        "R2-D022-CORE",
+        "R2-D022-EXTRA",
+        "R2-D024-CORE",
+        "R2-D024-EXTRA",
+        "R2-D027-CORE",
+        "R2-D027-EXTRA",
+        "R2-D028-CORE",
+        "R2-D028-EXTRA",
+        "R2-D030-CORE",
+        "R2-D030-EXTRA",
+        "R2-D033-CORE",
+        "R2-D033-EXTRA",
+        "R2-D034-CORE",
+        "R2-D050-CORE",
+        "R2-D050-EXTRA",
+        "R2-D069-CORE",
+        "R2-D070-CORE",
+        "R2-D070-EXTRA",
+        "R2-D078-CORE",
+        "R2-D080-CORE",
+        "R2-D082-CORE",
+        "R2-D082-EXTRA",
+        "R2-D083-CORE",
+        "R2-D083-EXTRA",
+        "R2-D084-CORE",
+        "R2-D029-SUP",
+        "R2-D066-SUP",
+        "DX-BASELINE-F1-M",
+        "DX-BASELINE-F3-S",
+        "DX-BASELINE-F4-S",
+        "DX-BASELINE-F4-M",
+        "DX-W01-F3-S",
+        "DX-W04-F3-S",
+        "DX-W05-F1-S",
+        "DX-W05-F2-S",
+        "DX-W06-F2-S",
+        "DX-W06-F4-M",
+        "DX-W07-F1-M",
+        "DX-W07-F3-S",
+        "DX-W08-F1-M",
+        "DX-W09-F2-S",
+        "DX-W09-F4-S",
+        "DX-W10-F2-S",
+        "DX-W11-F1-S",
+        "DX-W12-F4-M",
+        "R2-DRAFT-BASELINE-R2-F3-S",
+        "R2-DRAFT-W01-R2-F1-S",
+        "R2-DRAFT-W01-R2-F3-M",
+        "R2-DRAFT-W03-R2-F3-S",
+        "R2-DRAFT-W03-R2-F4-S",
+        "R2-DRAFT-W06-R2-F2-S",
+        "R2-DRAFT-W06-R2-F4-S",
+        "R2-DRAFT-W07-R2-F1-M",
+        "R2-DRAFT-W08-R2-F2-S",
+        "R2-DRAFT-W08-R2-F3-S",
+        "R2-DRAFT-W09-R2-F3-M",
+        "R2-DRAFT-W10-R2-F1-S",
+        "R2-DRAFT-W11-R2-F2-M",
+        "R2-DRAFT-W12-R2-F1-S"
+      ],
+      "selectedCount": 133,
+      "uniqueSelectedPassages": 112,
+      "associatedQuestionCount": 335,
+      "notSelected": 508,
+      "screen": "Targeted lexical screening of material title/text and question prompt/options/explanation/evidence. Read selected passage and relevant question/explanation contexts; not blind review, no full all-option and image review claim.",
+      "findings": [
+        {
+          "ids": [
+            "R-D014-S1",
+            "R-D062-S2"
+          ],
+          "risk": "Historical mains plug example; R-D014-S1 depicts child plugging device in without adult supervision; R-D062-S2 says plug not connected but no new insertion. Safety wording/adult boundary requires review; not infer current active lesson defect."
+        },
+        {
+          "ids": [
+            "R-D071-S1",
+            "DX-W01-F3-S",
+            "DX-W11-F1-S"
+          ],
+          "risk": "Historical electrical toy and circuit checks; distinguish low-voltage toy battery from mains or unknown wiring; adult assistance boundary not explicit for all actions."
+        },
+        {
+          "ids": [
+            "R-D006-S1",
+            "R-D080-S1",
+            "R-D069-S1"
+          ],
+          "risk": "Historical water edge retrieval and food cutting wording; adult context not explicit; not a confirmed active product defect."
+        },
+        {
+          "ids": [
+            "R2-D013-CORE",
+            "R2-D013-EXTRA",
+            "R2-D008-CORE",
+            "R2-D008-EXTRA"
+          ],
+          "risk": "Fictional constrained plan requires adult ground check, lightning pause; no generalized real-world outdoor safety clearance inferred from absence of visible lightning. Roof option rejected in actual answer."
+        },
+        {
+          "ids": [
+            "R-D066-S2",
+            "R2-D066-SUP"
+          ],
+          "risk": "Glass cup activity explicitly teacher-guided, light tapping; active reserve preserves teacher supervision."
+        },
+        {
+          "ids": [
+            "R2-D024-CORE",
+            "R2-D024-EXTRA",
+            "R2-D027-CORE",
+            "R2-D027-EXTRA",
+            "R2-D030-CORE",
+            "R2-D030-EXTRA"
+          ],
+          "risk": "Staff confirms road conditions; closed or unknown route excluded; repair by staff."
+        }
+      ],
+      "decision": "PARTIAL_RETAINED: review findings recorded, safety boundary follow-up and full risk association remain; do not classify as harmless by default or claim entire corpus safe."
+    },
+    "execution": {
+      "run": 46444763921,
+      "artifacts": [
+        15391811564,
+        15391576849,
+        15391197503,
+        15389619421,
+        15389499331
+      ],
+      "scope": "5 actual shards recovered, both role network entry success, one new reading retry, diagnostic unavailable; CRC and SHA verified."
+    },
+    "strictBlind": {
+      "count": "60/120",
+      "input": "same prior answer-free package; no independent context available",
+      "status": "NOT_RUN"
+    },
+    "internal": 59,
+    "uat": 13,
+    "issue163": "OPEN",
+    "limits": "No formal product or global ledger changes. Review and scoped signoff not whole original contract PASS. Remaining original assertions preserved."
   }
 }
