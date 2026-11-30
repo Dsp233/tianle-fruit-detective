@@ -12,11 +12,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: familyresume, engine: chromium, run: 46349532867, artifact: 'r11-d2-final-internal-familyresume-chromium'}
-          - {case: familyresume, engine: webkit, run: 46349532867, artifact: 'r11-d2-final-internal-familyresume-webkit'}
-          - {case: firstresume, engine: chromium, run: 46349532867, artifact: 'r11-d2-final-internal-firsttask-chromium'}
-          - {case: firstresume, engine: webkit, run: 46349532867, artifact: 'r11-d2-final-internal-firsttask-webkit'}
-          - {case: coursecompare, engine: chromium, run: 0, artifact: ''}
+          - {case: familyresume, engine: chromium, run: 46349844908, artifact: 'r11-d2-final-internal-familyresume-chromium', day: 0}
+          - {case: familyresume, engine: webkit, run: 46349844908, artifact: 'r11-d2-final-internal-familyresume-webkit', day: 0}
+          - {case: firstmath, engine: chromium, run: 46349532867, artifact: 'r11-d2-final-internal-firsttask-chromium', day: 0}
+          - {case: firstmath, engine: webkit, run: 46349532867, artifact: 'r11-d2-final-internal-firsttask-webkit', day: 0}
+          - {case: variantrefresh, engine: webkit, run: 46348502974, artifact: 'r11-d1-archived-variation-D-webkit', day: 0}
+          - {case: f19, engine: chromium, run: 0, artifact: '', day: 15}
+          - {case: f19, engine: chromium, run: 0, artifact: '', day: 64}
+          - {case: f19, engine: webkit, run: 0, artifact: '', day: 68}
+          - {case: f19, engine: webkit, run: 0, artifact: '', day: 84}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -39,9 +43,10 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
+          D_DAY: ${{ matrix.day }}
         run: python3 tools/r11-product/d-r11-d2-final-internal-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-final-internal-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-final-internal-${{ matrix.case }}-${{ matrix.engine }}-${{ matrix.day }}
           path: r11-probe-output/
