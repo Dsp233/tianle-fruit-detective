@@ -12,14 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: export, engine: chromium, run: 46336248402, artifact: 'r11-d2-final-internal-sketch-chromium'}
-          - {case: export, engine: webkit, run: 46336248402, artifact: 'r11-d2-final-internal-sketch-chromium'}
-          - {case: pinyin, engine: chromium, run: 46335361277, artifact: 'r11-d2-final-internal-reading-chromium'}
-          - {case: pinyin, engine: webkit, run: 46335361277, artifact: 'r11-d2-final-internal-reading-webkit'}
-          - {case: due, engine: chromium, run: 46279796813, artifact: 'r11-d2-parent-history-ra-chromium'}
-          - {case: due, engine: webkit, run: 46279796813, artifact: 'r11-d2-parent-history-rd-webkit'}
-          - {case: archiveparent, engine: chromium, run: 46336248402, artifact: 'r11-d2-final-internal-parent-chromium'}
-          - {case: archiveparent, engine: webkit, run: 46336248402, artifact: 'r11-d2-final-internal-parent-webkit'}
+          - {case: oldapi, engine: chromium, run: 46336248402, artifact: 'r11-d2-final-internal-parent-chromium'}
+          - {case: oldapi, engine: webkit, run: 46335361277, artifact: 'r11-d2-final-internal-parent-webkit'}
+          - {case: identity, engine: chromium, run: 0, artifact: ''}
+          - {case: identity, engine: webkit, run: 0, artifact: ''}
+          - {case: zoom, engine: chromium, run: 46335361277, artifact: 'r11-d2-final-internal-reading-chromium'}
+          - {case: zoom, engine: webkit, run: 46335361277, artifact: 'r11-d2-final-internal-reading-webkit'}
+          - {case: isolation, engine: chromium, run: 0, artifact: ''}
+          - {case: isolation, engine: webkit, run: 0, artifact: ''}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
