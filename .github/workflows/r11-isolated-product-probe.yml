@@ -12,14 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: familyresume, engine: chromium, run: 46347935215, artifact: 'r11-d2-final-internal-family-chromium'}
-          - {case: familyresume, engine: webkit, run: 46347935215, artifact: 'r11-d2-final-internal-family-webkit'}
-          - {case: nolocks, engine: chromium, run: 0, artifact: ''}
-          - {case: nolocks, engine: webkit, run: 0, artifact: ''}
-          - {case: firsttask, engine: chromium, run: 0, artifact: ''}
-          - {case: firsttask, engine: webkit, run: 0, artifact: ''}
-          - {case: ax, engine: chromium, run: 0, artifact: ''}
-          - {case: ax, engine: webkit, run: 0, artifact: ''}
+          - {case: familyresume, engine: chromium, run: 46349532867, artifact: 'r11-d2-final-internal-familyresume-chromium'}
+          - {case: familyresume, engine: webkit, run: 46349532867, artifact: 'r11-d2-final-internal-familyresume-webkit'}
+          - {case: firstresume, engine: chromium, run: 46349532867, artifact: 'r11-d2-final-internal-firsttask-chromium'}
+          - {case: firstresume, engine: webkit, run: 46349532867, artifact: 'r11-d2-final-internal-firsttask-webkit'}
+          - {case: coursecompare, engine: chromium, run: 0, artifact: ''}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
