@@ -33,12 +33,11 @@ jobs:
           s=p.read_text()
           old="z['afterSpeak']=p.evaluate('window.__d1Voice')"
           assert old in s
-          s=s.replace(old, """p.wait_for_function("window.__d1Voice.some(x=>x.action==='speak')",timeout=12000)
-              z['afterSpeak']=p.evaluate('window.__d1Voice');save()""")
+          s=s.replace(old, """p.wait_for_function("window.__d1Voice.some(x=>x.action==='speak')",timeout=12000); z['afterSpeak']=p.evaluate('window.__d1Voice');save()""")
           old='p.wait_for_function("Boolean(window.__AMC8_ReadingRuntime)&&window.__AMC8_ReadingRuntime.engine().status().status===\'ready\'",timeout=60000)'
           assert old in s
-          s=s.replace(old, """p.wait_for_function("window.__d1Voice.some(x=>x.action==='cancel'&&x.pending&&window.__d1Voice.some(y=>y.action==='speak'&&y.text===x.pending))",timeout=12000)
-              z['callsAfterSwitch']=p.evaluate('window.__d1Voice');save()""")
+          s=s.replace(old, """p.wait_for_function("n=>window.__d1Voice.slice(n).some(x=>x.action==='cancel'&&x.pending&&window.__d1Voice.slice(0,n).some(y=>y.action==='speak'&&y.text===x.pending))",arg=len(z['afterSpeak']),timeout=12000); z['callsAfterSwitch']=p.evaluate('window.__d1Voice');save()""")
+          compile(s,str(p),'exec')
           p.write_text(s)
           PY
           python3 tools/r11-product/d1-rotation-voice-residual-20261130.py
