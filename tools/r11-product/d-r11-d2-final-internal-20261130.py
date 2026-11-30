@@ -728,6 +728,48 @@ def support_projection():
  q.click();ready(p);z['review']=cap('support-review')
  z['after']=get();z['sourceExact']=all(z['before'].get(k)==z['after'].get(k) for k in ('attempts','competition','rtm1'))
  return z
+def due_wrong_history():
+ # Actual diagnostic archive from 45523250855; only origin remap for isolated public browser.
+ p.goto(PUB+'index.html#reading',wait_until='domcontentloaded');rdready(p)
+ before=events(RKEY)
+ wrong=[e for e in before.values() if e.get('type')=='attempt' and e.get('correct') is False]
+ assert wrong and all(e['at']<int(time.time()*1000) for e in wrong)
+ z={'wrong':wrong,'oldCount':len(before),'now':int(time.time()*1000),'stateBefore':rdstate(p)}
+ reading_home(p);rdclick('rdParent');z['parent']=cap('historical-wrong-parent');z['report']=rdstate(p)['report']
+ # Inspect actual due entries and recommendation, not create a due record or set time.
+ a=loc(p,'rdRemediate')
+ if a.count() and a.first.is_enabled():
+  a.first.click();rdready(p);z['selected']=rdstate(p)['snapshot'].get('session');z['start']=cap('historical-wrong-remediation')
+  if loc(p,'rdPanelAll').count():rdclick('rdPanelAll')
+  if loc(p,'rdReadDone').count():
+   z['story']= [rdclean(v) for v in p.locator('.rd-story-text:visible').all()];rdclick('rdReadDone');z['prompt']=cap('historical-wrong-new-prompt')
+  z['current']=p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return c&&{id:c.question?.id,material:c.material?.id,day:c.material?.day,week:c.material?.week,prompt:c.question?.prompt,options:c.question?.options}}")
+ z['oldExact']=retained(before,events(RKEY));z['newAttempts']=[e for k,e in events(RKEY).items() if k not in before and e.get('type')=='attempt'];assert z['oldExact'] and not z['newAttempts']
+ return z
+def pd_back_from_completion():
+ ready_profile(p);old=raw(KEY);r0=events(RKEY);s=old['topicPractice']['session'];oldext=old['competition']['extensions'];oldmain=old['competition']['attempts'];wanted={a['taskId'] for a in oldext if a.get('firstAttempt') and a.get('correct') and not a.get('hinted')}
+ z={'session':s['id'],'startCursor':s['cursor'],'steps':[]}
+ math_home(p)
+ if loc(p,'topicResume').count() and loc(p,'topicResume').first.is_enabled():click('topicResume')
+ for i in range(12):
+  cur=p.evaluate("()=>typeof playerTask==='function'&&playerTask()?playerTask().id:null")
+  z['steps'].append({'id':cur,'controls':controls(p)})
+  if cur in wanted:
+   v=work()
+   if not v['active'].startswith('variation:') and loc(p,'competitionIndependentVariation').count():click('competitionIndependentVariation');v=work()
+   if v['active'].startswith('variation:') and v['scopes'][v['active']]['answerState']=='correct':
+    z['before']=v;z['beforeShot']=snap(p,'pd-saved-variant');break
+  q=loc(p,'topicPrevious')
+  if q.count() and q.first.is_enabled():q.first.click();ready(p)
+  else:break
+ if 'before' not in z:return dict(z,status='NATIVE_CURSOR_NOT_REACHED')
+ p.reload(wait_until='domcontentloaded');ready(p)
+ if loc(p,'topicResume').count() and loc(p,'topicResume').first.is_enabled():click('topicResume')
+ cur=work()
+ if cur['id']==z['before']['id'] and not cur['active'].startswith('variation:') and loc(p,'competitionIndependentVariation').count():click('competitionIndependentVariation');cur=work()
+ z['after']=cur;z['shot']=snap(p,'pd-variant-after-reload');z['scopeExact']=cur['id']==z['before']['id'] and cur['scopes'][z['before']['active']]==z['before']['scopes'][z['before']['active']]
+ z['oldExact']=oldext==raw(KEY)['competition']['extensions'] and oldmain==raw(KEY)['competition']['attempts'] and retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY)) and retained(r0,events(RKEY))
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -743,7 +785,12 @@ try:
   kw={'viewport':{'width':1024,'height':768},'has_touch':True,'accept_downloads':True}
   q=list(Path('/tmp/d-latest').rglob('*-storage.json'))
   if q:
+   if CASE=='duewrong':
+    q=[a for a in q if a.name==os.environ['D_ARCHIVE']+'-storage.json']
    assert len(q)==1,q;kw['storage_state']=json.loads(q[0].read_text())
+   if CASE=='duewrong':
+    for origin in kw['storage_state']['origins']:
+     assert origin['origin'].startswith('http://127.0.0.1:');origin['origin']='https://dsp233.github.io'
   ctx=browser.new_context(**kw)
   if CASE=='gate':
    ctx.add_init_script("""(()=>{window.__d2speech=[];let s=window.speechSynthesis;if(!s)return;for(let k of ['speak','cancel','pause','resume']){let f=s[k].bind(s);s[k]=function(...a){window.__d2speech.push({action:k,text:a[0]?.text||null});return f(...a)}}})()""")
@@ -751,7 +798,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
