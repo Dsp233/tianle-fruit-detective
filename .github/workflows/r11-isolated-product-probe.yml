@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 saved A B D normal continuation
+name: AMC8 R1.1 D1 saved A B D exact cursor continuation
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {profile: A, engine: chromium, artifact: r11-d2-persona-journey-ma-chromium}
-          - {profile: B, engine: webkit, artifact: r11-d2-persona-journey-mb-webkit}
-          - {profile: D, engine: webkit, artifact: r11-d2-persona-journey-md-webkit}
+          - {profile: A, engine: chromium, artifact: r11-d1-persona-A-chromium}
+          - {profile: B, engine: webkit, artifact: r11-d1-persona-B-webkit}
+          - {profile: D, engine: webkit, artifact: r11-d1-persona-D-webkit}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46273610659
+          run-id: 46343994741
           name: ${{ matrix.artifact }}
           path: /tmp/d-latest
       - run: |
