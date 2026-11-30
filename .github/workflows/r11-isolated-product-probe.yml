@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 exact remaining QA URL identity
+name: AMC8 R1.1 D2 #160 independent public acceptance and residuals
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -7,28 +7,39 @@ permissions:
   contents: read
   actions: read
 jobs:
-  qa-url:
+  independent-160:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        include:
+          - {engine: chromium, case: draft, run: 46276924271, artifact: r11-d2-pc-original-chromium}
+          - {engine: webkit, case: draft, run: 46276924271, artifact: r11-d2-pc-original-chromium}
+          - {engine: chromium, case: first, run: 46277731783, artifact: r11-d2-pc-guarded-continuation}
+          - {engine: webkit, case: first, run: 46277731783, artifact: r11-d2-pc-guarded-continuation}
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 332d77be9616b0905cc20d55faf38bd7cffecde2
+      - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          path: /tmp/d-original
       - run: |
           python3 -m pip install --user playwright==1.57.0
-          python3 -m playwright install --with-deps chromium
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
-          D_SHARD: ${{ matrix.shard }}
-        run: python3 tools/r11-product/d-r11-d2-qa-full-url-20261129.py
+          D_ENGINE: ${{ matrix.engine }}
+          D_CASE: ${{ matrix.case }}
+        run: python3 tools/r11-product/d-r11-d2-160-final-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-qa-url-${{ matrix.shard }}
+          name: r11-d2-160-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
