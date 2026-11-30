@@ -429,6 +429,133 @@ def variant_saved():
  q.first.fill(str(answer));click('competitionExtensionCheck');z['submitted']=work();z['submittedUI']=cap('variant-submitted')
  p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
  z['reload']=work();z['reloadUI']=cap('variant-reload');return z
+def family_resume_exact():
+ z={'steps':[]};route=PUB+'qa/normal/index.html';key='tianle_amc8_qa_normal_rc79_v1'
+ def get():return json.loads(p.evaluate('k=>localStorage.getItem(k)',key) or '{}')
+ def go():
+  p.goto(route,wait_until='domcontentloaded');ready(p)
+  if loc(p,'topicStart').count()==0:
+   q=p.locator('[data-action=home]:visible')
+   if q.count():q.first.click();ready(p)
+  assert loc(p,'topicStart').count(),controls(p)
+ def one(label,f):
+  try:z['steps'].append({'label':label,'result':f()})
+  except Exception as e:z['steps'].append({'label':label,'error':repr(e),'last':cap(label+'-error')})
+ go();z['before']=get();assert len(z['before']['competition']['attempts'])==1 and not z['before']['competition']['attempts'][0]['correct']
+ def legacy():
+  if get().get('attempts'):return {'reuse':get()['attempts']}
+  go()
+  q=p.locator('#app summary').filter(has_text='家长查看').first
+  if q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+  click('knowledge')
+  p.locator('[data-action=network][data-code=A01]:visible').first.click();ready(p)
+  z['network']=cap('old-network')
+  q=p.locator('[data-action=micro]:visible')
+  if not q.count():
+   q=p.locator('[data-action=networkSkill]:visible')
+   if q.count():q.first.click();ready(p)
+   q=p.locator('[data-action=micro]:visible')
+  assert q.count(),controls(p)
+  q.first.click();ready(p)
+  t=p.evaluate("()=>{let t=taskNow();return {id:t.id,prompt:t.prompt,options:t.options,answer:t.answer,mode:t.mode}}")
+  opts=loc(p,'choice').all()
+  if opts:
+   # Test stimulus only: choose a known non-key option, no independent correctness credit.
+   q=next(q for q in opts if str(q.get_attribute('data-index'))!=str(t['answer']))
+   q.click();click('check')
+  else:
+   q=p.locator('#app input:visible').filter(has_not=p.locator('[type=checkbox]'))
+   assert q.count()==1,controls(p)
+   q.fill('999999');click('check')
+  a=get()['attempts'];assert a and a[-1]['gradingResult']=='incorrect',a
+  return {'task':t,'record':a[-1],'ui':cap('legacy-new-wrong')}
+ def rtm():
+  if any(e.get('type')=='response_submitted' for e in get().get('rtm1',{}).get('eventsById',{}).values()):return {'reuse':get()['rtm1']}
+  go();unlock(p);select_scope(p,['A01','A02'])
+  h=p.get_by_text('细化已掌握知识 / 指定真题',exact=True)
+  if h.count() and h.first.is_visible():h.first.click();ready(p)
+  z['sourceControls']=cap('source-select')
+  for src,want in [('AMC8',True),('original',False)]:
+   q=p.locator('[data-action=sourceToggle][data-code="'+src+'"]:visible')
+   if not q.count():q=p.locator('[data-action=sourceToggle][data-source="'+src+'"]:visible')
+   if q.count() and (q.first.get_attribute('aria-pressed')=='true')!=want:q.first.click();ready(p)
+  choose_group(p,'AMC8-2023-01');a=active(p);assert a['submissionOrdinal']==0
+  p.locator('[data-action=rtmChoice][data-value=wrong1]:visible').first.click();click('rtmSubmit');a=active(p);assert a['feedback']['outcome']=='INCORRECT'
+  out={'wrong':a,'ui':cap('linked-new-wrong')}
+  if loc(p,'rtmDiagnostic').count():
+   click('rtmDiagnostic');out['probe']=active(p)
+   q=p.locator('[data-action=rtmChoice][data-value=wrong1]:visible')
+   if q.count():q.first.click();click('rtmSubmit');out['probeAfter']=active(p)
+  return out
+ one('legacy',legacy);one('rtm',rtm)
+ z['preParent']=get()
+ def parent():
+  go();q=p.locator('#app summary').filter(has_text='家长查看').first
+  if q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+  click('progress')
+  for q in p.locator('[data-legacy-math-records] summary,[data-competition-math-records] summary').all():
+   if not q.evaluate('e=>e.parentElement.open'):q.click()
+  return {'ui':cap('three-source-parent'),'sections':p.evaluate("""()=>[...document.querySelectorAll('[data-math-independent-errors],[data-math-support-queue],[data-legacy-math-records],[data-competition-math-records]')].map(e=>({text:e.innerText,links:[...e.querySelectorAll('[data-action]')].map(q=>({action:q.dataset.action,id:q.dataset.id,text:q.innerText}))}))""")}
+ one('parent',parent);z['after']=get();z['sourceExact']=all(z['preParent'].get(k)==z['after'].get(k) for k in ['attempts','competition','rtm1']);return z
+def concurrent_no_locks():
+ # Isolated QA namespace, unique fresh task, deterministic wrong stimulus. Do not credit a new independent answer.
+ route=PUB+'qa/?familyId=outsideAngle&configuration=outsideAngle&seed=879&generatorRevision=3'
+ c=p.context;c.add_init_script("Object.defineProperty(navigator,'locks',{value:undefined,configurable:true});")
+ p.goto(route,wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+ a=c.new_page();a.set_default_timeout(12000);a.goto(route,wait_until='domcontentloaded');a.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000)
+ a.wait_for_function("typeof progressStore!=='undefined'&&progressStore.getStatus()!=='acquiring'",timeout=30000)
+ def state(q):
+  return q.evaluate("""()=>({locks:typeof navigator.locks,store:progressStore.getStatus(),canPersist,task:playerTask()?.id,attempts:saved.competition?.attempts||[],raw:localStorage.getItem('tianle_amc8_qa_rc79_v1'),message:document.body.innerText.slice(0,4000)})""")
+ z={'before':[state(p),state(a)]};assert all(q['locks']=='undefined' for q in z['before'])
+ # Both tabs try same visible input. Actual buttons only, not direct persistence mutation.
+ for q in [p,a]:
+  try:
+   opts=loc(q,'competitionPick')
+   if opts.count() and opts.first.is_enabled():opts.first.click(timeout=4000)
+   else:
+    inp=q.locator('[data-competition-input=main]:visible')
+    if inp.count() and inp.first.is_enabled():inp.first.fill('999999')
+  except Exception:pass
+ z['prepared']=[state(p),state(a)];z['clicks']=[]
+ # Issue both clicks in one event-loop tick through native click on visible enabled controls.
+ for q in [p,a]:
+  btn=loc(q,'check').first
+  if btn.count() and btn.is_enabled():
+   try:btn.click(timeout=5000,no_wait_after=True);z['clicks'].append('actual-click')
+   except Exception as e:z['clicks'].append(repr(e))
+  else:z['clicks'].append('disabled-or-missing')
+ p.wait_for_timeout(500);z['after']=[state(p),state(a)]
+ z['shots']=[snap(p,'nolocks-writer'),snap(a,'nolocks-other')]
+ a.close();p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+ z['return']=state(p);z['returnShot']=snap(p,'nolocks-recovered')
+ return z
+def first_task():
+ z={'steps':[]}
+ t=time.monotonic();p.goto(PUB,wait_until='domcontentloaded');p.locator('[data-home-hub]').wait_for(timeout=30000)
+ z['steps'].append({'action':'cold portal','seconds':time.monotonic()-t,'ui':cap('first-portal')})
+ p.locator('[data-home-hub] [data-action=reading]').click();rdready(p);z['steps'].append({'action':'reading','ui':cap('first-reading')})
+ if loc(p,'rdStart').count()==0:rdclick('rdPlan');z['steps'].append({'action':'plan','ui':cap('first-plan')})
+ q=loc(p,'rdStart');assert q.count();q.first.click();rdready(p);z['steps'].append({'action':'start','ui':cap('first-task')})
+ assert loc(p,'rdReadDone').count()
+ z['readingNoAttempt']=not any(e.get('type')=='attempt' for e in events(RKEY).values())
+ p.goto(PUB,wait_until='domcontentloaded');p.locator('[data-home-hub]').wait_for();p.locator('[data-home-hub] [data-action=home]').click();ready(p)
+ z['mathHome']=cap('first-math');z['mathParentControls']=[v for v in controls(p) if '家长' in v['text'] or v['action']=='topicStart']
+ if loc(p,'topicStart').count() and loc(p,'topicStart').first.is_enabled():click('topicStart');z['mathFirst']=cap('first-math-task')
+ else:z['mathFirstBlocked']=True
+ return z
+def visual_access():
+ # Fresh actual pre-hint scope; no correctness regrade. Read DOM accessibility surfaces, keyboard and network.
+ requests=[];responses=[];p.on('request',lambda v:requests.append({'url':v.url,'method':v.method,'type':v.resource_type}));p.on('response',lambda v:responses.append({'url':v.url,'status':v.status,'length':v.headers.get('content-length')}))
+ q=PUB+'qa/?familyId=outsideAngle&configuration=outsideAngle&seed=3&generatorRevision=3'
+ p.goto(q,wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+ z={'initial':cap('ax-first'),'before':work()}
+ z['accessible']=p.locator('#app').aria_snapshot()
+ z['attributes']=p.evaluate("""()=>[...document.querySelectorAll('#app [aria-label],#app [title],#app [alt],#app svg title,#app svg desc,#app [hidden]')].map(e=>({tag:e.tagName,visible:!!e.getClientRects().length,label:e.getAttribute('aria-label'),title:e.getAttribute('title'),alt:e.getAttribute('alt'),text:e.textContent.slice(0,300)}))""")
+ z['focus']=[]
+ for _ in range(20):
+  p.keyboard.press('Tab');z['focus'].append(p.evaluate("""()=>{let e=document.activeElement,s=getComputedStyle(e);return {tag:e.tagName,text:e.innerText?.slice(0,100),action:e.dataset.action,aria:e.getAttribute('aria-label'),color:s.color,background:s.backgroundColor,outline:s.outline,rect:e.getBoundingClientRect().toJSON()}}"""))
+ z['requests']=requests;z['responses']=responses;z['heap']=p.evaluate("()=>performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null")
+ z['after']=work();assert z['after']['attempts']==z['before']['attempts'];return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -452,7 +579,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
