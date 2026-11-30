@@ -908,6 +908,117 @@ def legacy_role_exact():
  p.locator('[data-action=network][data-code=S02]:visible').first.click();ready(p);z['network']=cap('role-network')
  z['roleControls']=p.evaluate("""()=>[...document.querySelectorAll('#app [data-action]')].filter(e=>e.getClientRects().length).map(e=>({action:e.dataset.action,code:e.dataset.code,text:e.innerText,disabled:e.disabled}))""")
  return z
+def invariant_proof_native():
+ # Actual current normal S02.05 proof; independently derive reachable/minimal via BFS from visible task data.
+ from collections import deque
+ from itertools import combinations
+ p.goto(PUB+'index.html#math',wait_until='domcontentloaded');ready(p)
+ z={'roles':[]}
+ def btn(a,**attrs):
+  q=p.locator('#app [data-action='+a+']'+''.join('[data-'+k+'="'+str(v)+'"]' for k,v in attrs.items())+':visible')
+  assert q.count()==1,(a,attrs,q.count());q.click();ready(p)
+ def nav(role):
+  if loc(p,'knowledge').count()==0:
+   if loc(p,'next').count():click('next')
+   elif loc(p,'home').count():loc(p,'home').first.click();ready(p)
+  if loc(p,'knowledge').count()==0:
+   q=p.locator('#app summary').filter(has_text='家长查看').first
+   if q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+  if loc(p,'knowledge').count():click('knowledge')
+  q=p.locator('[data-action=network][data-code=S02]:visible')
+  if q.count():q.first.click();ready(p)
+  q=p.locator('[data-action=networkSkill][data-code="S02.05"]:visible')
+  if q.count():q.first.click();ready(p)
+  q=p.locator('[data-action=joint][data-code="J-S02-05-'+role+'"]:visible')
+  if not q.count() or not q.first.is_enabled():return False
+  q.first.click();ready(p);return True
+ def moves(colors,rule):
+  n=len(colors)
+  for i,j in combinations(range(n),2):
+   if rule in ('swapAdjacent','adjacentFlip') and j!=i+1:continue
+   a=list(colors)
+   if rule=='swapAdjacent':a[i],a[j]=a[j],a[i]
+   else:
+    for k in (i,j):a[k]='蓝' if a[k]=='红' else '红'
+   yield (i,j),tuple(a)
+  if rule=='flipOne':
+   for i in range(n):
+    a=list(colors);a[i]='蓝' if a[i]=='红' else '红';yield (i,),tuple(a)
+ def proof(role):
+  if not nav(role):return {'role':role,'status':'NOT_REACHABLE_NATIVE_ENTRY'}
+  t=p.evaluate("()=>{let t=taskNow();return t&&{id:t.id,rule:t.rule,kind:t.kind,coins:t.coins,goal:t.goal,minOps:t.minOps,prompt:t.prompt,joint:{kind:t.joint.kind,params:{operator:t.joint.params.operator,unitPrice:t.joint.params.unitPrice,fee:t.joint.params.fee,capacity:t.joint.params.capacity,plans:t.joint.params.plans}}}}")
+  if not t:return {'role':role,'status':'NATIVE_GATE','ui':cap('role-gate-'+role)}
+  assert t['id']=='J-S02-05-'+role and t['kind']=='proof',t
+  init=tuple(q['color'] for q in t['coins']);goal=tuple(t['goal']);rule=t['rule']
+  assert rule in ('swapAdjacent','adjacentFlip','flipPair','flipOne')
+  # BFS position/color state only, no product reachable or grading helpers.
+  seen={init:[]};que=deque([init])
+  while que:
+   a=que.popleft()
+   for ij,v in moves(a,rule):
+    if v not in seen:seen[v]=seen[a]+[ij];que.append(v)
+  reachable=goal in seen;path=seen.get(goal,[]);minimum=len(path) if reachable else None
+  d={'role':role,'task':t,'reachable':reachable,'minimum':minimum,'reachableStates':len(seen),'path':path,'initial':cap('proof-'+role+'-start')}
+  # Independent path for impossible case to demonstrate invariant, not infer failure from one try.
+  if reachable:
+   if len(path)<t['minOps']:return dict(d,status='MINIMUM_VS_REQUIRED_OPERATIONS_CONFLICT')
+  else:
+   state=init
+   for _ in range(t['minOps']):
+    ij,state=next(moves(state,rule));path.append(ij)
+  states=[init];a=init
+  for ij in path:
+   q=p.locator('[data-action=invariantCoin]:visible').all()
+   assert len(q)==len(a)
+   ids=[q[i].get_attribute('data-id') for i in ij]
+   for id in ids:btn('invariantCoin',id=id)
+   btn('invariantRun')
+   a=next(v for j,v in moves(a,rule) if j==tuple(ij));states.append(a)
+  d['states']=states
+  for i,a in enumerate(states):
+   for k,n in [('total',len(a)),('red',a.count('红'))]:
+    for _ in range(n):btn('invariantLedger',row=i,key=k,delta=1)
+   btn('invariantLedgerParity',row=i,value='odd' if a.count('红')%2 else 'even')
+  btn('invariantVerdict',value='reachable' if reachable else 'unreachable')
+  if not reachable:
+   for i,colors in enumerate([('红',),('蓝',)] if rule=='flipOne' else [('红','红'),('红','蓝'),('蓝','蓝')]):
+    for q in p.locator('[data-action=invariantProbeCoin][data-row="'+str(i)+'"]:visible').all():
+     btn('invariantProbeCoin',row=i,id=q.get_attribute('data-id'))
+    btn('invariantProbeRun',row=i)
+    delta=0 if rule=='swapAdjacent' else len(colors)-2*colors.count('红')
+    btn('invariantProbeDelta',row=i,value=delta)
+   for k in ['total']+(['red','redParity'] if rule=='swapAdjacent' else [] if rule=='flipOne' else ['redParity']):btn('invariantQuantity',value=k)
+  qp=t['joint']['params'];qty=goal.count('红') if reachable else 0
+  def cost(price,fee):return qty*price+fee if qty else 0
+  op=qp['operator'];vals={'quantity':qty}
+  if op=='extended-cover':
+   packs=(qty+qp['capacity']-1)//qp['capacity'];vals.update(packages=packs,unused=packs*qp['capacity']-qty)
+  elif op=='extended-offers':
+   plan=min(qp['plans'],key=lambda x:cost(x['unitPrice'],x['fee']));vals.update(cost=cost(plan['unitPrice'],plan['fee']),plan=plan['id'])
+  elif op=='extended-counter':vals.update(cost=cost(qp['unitPrice'],qp['fee']),reason='conditions')
+  else:vals.update(cost=cost(qp['unitPrice'],qp['fee']))
+  for k,v in vals.items():
+   if k=='plan':btn('jointPlan',value=v)
+   elif k=='reason':btn('jointExtendedReason',value=v)
+   else:
+    q=p.locator('[data-joint-field="'+k+'"]:visible');assert q.count()==1,(k,vals);q.fill(str(v));ready(p)
+  # Only impossible G requires actual wrong rationale rejection then valid proof; this is behavior not independent answer credit.
+  before=raw(KEY)
+  if not reachable and role=='G':
+   btn('invariantProof',value='failure');click('check');d['invalidProof']=cap('proof-wrong-rationale')
+   d['invalidRecords']=raw(KEY).get('attempts',[])[len(before.get('attempts',[])):]
+  btn('invariantProof',value='path' if reachable else 'count' if rule=='swapAdjacent' else 'parity')
+  d['validProof']=cap('proof-ready-'+role);click('check')
+  d['feedback']=cap('proof-feedback-'+role);d['records']=raw(KEY).get('attempts',[])[len(before.get('attempts',[])):]
+  return d
+ for role in ('G','I1','I2','C'):
+  try:
+   a=proof(role);z['roles'].append(a)
+   if loc(p,'next').count() and loc(p,'next').first.is_enabled():click('next')
+  except Exception as e:
+   z['roles'].append({'role':role,'error':repr(e),'last':cap('proof-failure-'+role)});break
+ # No time override, no D role qualification forced.
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -936,7 +1047,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact,'proofnative':invariant_proof_native}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
