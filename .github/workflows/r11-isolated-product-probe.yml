@@ -12,8 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: proofnative, engine: chromium, run: 46444763921, artifact: 'r11-d2-final-internal-rolepath-chromium-0', day: 0, archive: ''}
-          - {case: proofnative, engine: webkit, run: 46444763921, artifact: 'r11-d2-final-internal-rolepath-webkit-0', day: 0, archive: ''}
+          - {case: f19remain, engine: webkit, run: 46347497961, artifact: 'r11-d2-final-internal-dx-webkit', day: 2, archive: ''}
+          - {case: f19remain, engine: chromium, run: 46347497961, artifact: 'r11-d2-final-internal-dx-chromium', day: 15, archive: ''}
+          - {case: f19remain, engine: webkit, run: 46347497961, artifact: 'r11-d2-final-internal-dx-webkit', day: 64, archive: ''}
+          - {case: f19remain, engine: webkit, run: 46347497961, artifact: 'r11-d2-final-internal-dx-webkit', day: 68, archive: ''}
+          - {case: f19remain, engine: chromium, run: 46347497961, artifact: 'r11-d2-final-internal-dx-chromium', day: 84, archive: ''}
+          - {case: delaygate, engine: chromium, run: 46445615391, artifact: 'r11-d2-final-internal-proofnative-chromium-0', day: 0, archive: ''}
+          - {case: delaygate, engine: webkit, run: 46445615391, artifact: 'r11-d2-final-internal-proofnative-webkit-0', day: 0, archive: ''}
+          - {case: pdcross, engine: webkit, run: 46402984057, artifact: 'r11-d2-final-internal-pdprev-webkit-0', day: 0, archive: ''}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
