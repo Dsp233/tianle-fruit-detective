@@ -657,6 +657,77 @@ def f19_story():
   rdclick('rdSubmit')
  else:return z
  rdready(p);z['attempts']=[v for k,v in events(RKEY).items() if k not in prior and v.get('type')=='attempt'];z['after']=cap('f19-'+str(day)+'-after');z['oldExact']=retained(prior,events(RKEY));return z
+def f19_resume_grid():
+ # Actual saved D068 session, prior story already recorded; no repeated answer.
+ p.goto(PUB+'index.html#reading',wait_until='domcontentloaded');rdready(p)
+ prior=events(RKEY);assert not any(v.get('type')=='attempt' and v.get('questionId')=='R2-S68-1' for v in prior.values())
+ if loc(p,'rdResume').count() and loc(p,'rdResume').first.is_enabled():rdclick('rdResume')
+ c=p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return c&&{id:c.question?.id,material:c.material?.id}}")
+ assert c and c['id']=='R2-S68-1',c
+ z={'before':cap('mirror-before'),'identity':c,'derivation':'3 rows, 4 columns; reflection c→5−c. Given cells 0,5,8; added cells 3,6,11.'}
+ for i in (3,6,11):
+  q=p.locator('[data-action=rdWpCell][data-index="'+str(i)+'"]:visible');assert q.count()==1;q.click();rdready(p)
+ z['filled']=cap('mirror-filled')
+ rdclick('rdSubmit');rdready(p)
+ z['attempts']=[v for k,v in events(RKEY).items() if k not in prior and v.get('type')=='attempt']
+ assert len(z['attempts'])==1 and z['attempts'][0]['questionId']==c['id']
+ z['after']=cap('mirror-after');z['oldExact']=retained(prior,events(RKEY));return z
+def pd_resume_variant():
+ # Same archive at cursor 0. Only navigate via actual skip/previous; never submit old mains.
+ ready_profile(p);old=raw(KEY);rb0=events(RKEY);s=old['topicPractice']['session'];oldmain=old['competition']['attempts'];oldext=old['competition']['extensions']
+ wanted={a['taskId'] for a in oldext if a.get('firstAttempt') and a.get('correct') and not a.get('hinted')}
+ z={'session':s['id'],'wanted':list(wanted),'steps':[]}
+ math_home(p);click('topicResume')
+ for i in range(12):
+  cur=work();z['steps'].append({'id':cur['id'],'scope':cur['active'],'controls':controls(p)})
+  if cur['id'] in wanted:
+   if not cur['active'].startswith('variation:'):
+    q=loc(p,'competitionIndependentVariation')
+    if q.count() and q.first.is_enabled():click('competitionIndependentVariation');cur=work()
+   if cur['active'].startswith('variation:') and cur['scopes'][cur['active']]['answerState']=='correct':
+    z['before']=cur;z['beforeShot']=snap(p,'pd-variant-saved');break
+  q=loc(p,'topicSkip')
+  if q.count() and q.first.is_enabled():click('topicSkip')
+  elif loc(p,'topicPrevious').count() and loc(p,'topicPrevious').first.is_enabled():click('topicPrevious')
+  else:break
+  if not p.locator('[data-action=competitionHint]:visible').count() and loc(p,'topicResume').count():click('topicResume')
+ if 'before' not in z:return dict(z,status='NOT_PROVEN_CURSOR')
+ p.reload(wait_until='domcontentloaded');ready(p)
+ if loc(p,'topicResume').count() and loc(p,'topicResume').first.is_enabled():click('topicResume')
+ cur=work()
+ if cur['id']==z['before']['id'] and not cur['active'].startswith('variation:') and loc(p,'competitionIndependentVariation').count():click('competitionIndependentVariation');cur=work()
+ z['after']=cur;z['afterShot']=snap(p,'pd-variant-reload')
+ z['scopeExact']=cur['id']==z['before']['id'] and cur['scopes'][z['before']['active']]==z['before']['scopes'][z['before']['active']]
+ z['eventsExact']=raw(KEY)['competition']['extensions']==oldext and raw(KEY)['competition']['attempts']==oldmain and retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY)) and retained(rb0,events(RKEY))
+ return z
+def theme_closed_reopen():
+ ready_profile(p);old=raw(KEY);r0=events(RKEY);s=old['topicPractice']['session'];z={'session':s['id'],'before':old['topicPractice'],'steps':[]}
+ # Prior remove/change/restore already executed; now only close/reopen context page.
+ math_home(p);z['home']=cap('theme-before-close')
+ # Close page not whole context (persistent storage retained as real reload).
+ c=p.context;p.close();q=c.new_page();q.set_default_timeout(18000)
+ q.goto(PUB+'index.html#math',wait_until='domcontentloaded');ready(q)
+ a=q.evaluate("()=>JSON.parse(localStorage.getItem('tianle_amc8_question_design_v1'))")
+ z['after']=a['topicPractice'];z['selectedExact']=z['before'].get('selectedTopicIds')==z['after'].get('selectedTopicIds');z['sessionExact']=z['before'].get('session')==z['after'].get('session')
+ z['mathEventsExact']=old.get('rtm1',{}).get('eventsById',{})==a.get('rtm1',{}).get('eventsById',{});z['attemptsExact']=old.get('competition',{}).get('attempts')==a.get('competition',{}).get('attempts')
+ z['shot']=snap(q,'theme-reopened')
+ # keep original variable usable for outer identity check, rather than leave closed page
+ globals()['p']=q
+ return z
+def support_projection():
+ route=PUB+'qa/normal/index.html';key='tianle_amc8_qa_normal_rc79_v1'
+ def get():return raw(key)
+ p.goto(route,wait_until='domcontentloaded');ready(p);z={'before':get()}
+ # Read-only parent review of the previously recorded wrong guided task; no additional wrong stimulus.
+ if not loc(p,'progress').count():
+  q=p.locator('#app summary').filter(has_text='家长查看').first
+  if q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+ click('progress');z['queue']=cap('support-queue')
+ z['projection']=p.evaluate("""()=>[...document.querySelectorAll('[data-math-independent-errors],[data-math-support-queue]')].map(e=>({text:e.innerText,links:[...e.querySelectorAll('[data-action]')].map(q=>({action:q.dataset.action,id:q.dataset.id,text:q.innerText}))}))""")
+ q=p.locator('[data-math-support-queue] [data-action=rtmReview]:visible');assert q.count()==1
+ q.click();ready(p);z['review']=cap('support-review')
+ z['after']=get();z['sourceExact']=all(z['before'].get(k)==z['after'].get(k) for k in ('attempts','competition','rtm1'))
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -680,7 +751,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
