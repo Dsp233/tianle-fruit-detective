@@ -824,6 +824,90 @@ def pd_previous_exact():
  z['scopeExact']=z['before']['id']==z['after']['id'] and z['before']['scopes']['variation:condition-transfer']==z['after']['scopes']['variation:condition-transfer']
  z['eventsExact']=oldext==raw(KEY)['competition']['extensions'] and oldmain==raw(KEY)['competition']['attempts'] and retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY)) and retained(r0,events(RKEY))
  return z
+def actual_read_retry():
+ # Continue real W01 remediation archive; new course material, no previous answers replayed.
+ p.goto(PUB+'index.html#reading',wait_until='domcontentloaded');rdready(p)
+ prior=events(RKEY);z={'beforeReport':rdstate(p)['report']}
+ assert not any(e.get('questionId')=='R2-S08-1' and e.get('type')=='attempt' for e in prior.values())
+ reading_home(p);rdclick('rdPlan')
+ q=p.locator('[data-action=rdStart][data-day="8"]:visible');assert q.count() and q.first.is_enabled();q.first.click();rdready(p)
+ if loc(p,'rdPanelAll').count():rdclick('rdPanelAll')
+ z['story']=cap('retry-new-story')
+ if loc(p,'rdReadDone').count():rdclick('rdReadDone')
+ c=p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return {id:c.question?.id,prompt:c.question?.prompt,options:c.question?.options}}")
+ z['identity']=c;assert c['id']=='R2-S08-1' and not any(e.get('questionId')==c['id'] and e.get('type')=='attempt' for e in prior.values())
+ z['before']=cap('retry-first-prompt')
+ opts=loc(p,'rdPick').all();assert len(opts)==3
+ # Intentional incorrect stimulus, not independent correctness credit. Answer derived from safe route/time/visibility conditions.
+ txt=[rdclean(a) for a in opts];z['options']=txt
+ good=[a for a in opts if '山坡' in rdclean(a)]
+ assert len(good)==1,txt
+ bad=[a for a in opts if '屋顶' in rdclean(a)];assert len(bad)==1,txt
+ bad[0].click();rdclick('rdSubmit')
+ z['wrong']=[e for k,e in events(RKEY).items() if k not in prior and e.get('type')=='attempt'];z['wrongUI']=cap('retry-first-wrong')
+ assert len(z['wrong'])==1 and not z['wrong'][0]['correct'] and z['wrong'][0]['first']
+ # Only native access support after first submission.
+ z['support']=[]
+ for action in ('rdSpeakAll','rdSpeakSentence'):
+  a=loc(p,action)
+  if a.count() and a.first.is_enabled():a.first.click();rdready(p);z['support'].append(action);break
+ if not z['support']:
+  q=loc(p,'rdChar')
+  if q.count() and q.first.is_enabled():q.first.click();rdready(p);z['support'].append('rdChar')
+ if not z['support']:
+  q=p.get_by_text('显示拼音',exact=True)
+  if q.count() and q.first.is_visible():q.first.click();rdready(p);z['support'].append('pinyin')
+ z['helpUI']=cap('retry-access')
+ good=[a for a in loc(p,'rdPick').all() if '山坡' in rdclean(a)];assert len(good)==1
+ good[0].click();rdclick('rdSubmit')
+ z['attempts']=[e for k,e in events(RKEY).items() if k not in prior and e.get('type')=='attempt'];z['after']=cap('retry-correct');z['oldExact']=retained(prior,events(RKEY))
+ return z
+def support_diagnostic_actual():
+ # Already saved wrong original RTM task: no repeat first submission.
+ key='tianle_amc8_qa_normal_rc79_v1';p.goto(PUB+'qa/normal/index.html',wait_until='domcontentloaded');ready(p)
+ base=raw(key);z={'before':base}
+ q=p.locator('#app summary').filter(has_text='家长查看').first
+ if loc(p,'progress').count()==0 and q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+ click('progress')
+ q=p.locator('[data-math-support-queue] [data-action=rtmReview]:visible');assert q.count()==1;q.click();ready(p)
+ click('rtmReturn')
+ z['current']=cap('support-current');a=active(p);z['active']=a
+ if loc(p,'rtmDiagnostic').count() and loc(p,'rtmDiagnostic').first.is_enabled():
+  click('rtmDiagnostic');z['probe']=active(p);z['probeUI']=cap('diagnostic-probe')
+  opts=loc(p,'rtmChoice')
+  if opts.count():
+   bad=p.locator('[data-action=rtmChoice][data-value=wrong1]:visible')
+   if bad.count():bad.first.click();click('rtmSubmit');z['probeSubmitted']=active(p);z['probeFeedback']=cap('diagnostic-feedback')
+  elif p.locator('[data-rtm-input]:visible').count():
+   p.locator('[data-rtm-input]:visible').first.fill('99999');click('rtmSubmit');z['probeSubmitted']=active(p);z['probeFeedback']=cap('diagnostic-feedback')
+ else:return dict(z,status='NATIVE_DIAGNOSTIC_NOT_AVAILABLE')
+ z['afterProbe']=raw(key)
+ if loc(p,'rtmBack').count():click('rtmBack')
+ else:p.goto(PUB+'qa/normal/index.html',wait_until='domcontentloaded');ready(p)
+ q=p.locator('#app summary').filter(has_text='家长查看').first
+ if loc(p,'progress').count()==0 and q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+ click('progress');z['parent']=cap('diagnostic-parent')
+ z['projection']=p.evaluate("""()=>[...document.querySelectorAll('[data-math-independent-errors],[data-math-support-queue]')].map(e=>({text:e.innerText,links:[...e.querySelectorAll('[data-action]')].map(q=>({action:q.dataset.action,id:q.dataset.id,text:q.innerText}))}))""")
+ z['after']=raw(key);return z
+def current_version_boundary():
+ # Current receipt and actual visible precedence; no change to public product.
+ p.goto(PUB,wait_until='domcontentloaded');p.wait_for_function("Boolean(document.querySelector('[data-home-hub]'))",timeout=30000)
+ z={'home':cap('current-release-home'),'footer':p.locator('footer').inner_text()}
+ q=p.locator('footer details summary')
+ if q.count():q.first.click()
+ z['expanded']=p.locator('footer').inner_text();z['links']=p.locator('footer a').evaluate_all("xs=>xs.map(a=>({text:a.innerText,url:a.href}))")
+ z['official']=p.request.get(PUB+'amc8-g1-release.json').json();z['w1']=p.request.get(PUB+'muse/rc79/manifest.json').json()
+ return z
+def legacy_role_exact():
+ # Historical native evidence inherited. Only capture a currently reachable G role on actual normal entry and legal subsequent roles; no forced qualification.
+ p.goto(PUB+'index.html#math',wait_until='domcontentloaded');ready(p)
+ z={'home':cap('role-home'),'steps':[]}
+ q=p.locator('#app summary').filter(has_text='家长查看').first
+ if loc(p,'knowledge').count()==0 and q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+ click('knowledge')
+ p.locator('[data-action=network][data-code=S02]:visible').first.click();ready(p);z['network']=cap('role-network')
+ z['roleControls']=p.evaluate("""()=>[...document.querySelectorAll('#app [data-action]')].filter(e=>e.getClientRects().length).map(e=>({action:e.dataset.action,code:e.dataset.code,text:e.innerText,disabled:e.disabled}))""")
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -852,7 +936,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
