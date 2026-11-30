@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 remaining submission and explanation assertions
+name: AMC8 R1.1 D1 remaining legacy boundary and reading explanation assertions
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        lane: [legacy-final, reading-explanation]
+        lane: [legacy-boundaries, reading-explanation]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
