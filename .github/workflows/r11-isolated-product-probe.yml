@@ -12,7 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: pdchain, engine: webkit, run: 46533973554, artifact: 'r11-d2-final-internal-pdcross-webkit-0', day: 0, archive: ''}
+          - {case: c163164, engine: chromium, run: 0, artifact: '', day: 0, archive: ''}
+          - {case: c163164, engine: webkit, run: 0, artifact: '', day: 0, archive: ''}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -20,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
+      - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
       - uses: actions/download-artifact@v4
         if: matrix.run != 0
         with:
@@ -37,7 +38,7 @@ jobs:
           D_CASE: ${{ matrix.case }}
           D_DAY: ${{ matrix.day }}
           D_ARCHIVE: ${{ matrix.archive }}
-        run: python3 tools/r11-product/d-r11-d2-final-internal-20261130.py
+        run: python3 tools/r11-product/d2-c163-164-independent-20261201.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
