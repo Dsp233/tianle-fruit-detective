@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 102,
-  "remaining": 92,
+  "incrementalScopeSignoff": 105,
+  "remaining": 89,
   "delta": [
     {
       "id": "R14",
@@ -3980,6 +3980,87 @@
           "verifiedSHA256": true
         }
       ]
+    },
+    {
+      "id": "M73-R-D07",
+      "index": 261,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "Original saved RC79 QA sketch COMP-BA0EDF2F: actual maintenance export, browser refresh, actual second export in Chromium and WebKit. Within each engine both downloaded archive entries exact (49600 raw UTF-8 bytes per entry), SHA-256 and graph preserved. Separate attempt to repeat app progressExport timed out after the first app export; not part of this maintenance sketch scope, no generic app export pass.",
+      "evidence": [
+        {
+          "run": 46342701091,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15342776838,
+              "engine": "webkit",
+              "sha256": "1a253d4fc32ba97e7faaeeb4a7b556069d1b0c1158a53c0e491f6d8eb3fa4ce5"
+            },
+            {
+              "id": 15342498404,
+              "engine": "chromium",
+              "sha256": "064687dd2953f695b3aa88723983f04d104d40b60397cac4ccb54b586fb736ce"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true
+        }
+      ]
+    },
+    {
+      "id": "V12-READ-04",
+      "index": 369,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "Representative current rendered polyphonic-context review: 52 distinct actual DOM context positions independently adjudicated; correct within observed contexts. Chromium day64/68, WebKit day15/68/84, 390 and 1180 viewport captures; duplicated positions not counted as distinct. Not an assertion of exact identity with all historical 32 context IDs, all reading contexts, all pinyin-map entries, or audible pronunciation.",
+      "evidence": [
+        {
+          "run": 46342701091,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15342737487,
+              "engine": "webkit",
+              "sha256": "49696e6d1f3bf3b0ab98e51e3da0cb36d4f86145ac4b15ea2328239510fd88fc"
+            },
+            {
+              "id": 15342244135,
+              "engine": "chromium",
+              "sha256": "c1f912d9541771fd0680fbf912e9191e53f2aae388b1fcae32a3b89c6cfde2f3"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true
+        }
+      ]
+    },
+    {
+      "id": "V12-READ-11",
+      "index": 417,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "Actual Chromium visualViewport scale 1/1.5/2 and WebKit 1024/320 widths on rendered annotated reading: 1379 character geometry observations, pinyin present, center alignment within 1px, pinyin bottom <= base top +0.5px, no document horizontal overflow, old math and reading records preserved. Representative browser internal scope only; not physical Safari pinch-zoom/device UAT.",
+      "evidence": [
+        {
+          "run": 46343174810,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15342678616,
+              "engine": "webkit",
+              "sha256": "5fce8af3a0cf8095d35a2d28c83f8f6771b10cb05ce84753433cc21668977e90"
+            },
+            {
+              "id": 15342559876,
+              "engine": "chromium",
+              "sha256": "1b6568068ede08e4f093728f84934c66930bd19a41a56fda3b7f20d4150f2afc"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true
+        }
+      ]
     }
   ],
   "partial": [
@@ -4149,7 +4230,16 @@
         "reason": "Existing W1 contextual pronunciation and content audit preserved; new pinyin entries and rendered positioning require distinct evidence, not 208-answer repeat.",
         "originalScopeRetained": true
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "52 current rendered contextual positions adjudicated; new objects/all contexts not fully covered."
+      }
     },
     {
       "id": "C10",
@@ -4601,6 +4691,15 @@
         "run": 46336248402,
         "status": "PARTIAL_RETAINED",
         "review": "3627 position observations including repeated widths; both initial sample pinyin spans empty before toggles, no blanket per-character layout claim."
+      },
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "1379 aligned zoom/width observations; all fields/line breaks not covered."
       }
     },
     {
@@ -4612,7 +4711,16 @@
         "reason": "原W1多音字逐篇语境核对及重点修订继承；新增对象及全局拼音表仍缺独立语境核对。",
         "originalScopeRetained": true
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "52 current rendered contextual positions; complete new object/phrase/pinyin mapping not independently adjudicated."
+      }
     },
     {
       "id": "RD-07",
@@ -4690,7 +4798,16 @@
         "reason": "Original action/expected not wholly supported by indexed candidate. Candidate reference retained; no inferred pass.",
         "originalScopeRetained": true
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "Actual due review navigation; fresh cross-week independent transfer not observed."
+      }
     },
     {
       "id": "RD-19",
@@ -4733,6 +4850,15 @@
         "run": 46335361277,
         "status": "PARTIAL_RETAINED",
         "review": "Both engines five widths without overflow, Tab focus sampled; full contrast, zoom, accessible names not all checked."
+      },
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "Actual scale/width geometry; full contrast/accessibility assertions remain."
       }
     },
     {
@@ -4793,26 +4919,6 @@
       "profile": null
     },
     {
-      "id": "M73-R-D07",
-      "index": 261,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_SEMANTIC_ADJUDICATION",
-        "reason": "run45918982988 102 JSON exact-ID join found previously unmatched reference. Compare original sketch assertions; exact ID alone not PASS."
-      },
-      "profile": null,
-      "nov30InternalEvidence": {
-        "run": 46335361277,
-        "status": "PARTIAL_RETAINED",
-        "review": "Exact saved graph archive recovered; default QA navigation changed active identity, so download/reload/download not yet demonstrated."
-      },
-      "nov30InternalEvidence2": {
-        "run": 46336248402,
-        "status": "PARTIAL_RETAINED",
-        "review": "Exact restored QA task, nodes/edges/attempts unchanged; no download action on player page, maintenance path remains required."
-      }
-    },
-    {
       "id": "RC79-C09",
       "index": 314,
       "route": "reading-profile-support",
@@ -4867,15 +4973,6 @@
         "status": "PARTIAL_RETAINED",
         "reason": "W1独立复验60道，不能直接以编辑审读336题冒充120道盲审；此前独立阅读实际作答回执保留，需按唯一题ID计算余下。",
         "originalScopeRetained": true
-      },
-      "profile": null
-    },
-    {
-      "id": "V12-READ-04",
-      "index": 369,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
       },
       "profile": null
     },
@@ -4997,15 +5094,6 @@
     {
       "id": "V12-UI-06",
       "index": 404,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
-      "id": "V12-READ-11",
-      "index": 417,
       "route": "reading-profile-support",
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
@@ -5195,7 +5283,16 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "Clean normal/QA entry routing, no distinct sentinel writes; no complete isolation proof."
+      }
     },
     {
       "id": "RC72-CASE-M72-H-RISK-04",
@@ -5510,7 +5607,16 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "Old API absent and store ready, archives preserved; original conflict/retry requirement still unproved."
+      }
     },
     {
       "id": "FIX2-LOAD-06",
@@ -5519,7 +5625,16 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "Shared D1 rollback and import reviewed; no concurrent merge pass."
+      }
     },
     {
       "id": "FIX2-FAMILY-01",
@@ -5538,6 +5653,15 @@
         "run": 46336248402,
         "status": "PARTIAL_RETAINED",
         "review": "Actual P-C two source counts and dual single source counts; no three-source nonzero unresolved queue evidence."
+      },
+      "nov30InternalEvidence4": {
+        "status": "PARTIAL_RETAINED",
+        "runs": [
+          46342701091,
+          46343174810,
+          46342210379
+        ],
+        "review": "Restored parent histories; nonzero unresolved all-three-source association not demonstrated."
       }
     },
     {
@@ -8158,5 +8282,151 @@
     ],
     "remainingInternal": 79,
     "limits": "Scope signoff only; no full 82 internal completion. Remaining 79 internal are not external UAT. No product/public ledger edits."
+  },
+  "nov30InternalBatch3": {
+    "run": 46342701091,
+    "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+    "artifacts": [
+      {
+        "id": 15342980613,
+        "case": "archiveparent-chromium",
+        "sha256": "f205916f5956ad047f0d62a12a482cedae977660f8ca5b59ce48991ee82c0ba4"
+      },
+      {
+        "id": 15342936233,
+        "case": "archiveparent-webkit",
+        "sha256": "fe4def3dc14f40f3da755627d2fe154bffd6de950317a686c90190d04c7d7e37"
+      },
+      {
+        "id": 15342776838,
+        "case": "export-webkit",
+        "sha256": "1a253d4fc32ba97e7faaeeb4a7b556069d1b0c1158a53c0e491f6d8eb3fa4ce5"
+      },
+      {
+        "id": 15342737487,
+        "case": "pinyin-webkit",
+        "sha256": "49696e6d1f3bf3b0ab98e51e3da0cb36d4f86145ac4b15ea2328239510fd88fc"
+      },
+      {
+        "id": 15342529297,
+        "case": "due-chromium",
+        "sha256": "c5bb5d931dbdbdcdd7fafec912859daddacd008ebd567db26ce13c563d3f5112"
+      },
+      {
+        "id": 15342498404,
+        "case": "export-chromium",
+        "sha256": "064687dd2953f695b3aa88723983f04d104d40b60397cac4ccb54b586fb736ce"
+      },
+      {
+        "id": 15342333898,
+        "case": "due-webkit",
+        "sha256": "9ce0fee7f49e4ad061aba0a8da231faf5aa68ba6b734a7373551a456e2156db6"
+      },
+      {
+        "id": 15342244135,
+        "case": "pinyin-chromium",
+        "sha256": "c1f912d9541771fd0680fbf912e9191e53f2aae388b1fcae32a3b89c6cfde2f3"
+      }
+    ],
+    "verifiedCRC": true,
+    "verifiedSHA256": true,
+    "signed": [
+      "M73-R-D07",
+      "V12-READ-04"
+    ],
+    "observations": {
+      "export": "Both engines downloaded twice from maintenance; entries equal, raw byte length 49600; envelope timestamp differs. Independent app export second click timed out; not signed.",
+      "pinyin": "52 distinct contextual positions reviewed; exact all historical IDs and audio not proved.",
+      "due": "Actual due entry and review navigation recovered. Fresh cross-week independent responses not observed; RD-17 remains partial.",
+      "archiveparent": "Actual archived parent histories and records restored, not nonzero unresolved all-three-source linkage."
+    }
+  },
+  "nov30InternalBatch4": {
+    "run": 46343174810,
+    "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+    "artifacts": [
+      {
+        "id": 15343665246,
+        "case": "oldapi-chromium",
+        "sha256": "a29cee49c15f1f237dd77596513b7b1b542846c65c3bd54955cf571b4a0a5c47"
+      },
+      {
+        "id": 15343375535,
+        "case": "isolation-chromium",
+        "sha256": "1e55385fed1109a65f00adf5b2fdd6ea0e08d7166067a9f5ced9ea7f2ed04c08"
+      },
+      {
+        "id": 15343266286,
+        "case": "oldapi-webkit",
+        "sha256": "0a34e5f16abea0df49d76290a27ba8338702d4ab346b270e864feca55327f5e6"
+      },
+      {
+        "id": 15343006409,
+        "case": "identity-webkit",
+        "sha256": "83c7e36e5c0afb33428edf53a09d487ca26f9a6bfc68770168631cd558353c1d"
+      },
+      {
+        "id": 15342946933,
+        "case": "isolation-webkit",
+        "sha256": "32faa87f96bc2194ae87f5575b7b961a9a9691f52f200958e136e6f82813d1d8"
+      },
+      {
+        "id": 15342722339,
+        "case": "identity-chromium",
+        "sha256": "ffbcc38a866234423345a00dc5bd24c82c453a04b5901b5eb2d65ff16786484e"
+      },
+      {
+        "id": 15342678616,
+        "case": "zoom-webkit",
+        "sha256": "5fce8af3a0cf8095d35a2d28c83f8f6771b10cb05ce84753433cc21668977e90"
+      },
+      {
+        "id": 15342559876,
+        "case": "zoom-chromium",
+        "sha256": "1b6568068ede08e4f093728f84934c66930bd19a41a56fda3b7f20d4150f2afc"
+      }
+    ],
+    "verifiedCRC": true,
+    "verifiedSHA256": true,
+    "signed": [
+      "V12-READ-11"
+    ],
+    "observations": {
+      "zoom": "1379 representative actual character geometry observations across scale/width; records preserved.",
+      "oldapi": "navigator.locks absent, store ready, archived data exact, normal RTM return. No actual conflicting write/retry exercised.",
+      "isolation": "Actual clean normal/QA entry routing; no distinct sentinel writes and cross-store noninterference assertion.",
+      "identity": "Both identity footer probes timed out in lazy-home wait; no pass."
+    },
+    "remainingInternal": 76,
+    "limits": "No UAT reclassification, product change or full original contract promotion; internal remainder remains open.",
+    "sharedD1": {
+      "run": 46342210379,
+      "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+      "artifacts": [
+        {
+          "id": 15342103617,
+          "engine": "chromium",
+          "sha256": "15684ebd176de32ce9c832af42cc6241c51c1bc341fdb74b812db985626262eb"
+        },
+        {
+          "id": 15342384217,
+          "engine": "webkit",
+          "sha256": "3fe22fd7e7af86bc4eda60ddeaeeefb1a93f6a1cf809a33e0f6804d7f207a021"
+        },
+        {
+          "id": 15342333133,
+          "engine": "chromium",
+          "sha256": "72bcd82dd5919109cf29be7ddec6d03d5c0a6a4ff85a0a27559a42f99e942965"
+        },
+        {
+          "id": 15342013956,
+          "engine": "webkit",
+          "sha256": "2de13cc629625673bbd3a236325319a2c00e46274dc57e6162be27d406350f08"
+        }
+      ],
+      "verifiedCRC": true,
+      "verifiedSHA256": true,
+      "observation": "D1 rollback three keys exact before/R5/after, 32 RTM, 10 competition, 67 reading. Import preserved 71 reading events and math raw; second post-click invalid JSON, no concurrent merge pass. RC79-C34 belongs to D1, no duplicate D2 credit."
+    }
   }
 }
