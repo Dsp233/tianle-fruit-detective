@@ -12,11 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: layout, engine: chromium, run: 46331678718, artifact: 'r11-d2-residual2-ra-chromium'}
-          - {case: layout, engine: webkit, run: 46331678718, artifact: 'r11-d2-residual2-rd-webkit'}
-          - {case: sketch, engine: chromium, run: 46331678718, artifact: 'r11-d2-residual2-model-chromium'}
-          - {case: parent, engine: chromium, run: 46331297381, artifact: 'r11-d2-residual-pc-chromium'}
-          - {case: parent, engine: webkit, run: 46331297381, artifact: 'r11-d2-residual-dual-webkit'}
+          - {case: export, engine: chromium, run: 46336248402, artifact: 'r11-d2-final-internal-sketch-chromium'}
+          - {case: export, engine: webkit, run: 46336248402, artifact: 'r11-d2-final-internal-sketch-chromium'}
+          - {case: pinyin, engine: chromium, run: 46335361277, artifact: 'r11-d2-final-internal-reading-chromium'}
+          - {case: pinyin, engine: webkit, run: 46335361277, artifact: 'r11-d2-final-internal-reading-webkit'}
+          - {case: due, engine: chromium, run: 46279796813, artifact: 'r11-d2-parent-history-ra-chromium'}
+          - {case: due, engine: webkit, run: 46279796813, artifact: 'r11-d2-parent-history-rd-webkit'}
+          - {case: archiveparent, engine: chromium, run: 46336248402, artifact: 'r11-d2-final-internal-parent-chromium'}
+          - {case: archiveparent, engine: webkit, run: 46336248402, artifact: 'r11-d2-final-internal-parent-webkit'}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
