@@ -1019,6 +1019,90 @@ def invariant_proof_native():
    z['roles'].append({'role':role,'error':repr(e),'last':cap('proof-failure-'+role)});break
  # No time override, no D role qualification forced.
  return z
+def f19_remaining():
+ # No re-answer of already valid first attempts; inspect current actual story assets.
+ day=int(os.environ['D_DAY']);p.goto(PUB+'index.html#reading',wait_until='domcontentloaded');rdready(p)
+ old=events(RKEY);z={'day':day,'beforeAttempts':[v for v in old.values() if v.get('type')=='attempt' and v.get('day')==day]}
+ reading_home(p)
+ if day==68:
+  rdclick('rdParent')
+  q=loc(p,'rdSettingsUnlock')
+  if q.count() and q.first.is_enabled():q.first.click();rdready(p)
+  q=[q for q in p.locator('#app button:visible').all() if rdclean(q)=='无拼音']
+  if len(q)==1 and q[0].is_enabled():q[0].click();rdready(p)
+  z['settings']=rdstate(p)['snapshot']['settings'];assert z['settings']['pinyin']=='none'
+  reading_home(p)
+ rdclick('rdPlan');q=p.locator('[data-action=rdStart][data-day="'+str(day)+'"]:visible');assert q.count() and q.first.is_enabled()
+ q.first.click();rdready(p)
+ if loc(p,'rdPanelAll').count():rdclick('rdPanelAll')
+ # trigger actual lazy images by scrolling into viewport; wait for decode, not just src strings
+ ims=p.locator('#app img:visible')
+ for im in ims.all():
+  im.scroll_into_view_if_needed(timeout=12000)
+  try:im.evaluate("async e=>{await e.decode();return e.naturalWidth}")
+  except Exception:pass
+ z['images']=ims.evaluate_all("xs=>xs.map(e=>({src:e.src,alt:e.alt,width:e.naturalWidth,height:e.naturalHeight,complete:e.complete}))")
+ z['story']=p.locator('.rd-story-text:visible').evaluate_all("""xs=>xs.map(e=>({text:e.innerText,html:e.outerHTML,clean:(()=>{let c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin,[hidden]').forEach(x=>x.remove());return c.textContent.trim()})()}))""")
+ z['storyShot']=snap(p,'f19-'+str(day)+'-decoded')
+ if day==68:
+  # Same assigned day, no prior exposure in this saved R-D archive. Earlier assisted probe used separate archive.
+  assert not z['beforeAttempts']
+  if loc(p,'rdReadDone').count():rdclick('rdReadDone')
+  c=p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return {id:c.question?.id,priorExposure:c.session.priorExposure[c.material.id],pinyinMode:c.session.pinyinMode}}")
+  assert c['id']=='R2-S68-1' and not c['priorExposure'] and c['pinyinMode']=='none',c
+  z['prompt']=cap('f19-mirror-before');z['derivation']='3×4方格，中轴在第二和第三列之间，列c映射5−c，补右上、第二行第三列、右下。'
+  for i in (3,6,11):
+   q=p.locator('[data-action=rdWpCell][data-index="'+str(i)+'"]:visible');assert q.count()==1;q.click();rdready(p)
+  rdclick('rdSubmit')
+  z['newAttempts']=[e for k,e in events(RKEY).items() if k not in old and e.get('type')=='attempt'];z['after']=cap('f19-mirror-result')
+  assert len(z['newAttempts'])==1 and z['newAttempts'][0]['correct']
+ else:z['newAttempts']=[e for k,e in events(RKEY).items() if k not in old and e.get('type')=='attempt'];assert not z['newAttempts']
+ z['oldExact']=retained(old,events(RKEY));return z
+def delayed_role_gate():
+ # Real archive from G/I1/I2/C, no time or storage edits. Observe only actual D entry/eligibility.
+ p.goto(PUB+'index.html#math',wait_until='domcontentloaded');ready(p)
+ before=raw(KEY);records=before['jointProgress']['J-S02-05']['records']
+ assert {a['jointFacts']['kind'] for a in records}=={'G','I1','I2','C'}
+ z={'beforeRecords':records,'now':int(time.time()*1000),'I2At':max(a['submittedAt'] for a in records if a['jointFacts']['kind']=='I2')}
+ q=p.locator('#app summary').filter(has_text='家长查看').first
+ if loc(p,'knowledge').count()==0 and q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+ click('knowledge')
+ p.locator('[data-action=network][data-code=S02]:visible').first.click();ready(p)
+ p.locator('[data-action=networkSkill][data-code="S02.05"]:visible').first.click();ready(p)
+ z['network']=cap('delay-role-network')
+ q=p.locator('[data-action=joint][data-code="J-S02-05-D"]:visible')
+ z['gate']={'count':q.count(),'enabled':q.first.is_enabled() if q.count() else False,'text':q.first.inner_text() if q.count() else None}
+ if q.count() and q.first.is_enabled():
+  q.first.click();ready(p);z['entry']=cap('actual-D-entry')
+  z['task']=p.evaluate("()=>{let t=taskNow();return t&&{id:t.id,rule:t.rule,kind:t.kind,coins:t.coins,goal:t.goal,minOps:t.minOps,prompt:t.prompt,joint:{kind:t.joint.kind,params:{operator:t.joint.params.operator,unitPrice:t.joint.params.unitPrice,fee:t.joint.params.fee,capacity:t.joint.params.capacity,plans:t.joint.params.plans}}}}")
+ z['oldExact']=raw(KEY)['jointProgress']['J-S02-05']['records']==records
+ return z
+def pd_cross_parent():
+ # Actual saved D profile. No prior answers replayed. Native parent exit -> reading -> math -> other page read-only return.
+ ready_profile(p);old=raw(KEY);r0=events(RKEY);z={'oldSession':old['topicPractice']['session']['id'],'steps':[]}
+ math_home(p)
+ q=p.locator('#app summary').filter(has_text='家长查看').first
+ if q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+ if loc(p,'progress').count():click('progress')
+ z['parent']=cap('pd-cross-parent')
+ q=loc(p,'home')
+ if q.count():q.first.click();ready(p)
+ else:math_home(p)
+ z['childReturn']=cap('pd-cross-child')
+ reading_home(p);rdclick('rdParent');z['readingParent']=cap('pd-cross-reading-parent')
+ if loc(p,'rdRemediate').count() and loc(p,'rdRemediate').first.is_enabled():
+  rdclick('rdRemediate');z['review']=cap('pd-cross-reading-review')
+ else:
+  reading_home(p);z['reviewControls']=controls(p)
+ # Existing D math session, real other page navigates and reads then closes, same history.
+ ready_profile(p);z['mathReturn']=cap('pd-cross-math-return')
+ c=p.context;q=c.new_page();q.set_default_timeout(18000)
+ q.goto(PUB+'index.html#reading',wait_until='domcontentloaded')
+ try:
+  rdready(q);z['second']=q.locator('#app').inner_text()[:5000];z['secondReading']=q.evaluate("()=>localStorage.getItem('tianle_amc8_question_design_v1_reading_r1')")
+ finally:q.close()
+ p.reload(wait_until='domcontentloaded');ready(p);z['after']=cap('pd-cross-final')
+ now=raw(KEY);z['sessionExact']=now['topicPractice']['session']['id']==z['oldSession'];z['attemptsExact']=now['competition']['attempts']==old['competition']['attempts'] and now['competition']['extensions']==old['competition']['extensions'];z['oldMathExact']=retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY));z['oldReadingExact']=retained(r0,events(RKEY));return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -1047,7 +1131,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact,'proofnative':invariant_proof_native}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story,'f19resume':f19_resume_grid,'pdresume':pd_resume_variant,'themeclose':theme_closed_reopen,'supportprojection':support_projection,'duewrong':due_wrong_history,'pdback':pd_back_from_completion,'dueind':due_wrong_independent,'pdprev':pd_previous_exact,'readretry':actual_read_retry,'supportdiag':support_diagnostic_actual,'rolepath':legacy_role_exact,'proofnative':invariant_proof_native,'f19remain':f19_remaining,'delaygate':delayed_role_gate,'pdcross':pd_cross_parent}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
