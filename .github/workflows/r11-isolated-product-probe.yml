@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 #160 independent public acceptance and residuals
+name: AMC8 R1.1 D2 residual evidence parallel
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -7,17 +7,19 @@ permissions:
   contents: read
   actions: read
 jobs:
-  independent-160:
+  residual:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {engine: chromium, case: draft, run: 46276924271, artifact: r11-d2-pc-original-chromium}
-          - {engine: webkit, case: draft, run: 46276924271, artifact: r11-d2-pc-original-chromium}
-          - {engine: chromium, case: first, run: 46277731783, artifact: r11-d2-pc-guarded-continuation}
-          - {engine: webkit, case: first, run: 46277731783, artifact: r11-d2-pc-guarded-continuation}
+          - {case: pc, engine: chromium, run: 46279796813, artifact: r11-d2-pc-original-cursor6}
+          - {case: dual, engine: webkit, run: 46280408285, artifact: r11-d2-cold-dual-cursor3}
+          - {case: ra, engine: chromium, run: 46279796813, artifact: r11-d2-parent-history-ra-chromium}
+          - {case: rd, engine: webkit, run: 46279796813, artifact: r11-d2-parent-history-rd-webkit}
+          - {case: model, engine: chromium, run: 0, artifact: none}
+          - {case: voice, engine: webkit, run: 0, artifact: none}
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -25,11 +27,12 @@ jobs:
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
       - uses: actions/download-artifact@v4
+        if: matrix.run != 0
         with:
           github-token: ${{ github.token }}
           run-id: ${{ matrix.run }}
           name: ${{ matrix.artifact }}
-          path: /tmp/d-original
+          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
@@ -37,9 +40,9 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d-r11-d2-160-final-20261130.py
+        run: python3 tools/r11-product/d-r11-d2-residual-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-160-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-residual-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
