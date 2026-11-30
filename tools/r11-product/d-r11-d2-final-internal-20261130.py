@@ -315,7 +315,8 @@ def family_three():
   d=cap('family-progress-'+str(len(z['steps'])))
   d['queues']=p.evaluate("""()=>[...document.querySelectorAll('[data-math-independent-errors],[data-math-support-queue],[data-legacy-math-records],[data-competition-math-records]')].map(e=>({outer:e.outerHTML,text:e.innerText,links:[...e.querySelectorAll('[data-action]')].map(q=>({action:q.dataset.action,id:q.dataset.id,code:q.dataset.code,text:q.innerText}))}))""");return d
  def home():
-  if loc(p,'rtmBack').count():click('rtmBack')
+  if loc(p,'topicExit').count():click('topicExit')
+  elif loc(p,'rtmBack').count():click('rtmBack')
   elif loc(p,'home').count():click('home')
   if not loc(p,'topicParentUnlock').count():
    if loc(p,'home').count():loc(p,'home').last.click();ready(p)
@@ -328,6 +329,15 @@ def family_three():
   except Exception as e:z['steps'].append({'label':label,'error':repr(e),'last':cap(label+'-error')})
  def legacy():
   home();q=p.locator('[data-action=sample][data-code=A01]:visible')
+  if not q.count():
+   par=p.locator('#app summary').filter(has_text='家长查看').first
+   if par.count() and not par.evaluate('e=>e.parentElement.open'):par.click();ready(p)
+   if loc(p,'knowledge').count():click('knowledge')
+   q=p.locator('[data-action=sample][data-code=A01]:visible')
+   if not q.count():
+    course=p.locator('[data-action=course][data-code=A01]:visible')
+    if course.count():course.first.click();ready(p)
+    q=p.locator('[data-action=sample][data-code=A01]:visible')
   if not q.count():return {'status':'LEGACY_NOT_VISIBLE','controls':controls(p)}
   q.first.click();ready(p);t=p.evaluate('()=>{let t=taskNow();return {id:t.id,prompt:t.prompt,answer:t.answer,options:t.options}}')
   # Authored correct index used only to choose a deterministic wrong test stimulus, not independent grade.
@@ -370,10 +380,55 @@ def family_three():
     q=p.locator('[data-action=rtmChoice][data-value=wrong1]:visible')
     if q.count():q.first.click();click('rtmSubmit');v['probeAfter']=active(p)
   return v
- do('legacy',legacy);do('competition',comp);do('rtm',rtm)
+ do('legacy',legacy)
+ if storage().get('competition',{}).get('attempts'):z['steps'].append({'label':'competition','result':{'reusedSavedWrong':storage()['competition']['attempts']}})
+ else:do('competition',comp)
+ do('rtm',rtm)
  before=storage();z['before']=before
  do('parent',parent);z['after']=storage();z['sourceExact']=all(z['after'].get(k)==before.get(k) for k in ['attempts','competition','rtm1'])
  return z
+def release_visible():
+ p.goto(PUB,wait_until='domcontentloaded');p.locator('[data-home-hub]').wait_for(timeout=30000)
+ z={'hub':cap('release-hub'),'footer':p.locator('footer').inner_text()}
+ q=p.locator('footer details summary');assert q.count();q.first.click();z['footerExpanded']=p.locator('footer').inner_text();z['footerShot']=snap(p,'release-footer')
+ link=p.locator('footer a').filter(has_text='查看版本与验收状态');assert link.count()==1;link.click();p.wait_for_load_state('domcontentloaded')
+ z['indexUrl']=p.url;z['indexText']=p.locator('body').inner_text();z['indexShot']=snap(p,'release-index')
+ links=p.locator('a').evaluate_all("xs=>xs.map(x=>({label:x.innerText,url:x.href}))");z['links']=links;z['receipts']=[]
+ for a in links:
+  if not a['url'].endswith('.json'):continue
+  resp=p.request.get(a['url'],timeout=20000)
+  item={'label':a['label'],'url':a['url'],'http':resp.status}
+  if resp.ok:
+   try:
+    item['json']=resp.json()
+   except:item['text']=resp.text()[:500]
+  z['receipts'].append(item)
+ z['formalReceipt']=p.request.get(PUB+'amc8-g1-release.json').json();return z
+def cross_sketch():
+ z={'qa':routeqa(),'before':work()};assert z['before']['id']=='COMP-BA0EDF2F'
+ s=z['before']['scopes']['main']['sketch'];assert len(s['nodes'])==2 and len(s['edges'])==1
+ b=stored_inventory();reading_home(p);z['reading']=cap('cross-reading');rdclick('rdPlan');z['readingPlan']=cap('cross-plan')
+ p.reload(wait_until='domcontentloaded');rdready(p);z['readingReload']=cap('cross-reading-reload')
+ routeqa();z['after']=work();z['oldGraphExact']=z['after']['scopes']['main']['sketch']==s;z['attemptsExact']=z['before']['attempts']==z['after']['attempts']
+ assert z['oldGraphExact'] and z['attemptsExact']
+ z['final']=cap('cross-return-graph');return z
+def variant_saved():
+ # New isolated QA instance; variant-only submission is an authored stimulus for persistence, not independent math credit.
+ req=PUB+'qa/?familyId=outsideAngle&configuration=outsideAngle&seed=77&generatorRevision=3'
+ p.goto(req,wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+ z={'qa':p.evaluate('()=>AMC8_QA.current()'),'initial':work(),'mainUI':cap('variant-main-initial')}
+ assert not z['initial']['attempts']
+ click('competitionIndependentVariation');z['variantBefore']=work();z['variantUI']=cap('variant-open')
+ a=p.evaluate("()=>{let t=playerTask(),c=competitionScopedContent(t);return {content:c}}")
+ # Capture exact actual scope contract. No authored answer used to assert independently correct.
+ z['scopeContent']=a
+ v=a['content'];answer=v.get('answer')
+ if answer is None:answer=(v.get('extension') or {}).get('answer')
+ q=p.locator('#app [data-competition-input=extension]:visible')
+ if answer is None or not q.count():return dict(z,status='NO_NATIVE_VARIANT_INPUT_VALUE')
+ q.first.fill(str(answer));click('competitionExtensionCheck');z['submitted']=work();z['submittedUI']=cap('variant-submitted')
+ p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+ z['reload']=work();z['reloadUI']=cap('variant-reload');return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -397,7 +452,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
