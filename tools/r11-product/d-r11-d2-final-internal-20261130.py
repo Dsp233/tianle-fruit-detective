@@ -456,7 +456,9 @@ def family_resume_exact():
   q.first.click();ready(p)
   t=p.evaluate("()=>{let t=taskNow();return {id:t.id,prompt:t.prompt,options:t.options,answer:t.answer,mode:t.mode}}")
   opts=loc(p,'choice').all()
-  if opts:
+  if loc(p,'workAdd').count():
+   click('workAdd');p.get_by_role('button',name='检查答案 ✓',exact=True).click();ready(p)
+  elif opts:
    # Test stimulus only: choose a known non-key option, no independent correctness credit.
    q=next(q for q in opts if str(q.get_attribute('data-index'))!=str(t['answer']))
    q.click();click('check')
@@ -584,6 +586,77 @@ def reading_review_compare():
   else:ok=enc==k
   out.append({**row,'material':m['id'],'type':q['type'],'prompt':q['prompt'],'options':q['options'],'sourceText':m['text'],'normalized':enc,'authored':k,'matches':ok})
  return {'freeze':'86ea5602497af1d775469a586451cc7e3f4e0f12','rows':out,'count':len(out),'match':sum(r['matches'] for r in out),'direct':sum(r['response']==r['authored'] for r in out),'strictBlind':False,'scope':f['scope']}
+def first_math_only():
+ # First reading story was already observed on both engines. Continue only the other module.
+ p.goto(PUB,wait_until='domcontentloaded')
+ p.wait_for_function("Boolean(document.querySelector('[data-home-hub]')||window.__AMC8_ReadingRuntime)",timeout=30000)
+ z={'start':cap('first-math-start'),'steps':[]}
+ q=p.locator('[data-home-hub] [data-action=home]:visible')
+ if q.count():q.first.click();ready(p);z['steps'].append('math module')
+ elif loc(p,'home').count():loc(p,'home').first.click();ready(p);z['steps'].append('math module from saved reading')
+ else:raise AssertionError('no math module control')
+ z['home']=cap('first-math-home')
+ if loc(p,'topicStart').count()==0 and loc(p,'home').count():click('home')
+ if not loc(p,'topicStart').first.is_enabled():
+  q=p.locator('#app summary').filter(has_text='家长查看').first
+  if q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p);z['steps'].append('parent details')
+  if loc(p,'topicParentUnlock').count():unlock(p);z['steps'].append('confirm declared knowledge')
+  if loc(p,'topicSelect').count():select_scope(p,['A01','A02']);z['steps'].append('select known A01 and A02')
+ if loc(p,'topicStart').count() and loc(p,'topicStart').first.is_enabled():click('topicStart');z['steps'].append('start')
+ z['first']=cap('first-math-ready');z['task']=p.evaluate("()=>typeof playerTask==='function'?playerTask()?.id:null")
+ z['attempts']=raw(KEY).get('competition',{}).get('attempts',[]);z['readingRecords']=events(RKEY);return z
+def variant_refresh():
+ ready_profile(p);old=raw(KEY);rb0=events(RKEY);s=old['topicPractice']['session'];z={'session':s['id'],'cursor':s['cursor'],'steps':[]}
+ oldext=old['competition']['extensions'];oldmain=old['competition']['attempts'];wanted={a['taskId'] for a in oldext if a.get('firstAttempt') and a.get('correct') and not a.get('hinted')}
+ math_home(p);q=loc(p,'topicResume');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
+ for i in range(8):
+  cur=work();z['steps'].append({'id':cur['id'],'active':cur['active'],'controls':controls(p)})
+  if cur['id'] in wanted and cur['active'].startswith('variation:'):
+   z['before']=cur;z['beforeShot']=snap(p,'saved-variant-before');break
+  nxt=next((v for v in controls(p) if v['action'] in ('topicNext','topicAdvance','topicContinue') and not v['disabled']),None)
+  if not nxt:break
+  click(nxt['action'])
+ if 'before' not in z:return dict(z,status='NOT_PROVEN_NATIVE_CURSOR_UNAVAILABLE')
+ p.reload(wait_until='domcontentloaded');ready(p)
+ if loc(p,'topicResume').count() and loc(p,'topicResume').first.is_enabled():click('topicResume')
+ z['after']=work();z['afterShot']=snap(p,'saved-variant-after');z['scopeExact']=z['after']==z['before'];z['eventsExact']=raw(KEY)['competition']['extensions']==oldext and raw(KEY)['competition']['attempts']==oldmain and retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY)) and retained(rb0,events(RKEY));return z
+def f19_story():
+ # Capture requested actual story/three panels and submit only previously unattempted first item using independent reasoning.
+ day=int(os.environ['D_DAY']);reading_home(p);rdclick('rdPlan');q=p.locator('[data-action=rdStart][data-day="'+str(day)+'"]:visible');assert q.count() and q.first.is_enabled()
+ prior=events(RKEY);assert not any(e.get('type')=='attempt' and e.get('day')==day for e in prior.values()),'prior completed answer not replayed'
+ q.first.click();rdready(p);z={'day':day,'story':[]}
+ if loc(p,'rdPanelAll').count():rdclick('rdPanelAll')
+ z['story']=p.locator('.rd-story-text:visible').evaluate_all("""xs=>xs.map(e=>({text:e.innerText,html:e.outerHTML,clean:(()=>{let c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin,[hidden]').forEach(x=>x.remove());return c.textContent.trim()})()}))""")
+ z['images']=p.evaluate("()=>[...document.querySelectorAll('#app img')].filter(e=>e.getClientRects().length).map(e=>({src:e.src,alt:e.alt,width:e.naturalWidth,height:e.naturalHeight,rect:e.getBoundingClientRect().toJSON()}))")
+ z['storyShot']=snap(p,'f19-'+str(day)+'-story')
+ rdclick('rdReadDone');z['before']=cap('f19-'+str(day)+'-question');c=p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return {id:c.question.id,type:c.question.type}}")
+ z['identity']=c;z['nativeControls']=p.evaluate("()=>[...document.querySelectorAll('#app [data-action]')].filter(e=>e.getClientRects().length).map(e=>({action:e.dataset.action,attrs:{...e.dataset},text:e.innerText}))")
+ if day in (2,84):
+  val='编号 47 的簿子' if day==2 else '写清要做什么，再用图或步骤说明办法。'
+  q=[q for q in loc(p,'rdPick').all() if norm(rdclean(q))==norm(val)]
+  assert len(q)==1;q[0].click();rdclick('rdSubmit');z['derivation']='编号47而非74；核对清单' if day==2 else '先说任务，再解释步骤和图，单写答案不足'
+ elif day==15:
+  z['derivation']='6:04第一段→6:06调整→6:12第二段'
+  for val in ['6:04 收到第一段声音','6:06 调整天线','6:12 收到第二段声音']:
+   q=[q for q in p.locator('#app [data-action]:visible').all() if norm(rdclean(q))==norm(val) and q.get_attribute('data-action') not in ('rdChar','rdSpeakSentence')]
+   if not q:return dict(z,status='NATIVE_ORDER_CONTROL_NOT_LOCATED')
+   q[0].click();rdready(p)
+  rdclick('rdSubmit')
+ elif day==64:
+  z['derivation']='3+4−1=6'
+  q=[q for q in p.locator('#app [data-action]:visible').all() if norm(rdclean(q))==norm('重叠 1 厘米') and q.get_attribute('data-action')!='rdChar']
+  if not q:return dict(z,status='NATIVE_STRIP_CONTROL_NOT_LOCATED')
+  q[0].click();rdclick('rdSubmit')
+ elif day==68:
+  z['derivation']='列c映射5−c，右边补R1C4、R2C3、R3C4'
+  for i in [3,6,11]:
+   q=p.locator('#app [data-action=rdGridCell][data-index="'+str(i)+'"]:visible')
+   if not q.count():q=p.locator('#app [data-action=rdCell][data-index="'+str(i)+'"]:visible')
+   if not q.count():return dict(z,status='NATIVE_MIRROR_CONTROL_NOT_LOCATED')
+   q.first.click();rdready(p)
+  rdclick('rdSubmit')
+ else:return z
+ rdready(p);z['attempts']=[v for k,v in events(RKEY).items() if k not in prior and v.get('type')=='attempt'];z['after']=cap('f19-'+str(day)+'-after');z['oldExact']=retained(prior,events(RKEY));return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -607,7 +680,7 @@ try:
   x['identityBefore']=ident()
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare}[CASE])
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation,'dx':dx_and_remediation,'source':source_boundary,'markers':isolation_markers,'family':family_three,'release':release_visible,'crosssketch':cross_sketch,'variantstate':variant_saved,'familyresume':family_resume_exact,'nolocks':concurrent_no_locks,'firsttask':first_task,'ax':visual_access,'firstresume':first_task_resume,'coursecompare':reading_review_compare,'firstmath':first_math_only,'variantrefresh':variant_refresh,'f19':f19_story}[CASE])
   if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom','dx'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
