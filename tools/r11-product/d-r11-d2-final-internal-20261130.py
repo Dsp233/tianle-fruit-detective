@@ -166,6 +166,62 @@ def review_due():
  return z
 def archive_parent():
  z=parent_queue();z['readingReport']=read_report(p);z['oldMathExact']=retained(m,events(KEY));z['oldReadingExact']=retained(rb,events(RKEY));return z
+def old_api():
+ # New context: same archived real synthetic profile; missing API only on this isolated page.
+ old_ctx=p.context
+ st=old_ctx.storage_state()
+ original={v['name']:v['value'] for o in st['origins'] for v in o['localStorage']}
+ c=browser.new_context(storage_state=st,viewport={'width':1024,'height':768})
+ c.add_init_script("Object.defineProperty(navigator,'locks',{value:undefined,configurable:true});")
+ a=c.new_page();a.goto(URL,wait_until='domcontentloaded')
+ a.wait_for_function("typeof progressStore!=='undefined' && progressStore.getStatus()!=='acquiring'",timeout=60000)
+ zz={'locksAbsent':a.evaluate("typeof navigator.locks==='undefined'"),'status':a.evaluate("progressStore.getStatus()"),'ui':a.locator('body').inner_text()[:8000],'shot':snap(a,'missing-locks')}
+ after=a.evaluate("()=>Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).map(k=>[k,localStorage.getItem(k)]))")
+ zz['allArchivedValuesExact']=all(after.get(k)==v for k,v in original.items());zz['sourceKeys']=list(original)
+ c.close()
+ c=browser.new_context(storage_state=st,viewport={'width':1024,'height':768});a=c.new_page();a.goto(URL,wait_until='domcontentloaded');ready(a)
+ after=a.evaluate("()=>Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).map(k=>[k,localStorage.getItem(k)]))")
+ zz['restoredStatus']=a.evaluate("progressStore.getStatus()");zz['restoredSourceEventsExact']=all(json.loads(after[k]).get('rtm1',{}).get('eventsById',{})==json.loads(v).get('rtm1',{}).get('eventsById',{}) for k,v in original.items() if k==KEY)
+ zz['restoredShot']=snap(a,'restored-locks');c.close()
+ # Main harness context must remain usable after section.
+ return zz
+def identity_footer():
+ ready_profile(p);z={'formal':ident()}
+ for url in (PUB+'index.html',PUB+'qa/normal/index.html',PUB+'qa/history/index.html'):
+  p.goto(url,wait_until='domcontentloaded');ready(p)
+  q=p.locator('footer details').first
+  if q.count() and not q.evaluate('e=>e.open'):q.locator('summary').click()
+  z[url]={'footer':p.locator('footer').inner_text(),'links':p.locator('footer a').evaluate_all("xs=>xs.map(x=>({text:x.innerText,href:x.getAttribute('href')}))"),'keys':p.evaluate("()=>Object.keys(localStorage)"),'shot':snap(p,'footer-'+str(len(z)))}
+ return z
+def zoom_pinyin():
+ z={'rows':[]}
+ reading_home(p);rdclick('rdPlan')
+ q=p.locator('#app [data-action=rdStart][data-day="68"]:visible')
+ if not q.count() or not q.first.is_enabled():return {'status':'NOT_PROVEN_D68_NOT_VISIBLE'}
+ q.first.click();rdready(p)
+ if loc(p,'rdPanelAll').count():rdclick('rdPanelAll')
+ # Force actual visible pinyin using control label rather than inference from previous visibility.
+ q=loc(p,'rdPinyin').first
+ for _ in range(3):
+  if any(t.strip() for t in p.locator('#app .rd-pinyin:visible').all_inner_texts()):break
+  q.click();rdready(p)
+ assert any(t.strip() for t in p.locator('#app .rd-pinyin:visible').all_inner_texts())
+ def measure(n):
+  v=p.evaluate("""()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,scale:visualViewport.scale,characters:[...document.querySelectorAll('#app .rd-char')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,box:e.getBoundingClientRect().toJSON(),pinyin:e.querySelector('.rd-pinyin')?.textContent,py:e.querySelector('.rd-pinyin')?.getBoundingClientRect().toJSON(),base:e.querySelector('.rd-base')?.getBoundingClientRect().toJSON()}))})""")
+  v['shot']=snap(p,n);return v
+ z['rows'].append(measure('zoom-before'))
+ if ENGINE=='chromium':
+  c=p.context.new_cdp_session(p);c.send('Emulation.setPageScaleFactor',{'pageScaleFactor':1.5});z['rows'].append(measure('zoom-150'));c.send('Emulation.setPageScaleFactor',{'pageScaleFactor':2});z['rows'].append(measure('zoom-200'));c.send('Emulation.setPageScaleFactor',{'pageScaleFactor':1})
+ else:
+  p.set_viewport_size({'width':320,'height':568});z['rows'].append(measure('width-320'))
+ assert retained(m,events(KEY)) and retained(rb,events(RKEY));return z
+def qa_isolation():
+ # Unique isolated draft markers, no answer submissions.
+ z={'entries':[]};routes=[('main','index.html#math'),('qa','qa/?familyId=outsideAngle&configuration=outsideAngle&seed=1&generatorRevision=3'),('normal','qa/normal/index.html'),('history','qa/history/index.html')]
+ for label,path in routes:
+  p.goto(PUB+path,wait_until='domcontentloaded');ready(p)
+  z['entries'].append({'label':label,'url':p.url,'stored':stored_inventory(),'ui':cap('entry-'+label)})
+ return z
 def read_packet():
  d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
  # Capture only current structural fields required by original reading count/coverage assertions.
@@ -187,10 +243,10 @@ try:
    ctx.add_init_script("""(()=>{window.__d2speech=[];let s=window.speechSynthesis;if(!s)return;for(let k of ['speak','cancel','pause','resume']){let f=s[k].bind(s);s[k]=function(...a){window.__d2speech.push({action:k,text:a[0]?.text||null});return f(...a)}}})()""")
   p=ctx.new_page();p.set_default_timeout(18000);p.on('pageerror',lambda e:x['errors'].append(str(e)));p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '草稿' in d.message or '家长' in d.message else d.dismiss())
   x['identityBefore']=ident()
-  if CASE in ('reading','parent','layout','pinyin','due','archiveparent'):
+  if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom'):
    ready_profile(p);m=events(KEY);rb=events(RKEY)
-  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent}[CASE])
-  if CASE in ('reading','parent','layout','pinyin','due','archiveparent'):
+  section(CASE,{'reading':reading_access,'sketch':sketch_download,'gate':gate,'viewport':viewport,'parent':parent,'packet':read_packet,'layout':reading_layout,'export':export_exact_sketch,'pinyin':pinyin_target,'due':review_due,'archiveparent':archive_parent,'oldapi':old_api,'identity':identity_footer,'zoom':zoom_pinyin,'isolation':qa_isolation}[CASE])
+  if CASE in ('reading','parent','layout','pinyin','due','archiveparent','zoom'):
    ready_profile(p);x['oldMathExact']=retained(m,events(KEY));x['oldReadingExact']=retained(rb,events(RKEY))
   x['identityAfter']=ident();ctx.storage_state(path=str(OUT/'d2-final-internal-storage.json'));ctx.close();browser.close()
 except Exception:x['errors'].append(traceback.format_exc())
