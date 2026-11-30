@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 95,
-  "remaining": 99,
+  "incrementalScopeSignoff": 97,
+  "remaining": 97,
   "delta": [
     {
       "id": "R14",
@@ -3648,6 +3648,82 @@
           "scope": "Original 153 configuration qaUrl actual browser navigation; all requested family/configuration/seed/revision and task identity matched; prior 765 recipe matrix inherited. QA index unchanged 332d77be→16798186. No new math correctness."
         }
       ]
+    },
+    {
+      "index": 452,
+      "id": "RC72-CASE-M72-H-VIS-03",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "实际触摸仿真浏览器创建、标注、连线、删除、撤销与刷新，三视口320/768/1024均无横向溢出，原草图节点/边与尝试记录恢复一致；签实际软件操作范围，非真实儿童触控。",
+      "evidence": [
+        {
+          "run": 46331678718,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15338491250,
+              "case": "voice-webkit",
+              "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+            },
+            {
+              "id": 15337988056,
+              "case": "model-chromium",
+              "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+            },
+            {
+              "id": 15337529274,
+              "case": "ra-chromium",
+              "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+            },
+            {
+              "id": 15337104972,
+              "case": "rd-webkit",
+              "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "C08",
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "真实分段/全文朗读请求、重复、停止及切格，no_voice明示、无虚假听读成功，旧记录保留且无新增作答。签实际浏览器无音色的软件操作范围，不签实际暂停续播或真人听感。",
+      "evidence": [
+        {
+          "run": 46331678718,
+          "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "artifacts": [
+            {
+              "id": 15338491250,
+              "case": "voice-webkit",
+              "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+            },
+            {
+              "id": 15337988056,
+              "case": "model-chromium",
+              "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+            },
+            {
+              "id": 15337529274,
+              "case": "ra-chromium",
+              "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+            },
+            {
+              "id": 15337104972,
+              "case": "rd-webkit",
+              "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+            }
+          ],
+          "verifiedCRC": true,
+          "verifiedSHA256": true,
+          "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+        }
+      ]
     }
   ],
   "partial": [
@@ -3811,15 +3887,6 @@
         "status": "PARTIAL_RETAINED",
         "reason": "Existing W1 contextual pronunciation and content audit preserved; new pinyin entries and rendered positioning require distinct evidence, not 208-answer repeat.",
         "originalScopeRetained": true
-      },
-      "profile": null
-    },
-    {
-      "id": "C08",
-      "index": 7,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
       },
       "profile": null
     },
@@ -3992,6 +4059,44 @@
         "action": "在语境多音字处先读后听，暂停，再重复并核声调一致",
         "expected": "实际字音/节奏需真设备；DOM回调不等于可听通过",
         "minimumEvidence": "文本/多音字位置+媒体日志"
+      },
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Verified software access/permission scope only. No real audio, pause/resume while playing or permission regrant evidence; VNL-10 answered review still distinct. R-A intentionally not replayed.",
+        "evidence": [
+          {
+            "run": 46331678718,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15338491250,
+                "case": "voice-webkit",
+                "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+              },
+              {
+                "id": 15337988056,
+                "case": "model-chromium",
+                "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+              },
+              {
+                "id": 15337529274,
+                "case": "ra-chromium",
+                "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+              },
+              {
+                "id": 15337104972,
+                "case": "rd-webkit",
+                "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+          },
+          {
+            "status": "NEEDS_EXACT_ASSOCIATION"
+          }
+        ]
       }
     },
     {
@@ -4256,7 +4361,45 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Verified software access/permission scope only. No real audio, pause/resume while playing or permission regrant evidence; VNL-10 answered review still distinct. R-A intentionally not replayed.",
+        "evidence": [
+          {
+            "run": 46331678718,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15338491250,
+                "case": "voice-webkit",
+                "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+              },
+              {
+                "id": 15337988056,
+                "case": "model-chromium",
+                "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+              },
+              {
+                "id": 15337529274,
+                "case": "ra-chromium",
+                "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+              },
+              {
+                "id": 15337104972,
+                "case": "rd-webkit",
+                "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+          },
+          {
+            "status": "NEEDS_EXACT_ASSOCIATION"
+          }
+        ]
+      }
     },
     {
       "id": "RD-08",
@@ -4526,7 +4669,45 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Verified software access/permission scope only. No real audio, pause/resume while playing or permission regrant evidence; VNL-10 answered review still distinct. R-A intentionally not replayed.",
+        "evidence": [
+          {
+            "run": 46331678718,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15338491250,
+                "case": "voice-webkit",
+                "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+              },
+              {
+                "id": 15337988056,
+                "case": "model-chromium",
+                "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+              },
+              {
+                "id": 15337529274,
+                "case": "ra-chromium",
+                "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+              },
+              {
+                "id": 15337104972,
+                "case": "rd-webkit",
+                "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+          },
+          {
+            "status": "NEEDS_EXACT_ASSOCIATION"
+          }
+        ]
+      }
     },
     {
       "id": "V12-UI-06",
@@ -4748,15 +4929,6 @@
       "profile": null
     },
     {
-      "id": "RC72-CASE-M72-H-VIS-03",
-      "index": 452,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null
-    },
-    {
       "id": "RC72-CASE-M72-H-HINT-08",
       "index": 465,
       "route": "storage-remote-resume",
@@ -4828,7 +5000,47 @@
         "reason": "302 stage rows do not cover fresh/answered review and refresh; 36 exact draft restores retained.",
         "originalScopeRetained": true
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Verified software access/permission scope only. No real audio, pause/resume while playing or permission regrant evidence; VNL-10 answered review still distinct. R-A intentionally not replayed.",
+        "evidence": [
+          {
+            "run": 46331678718,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15338491250,
+                "case": "voice-webkit",
+                "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+              },
+              {
+                "id": 15337988056,
+                "case": "model-chromium",
+                "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+              },
+              {
+                "id": 15337529274,
+                "case": "ra-chromium",
+                "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+              },
+              {
+                "id": 15337104972,
+                "case": "rd-webkit",
+                "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+          },
+          {
+            "status": "PARTIAL_RETAINED",
+            "reason": "302 stage rows do not cover fresh/answered review and refresh; 36 exact draft restores retained.",
+            "originalScopeRetained": true
+          }
+        ]
+      }
     },
     {
       "id": "V13-PATH-01",
@@ -4904,7 +5116,45 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Verified software access/permission scope only. No real audio, pause/resume while playing or permission regrant evidence; VNL-10 answered review still distinct. R-A intentionally not replayed.",
+        "evidence": [
+          {
+            "run": 46331678718,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15338491250,
+                "case": "voice-webkit",
+                "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+              },
+              {
+                "id": 15337988056,
+                "case": "model-chromium",
+                "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+              },
+              {
+                "id": 15337529274,
+                "case": "ra-chromium",
+                "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+              },
+              {
+                "id": 15337104972,
+                "case": "rd-webkit",
+                "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+          },
+          {
+            "status": "NEEDS_EXACT_ASSOCIATION"
+          }
+        ]
+      }
     },
     {
       "id": "V13-PATH-10",
@@ -4913,7 +5163,45 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Verified software access/permission scope only. No real audio, pause/resume while playing or permission regrant evidence; VNL-10 answered review still distinct. R-A intentionally not replayed.",
+        "evidence": [
+          {
+            "run": 46331678718,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15338491250,
+                "case": "voice-webkit",
+                "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+              },
+              {
+                "id": 15337988056,
+                "case": "model-chromium",
+                "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+              },
+              {
+                "id": 15337529274,
+                "case": "ra-chromium",
+                "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+              },
+              {
+                "id": 15337104972,
+                "case": "rd-webkit",
+                "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+          },
+          {
+            "status": "NEEDS_EXACT_ASSOCIATION"
+          }
+        ]
+      }
     },
     {
       "id": "V13-PATH-11",
@@ -5356,7 +5644,45 @@
       "priorDecision": {
         "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null
+      "profile": null,
+      "latestDecision": {
+        "status": "PARTIAL_RETAINED",
+        "review": "Verified software access/permission scope only. No real audio, pause/resume while playing or permission regrant evidence; VNL-10 answered review still distinct. R-A intentionally not replayed.",
+        "evidence": [
+          {
+            "run": 46331678718,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15338491250,
+                "case": "voice-webkit",
+                "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+              },
+              {
+                "id": 15337988056,
+                "case": "model-chromium",
+                "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+              },
+              {
+                "id": 15337529274,
+                "case": "ra-chromium",
+                "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+              },
+              {
+                "id": 15337104972,
+                "case": "rd-webkit",
+                "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+              }
+            ],
+            "verifiedCRC": true,
+            "verifiedSHA256": true,
+            "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
+          },
+          {
+            "status": "NEEDS_EXACT_ASSOCIATION"
+          }
+        ]
+      }
     },
     {
       "id": "FIX2-DEVICE-04",
@@ -7511,5 +7837,34 @@
       15338326129
     ],
     "scope": "Scope audit passed; both parent actual history review and return retain old events. RA/RD reading access stopped at completed-session/map; no speech action or char evidence. QA model/voice test control TypeError qa(p), no product finding. Correct test only."
+  },
+  "latestControlRecovery": {
+    "run": 46331678718,
+    "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+    "artifacts": [
+      {
+        "id": 15338491250,
+        "case": "voice-webkit",
+        "sha256": "afbdad49a6efdd178f305359cec742a480d04fa28fc56f735b2a1e251dc393e0"
+      },
+      {
+        "id": 15337988056,
+        "case": "model-chromium",
+        "sha256": "ab344732bbb3647fbac06e5cadc0cbbad6ca85da3a15f369cfea7fb019fbc40a"
+      },
+      {
+        "id": 15337529274,
+        "case": "ra-chromium",
+        "sha256": "2cf263a57962bf1ada4ae657d473e577c375eb4744d05040b57e6ddc25cac282"
+      },
+      {
+        "id": 15337104972,
+        "case": "rd-webkit",
+        "sha256": "fce396127ee405ea26b9bc96594df8b39cd1ac9600dbe364fb14bc1f4c9a7055"
+      }
+    ],
+    "verifiedCRC": true,
+    "verifiedSHA256": true,
+    "scope": "Model actual 2 annotated nodes, link, remove, undo, restored same nodes/edges after reload; touch-enabled Chromium 320/768/1024 no horizontal overflow. WebKit real pre-hint question audio request does not reveal hint or alter attempts; actual hint click persists only main-h1 after reload. WebKit reading new unattempted D1 in R-D: contextual 只剩 zhǐ, sentence/full/repeat/stop/next panel, 20 events incl 5 no_voice statuses, no attempt, old reading/math exact. R-A only visible day already attempted; intentionally no replay, retained partial. No actual Chinese sound or permission restore."
   }
 }
