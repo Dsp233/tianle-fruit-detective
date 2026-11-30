@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 remaining note and navigation
+name: AMC8 R1.1 D2 remaining internal assertions
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,8 +12,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: nav, engine: chromium, run: 46330698600, artifact: r11-d2-160-first-chromium}
-          - {case: nav, engine: webkit, run: 46330698600, artifact: r11-d2-160-first-webkit}
+          - {case: reading, engine: chromium, run: 46331678718, artifact: 'r11-d2-residual2-ra-chromium'}
+          - {case: reading, engine: webkit, run: 46331678718, artifact: 'r11-d2-residual2-rd-webkit'}
+          - {case: sketch, engine: chromium, run: 46331678718, artifact: 'r11-d2-residual2-model-chromium'}
+          - {case: gate, engine: chromium, run: 0, artifact: ''}
+          - {case: gate, engine: webkit, run: 0, artifact: ''}
+          - {case: viewport, engine: chromium, run: 0, artifact: ''}
+          - {case: viewport, engine: webkit, run: 0, artifact: ''}
+          - {case: parent, engine: chromium, run: 46279796813, artifact: 'r11-d2-parent-history-ra-chromium'}
+          - {case: parent, engine: webkit, run: 46279796813, artifact: 'r11-d2-parent-history-rd-webkit'}
+          - {case: packet, engine: chromium, run: 0, artifact: ''}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -36,9 +44,9 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d-r11-d2-navigation-20261130.py
+        run: python3 tools/r11-product/d-r11-d2-final-internal-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-navigation-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-final-internal-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
