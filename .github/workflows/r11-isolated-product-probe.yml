@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 four saved profiles fresh variation only
+name: AMC8 R1.1 D1 original association and targeted variant diagrams
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -9,37 +9,32 @@ permissions:
 jobs:
   residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {profile: A, engine: chromium, run: 46344223308, artifact: r11-d1-persona-A-chromium}
-          - {profile: B, engine: webkit, run: 46344223308, artifact: r11-d1-persona-B-webkit}
-          - {profile: D, engine: webkit, run: 46344223308, artifact: r11-d1-persona-D-webkit}
-          - {profile: C, engine: chromium, run: 46336248402, artifact: r11-d2-final-internal-parent-chromium}
+          - {engine: chromium, case: visual}
+          - {engine: webkit, case: visual}
+          - {engine: chromium, case: historical}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 167981868986a3ee8c63de294565c6055daa9b5e
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ matrix.run }}
-          name: ${{ matrix.artifact }}
-          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
-          python3 -m playwright install --with-deps ${{ matrix.engine }}
+          if [ "${{ matrix.case }}" = visual ]; then python3 -m playwright install --with-deps ${{ matrix.engine }}; fi
       - env:
           D_PRODUCT: /tmp/d-product
+          D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
-          D_PROFILE: ${{ matrix.profile }}
-        run: python3 tools/r11-product/d1-saved-variant-delta-20261130.py
+          D_CASE: ${{ matrix.case }}
+          D_SHARD: 0
+        run: python3 tools/r11-product/d1-original-visual-association-20261130.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-variant-${{ matrix.profile }}-${{ matrix.engine }}
+          name: r11-d1-original-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
