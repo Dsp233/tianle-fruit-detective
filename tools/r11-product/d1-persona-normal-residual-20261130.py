@@ -80,6 +80,8 @@ def solve(q):
  if '画一条对角线' in t and '三角形面积' in t:return ok(ns[0]*ns[1]/2,'对角线等分长方形')
  if '长方形' in t and '中间挖去' in t and '新图形的周长' in t:
   w,h,a,d=ns;return ok(2*(w+h)+2*d,'缺口横边等长替换，加两条深边')
+ if '长变成原来的' in t and '面积保持不变' in t and '原来的宽' in t:
+  ratio,old=ns;return ok(old/ratio,'面积不变，长扩大ratio倍，宽缩为1/ratio；原宽除以题给倍数')
  if '长方形的长和宽都是正整数' in t and '面积最大' in t:
   h=n(0)//2;return ok((h//2)*(h-h//2),'固定半周长，两个整数尽量接近')
  if '等腰三角形的顶角' in t and '外角' in t:return ok(180-(180-ns[0])/2,'底角平分剩余角，外角与底角互补')
@@ -190,12 +192,12 @@ try:
   st=json.loads(next(Path('/tmp/d-latest').rglob('*-storage.json')).read_text());ctx=b.new_context(storage_state=st,viewport={'width':1024,'height':768},has_touch=True)
   p=ctx.new_page();p.set_default_timeout(20000);p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '家长' in d.message or '草稿' in d.message else d.dismiss())
   x['identityBefore']=idhash(p);ready_profile(p);old=me();rb=revents();oldcomp=cs();x['previousMathCount']=len(old);x['archiveBefore']=raw(KEY)['topicPractice']
-  original_home();x['scope']=selected(p);x['sources']=raw(KEY)['topicPractice']['sourceIds'];assert x['sources']==['original'];assert set(x['scope'])==set(TARGETS[PROFILE])
+  math_home(p);x['scope']=selected(p);x['sources']=raw(KEY)['topicPractice']['sourceIds'];assert x['sources']==['original'];assert set(x['scope'])==set(TARGETS[PROFILE])
   x['initialControls']=controls(p);x['homeShot']=snap(p,'normal-entry')
   q=loc(p,'topicResume')
   if q.count() and q.first.is_enabled():q.first.click();ready(p)
-  else:click('topicStart')
-  x['entryMethod']='visible normal original-only'
+  else:raise ValueError('saved normal session visible resume unavailable; do not start a replacement session')
+  x['entryMethod']='visible normal original-only archived continuation'
   start=record()['cursor'];assert start>=0
   for i in range(start,min(10,start+10)):
    q=record();row={'index':i,'before':q,'beforeShot':snap(p,'new-'+str(i)+'-before')};x['rows'].append(row);save()
