@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 original P-D hint and retry residual
+name: AMC8 R1.1 D2 actual saved supply and cross profiles
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,7 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: pdhint, engine: chromium, run: 46568905876, artifact: 'r11-d2-dec01-target-ungraded-chromium'}
+          - {case: multi, engine: webkit, run: 46569166505, artifact: 'r11-d2-dec01-residual-multi-webkit'}
+          - {case: crossa, engine: chromium, run: 46569166505, artifact: 'r11-d2-dec01-residual-crossa-chromium'}
+          - {case: crossb, engine: chromium, run: 46569166505, artifact: 'r11-d2-dec01-residual-crossb-chromium'}
+          - {case: fatigue, engine: webkit, run: 46569166505, artifact: 'r11-d2-dec01-residual-crossb-chromium'}
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -22,7 +25,6 @@ jobs:
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
       - uses: actions/download-artifact@v4
-        if: matrix.run != 0
         with:
           github-token: ${{ github.token }}
           run-id: ${{ matrix.run }}
@@ -37,9 +39,9 @@ jobs:
           D_CASE: ${{ matrix.case }}
           D_DAY: 0
           D_ARCHIVE: ''
-        run: python3 tools/r11-product/d-r11-d2-dec01-continuation-20261201.py
+        run: python3 tools/r11-product/d2-dec01-resume-supply-cross.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec01-residual-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-dec01-resume-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
