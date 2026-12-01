@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 targeted original remaining parent and saved graph
+name: AMC8 R1.1 D2 exact residual continuation
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,12 +12,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: support, engine: chromium, run: 46567581683, artifact: r11-d1-c17-remediation-chromium}
-          - {case: support, engine: webkit, run: 46567581683, artifact: r11-d1-c17-remediation-webkit}
-          - {case: pdfigure, engine: webkit, run: 46568236069, artifact: r11-d2-dec01-delta-pdchain-webkit}
-          - {case: ungraded, engine: chromium, run: 46568236069, artifact: r11-d2-dec01-delta-review-chromium}
+          - {case: single, engine: chromium, run: 46279796813, artifact: 'r11-d2-pc-original-cursor6'}
+          - {case: multi, engine: webkit, run: 46279796813, artifact: 'r11-d2-pc-original-cursor6'}
+          - {case: crossa, engine: chromium, run: 46279796813, artifact: 'r11-d2-parent-history-ra-chromium'}
+          - {case: crossb, engine: chromium, run: 46279796813, artifact: 'r11-d2-parent-history-rb-chromium'}
+          - {case: voiceax, engine: chromium, run: 0, artifact: ''}
+          - {case: voiceax, engine: webkit, run: 0, artifact: ''}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -25,6 +27,7 @@ jobs:
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
       - uses: actions/download-artifact@v4
+        if: matrix.run != 0
         with:
           github-token: ${{ github.token }}
           run-id: ${{ matrix.run }}
@@ -37,9 +40,11 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
-        run: python3 tools/r11-product/d2-dec01-final-delta-20261201.py
+          D_DAY: 0
+          D_ARCHIVE: ''
+        run: python3 tools/r11-product/d-r11-d2-dec01-continuation-20261201.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec01-target-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-dec01-residual-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
