@@ -172,6 +172,43 @@ def voice_access():
  if loc(p,'competitionCloseHints').count():click('competitionCloseHints')
  p.reload(wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p);z['reload']=full();z['reloadAX']=p.locator('#app').aria_snapshot()
  z['attemptsExact']=z['before']['attempts']==z['reload']['attempts'];assert z['attemptsExact'];return z
+
+def pd_hint_finish():
+ ready_profile(p);base=raw(KEY);rd=events(RKEY);assert base['topicPractice']['session']['id']=='1796007506254-qo5vc3'
+ wanted='COMP-BA684C3A';z={'task':wanted,'steps':[]};x['checks'][CASE]=z;save()
+ def reach():
+  if not p.evaluate("()=>typeof playerTask==='function'&&playerTask()?.id==='COMP-BA684C3A'"):
+   math_home(p);click('topicResume')
+  assert full()['id']==wanted,full()['id']
+  return full()
+ def mark(label):
+  v=full();z['steps'].append({'label':label,'id':v['id'],'state':v['work']['scopes']['main'],'attemptCount':len(v['attempts']),'attemptsNew':v['attempts'][len(base.get('competition',{}).get('attempts',[])):],'ui':cap(label),'oldExact':old_exact(base,rd)});save()
+  assert all(z['steps'][-1]['oldExact'].values())
+  return v
+ def refresh(label):
+  before=full();p.reload(wait_until='domcontentloaded');ready(p);after=reach()
+  z[label+'Exact']={k:before['work']['scopes']['main'].get(k)==after['work']['scopes']['main'].get(k) for k in ('input','answerState','lastSubmissionKey','attemptIds')}
+  z[label+'HelpExact']=before['work']['scopes']['main']['help']['revealedHintIds']==after['work']['scopes']['main']['help']['revealedHintIds'] and before['work']['scopes']['main']['help']['solutionSeen']==after['work']['scopes']['main']['help']['solutionSeen']
+  assert all(z[label+'Exact'].values()) and z[label+'HelpExact'] and before['attempts']==after['attempts']
+  return mark(label)
+ reach();q=current();assert q['answerState']=='editing' and not q['help']['solutionSeen'] and not q['help']['revealedHintIds'];assert '4/2' in q['prompt'] and '60' in q['prompt'] and '面积保持不变' in q['prompt']
+ z['derivation']='面积不变，长变为4/2=2倍，宽60÷2=30；37为故意错答刺激。';z['before']=q
+ n=len(full()['attempts']);mark('editing-before')
+ refresh('editing-refresh');assert len(full()['attempts'])==n
+ enter('37');click('check');v=mark('wrong-first');assert len(v['attempts'])==n+1 and not v['attempts'][-1]['correct'] and v['attempts'][-1]['firstAttempt']
+ click('competitionHint');mark('H1');assert full()['work']['scopes']['main']['help']['revealedHintIds']
+ if loc(p,'competitionHintMore').count() and loc(p,'competitionHintMore').first.is_enabled():click('competitionHintMore')
+ mark('H2');assert len(full()['work']['scopes']['main']['help']['revealedHintIds'])>=2
+ refresh('hints-refresh')
+ click('competitionShowSolution');mark('solution');assert full()['work']['scopes']['main']['help']['solutionSeen']
+ refresh('solution-refresh')
+ enter('30');click('check');v=mark('correct-retry');assert len(v['attempts'])==n+2 and v['attempts'][-1]['correct'] and not v['attempts'][-1]['firstAttempt'] and not v['attempts'][n]['correct']
+ q=loc(p,'check');z['duplicateControl']={'count':q.count(),'enabled':q.count()>0 and q.first.is_enabled()}
+ if z['duplicateControl']['enabled']:q.first.click();ready(p)
+ v=mark('duplicate-prevented');assert len(v['attempts'])==n+2
+ refresh('answered-refresh');q=loc(p,'next');assert q.count() and q.first.is_enabled(),controls(p);q.first.click();ready(p);v=mark('new-task');assert v['id']!=wanted and v['work']['scopes']['main']['answerState']=='editing' and len(v['attempts'])==n+2
+ z['oldExact']=old_exact(base,rd);assert all(z['oldExact'].values());z['status']='OBSERVED';return z
+
 def main():
  global p,ctx,browser
  with sync_playwright() as pw:
@@ -186,7 +223,7 @@ def main():
   p=ctx.new_page();p.set_default_timeout(18000);p.on('pageerror',lambda e:x['errors'].append(str(e)));p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '草稿' in d.message or '家长' in d.message else d.dismiss())
   try:
    x['identityBefore']=ident2();save()
-   f={'pdchain':pdchain2,'single':measure_supply,'multi':measure_supply,'crossa':cross_profile,'crossb':cross_profile,'voiceax':voice_access}[CASE]
+   f={'pdchain':pdchain2,'single':measure_supply,'multi':measure_supply,'crossa':cross_profile,'crossb':cross_profile,'voiceax':voice_access,'pdhint':pd_hint_finish}[CASE]
    x['checks'][CASE]=f()
   except Exception as e:
    x['errors'].append(traceback.format_exc());x['lastError']=repr(e)
