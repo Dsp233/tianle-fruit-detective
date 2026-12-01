@@ -1,0 +1,47 @@
+name: Recover verified C167-169 candidate bytes
+on:
+  push:
+    branches: [codex/r11-c-167-169-20261201]
+    paths: ['.github/workflows/r11-c-167-169-recover.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46581324519
+          github-token: ${{ github.token }}
+          name: r11-c-167-169-chromium
+          path: verified
+      - name: Emit only the exact verified overlay bytes
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,os
+          from pathlib import Path
+          root=Path('verified')
+          m=json.loads((root/'candidate-manifest.json').read_text())
+          assert m['base']=='2cd04c699904ed252a774f4f2cb2dc211f6da4c3'
+          assert m['allOtherConfigurationUnchanged']
+          assert json.loads((root/'chromium-targeted.json').read_text())['status']=='PASS'
+          files=m['files']
+          for name,expected in files.items():
+              assert hashlib.sha256((root/'overlay'/name).read_bytes()).hexdigest()==expected
+          assets=sorted(k for k in files if k.startswith('assets/'))
+          assert len(assets)==6 and len(files)==10
+          groups=[[n] for n in assets]+[[n for n in files if not n.startswith('assets/')]]
+          for name in groups[int(os.environ['SHARD'])]:
+              encoded=base64.b64encode((root/'overlay'/name).read_bytes()).decode()
+              for i in range(0,len(encoded),4000):
+                  print('C167169_BLOB '+json.dumps({'path':name,'offset':i,'data':encoded[i:i+4000]},separators=(',',':')),flush=True)
+          print('VERIFIED_OVERLAY_RECOVERY_PASS')
+          PY
