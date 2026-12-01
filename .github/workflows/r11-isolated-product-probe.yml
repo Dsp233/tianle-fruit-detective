@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 residual QA exit and exact original N06 channels
+name: AMC8 R1.1 D1 missing native competition topic exit
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  qa_exit:
+  residual:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -22,6 +22,7 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
+          D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: chartAverage
         run: |
@@ -29,70 +30,57 @@ jobs:
           from pathlib import Path
           p=Path('tools/r11-product/d1-cold-scaffold-residual-20261130.py')
           s=p.read_text().replace('167981868986a3ee8c63de294565c6055daa9b5e','2cd04c699904ed252a774f4f2cb2dc211f6da4c3')
-          a=s.index('def voice(p):')
-          b=s.index('def cold(p):',a)
+          a=s.index('def voice(p):');b=s.index('def cold(p):',a)
           s=s[:a]+'''def voice(p):
-              z={};report['checks']['qaExit']=z
-              z['before']=cap(p,'qa-exit-before');save()
-              q=loc(p,'competitionRead');assert q.count()==1
-              q.click()
+              z={};report['checks']['nativeTopicExit']=z
+              p.goto(PUB+'index.html#math',wait_until='domcontentloaded');ready(p)
+              if not loc(p,'topicParentUnlock').count():
+                  q=p.locator('[data-home-hub] [data-action=home]:visible')
+                  if q.count():q.first.click();ready(p)
+              gate=loc(p,'topicParentUnlock').first
+              if '确认调整' in gate.inner_text():gate.click();ready(p)
+              for e in loc(p,'topicSelect').all():
+                  code=e.get_attribute('data-code')
+                  if (e.get_attribute('aria-pressed')=='true')!=(code=='G02'):
+                      p.locator('[data-action=topicSelect][data-code="'+code+'"]:visible').first.click();ready(p)
+              for code,want in [('AMC8',False),('original',True)]:
+                  q=p.locator('[data-action=sourceToggle][data-code="'+code+'"]:visible')
+                  if not q.count():
+                      more=p.get_by_text('细化已掌握知识 / 指定真题',exact=True)
+                      if more.count():more.click();ready(p)
+                  assert q.count(),code
+                  if (q.first.get_attribute('aria-pressed')=='true')!=want:q.first.click();ready(p)
+              z['entryText']=p.locator('#app').inner_text();save()
+              q=loc(p,'topicStart');assert q.count() and q.first.is_enabled()
+              q.first.click();ready(p)
+              p.wait_for_function("typeof playerTask==='function'&&!!playerTask()?.id&&!!document.querySelector('#app [data-action=competitionRead]')",timeout=20000)
+              z['before']=cap(p,'native-before');save()
+              loc(p,'competitionRead').first.click()
               p.wait_for_function("window.__d1Voice.some(x=>x.action==='speak')",timeout=12000)
-              z['beforeExitCalls']=p.evaluate('window.__d1Voice')
-              z['exitControl']=loc(p,'topicExit').first.inner_text();save()
+              z['beforeExitCalls']=p.evaluate('window.__d1Voice');save()
               loc(p,'topicExit').first.click();ready(p)
-              z['afterExitText']=p.locator('#app').inner_text()
-              z['afterExitControls']=p.locator('#app [data-action]:visible').evaluate_all("els=>els.map(e=>({a:e.dataset.action,text:e.innerText}))")
-              z['callsImmediatelyAfterExit']=p.evaluate('window.__d1Voice');save()
+              z['afterText']=p.locator('#app').inner_text()
+              z['activeAfter']=p.evaluate("()=>({task:playerTask()?.id,session:topicSession()?.id})")
+              z['topicPickerVisible']=bool(loc(p,'topicParentUnlock').count());save()
               try:
                   p.wait_for_function("n=>window.__d1Voice.slice(n).some(x=>x.action==='cancel'&&x.pending&&window.__d1Voice.slice(0,n).some(y=>y.action==='speak'&&y.text===x.pending))",arg=len(z['beforeExitCalls']),timeout=8000)
               except Exception as e:z['cancelWait']=type(e).__name__
-              z['finalCalls']=p.evaluate('window.__d1Voice')
-              z['afterExitText']=p.locator('#app').inner_text()
-              z['activeAfter']=p.evaluate("()=>({task:playerTask()?.id,session:topicSession()?.id})")
-              z['shot']=shot(p,'qa-exit-after');save()
+              z['afterCalls']=p.evaluate('window.__d1Voice');z['shot']=shot(p,'native-after');save()
           '''+s[b:]
+          s=s.replace("p.goto(PUB+'qa/?familyId='+FAMILY+'&configuration='+FAMILY+'&seed='+str(SEED)+'&generatorRevision=3',wait_until='domcontentloaded')","p.goto(PUB+'index.html#math',wait_until='domcontentloaded')")
+          s=s.replace("p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)","ready(p)")
+          s=s.replace("report['recipe']=p.evaluate('()=>AMC8_QA.current()');save()","save()")
           compile(s,str(p),'exec');p.write_text(s)
           PY
           python3 tools/r11-product/d1-cold-scaffold-residual-20261130.py
           python3 - <<'PY'
           import json,hashlib
           from pathlib import Path
-          p=Path('r11-probe-output/d1-cold-scaffold.json')
-          j=json.loads(p.read_text());z=j.get('checks',{}).get('qaExit',{})
-          print('D1_QA_EXIT '+json.dumps({'formal':j['formal'],'engine':j['engine'],'recipe':j.get('recipe'),'errors':j['errors'],'identityBefore':j.get('identityBefore'),'identityAfter':j.get('identityAfter'),'result':{k:v for k,v in z.items() if k!='before'},'memberSHA256':hashlib.sha256(p.read_bytes()).hexdigest()},ensure_ascii=False))
+          p=Path('r11-probe-output/d1-cold-scaffold.json');j=json.loads(p.read_text());z=j.get('checks',{}).get('nativeTopicExit',{})
+          print('D1_NATIVE_TOPIC_EXIT '+json.dumps({'formal':j['formal'],'engine':j['engine'],'errors':j['errors'],'identityBefore':j.get('identityBefore'),'identityAfter':j.get('identityAfter'),'task':z.get('before',{}).get('state',{}).get('taskId'),'result':{k:v for k,v in z.items() if k not in ('before','entryText')},'entryText':z.get('entryText','')[:1500],'memberSHA256':hashlib.sha256(p.read_bytes()).hexdigest()},ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-qa-exit-${{ matrix.engine }}
-          path: r11-probe-output/
-  original_association:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
-          persist-credentials: false
-      - run: |
-          python3 - <<'PY'
-          import zipfile,csv,io,json,hashlib,re
-          from pathlib import Path
-          p=Path('muse/rc73/rc73-muse-acceptance-kit.zip')
-          out=Path('r11-probe-output');out.mkdir()
-          result={'kitSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'matches':[]}
-          with zipfile.ZipFile(p) as z:
-              for n in z.namelist():
-                  if not n.startswith('ledgers/') or not n.endswith('.csv'):continue
-                  if not re.search('issue|contract|disclos|speech|phase|test',n,re.I):continue
-                  rows=list(csv.DictReader(io.StringIO(z.read(n).decode('utf-8-sig'))))
-                  for row in rows:
-                      if any(re.search(r'(?<![A-Za-z0-9])(?:N06|DS-01|DS-07|SP-02|FB-01|FB-02|FB-03|FB-04)(?![A-Za-z0-9])',str(v)) for v in row.values()):
-                          result['matches'].append({'member':n,'row':row})
-          (out/'d1-exact-original-channel-association.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-          print('D1_ORIGINAL_ASSOCIATION '+json.dumps(result,ensure_ascii=False))
-          PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: r11-d1-original-channel-association
+          name: r11-d1-native-topic-exit-${{ matrix.engine }}
           path: r11-probe-output/
