@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 136,
-  "remaining": 58,
+  "incrementalScopeSignoff": 137,
+  "remaining": 57,
   "delta": [
     {
       "id": "R14",
@@ -5601,6 +5601,59 @@
           ]
         }
       ]
+    },
+    {
+      "id": "X01",
+      "index": 134,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "原P-A×R-A档案跨模块原生UI旅程：阅读R2-S04-2首答正确、aidLevel2/voiceEver，非独立；数学COMP-53ED2081未答题朗读请求、5项数量标注（积24及因数对和25/14/11/10）、独立推导10、无提示首答正确、strategyIndependent true；原事件精确保留。仅签收软件访问支持与数学首答独立性区分，不推定真实声学输出、数学过程认证或阅读独立掌握。",
+      "evidence": [
+        {
+          "runs": [
+            46343994741,
+            46344223308
+          ],
+          "artifacts": [
+            15343317360,
+            15343576376,
+            15343900300,
+            15343053404,
+            15343781019,
+            15343073484
+          ],
+          "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
+        },
+        {
+          "run": 46331678718,
+          "artifacts": [
+            15338491250,
+            15337529274,
+            15337104972
+          ],
+          "scope": "Actual no_voice/access events, prehint audio request, hint persistence; no acoustic claim."
+        },
+        {
+          "run": 46579774862,
+          "artifact": 15453569556,
+          "sha256": "44ad2c01b9ada6ccdf28287abc9c5471623dacfad5055ce1a3d655a026a2e81c"
+        },
+        {
+          "run": 46580354153,
+          "executionCommit": "2cc2c6eeb739e95da4e7e37d5a8e9fbfe66a38a3",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15454741191,
+              "name": "crossa-finish-chromium",
+              "sha256": "39d9db3a1c8c28fd4d3ee28e57032fd813402eeb39a052a64530b417661bbc19"
+            }
+          ],
+          "verifiedCRC": 6,
+          "verifiedSHA256": 6,
+          "identityBeforeAfterExact": 6
+        }
+      ]
     }
   ],
   "partial": [
@@ -6180,6 +6233,31 @@
           ]
         },
         "originalMissingRetained": true
+      },
+      "dec01Residual45SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "8 previously flagged legacy risk IDs not referenced by active lessons; parent UI explicitly lists legacy W01/W11 diagnostic access both engines, so historical risks cannot all be treated as inaccessible. Current and legacy wording distinguished; exact selected denominator and full risk image/semantic assertions retained.",
+        "evidence": {
+          "run": 46580354153,
+          "executionCommit": "2cc2c6eeb739e95da4e7e37d5a8e9fbfe66a38a3",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15454357469,
+              "name": "risk-chromium",
+              "sha256": "2028655017df76837bf9a34029792d0197c514356b9301aab0352ee5228d50e4"
+            },
+            {
+              "id": 15455390285,
+              "name": "risk-webkit",
+              "sha256": "daacccb55ec857c31671b8de49298f38ba13869030db39e244cb8b2e1a8ca2b1"
+            }
+          ],
+          "verifiedCRC": 6,
+          "verifiedSHA256": 6,
+          "identityBeforeAfterExact": 6
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -6671,6 +6749,26 @@
           ]
         },
         "originalMissingRetained": true
+      },
+      "dec01Residual45SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Original P-C answered COMP-3DAADF89 squareBorder, seed351, first24 already frozen. Native method panel opened without reanswer; two independently derived expressions 7×7−5×5 and 7+7+5+5. family-quantities authorized; boundary-strips missing C01 declaration, not legal independent route for profile. Actual two accepted method checks not yet established.",
+        "evidence": {
+          "run": 46580354153,
+          "executionCommit": "2cc2c6eeb739e95da4e7e37d5a8e9fbfe66a38a3",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15454721950,
+              "name": "pc-webkit",
+              "sha256": "88088be67f5071ab74f336f2ab5635c656793c490da336759c8f5de9c3b7e8a3"
+            }
+          ],
+          "verifiedCRC": 6,
+          "verifiedSHA256": 6,
+          "identityBeforeAfterExact": 6
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -6821,167 +6919,6 @@
           "artifacts": [
             15453190741,
             15452494112
-          ]
-        },
-        "originalMissingRetained": true
-      }
-    },
-    {
-      "id": "X01",
-      "index": 134,
-      "route": "cross-module-journey",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": {
-        "track": "CROSS",
-        "profile": "P-A × R-A",
-        "position": "X01",
-        "precondition": "隔离QA档案；分别冻结阅读、数学起始状态",
-        "action": "朗读题干→标出数量条件→独立首次答",
-        "expected": "访问支持不等于数学掌握，首答/曝光分开",
-        "minimumEvidence": "两端UI录像+前后状态+独立判断"
-      },
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "独立首答和朗读请求分别有证据",
-        "missing": "同PA×RA旅程中听读标注数量与独立首答",
-        "evidence": [
-          {
-            "runs": [
-              46343994741,
-              46344223308
-            ],
-            "artifacts": [
-              15343317360,
-              15343576376,
-              15343900300,
-              15343053404,
-              15343781019,
-              15343073484
-            ],
-            "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
-          },
-          {
-            "run": 46331678718,
-            "artifacts": [
-              15338491250,
-              15337529274,
-              15337104972
-            ],
-            "scope": "Actual no_voice/access events, prehint audio request, hint persistence; no acoustic claim."
-          }
-        ]
-      },
-      "dec01ResidualEvidence": {
-        "status": "PARTIAL_RETAINED",
-        "evidence": {
-          "run": 46569166505,
-          "artifacts": [
-            15449368153,
-            15449134379,
-            15449099018,
-            15448154991
-          ],
-          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-          "verifiedCRC": true,
-          "verifiedSHA256": true,
-          "scope": "Single A02 and cross A/B normal start disabled: explicit missing prerequisite quantities, no automatic selection. Multi 14 topics reached seven rows then error; not completed 20. Cross A/B reached reading D004 sentence/question but math start blocked; synthetic voice object conversion error is test harness boundary, not proven product defect."
-        }
-      },
-      "dec01ActualContinuation": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "Actual archived A/B reading D004 reached sentence/question snapshot; fake speech voice type conversion error before subsequent math stages. No full cross-persona signoff, not established product bug.",
-        "evidence": [
-          {
-            "run": 46569166505,
-            "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-            "artifacts": [
-              {
-                "id": 15449099018,
-                "sha256": "e438c6b8e62350191618b93897adb963810e79b925f53bfd0a647f8cc38cee77",
-                "scope": "cross B partial"
-              },
-              {
-                "id": 15448154991,
-                "sha256": "6a7f88ca90c1c9ac78e249e91e4a2c121f2981735c08e6994ed7bc371650a734",
-                "scope": "cross A partial"
-              }
-            ],
-            "verifiedCRC": 2,
-            "verifiedSHA256": 2
-          }
-        ],
-        "originalMissingRetained": true
-      },
-      "dec01ResumeBatch": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "Original archived reading day4 question R2-S04-1 correct first, but both reading events aidLevel2 voiceEver true independent false. A math COMP-BEA96194 first independent true; generic two-node relation sketch insufficient, stale derivation corrected separately; B math COMP-45F571F9 actual first wrong 9 then H1/H2 assisted correct 4, graph only two of three quantities and generic association, no complete diagnostic/semantic relation or independent reading claim. Old source stores exact. Retain exact missing requirements; do not repeat these answered tasks.",
-        "evidence": [
-          {
-            "run": 46572517349,
-            "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-            "artifacts": [
-              {
-                "id": 15450968374,
-                "sha256": "920f75ffd7ba0dac332a5e3c4e580d4521a8bf0599666516d36a093898815e26",
-                "memberSHA256": "6657007fcd77d40cbf890caa66a97778d2335eeb70d04c637fd9256b26dbb025",
-                "case": "multi"
-              },
-              {
-                "id": 15451113082,
-                "sha256": "24e285078a84e4ae71040e30e77f871aa5510b796012ca78ea22f03dd6dc10a2",
-                "memberSHA256": "4c3af2ca5e51a22fb9f9293fea61ce3960ad6e8beee5a85987c076ad026c551e",
-                "case": "crossa"
-              },
-              {
-                "id": 15451103039,
-                "sha256": "3eacd958e28814c31a08577ca05b03b30ed2b6a98f6f590521a73cd342bb0c57",
-                "memberSHA256": "3500a2bfac2e7faaf2b73f4e4a2030209b0c6736c3956a65260465a79c2e592e",
-                "case": "crossb"
-              },
-              {
-                "id": 15451620065,
-                "sha256": "22e809aa7ee43045d860c95505d655a4fc3c1f65d24d08b1ff61f69509ce6866",
-                "memberSHA256": "177816a685b9340a6d72f754cdd21e66630c40e048505bd66b29447c7445497c",
-                "case": "fatigue"
-              }
-            ],
-            "verifiedCRC": 4,
-            "verifiedSHA256": 4,
-            "screenshotHashes": 20,
-            "errors": 0,
-            "identityBeforeAfterExact": 4
-          },
-          {
-            "ref": "b04fbba363f6288ae0bde70f042254d6adf9a29b",
-            "batch": "dec01ParallelResidualBatch",
-            "run": 46571791868,
-            "independentlyRecovered": [
-              15449998788,
-              15449828978,
-              15450193541,
-              15449953760
-            ],
-            "verifiedCRC": 4,
-            "verifiedSHA256": 4,
-            "scope": "Inherit complete D1 receipt, with independently recovered exit and feedback-a pairs. Normal confirmed exit pending speech canceled; synthetic voice only. Equal-weight misconception exact alternate seed feedback relevant. Remaining D1 receipt limitations preserved (18 reported jobs; only four ZIP bytes independently recovered in this round; no blanket visual/feedback/process or T2/T3 pass)."
-          }
-        ],
-        "originalMissingRetained": true
-      },
-      "dec01Residual45Batch": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "A archive advanced to R2-S04-2 unsubmitted and native COMP-53ED2081 factorBalance unsubmitted, speech request captured; annotation helper lacked exact factorBalance branch; no first answer replay. Resume exact archive.",
-        "evidence": {
-          "run": 46579774862,
-          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-          "artifacts": [
-            {
-              "id": 15453569556,
-              "name": "r11-d2-dec01-residual45-crossa-chromium",
-              "sha256": "44ad2c01b9ada6ccdf28287abc9c5471623dacfad5055ce1a3d655a026a2e81c"
-            }
           ]
         },
         "originalMissingRetained": true
@@ -8523,6 +8460,31 @@
           ]
         },
         "originalMissingRetained": true
+      },
+      "dec01Residual45SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "8 previously flagged legacy risk IDs not referenced by active lessons; parent UI explicitly lists legacy W01/W11 diagnostic access both engines, so historical risks cannot all be treated as inaccessible. Current and legacy wording distinguished; exact selected denominator and full risk image/semantic assertions retained.",
+        "evidence": {
+          "run": 46580354153,
+          "executionCommit": "2cc2c6eeb739e95da4e7e37d5a8e9fbfe66a38a3",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15454357469,
+              "name": "risk-chromium",
+              "sha256": "2028655017df76837bf9a34029792d0197c514356b9301aab0352ee5228d50e4"
+            },
+            {
+              "id": 15455390285,
+              "name": "risk-webkit",
+              "sha256": "daacccb55ec857c31671b8de49298f38ba13869030db39e244cb8b2e1a8ca2b1"
+            }
+          ],
+          "verifiedCRC": 6,
+          "verifiedSHA256": 6,
+          "identityBeforeAfterExact": 6
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -8876,6 +8838,31 @@
               "sha256": "01ad08c4e1be537df62402b81c01746bebea655650b7661c2662bdb3a44f3fec"
             }
           ]
+        },
+        "originalMissingRetained": true
+      },
+      "dec01Residual45SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "AMC8-2000-24 original ordinal0 restored and sole necessary PNG aborted on actual Chromium/WebKit network. Image naturalWidth0; native missing-image warning/retry shown; input80 then enabled submit clicked yields explicit no-image/no-wrong-count message; ordinal0 and no new events, old stores exact. Freeze original missing-image assertion; two exact variants and other required figure assertions remain.",
+        "evidence": {
+          "run": 46580354153,
+          "executionCommit": "2cc2c6eeb739e95da4e7e37d5a8e9fbfe66a38a3",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15454731643,
+              "name": "missingfig-webkit",
+              "sha256": "ee8a88f280597d3d61970cca20a921eb256aaad7eb61790cf4969e3a64905e92"
+            },
+            {
+              "id": 15454950871,
+              "name": "missingfig-chromium",
+              "sha256": "bca7f09e8b897e274d902eef19d9bf4c511d847905379163c57e5c5c9532093b"
+            }
+          ],
+          "verifiedCRC": 6,
+          "verifiedSHA256": 6,
+          "identityBeforeAfterExact": 6
         },
         "originalMissingRetained": true
       }
@@ -10004,6 +9991,31 @@
           ]
         },
         "originalMissingRetained": true
+      },
+      "dec01Residual45SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "AMC8-2000-24 original ordinal0 restored and sole necessary PNG aborted on actual Chromium/WebKit network. Image naturalWidth0; native missing-image warning/retry shown; input80 then enabled submit clicked yields explicit no-image/no-wrong-count message; ordinal0 and no new events, old stores exact. Freeze original missing-image assertion; two exact variants and other required figure assertions remain.",
+        "evidence": {
+          "run": 46580354153,
+          "executionCommit": "2cc2c6eeb739e95da4e7e37d5a8e9fbfe66a38a3",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15454731643,
+              "name": "missingfig-webkit",
+              "sha256": "ee8a88f280597d3d61970cca20a921eb256aaad7eb61790cf4969e3a64905e92"
+            },
+            {
+              "id": 15454950871,
+              "name": "missingfig-chromium",
+              "sha256": "bca7f09e8b897e274d902eef19d9bf4c511d847905379163c57e5c5c9532093b"
+            }
+          ],
+          "verifiedCRC": 6,
+          "verifiedSHA256": 6,
+          "identityBeforeAfterExact": 6
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -10797,6 +10809,31 @@
               "sha256": "01ad08c4e1be537df62402b81c01746bebea655650b7661c2662bdb3a44f3fec"
             }
           ]
+        },
+        "originalMissingRetained": true
+      },
+      "dec01Residual45SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "AMC8-2000-24 original ordinal0 restored and sole necessary PNG aborted on actual Chromium/WebKit network. Image naturalWidth0; native missing-image warning/retry shown; input80 then enabled submit clicked yields explicit no-image/no-wrong-count message; ordinal0 and no new events, old stores exact. Freeze original missing-image assertion; two exact variants and other required figure assertions remain.",
+        "evidence": {
+          "run": 46580354153,
+          "executionCommit": "2cc2c6eeb739e95da4e7e37d5a8e9fbfe66a38a3",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15454731643,
+              "name": "missingfig-webkit",
+              "sha256": "ee8a88f280597d3d61970cca20a921eb256aaad7eb61790cf4969e3a64905e92"
+            },
+            {
+              "id": 15454950871,
+              "name": "missingfig-chromium",
+              "sha256": "bca7f09e8b897e274d902eef19d9bf4c511d847905379163c57e5c5c9532093b"
+            }
+          ],
+          "verifiedCRC": 6,
+          "verifiedSHA256": 6,
+          "identityBeforeAfterExact": 6
         },
         "originalMissingRetained": true
       }
@@ -19658,5 +19695,58 @@
       "scope": "Read additional 24 previously screened legacy passages and options/explanations plus 20 selected later records, including current fictional transport/electrical/route constraints. No whole-denominator or visual claim; do not reinterpret legacy records as active. No confirmed new child safety product defect in those reviewed text contexts. Existing adult-boundary concerns preserved."
     },
     "limits": "No product/public ledger edits; no new signoff; next exact continuation workflow committed 2cc2c6ee. No regrading accepted tasks; first batch 3 harness errors remain explicit."
+  },
+  "dec01Residual45SecondBatch": {
+    "run": 46580354153,
+    "executionCommit": "2cc2c6eeb739e95da4e7e37d5a8e9fbfe66a38a3",
+    "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+    "artifacts": [
+      {
+        "id": 15454741191,
+        "name": "crossa-finish-chromium",
+        "sha256": "39d9db3a1c8c28fd4d3ee28e57032fd813402eeb39a052a64530b417661bbc19"
+      },
+      {
+        "id": 15454731643,
+        "name": "missingfig-webkit",
+        "sha256": "ee8a88f280597d3d61970cca20a921eb256aaad7eb61790cf4969e3a64905e92"
+      },
+      {
+        "id": 15454950871,
+        "name": "missingfig-chromium",
+        "sha256": "bca7f09e8b897e274d902eef19d9bf4c511d847905379163c57e5c5c9532093b"
+      },
+      {
+        "id": 15454721950,
+        "name": "pc-webkit",
+        "sha256": "88088be67f5071ab74f336f2ab5635c656793c490da336759c8f5de9c3b7e8a3"
+      },
+      {
+        "id": 15454357469,
+        "name": "risk-chromium",
+        "sha256": "2028655017df76837bf9a34029792d0197c514356b9301aab0352ee5228d50e4"
+      },
+      {
+        "id": 15455390285,
+        "name": "risk-webkit",
+        "sha256": "daacccb55ec857c31671b8de49298f38ba13869030db39e244cb8b2e1a8ca2b1"
+      }
+    ],
+    "verifiedCRC": 6,
+    "verifiedSHA256": 6,
+    "identityBeforeAfterExact": 6,
+    "newContractSignoffs": [
+      "X01"
+    ],
+    "scopeSignoff": 137,
+    "remaining": 57,
+    "internalRemaining": 44,
+    "realUAT": 13,
+    "issue170": "OPEN; await C formal fix; no repeat",
+    "frozenAssertions": [
+      "AMC8-2000-24 original necessary image missing-submit gate both engines",
+      "X01 native cross-module scope"
+    ],
+    "method": "Two independently derived expressions; legal route versus unlearned boundary strips distinguished; not two submitted verified methods."
   }
 }
