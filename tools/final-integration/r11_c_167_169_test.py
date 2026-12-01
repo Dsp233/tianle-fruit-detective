@@ -53,7 +53,7 @@ def variation(page,f,answer,identity,keywords):
   page.evaluate("""()=>{window.__cSpeech=[];if(window.speechSynthesis)window.speechSynthesis.speak=u=>window.__cSpeech.push(u.text)}""")
   ext.get_by_role("button",name=f"朗读第{level}条提示",exact=True).click()
   calls=page.evaluate("()=>window.__cSpeech")
-  assert calls and calls[-1]==hint["narrationText"],(f,level,calls,hint)
+  assert calls and calls[-1]==hint["narrationText"].replace("+","加"),(f,level,calls,hint)
   figures=ext.locator("figure:visible").evaluate_all("""els=>els.map(e=>({html:e.outerHTML,text:e.innerText,rects:[...e.querySelectorAll('svg rect')].map(r=>r.getAttribute('fill'))}))""")
   if f=="divisorPowers":
    assert len(figures)==1 and len(figures[0]["rects"])==28 and len(set(figures[0]["rects"]))==1,figures
