@@ -1,99 +1,151 @@
-name: AMC8 R1.1 D1 saved C unsubmitted variant exact continuation
+name: AMC8 R1.1 D1 independent #167 returned quantity repair
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
     paths: ['.github/workflows/r11-isolated-product-probe.yml']
 permissions:
   contents: read
-  actions: read
 jobs:
-  transfer:
+  n06:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {profile: C, engine: webkit, run: 46647078403, artifact: r11-d1-dec01-profile-residual-C-webkit}
+        engine: [chromium, webkit]
+        lane: [returned-quantity]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product d81d3d2527a240ec745016a5f432e504c92077aa
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ matrix.run }}
-          name: ${{ matrix.artifact }}
-          path: /tmp/d-latest
+      - run: git worktree add --detach /tmp/d-product 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc
       - run: pip install playwright && python -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
-          D_PROFILE: ${{ matrix.profile }}
+          D_LANE: ${{ matrix.lane }}
         run: |
-          cat > /tmp/d1-transfer.py <<'PY'
+          cat > /tmp/d1-delta.py <<'PY'
+          import os,re,json,hashlib,subprocess,time,traceback,zipfile,csv,io
+          from fractions import Fraction as F
           from pathlib import Path
-          formal='d81d3d2527a240ec745016a5f432e504c92077aa'
-          src=Path('tools/r11-product/d1-persona-normal-residual-20261130.py').read_text()
-          exec(src.split('try:\n with sync_playwright() as pw:')[0].replace('167981868986a3ee8c63de294565c6055daa9b5e',formal))
-          x['formal']=formal
-          def save():
-              (OUT/'d1-transfer-residual.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
-          def exact_variant(q):
-              if q['id']=='COMP-DE7D4987':
-                  v=re.findall(r'≤\s*\d+分\s*(\d+)\s*人',q['prompt']);assert v==['4','6','9','18'],v
-                  return '9','恰好4分=累计≤4分18−累计≤3分9'
-              if q['id']=='COMP-56DFAAA6':
-                  ns=re.findall(r'\d+',q['prompt']);assert ns==['16','9','6','4'],ns
-                  return '24','交叉矩形宽6、高4，面积6×4=24'
-              raise ValueError(q['id'])
-          try:
-              with sync_playwright() as pw:
-                  b=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
-                  st=json.loads(next(Path('/tmp/d-latest').rglob('*-storage.json')).read_text());ctx=b.new_context(storage_state=st,viewport={'width':1024,'height':768},has_touch=True)
-                  p=ctx.new_page();p.set_default_timeout(20000);p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '家长' in d.message or '草稿' in d.message else d.dismiss())
-                  x['identityBefore']=idhash(p);ready_profile(p);old=me();rb=revents();oldcomp=cs();x['archiveBefore']=raw(KEY)['topicPractice'];x['priorCounts']={k:len(oldcomp.get(k,[])) for k in ['attempts','extensions','events']}
-                  math_home(p);x['scope']=selected(p);x['sources']=raw(KEY)['topicPractice']['sourceIds'];assert x['sources']==['original'];assert set(x['scope'])==set(TARGETS[PROFILE])
-                  res=loc(p,'topicResume');assert res.count() and res.first.is_enabled(),'no archived native resume'
-                  res.first.click();ready(p);q=record();x['resume']=q;save()
-                  targets={'COMP-DE7D4987','COMP-56DFAAA6'}
-                  completed=set()
-                  for step in range(6):
-                      q=record()
-                      if q['id'] in targets:
-                          row={'before':q,'index':q['cursor'],'beforeShot':snap(p,'variant-resume-'+str(step))};x['rows'].append(row);save()
-                          assert q['answerState']=='correct'
-                          assert not any(v.get('taskId')==q['id'] for v in oldcomp.get('extensions',[])), 'old variant must not replay'
-                          d=p.locator('details.competition-extension[open]:visible')
-                          if not d.count():
-                              loc(p,'competitionIndependentVariation').first.click();ready(p);d=p.locator('details.competition-extension[open]:visible')
-                          assert d.count()==1
-                          sc=p.evaluate("""()=>{let w=competitionState();return {active:w.activeScopeId,scope:w.scopes[w.activeScopeId]}}""");row['beforeScope']=sc;row['variantText']=d.inner_text()
-                          assert sc['active'].startswith('variation:') and sc['scope']['answerState']=='editing'
-                          assert not sc['scope'].get('attemptIds') and not sc['scope']['help'].get('revealedHintIds') and not sc['scope']['help'].get('solutionSeen')
-                          assert ('恰好4分的人有多少' in row['variantText']) if q['id']=='COMP-DE7D4987' else ('只在交叉处涂色' in row['variantText'])
-                          val,why=exact_variant(q);row['derivation']=why;row['input']=val
-                          prior=len(cs().get('extensions',[]));d.locator('[data-competition-input="extension"]:visible').fill(val)
-                          d.locator('[data-action=competitionExtensionCheck]:visible').click();ready(p)
-                          row['newEvents']=cs().get('extensions',[])[prior:];row['afterScope']=p.evaluate("""()=>{let w=competitionState();return {active:w.activeScopeId,scope:w.scopes[w.activeScopeId]}}""");row['afterShot']=snap(p,'variant-submitted-'+str(step));save()
-                          assert len(row['newEvents'])==1 and row['newEvents'][0]['firstAttempt'] and row['newEvents'][0]['correct']
-                          completed.add(q['id'])
-                      if completed==targets:break
-                      z=loc(p,'topicPrevious')
-                      if not z.count() or not z.first.is_enabled():break
-                      z.first.click();ready(p)
-                  x['actualTargets']=sorted(completed)
-                  x['oldMathExact']=retained(old,me());x['oldReadingExact']=retained(rb,revents());x['oldCompetitionExact']=all(cs().get(k,[])[:len(oldcomp.get(k,[]))]==oldcomp.get(k,[]) for k in ['attempts','extensions','events']);x['identityAfter']=idhash(p)
-                  ctx.storage_state(path=str(OUT/'d1-transfer-storage.json'));ctx.close();b.close()
-          except Exception as e:x['errors'].append(repr(e))
-          finally:
-              srv.shutdown();save();print('D1_TRANSFER '+json.dumps({'profile':PROFILE,'rows':x['rows'],'errors':x['errors']},ensure_ascii=False),flush=True)
+          from playwright.sync_api import sync_playwright
+          root=Path(os.environ['D_PRODUCT']);out=Path('r11-probe-output');out.mkdir(exist_ok=True)
+          formal='1a4d0a9ececcc806b836d0e39dc3f003a2352dcc';assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()==formal
+          pub='https://dsp233.github.io/tianle-fruit-detective/';engine=os.environ['D_ENGINE'];lane=os.environ['D_LANE']
+          report={'formal':formal,'engine':engine,'lane':lane,'rows':[]}
+          f=out/'d1-parallel-residual.json'
+          def save():f.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          def loc(p,a):return p.locator('#app [data-action="'+a+'"]:visible')
+          def ready(p):p.wait_for_function("typeof progressStore!=='undefined'&&progressStore.getStatus()==='ready'",timeout=30000)
+          def click(p,a):q=loc(p,a);assert q.count() and q.first.is_enabled(),a;q.first.click();ready(p)
+          def state(p):return p.evaluate("""()=>{let w=competitionState();let s=w?.scopes?.main;return {workId:w?.workId,help:s?.help,answerState:s?.answerState,feedback:s?.feedback,model:s?.model,attempts:saved.competition?.attempts||[],extensions:saved.competition?.extensions||saved.competition?.extensionAttempts||[]}}""")
+          def cap(p):
+              return {'text':p.locator('#app').inner_text(),'ax':p.locator('#app').aria_snapshot(),'attributes':p.evaluate("""()=>[...document.querySelectorAll('#app [aria-label],#app [title],#app [alt],#app svg title,#app svg desc,#app [hidden],#app details:not([open])')].map(e=>({tag:e.tagName,visible:!!e.getClientRects().length,aria:e.getAttribute('aria-label'),title:e.getAttribute('title'),alt:e.getAttribute('alt'),text:e.textContent.slice(0,1500)}))"""),'figures':p.evaluate("""()=>[...document.querySelectorAll('#app svg,#app figure,#app [role=img],#app [class*=diagram]')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,rect:e.getBoundingClientRect().toJSON()}))"""),'state':state(p)}
+          def identity(p):
+              r=p.request.get(pub+'index.html?d1='+str(time.time_ns()),headers={'Cache-Control':'no-cache'});h=hashlib.sha256(r.body()).hexdigest();assert r.ok and h==hashlib.sha256((root/'index.html').read_bytes()).hexdigest();return h
+          def load(p,family,config,seed,revision):
+              p.goto(pub+'qa/?familyId='+family+'&configuration='+config+'&seed='+str(seed)+'&generatorRevision='+str(revision),wait_until='domcontentloaded')
+              p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+              x=p.evaluate('()=>AMC8_QA.current()');assert (x['familyId'],x['configuration'],x['seed'],x['generatorRevision'])==(family,config,seed,revision),x;return x
+          def parse(v):
+              try:return F(str(v).strip())
+              except:return None
+          def speech(p,a,idx=0,scope=None):
+              q=loc(p,a) if scope is None else scope.locator('[data-action='+a+']:visible')
+              if not q.count():return {'available':False}
+              n=len(p.evaluate('window.__voice'));label=q.nth(idx).inner_text();q.nth(idx).click()
+              try:p.wait_for_function("n=>window.__voice.slice(n).some(x=>x.action==='speak')",arg=n,timeout=5000)
+              except:pass
+              calls=p.evaluate('window.__voice')[n:]
+              if loc(p,'speechStop').count():loc(p,'speechStop').first.click();ready(p)
+              return {'available':True,'label':label,'calls':calls}
+          with zipfile.ZipFile(root/'muse/rc73/rc73-muse-acceptance-kit.zip') as z:
+              cases=[x for x in csv.DictReader(io.StringIO(z.read('ledgers/instance-environments.csv').decode('utf-8-sig'))) if x['environment']=='native_chrome' and int(x['seed'])==1]
+              designs=list(csv.DictReader(io.StringIO(z.read('ledgers/misconceptions-64.csv').decode('utf-8-sig'))))
+          def capture(p,ex=None):
+              d=cap(p)
+              if ex is not None:
+                  d['variant']={'text':ex.inner_text(),'ax':ex.aria_snapshot(),'html':ex.evaluate('e=>e.outerHTML'),'controls':ex.locator('[data-action]').evaluate_all("es=>es.map(e=>({a:e.dataset.action,t:e.innerText,visible:!!e.getClientRects().length,disabled:e.disabled}))")}
+                  d['variantScope']=p.evaluate("()=>{let w=competitionState();return {active:w.activeScopeId,scope:w.scopes[w.activeScopeId],extensionEvents:saved.competition?.extensions||[]}}")
+              return d
+          def shot(p,name):
+              q=out/(name+'.png');p.screenshot(path=str(q),full_page=True);return {'file':q.name,'sha256':hashlib.sha256(q.read_bytes()).hexdigest()}
+          def read_variant(p,ex):
+              q=ex.get_by_role('button',name='朗读变式',exact=True);assert q.count()==1
+              n=len(p.evaluate('window.__voice'));q.click();p.wait_for_function("n=>window.__voice.slice(n).some(x=>x.action==='speak')",arg=n,timeout=8000)
+              return p.evaluate('window.__voice')[n:]
+          def transit(p,a):
+              choices=loc(p,'competitionPick')
+              if choices.count():
+                  hits=[e for e in choices.all() if parse(e.inner_text())==parse(a)]
+                  assert len(hits)==1,(a,choices.all_inner_texts());hits[0].click()
+              else:
+                  q=p.locator('[data-competition-input=main]:visible,[data-competition-input=final]:visible');assert q.count()==1;q.fill(str(a))
+              click(p,'check');assert state(p)['answerState']=='correct'
+          with sync_playwright() as pw:
+              b=getattr(pw,engine).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if engine=='chromium' else {}))
+              c=b.new_context(viewport={'width':1024,'height':768})
+              c.add_init_script("""(()=>{let pending=null;window.__voice=[];const v={name:'test',lang:'zh-CN',voiceURI:'test',localService:true,default:true};Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}},configurable:true});Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[v],speak(u){pending=u;window.__voice.push({action:'speak',text:u.text})},cancel(){window.__voice.push({action:'cancel',pending:pending?.text||null});pending=null},get speaking(){return !!pending},get pending(){return false},get paused(){return false},addEventListener(){},removeEventListener(){}},configurable:true})})()""")
+              p=c.new_page();p.set_default_timeout(10000);report['identityBefore']=identity(p);save()
+              if lane=='feedback':
+                  for idx,seed,right,wrong in [(39,5,'19','18'),(40,2,'35','33')]:
+                      d=next(x for x in designs if x['caseId']==f'misconceptions-{idx:04d}')
+                      o={'id':d['caseId'],'seed':seed,'right':right,'wrong':wrong};report['rows'].append(o);save()
+                      try:
+                          o['identity']=load(p,d['familyId'],d['configurationId'],seed,int(d['generatorRevision']))
+                          o['initial']=capture(p);o['prompt']=p.evaluate('()=>playerTask().prompt')
+                          q=loc(p,'competitionPick')
+                          if q.count():
+                              hits=[e for e in q.all() if parse(e.inner_text())==parse(wrong)];assert len(hits)==1;hits[0].click()
+                          else:
+                              q=p.locator('[data-competition-input=main]:visible');assert q.count()==1;q.fill(wrong)
+                          click(p,'check');o['feedback']=capture(p);assert state(p)['answerState']=='incorrect'
+                          o['shot']=shot(p,d['caseId']);o['status']='OBSERVED';save()
+                      except Exception as e:o['status']='PARTIAL';o['error']=repr(e);save()
+              else:
+                  ids={'returned-quantity':['M72-I0296'],'n06-changed-hints':['M72-I0116','M72-I0266','M72-I0626']}[lane]
+                  for cid in ids:
+                      r=next(x for x in cases if x['caseId']==cid)
+                      o={'id':cid,'family':r['familyId'],'recipe':r};report['rows'].append(o);save()
+                      try:
+                          o['identity']=load(p,r['familyId'],r['configurationId'],1,int(r['generatorRevision']))
+                          o['initial']=capture(p);o['prompt']=p.evaluate('()=>playerTask().prompt');save()
+                          if lane=='wording':
+                              click(p,'competitionShowSolution');o['solution']=capture(p);o['shot']=shot(p,cid+'-solution')
+                          else:
+                              if lane=='exponent':
+                                  # Exact frozen main route only: answer used solely to open variant; no mathematical score credit.
+                                  m=re.search(r'2的\s*(\d+)次方×3的\s*(\d+)次方',o['prompt'])
+                                  if m:a=str((int(m[1])+1)*(int(m[2])+1))
+                                  else:
+                                      t=p.evaluate("()=>{let t=playerTask();return {a:t.answer,b:t.expected,c:t.correctAnswer,d:t.answerContract}}")
+                                      a=next(str(v) for v in [t['a'],t['b'],t['c'],(t['d'] or {}).get('expected')] if isinstance(v,(str,int,float)))
+                              else:a={'fractionSharedRemainder':'48','exactlyOneSet':'5','digitInsert':'432','rectanglePointAreas':'3'}[r['familyId']]
+                              o['transitAnswer']=a;transit(p,a)
+                              click(p,'competitionIndependentVariation')
+                              ex=p.locator('details.competition-extension[open]:visible');assert ex.count()==1
+                              o['variantInitial']=capture(p,ex);o['variantInitialSpeech']=read_variant(p,ex);o['initialShot']=shot(p,cid+'-variantInitial');save()
+                              for k,action in [('variantH1','competitionHint'),('variantH2','competitionHintMore')]:
+                                  q=ex.locator('[data-action='+action+']:visible');assert q.count()==1,(action,ex.inner_text())
+                                  q.click();ready(p);o[k]=capture(p,ex)
+                                  q=ex.locator('[data-action=competitionReadHint]:visible');assert q.count()
+                                  o[k+'Speech']=speech(p,'competitionReadHint',q.count()-1,ex)
+                                  o[k+'Shot']=shot(p,cid+'-'+k);save()
+                              assert o['variantH2']['variantScope']['scope']['answerState']=='editing'
+                              assert o['variantInitial']['variantScope']['extensionEvents']==o['variantH2']['variantScope']['extensionEvents']
+                          o['status']='OBSERVED';save()
+                      except Exception as e:o['status']='PARTIAL';o['error']=repr(e);save()
+              report['identityAfter']=identity(p);save();c.close();b.close()
+          compact=[]
+          for o in report['rows']:
+              compact.append({'id':o['id'],'family':o.get('family'),'status':o.get('status'),'error':o.get('error'),'prompt':o.get('prompt'),'feedback':o.get('feedback',{}).get('state',{}).get('feedback'),'solution':o.get('solution',{}).get('text','')[-6000:],'variant':{k:{'text':o[k]['variant']['text'],'speech':o.get(k+'Speech'),'figures':o[k]['figures']} for k in ('variantInitial','variantH1','variantH2') if k in o}})
+          print('D1_RETEST '+json.dumps({'formal':formal,'lane':lane,'engine':engine,'rows':compact,'identityBefore':report['identityBefore'],'identityAfter':report['identityAfter'],'memberSHA256':hashlib.sha256(f.read_bytes()).hexdigest()},ensure_ascii=False))
           PY
-          python3 /tmp/d1-transfer.py
+          python3 /tmp/d1-delta.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-dec01-c-unsubmitted-variant-${{ matrix.engine }}
+          name: r11-d1-167-returned-quantity-${{ matrix.lane }}-${{ matrix.engine }}
           path: r11-probe-output/
