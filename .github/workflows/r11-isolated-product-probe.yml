@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 remaining internal assertions
+name: AMC8 R1.1 D2 dec01 original remaining behavior only
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,10 +12,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: c163164, engine: chromium, run: 0, artifact: '', day: 0, archive: ''}
-          - {case: c163164, engine: webkit, run: 0, artifact: '', day: 0, archive: ''}
+          - {case: pdchain, engine: webkit, run: 46533973554, artifact: r11-d2-final-internal-pdcross-webkit-0}
+          - {case: review, engine: chromium, run: 46533973554, artifact: r11-d2-final-internal-pdcross-webkit-0}
+          - {case: x02zoom, engine: webkit, run: 0, artifact: ''}
+          - {case: perf, engine: chromium, run: 0, artifact: ''}
+          - {case: perf, engine: webkit, run: 0, artifact: ''}
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -36,11 +39,9 @@ jobs:
           D_PRODUCT: /tmp/d-product
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: ${{ matrix.case }}
-          D_DAY: ${{ matrix.day }}
-          D_ARCHIVE: ${{ matrix.archive }}
-        run: python3 tools/r11-product/d2-c163-164-independent-20261201.py
+        run: python3 tools/r11-product/d2-dec01-final-delta-20261201.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-final-internal-${{ matrix.case }}-${{ matrix.engine }}-${{ matrix.day }}
+          name: r11-d2-dec01-delta-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
