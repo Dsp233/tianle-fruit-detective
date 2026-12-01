@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 remaining native assertions
+name: AMC8 R1.1 D2 exact residual continuation
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -11,16 +11,34 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [axmath, axread, support, singlea, singled, performance, figures]
-        engine: [chromium, webkit]
+        include:
+          - {case: perf, engine: chromium, run: 46575608163, artifact: 'r11-d2-dec01-remaining-performance-chromium'}
+          - {case: perf, engine: webkit, run: 46575608163, artifact: 'r11-d2-dec01-remaining-performance-webkit'}
+          - {case: version, engine: chromium}
+          - {case: version, engine: webkit}
+          - {case: touch, engine: chromium}
+          - {case: touch, engine: webkit}
+          - {case: fig2025, engine: chromium}
+          - {case: fig2025, engine: webkit}
+          - {case: fig2000, engine: chromium}
+          - {case: fig2000, engine: webkit}
+          - {case: speech, engine: chromium}
+          - {case: speech, engine: webkit}
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
+      - uses: actions/download-artifact@v4
+        if: matrix.case == 'perf'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
@@ -37,80 +55,119 @@ jobs:
           exec(s[:s.index('\ndef main():')])
           def ck(z):
            x['checks'][CASE]=z;save()
-          def access():
-           if CASE=='axread':
-            reading_home(p);rdclick('rdPlan');next(q for q in loc(p,'rdStart').all() if q.is_enabled()).click();rdready(p)
-           else:
-            p.goto(PUB+'qa/?familyId=pairedSum&configuration=pairedSum&seed=2&generatorRevision=3',wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
-           z={'views':[]};ck(z)
+          def pick_answer(q):
+           m=re.fullmatch(r'一个长方形的长变成原来的\s*(\d+)/(\d+)，面积保持不变。原来的宽是\s*(\d+)，新的宽是多少？',q['prompt'])
+           if m:
+            a,b,c=map(int,m.groups());return str(F(c*b,a)),f'面积不变，宽{c}÷({a}/{b})'
+           return solve(q)
+          def perf():
+           ready_profile(p);base=raw(KEY);rd=events(RKEY);sess=base['topicPractice']['session'];assert sess['cursor']==5 and len(base['competition']['attempts'])==5
+           z={'originalSession':sess['id'],'priorCount':5,'rows':[],'requests':[],'responses':[]};ck(z)
+           inflight=set();peak=[0]
+           def req(q):inflight.add(q);peak[0]=max(peak[0],len(inflight));z['requests'].append(q.url)
+           def done(q):inflight.discard(q)
+           p.on('request',req);p.on('requestfinished',done);p.on('requestfailed',done);p.on('response',lambda q:z['responses'].append({'url':q.url,'status':q.status,'length':q.headers.get('content-length')}))
+           math_home(p);click('topicResume');assert current()['id']=='COMP-BA684C3A'
+           seen={a.get('taskId') or a.get('id') for a in base['competition']['attempts']}
+           targets=sess['topicIds']
+           for i in range(15):
+            q=current();r={'before':q,'index':i+5};z['rows'].append(r);ck(z)
+            assert q['id'] and q['answerState']=='editing' and q['eligibility']['eligible'] and q['id'] not in seen,q;seen.add(q['id'])
+            try:v,w=pick_answer(q);r['stimulus']={'value':v,'reason':w,'kind':'prompt-solver'}
+            except Exception:
+             # Only timing navigation; not learner independence or correct-answer audit.
+             t=p.evaluate("()=>({answer:playerTask().answer,options:playerTask().options})");r['stimulus']={'kind':'authored-timing-only','answer':t['answer']}
+             opt=p.locator('[data-action=competitionPick][data-index="'+str(t['answer'])+'"]:visible')
+             if opt.count()!=1:raise
+             v=None
+            start=time.monotonic()
+            if v is None:opt.click();ready(p)
+            else:enter(str(v))
+            click('check');r['responseSeconds']=time.monotonic()-start;r['event']=raw(KEY)['competition']['attempts'][-1];r['heap']=p.evaluate('()=>performance.memory?.usedJSHeapSize||null');r['oldExact']=old_exact(base,rd);assert all(r['oldExact'].values());ck(z)
+            if not r['event'].get('correct'):break
+            if i==14:break
+            n=loc(p,'next');start=time.monotonic()
+            if n.count() and n.first.is_enabled():
+             n.first.click();ready(p);r['nextSeconds']=time.monotonic()-start
+             if current().get('answerState')=='editing' and current().get('id')!=q['id']:continue
+            original_home();select_scope(p,targets);n=loc(p,'topicStart');r['nextGroupAvailability']=cap('group-'+str(i));ck(z)
+            if not n.count() or not n.first.is_enabled():z['noFurtherSupply']=True;break
+            n.first.click();ready(p);r['newGroupSeconds']=time.monotonic()-start
+           z['peak']=peak[0];z['oldExact']=old_exact(base,rd);return z
+          def version():
+           p.goto(PUB+'index.html',wait_until='domcontentloaded');ready(p)
+           z={'home':cap('home-release'),'links':p.locator('footer a').evaluate_all('es=>es.map(e=>({text:e.innerText,href:e.href}))')};ck(z)
+           z['receipt']=p.request.get(PUB+'amc8-g1-release.json').json()
+           z['releaseLinks']=[]
+           for l in z['links']:
+            if re.search(r'版本|发布|验收|release',l['text'],re.I):
+             r=p.request.get(l['href']);z['releaseLinks'].append({'link':l,'status':r.status,'body':r.text()[:25000]})
+           return z
+          def touch():
+           reading_home(p);rdclick('rdPlan');next(q for q in loc(p,'rdStart').all() if q.is_enabled()).click();rdready(p)
+           z={'reading':[],'math':[]};ck(z)
            for w,h in [(320,568),(390,844),(768,1024),(1024,768),(1440,900)]:
-            p.set_viewport_size({'width':w,'height':h})
-            v={'width':w,'height':h,'ui':cap(CASE+'-'+str(w)),'ax':p.locator('#app').aria_snapshot()}
-            v['controls']=p.evaluate("""()=>[...document.querySelectorAll('#app button,#app input,#app a[href],#app select,#app [tabindex]')].filter(e=>e.getClientRects().length).map(e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e),b=e;while(b.parentElement&&getComputedStyle(b).backgroundColor==='rgba(0, 0, 0, 0)')b=b.parentElement;return {action:e.dataset.action,name:e.getAttribute('aria-label')||e.innerText,rect:r.toJSON(),font:s.fontSize,lineHeight:s.lineHeight,color:s.color,background:getComputedStyle(b).backgroundColor,disabled:e.disabled,hit:!!document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button,input,select,a,[tabindex]')}})""")
-            v['focus']=[]
-            for i in range(40):
-             p.keyboard.press('Tab');v['focus'].append(p.evaluate("()=>{let e=document.activeElement,s=getComputedStyle(e);return {action:e.dataset.action,name:e.innerText?.slice(0,100),outline:s.outline,shadow:s.boxShadow,rect:e.getBoundingClientRect().toJSON()}}"))
-             if i>5 and v['focus'][-1]==v['focus'][0]:break
-            z['views'].append(v);ck(z)
+            p.set_viewport_size({'width':w,'height':h});q=loc(p,'rdChar').first;q.scroll_into_view_if_needed();b=q.bounding_box();before=rdstate(p)['snapshot'];p.touchscreen.tap(b['x']+b['width']/2,b['y']+b['height']/2);rdready(p)
+            z['reading'].append({'view':[w,h],'char':q.inner_text(),'bounds':b,'ui':cap('touch-r-'+str(w)),'beforeEvents':len(before.get('events',[])),'afterEvents':len(rdstate(p)['snapshot'].get('events',[]))});ck(z)
+           p.goto(PUB+'qa/?familyId=outsideAngle&configuration=outsideAngle&seed=25&generatorRevision=3',wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+           for w,h in [(320,568),(390,844),(768,1024),(1024,768),(1440,900)]:
+            p.set_viewport_size({'width':w,'height':h});q=loc(p,'competitionPick').first;q.scroll_into_view_if_needed();b=q.bounding_box();p.touchscreen.tap(b['x']+b['width']/2,b['y']+b['height']/2);ready(p)
+            z['math'].append({'view':[w,h],'bounds':b,'ui':cap('touch-m-'+str(w)),'work':full()['work']['scopes']['main']});ck(z)
            return z
-          def support():
-           math_home(p);select_scope(p,['A01','A02','L01','L02']);choose_group(p,'AMC8-2000-01')
-           z={'original':active(p)};ck(z);assert z['original']['id']=='RTM-2000-01-DECISION'
-           p.locator('[data-action=rtmChoice][data-value="wrong_reference"]:visible').click();ready(p);click('rtmSubmit')
-           click('rtmHint');click('rtmDiagnostic');z['probe']=active(p);assert z['probe']['id']=='RTM-2000-01-CONTRAST'
-           p.locator('[data-action=rtmChoice][data-value="same"]:visible').click();ready(p);click('rtmSubmit');z['unresolved']=active(p);z['ui']=cap('unresolved');ck(z)
-           assert z['unresolved']['feedback']['outcome']=='INCORRECT'
-           b=raw(KEY);math_home(p)
-           q=p.locator('#app summary').filter(has_text='家长查看')
-           if q.count() and not q.first.evaluate('e=>e.parentElement.open'):q.first.click();ready(p)
-           click('progress');z['parent']=cap('parent');z['queues']=p.evaluate("()=>[...document.querySelectorAll('[data-math-independent-errors],[data-math-support-queue]')].map(e=>e.outerHTML)");z['unchanged']=raw(KEY).get('rtm1')==b.get('rtm1');return z
-          def supply():
-           targets=['A01'] if CASE=='singlea' else ['D01'] if CASE=='singled' else ['A01','A02','R01','R02','N01','N02','G01','G02']
-           z={'targets':targets,'rows':[],'requests':[]};ck(z);seen=set();flight=set();peak=[0]
-           def req(q):
-            flight.add(q);peak[0]=max(peak[0],len(flight));z['requests'].append(q.url)
-           def done(q):flight.discard(q)
-           p.on('request',req);p.on('requestfinished',done);p.on('requestfailed',done)
-           for g in range(2 if CASE=='performance' else 1):
-            t=time.monotonic();original_home();select_scope(p,targets);q=loc(p,'topicStart');z['selector']=cap('scope-'+str(g));ck(z)
-            if not q.count() or not q.first.is_enabled():z['blockedSupply']=True;return z
-            click('topicStart');z['initialSeconds']=time.monotonic()-t
-            for i in range(10):
-             q=current();r={'before':q,'group':g,'index':i};z['rows'].append(r);ck(z)
-             assert q['id'] and q['id'] not in seen and q['eligibility']['eligible'];seen.add(q['id'])
-             t=time.monotonic();v,w=solve(q);enter(str(v));r['stimulus']={'value':str(v),'reason':w};click('check');r['responseSeconds']=time.monotonic()-t;r['event']=raw(KEY)['competition']['attempts'][-1];r['heap']=p.evaluate('()=>performance.memory?.usedJSHeapSize||null');ck(z)
-             if not r['event'].get('correct'):return z
-             if i<9:t=time.monotonic();click('next');r['nextSeconds']=time.monotonic()-t
-           z['maxConcurrent']=peak[0];z['resources']=p.evaluate("()=>performance.getEntriesByType('resource').map(e=>({name:e.name,transferSize:e.transferSize,encodedBodySize:e.encodedBodySize,duration:e.duration}))");return z
-          def figures():
+          def figure_exam():
            z={'groups':[]};ck(z)
-           for target in ['AMC8-2025-02','AMC8-2000-24']:
-            math_home(p);select_scope(p,['A01','A02','R01','R02','N01','N02','G01','G02','G03','G04','D01','D02','S01','S02'])
-            q={'target':target};z['groups'].append(q);ck(z)
-            try:
-             choose_group(p,target);q['active']=active(p);q['ui']=cap(target);q['ax']=p.locator('#app').aria_snapshot();q['figures']=p.evaluate("()=>[...document.querySelectorAll('#app img,#app svg,#app figure,#app [role=img]')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,src:e.currentSrc||null,complete:e.complete||null,naturalWidth:e.naturalWidth||null}))")
-             q['images']=[]
-             for f in q['figures']:
-              if f['src']:
-               res=p.request.get(f['src']);q['images'].append({'src':f['src'],'status':res.status,'sha256':hashlib.sha256(res.body()).hexdigest()})
-            except Exception as e:q['error']=str(e)
-            ck(z)
+           for target in (['AMC8-2025-02'] if CASE=='fig2025' else ['AMC8-2000-24']):
+            math_home(p);select_scope(p,['A01','A02','R01','R02','N01','N02','G01','G02','G03','G04','D01','D02','S01','S02']);choose_group(p,target)
+            g={'group':target,'rows':[]};z['groups'].append(g);ck(z)
+            for i in range(10):
+             a=active(p);r={'active':a,'ui':cap('step-'+str(i)),'figures':p.evaluate("()=>[...document.querySelectorAll('#app img,#app svg,#app figure,#app [role=img]')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,src:e.currentSrc||null,complete:e.complete||null,naturalWidth:e.naturalWidth||null}))"),'ax':p.locator('#app').aria_snapshot()};g['rows'].append(r);ck(z)
+             if a['id']==target or a.get('kind')=='exam':
+              r['images']=[]
+              for f in r['figures']:
+               if f['src']:
+                rr=p.request.get(f['src']);r['images'].append({'src':f['src'],'status':rr.status,'sha256':hashlib.sha256(rr.body()).hexdigest()})
+              ck(z);break
+             # Advance necessary preparatory stages in native UI only, not an independent accuracy test.
+             contract=a.get('definition',{}).get('answerContract',{});v=contract.get('expected')
+             if contract.get('kind')=='choice' and v is not None:
+              q=p.locator('[data-action=rtmChoice][data-value="'+str(v)+'"]:visible')
+              if q.count()!=1:break
+              q.click();ready(p);click('rtmSubmit')
+             else:
+              q=p.locator('[data-rtm-input]:visible')
+              if q.count()!=1 or v is None:break
+              q.fill(str(v));ready(p);click('rtmSubmit')
+             r['navigationFeedback']=active(p).get('feedback');ck(z)
+             q=loc(p,'rtmNext')
+             if not q.count() or not q.first.is_enabled():break
+             q.first.click();ready(p);wait_task(p)
            return z
+          def speech_next():
+           original_home();select_scope(p,['A01','A02','R01','R02','G01','G02']);click('topicStart')
+           q=current();z={'before':q};ck(z)
+           click('competitionRead');z['afterRead']=p.evaluate('()=>window.__d2Voice');ck(z)
+           v,w=pick_answer(q);enter(str(v));click('check');z['afterAnswer']=p.evaluate('()=>window.__d2Voice');z['answer']=current();ck(z)
+           click('next');z['next']=current();z['afterNext']=p.evaluate('()=>window.__d2Voice');z['ui']=cap('next-after-voice');return z
           with sync_playwright() as pw:
            browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
-           ctx=browser.new_context(viewport={'width':1024,'height':768},has_touch=True,record_har_path=str(OUT/'native.har'))
+           kw={'viewport':{'width':1024,'height':768},'has_touch':True,'record_har_path':str(OUT/'native.har')}
+           if CASE=='perf':
+            q=list(Path('/tmp/d-latest').rglob('remaining-storage.json'));assert len(q)==1;kw['storage_state']=json.loads(q[0].read_text())
+           ctx=browser.new_context(**kw)
+           if CASE=='speech':
+            ctx.add_init_script("""(()=>{let p=null;const c=[];window.__d2Voice=c;const f={getVoices:()=>[{name:'D2 test',lang:'zh-CN',voiceURI:'d2'}],speak(u){p=u;c.push({action:'speak',text:u.text})},cancel(){c.push({action:'cancel',pending:p?.text||null});p=null},pause(){c.push({action:'pause'})},resume(){c.push({action:'resume'})},get speaking(){return !!p},get pending(){return false},get paused(){return false},addEventListener(){},removeEventListener(){}};Object.defineProperty(window,'speechSynthesis',{value:f,configurable:true});window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}}})()""")
            p=ctx.new_page()
            try:
-            x['identityBefore']=ident2();save();ck({'axmath':access,'axread':access,'support':support,'singlea':supply,'singled':supply,'performance':supply,'figures':figures}[CASE]())
+            x['identityBefore']=ident2();save();ck({'perf':perf,'version':version,'touch':touch,'fig2025':figure_exam,'fig2000':figure_exam,'speech':speech_next}[CASE]())
            except Exception as e:x['errors'].append({'message':str(e),'trace':traceback.format_exc()});save()
            finally:
             try:x['identityAfter']=ident2()
             except Exception as e:x['errors'].append({'identity':str(e)})
-            save();ctx.storage_state(path=str(OUT/'remaining-storage.json'));ctx.close();browser.close();srv.shutdown()
+            save();ctx.storage_state(path=str(OUT/'continuation-storage.json'));ctx.close();browser.close();srv.shutdown()
           
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec01-remaining-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-dec01-exact-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
