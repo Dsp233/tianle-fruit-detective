@@ -1,0 +1,89 @@
+name: R1.1 C170 public release verification
+on:
+  push:
+    branches: [codex/r11-c-170-validation-20261201]
+    paths: ['.github/workflows/r11-c-170-public.yml']
+permissions:
+  contents: read
+jobs:
+  public-version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d81d3d2527a240ec745016a5f432e504c92077aa
+          persist-credentials: false
+      - run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.browser }}
+      - env:
+          BROWSER: ${{ matrix.browser }}
+          EXPECTED_SHA: d81d3d2527a240ec745016a5f432e504c92077aa
+        run: |
+          python3 - <<'PY'
+          import json, os, time, pathlib, hashlib, urllib.request
+          from playwright.sync_api import sync_playwright
+          root="https://dsp233.github.io/tianle-fruit-detective/"
+          sha=os.environ["EXPECTED_SHA"]
+          def fetch(path):
+              request=urllib.request.Request(root+path+"?c170="+str(time.time_ns()),headers={"Cache-Control":"no-cache"})
+              with urllib.request.urlopen(request,timeout=20) as r:
+                  return r.read()
+          for i in range(40):
+              try:
+                  receipt=json.loads(fetch("amc8-g1-release.json"))
+                  if receipt=={"mode":"release","sourceSha":sha} and b'../../amc8-g1-release.json' in fetch("muse/rc79/index.html"):
+                      break
+              except Exception as e:
+                  print(str(e))
+              time.sleep(15)
+          else:
+              raise SystemExit("Expected public identity/page not available")
+          files=["muse/rc79/index.html","muse/rc79/manifest.json","index.html","source/index.html","amc8/index.html","qa/index.html"]
+          hashes={}
+          for path in files:
+              public=fetch(path)
+              local=pathlib.Path(path).read_bytes()
+              assert public==local, path
+              hashes[path]=hashlib.sha256(public).hexdigest()
+          with sync_playwright() as p:
+              browser=getattr(p,os.environ["BROWSER"]).launch()
+              page=browser.new_page()
+              page.goto(root+"?c170="+str(time.time_ns()))
+              page.get_by_text("版本信息",exact=True).click()
+              page.get_by_role("link",name="查看版本与验收状态").click()
+              assert page.url==root+"muse/rc79/"
+              current=page.get_by_role("link",name="查看当前正式发布身份",exact=True)
+              historical=page.get_by_role("link",name="W1 历史内容基线与入口校验清单（非当前发布身份）",exact=True)
+              assert current.count()==1 and historical.count()==1
+              assert page.get_by_text("当前正式发布身份（优先）",exact=True).is_visible()
+              assert "唯一依据" in page.locator("body").inner_text()
+              assert "不得以历史清单推断当前身份" in page.locator("body").inner_text()
+              page.screenshot(path="public-version.png",full_page=True)
+              current.click()
+              assert page.url==root+"amc8-g1-release.json"
+              assert page.request.get(page.url+"?c170="+str(time.time_ns())).json()==receipt
+              page.go_back()
+              historical.click()
+              assert page.url==root+"muse/rc79/manifest.json"
+              old=page.request.get(page.url+"?c170="+str(time.time_ns())).json()
+              assert old["candidateId"]=="RC79-W1-f935008b75d7"
+              assert old["sourceCommit"]=="f935008b75d79cfc44610b197122c01e1b6b9a6e"
+              assert old["sourceCommit"]!=receipt["sourceSha"]
+              browser.close()
+          assert json.loads(fetch("amc8-g1-release.json"))==receipt
+          pathlib.Path("c170-public-result.json").write_text(json.dumps({"result":"PASS","browser":os.environ["BROWSER"],"receipt":receipt,"historical":old["candidateId"],"verifiedPublicByteHashes":hashes},ensure_ascii=False))
+          print("C170_PUBLIC_PASS",os.environ["BROWSER"],receipt,hashes)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c170-public-${{ matrix.browser }}
+          path: |
+            public-version.png
+            c170-public-result.json
