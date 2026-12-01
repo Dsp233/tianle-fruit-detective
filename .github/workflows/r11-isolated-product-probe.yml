@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 remaining independent grader and six-stage content
+name: AMC8 R1.1 D1 exact missing mode and stage source scope
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [grader, curriculum]
+        lane: [mode-source, stage-pools]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -22,93 +22,30 @@ jobs:
       - env:
           D_LANE: ${{ matrix.lane }}
         run: |
-          cat > /tmp/d1-remaining.py <<'PY'
-          import os,sys,json,re,hashlib,subprocess,collections
+          python - <<'PY'
+          import sys,json,hashlib,os,subprocess,re
           from pathlib import Path
           root=Path('/tmp/d-product');formal='2cd04c699904ed252a774f4f2cb2dc211f6da4c3'
           assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()==formal
           sys.path.insert(0,str(root/'tools'))
           from g1_reading_packets import config,unpack
-          c=config((root/'index.html').read_text())['math']
-          out=Path('r11-probe-output');out.mkdir(exist_ok=True)
-          report={'formal':formal,'lane':os.environ['D_LANE']}
-          def save(): (out/'d1-remaining.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          if os.environ['D_LANE']=='grader':
-              mods=[(p['id'],unpack(p,lambda n:(root/n).read_bytes()).decode()) for p in c['scripts']]
-              inventory=[]
-              for pid,s in mods:
-                  names=sorted(set(re.findall(r'\b(?:function|const)\s+([A-Za-z_$][\w$]*(?:Grade|Grader|Judge|Judgment|Parser|Expression|Verify|Check|checkExpression|workshopGrade|[Gg]rade|[Pp]arse|[Ee]valuate)[\w$]*)\b',s)))
-                  if names:inventory.append({'packet':pid,'names':names})
-              report['inventory']=inventory;save()
-              src=next(s for pid,s in mods if 'function workshopGrade(task)' in s and 'function checkExpression(tokens,counts' in s)
-              x=src[src.index('const VECTORS='):src.index("if(typeof module!=='undefined')module.exports={VECTORS")]
-              def extract(start,end):return src[src.index(start):src.index(end,src.index(start))]
-              body=x+'\n'+extract('function workshopState(task)','function workshopChoice(')+extract('function tenGiven(task,i)','function inverseLabels(')+extract('function workshopGrade(task)','function workshopAct(')
-              js=r'''
-          let draft={};const rows=[];
-          function t(name,fn,want){try{let actual=fn();rows.push({name,actual,want,pass:JSON.stringify(actual)===JSON.stringify(want)})}catch(e){rows.push({name,error:String(e),want,pass:want==='THROWS'})}}
-          // Exact region coefficients, including coincident totals, distinct legal paths and invalid tokens.
-          for(const [tokens,c,w] of [
-           [['B','+','R'],{a:7,b:8,o:3},true],
-           [['Y','+','A'],{a:7,b:8,o:3},true],
-           [['B','+','A','-','O'],{a:7,b:8,o:3},true],
-           [['R','+','Y','+','O'],{a:7,b:8,o:3},true],
-           [['A','+','B'],{a:7,b:8,o:0},false],
-           [['R','+','R','+','Y'],{a:6,b:9,o:3},false],
-           [['A','-','O','+','B'],{a:7,b:8,o:3},true],
-           [['A','*','B'],{a:7,b:8,o:3},false],
-           [['A','+','Z'],{a:7,b:8,o:3},false],
-           [['A','+'],{a:7,b:8,o:3},false],
-           [['A','+','B','-','O'],{a:2,b:1,o:3},'THROWS'],
-           [['A','+','B','-','O'],{a:0,b:0,o:0},true]
-          ])t('region '+JSON.stringify([tokens,c]),()=>checkExpression(tokens,c).ok,w);
-          function w(name,task,state,want){t(name,()=>{draft={work:state};let r=workshopGrade(task);return [r.ok,!!r.incomplete]},want)}
-          w('counter target reached',{mode:'counterBuild',target:5},{moves:5,count:5},[true,false]);
-          w('counter missing object',{mode:'counterBuild',target:5},{moves:4,count:4},[false,false]);
-          w('counter untouched',{mode:'counterBuild',target:5},{moves:0,count:0},[false,true]);
-          w('compare equality',{mode:'compareBuild',target:[24,24]},{moves:2,left:24,right:24,choice:'equal'},[true,false]);
-          w('compare missing relation',{mode:'compareBuild',target:[24,24]},{moves:2,left:24,right:24,choice:''},[false,true]);
-          w('compare swapped',{mode:'compareBuild',target:[24,42]},{moves:2,left:42,right:24,choice:'left'},[false,false]);
-          w('reverse conserve',{mode:'reverseExchange',targetTens:1,targetOnes:13},{moves:2,tens:1,ones:13,choice:0},[true,false]);
-          w('reverse same total but wrong units',{mode:'reverseExchange',targetTens:1,targetOnes:13},{moves:2,tens:2,ones:3,choice:0},[false,false]);
-          w('forward missing exchange',{mode:'forwardExchange',initialTens:1,initialOnes:14},{moves:2,tens:2,ones:4,choice:0,bundled:false},[false,false]);
-          w('forward actual exchange',{mode:'forwardExchange',initialTens:1,initialOnes:14},{moves:12,tens:2,ones:4,choice:0,bundled:true},[true,false]);
-          w('compose correct',{mode:'placeCompose',tens:3,ones:7},{moves:10,tens:3,ones:7},[true,false]);
-          w('compose swapped',{mode:'placeCompose',tens:3,ones:7},{moves:10,tens:7,ones:3},[false,false]);
-          w('tenfill order independent',{mode:'tenFill',filled:7,filledIndices:[0,1,2,3,4,5,6]},{moves:3,fills:[9,7,8]},[true,false]);
-          w('tenfill repeated cell',{mode:'tenFill',filled:7},{moves:3,fills:[7,7,9]},[false,false]);
-          w('tenfill prefilled collision',{mode:'tenFill',filled:7},{moves:3,fills:[6,8,9]},[false,false]);
-          w('take exact',{mode:'counterRemove',remove:3},{moves:3,removed:[1,2,4]},[true,false]);
-          w('take excess',{mode:'counterRemove',remove:3},{moves:4,removed:[1,2,4,5]},[false,false]);
-          w('add exact',{mode:'counterChange',add:2},{moves:2,addedIds:['A2','A1']},[true,false]);
-          w('add too few',{mode:'counterChange',add:2},{moves:1,addedIds:['A1']},[false,false]);
-          w('inverse original identities',{mode:'inverseMove',initial:3,delta:2},{moves:5,added:2,removed:2,choice:0,activeIds:['I1','I2','I3']},[true,false]);
-          w('inverse equal cardinality wrong objects',{mode:'inverseMove',initial:3,delta:2},{moves:5,added:2,removed:2,choice:0,activeIds:['I1','I2','A1']},[false,false]);
-          w('equal groups legal alternative allocation',{mode:'equalGroups',groups:2,each:2,total:4},{moves:4,bins:[['P4','P1'],['P2','P3']],pool:[]},[true,false]);
-          w('equal groups duplicate original',{mode:'equalGroups',groups:2,each:2,total:4},{moves:4,bins:[['P1','P2'],['P2','P3']],pool:[]},[false,false]);
-          w('equal groups wrong balance',{mode:'equalGroups',groups:2,each:2,total:4},{moves:4,bins:[['P1'],['P2','P3','P4']],pool:[]},[false,false]);
-          w('order groups correct',{mode:'orderGroups',initial:2,add:3,copies:3},{moves:5,first:5,copied:[5,5]},[true,false]);
-          w('order groups copied before addition',{mode:'orderGroups',initial:2,add:3,copies:3},{moves:5,first:5,copied:[2,5]},[false,false]);
-          console.log(JSON.stringify(rows))
-          '''
-              res=subprocess.run(['node','-e',"require('vm').runInNewContext(require('fs').readFileSync(0,'utf8'),{console})"],input=body+'\n'+js,text=True,capture_output=True)
-              report['returncode']=res.returncode;report['stderr']=res.stderr
-              if res.returncode==0:report['rows']=json.loads(res.stdout)
-              report['sourceSHA256']=hashlib.sha256(body.encode()).hexdigest();save()
-              print('D1_GRADER '+json.dumps({'returncode':res.returncode,'inventory':inventory,'rows':report.get('rows'), 'stderr':res.stderr},ensure_ascii=False))
-          else:
-              # Recover original content fields, not repeat the frozen 179 operation-entry probes.
-              for p in c['data']:
-                  if p.get('key') not in ['__AMC8_SKILLS','__AMC8_CURRICULUM','__AMC8_KNOWLEDGE','__AMC8_STATIC_DEMO_TASKS']:continue
-                  raw=unpack(p,lambda n:(root/n).read_bytes());d=json.loads(raw)
-                  (out/(p['key']+'.json')).write_bytes(raw)
-                  sample=next(iter(d.values())) if isinstance(d,dict) else d[0]
-                  report[p['key']]={'sha256':p['id'],'type':type(d).__name__,'count':len(d),'keys':list(d)[:12] if isinstance(d,dict) else list(sample) if isinstance(sample,dict) else [],'sample':str(sample)[:3500]}
-              save();print('D1_CURRICULUM '+json.dumps(report,ensure_ascii=False))
+          c=config((root/'index.html').read_text())['math'];o=Path('r11-probe-output');o.mkdir(exist_ok=True)
+          report={'formal':formal,'lane':os.environ['D_LANE'],'members':[]}
+          for p in c['scripts'] if os.environ['D_LANE']=='mode-source' else c['data']:
+              raw=unpack(p,lambda n:(root/n).read_bytes())
+              if os.environ['D_LANE']=='mode-source':
+                  s=raw.decode()
+                  if not re.search(r'function\s+(?:constraintGrade|angleGrade|chanceGrade|invariantGrade|checkExpression|workshopGrade|.*(?:Grade|JudgmentEvidence))\b',s):continue
+                  name=p['id']+'.js'
+              else:
+                  if p.get('key') not in ['__AMC8_STATIC_GENERATED_POOLS','__AMC8_TASK_SCAFFOLDS','__AMC8_CATALOG','__AMC8_JOINT']:continue
+                  name=p['key']+'.json'
+              (o/name).write_bytes(raw);report['members'].append({'name':name,'sha256':p['id'],'bytes':len(raw)})
+          (o/'d1-mode-stage-source.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print('D1_MODE_STAGE '+json.dumps(report,ensure_ascii=False))
           PY
-          python /tmp/d1-remaining.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-dec01-remaining-${{ matrix.lane }}
+          name: r11-d1-dec01-mode-stage-${{ matrix.lane }}
           path: r11-probe-output/
