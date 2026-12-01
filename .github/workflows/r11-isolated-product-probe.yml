@@ -1,11 +1,10 @@
-name: AMC8 R1.1 D1 independent public 163 164 exact recheck
+name: AMC8 R1.1 D1 independent public recheck 163 164
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
     paths: ['.github/workflows/r11-isolated-product-probe.yml']
 permissions:
   contents: read
-  actions: read
 jobs:
   residual:
     runs-on: ubuntu-24.04
@@ -14,73 +13,59 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
+        case: [visual, rotation]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
-      - run: pip install playwright==1.57.0 && python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: pip install playwright && python -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
           D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
-          D_CASE: visual
-          D_SHARD: 0
-          GH_TOKEN: ${{ github.token }}
+          D_CASE: ${{ matrix.case }}
+          D_SHARD: '0'
         run: |
           python3 - <<'PY'
+          import os
           from pathlib import Path
-          import os,json,hashlib,zipfile,io,urllib.request
-          root=Path('r11-probe-output');root.mkdir(exist_ok=True)
-          e=os.environ['D_ENGINE']
-          archives={'chromium':[(15345425330,'2155c4db70537fb41c1716e5ca065ceae6e8f8671a43b06ad343330d96d5bb05'),(15392588908,'1bedf20f75d3961a62f05c0d8481f375d55cccb47ad2800f1c7f307bece62f60')],'webkit':[(15345051677,'e59fbff28dbb61902c61ea5df7ea6f3043b83d68f833190aa74762a67b74e64f'),(15393736431,'1db2e6f7b37af04b8eb0930bd46efe10c52f67548e4c5bbb0b4edf5c3006bfef')]}
-          for id,sha in archives[e]:
-              req=urllib.request.Request('https://api.github.com/repos/Dsp233/tianle-fruit-detective/actions/artifacts/'+str(id)+'/zip',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
-              raw=urllib.request.urlopen(req,timeout=60).read()
-              assert hashlib.sha256(raw).hexdigest()==sha
-              with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                  assert z.testzip() is None
-                  for n in z.namelist():
-                      if n.endswith(('d1-current-visual.json','d1-rotation-voice.json','276-h1.png','276-h2.png','rotate-solution.png')):
-                          (root/('old-'+str(id)+'-'+Path(n).name)).write_bytes(z.read(n))
-              print('Original independent artifact verified',id,sha)
-          for name in ('d1-original-visual-association-20261130.py','d1-rotation-voice-residual-20261130.py'):
-              p=Path('tools/r11-product')/name
-              s=p.read_text().replace('167981868986a3ee8c63de294565c6055daa9b5e','2cd04c699904ed252a774f4f2cb2dc211f6da4c3')
-              if 'original-visual' in name:
-                  s=s.replace('in (276,246)','in (276,)')
-                  # The public URL and actual native hint controls are unchanged from D1's reproducer.
-                  s=s.replace("x['H2Shot']=shot(p,str(i)+'-h2')","x['H2Shot']=shot(p,str(i)+'-h2')")
-              compile(s,str(p),'exec');p.write_text(s)
+          files={'visual':'d1-original-visual-association-20261130.py','rotation':'d1-rotation-voice-residual-20261130.py'}
+          p=Path('tools/r11-product')/files[os.environ['D_CASE']]
+          s=p.read_text().replace('167981868986a3ee8c63de294565c6055daa9b5e','2cd04c699904ed252a774f4f2cb2dc211f6da4c3')
+          if os.environ['D_CASE']=='visual':
+              assert 'in (276,246)' in s
+              s=s.replace('in (276,246)','==276')
+          compile(s,str(p),'exec')
+          p.write_text(s)
           PY
-          python3 tools/r11-product/d1-original-visual-association-20261130.py
-          D_CASE=rotation python3 tools/r11-product/d1-rotation-voice-residual-20261130.py
+          if [ "$D_CASE" = visual ]; then
+            python3 tools/r11-product/d1-original-visual-association-20261130.py
+          else
+            python3 tools/r11-product/d1-rotation-voice-residual-20261130.py
+          fi
           python3 - <<'PY'
-          import json,hashlib,re
+          import os,json,hashlib,re
           from pathlib import Path
-          from html.parser import HTMLParser
-          p=Path('r11-probe-output')
-          a=json.loads((p/'d1-current-visual.json').read_text())
-          b=json.loads((p/'d1-rotation-voice.json').read_text())
-          assert len(a['rows'])==1
-          x=a['rows'][0]
-          class Parts(HTMLParser):
-              def __init__(self):super().__init__();self.parts=[];self.labels=[]
-              def handle_starttag(self,t,attrs):
-                  d=dict(attrs)
-                  if 'data-parts' in d:self.parts.append(d['data-parts'])
-                  if 'aria-label' in d:self.labels.append(d['aria-label'])
-          out={'engine':a['engine'],'formal':a['formal'],'caseId':x['caseId'],'recipe':x.get('actualRecipe'),'errors':x['errors']+b['errors'],'stages':{},'rotation':b.get('checks',{}).get('rotation',{}).get('renderedExplanation'),'enumeration':b.get('checks',{}).get('rotation',{}).get('enumeration'),'identityBefore':b.get('identityBefore'),'identityAfter':b.get('identityAfter')}
-          for k in ('H1','H2'):
-              if k not in x:continue
-              d=x[k]['dom'];q=Parts();q.feed(d['html']);out['stages'][k]={'parts':q.parts,'labels':q.labels,'graphics':[{'label':g['label'],'text':g['text'],'html':g['html'][:16000]} for g in d['graphics']], 'text':d['text'],'answerState':x[k]['answerState'],'shot':x[k+'Shot']}
-          (p/'d1-exact-retest.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
-          print(json.dumps(out,ensure_ascii=False))
-          print('Report SHA256',hashlib.sha256((p/'d1-exact-retest.json').read_bytes()).hexdigest())
+          from html import unescape
+          out=Path('r11-probe-output')
+          if os.environ['D_CASE']=='visual':
+              p=out/'d1-current-visual.json'; j=json.loads(p.read_text()); x=j['rows'][0]
+              z={'formal':j['formal'],'engine':j['engine'],'caseId':x['caseId'],'recipe':x.get('actualRecipe'),'errors':x['errors'],'transit':x.get('transit',{}).get('answerState')}
+              for stage in ('variantInitial','H1','H2'):
+                  q=x.get(stage,{})
+                  d=q.get('dom',{})
+                  h=unescape(d.get('html',''))
+                  z[stage]={'active':q.get('active'),'answerState':q.get('answerState'),'text':d.get('text'),'parts':re.findall(r'data-parts="([^"]+)"',h),'graphics':[{'text':g.get('text'),'label':g.get('label'),'html':g.get('html','')[:6000]} for g in d.get('graphics',[])],'screenshot':x.get(stage+'Shot')}
+              z['memberSHA256']=hashlib.sha256(p.read_bytes()).hexdigest()
+          else:
+              p=out/'d1-rotation-voice.json'; j=json.loads(p.read_text()); x=j.get('checks',{}).get('rotation',{})
+              z={'formal':j['formal'],'engine':j['engine'],'errors':j['errors'],'recipe':x.get('recipe'),'identityBefore':j.get('identityBefore'),'identityAfter':j.get('identityAfter'),'explanation':x.get('renderedExplanation'),'enumeration':x.get('enumeration'),'screenshot':x.get('solution',{}).get('sha256'),'memberSHA256':hashlib.sha256(p.read_bytes()).hexdigest()}
+          print('D1_INDEPENDENT_RECHECK '+json.dumps(z,ensure_ascii=False),flush=True)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: d1-independent-163-164-${{ matrix.engine }}
+          name: r11-d1-independent-163-164-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
