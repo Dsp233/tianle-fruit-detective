@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 exact residual 44 continuation
+name: AMC8 R1.1 D2 independent version and residual archived behavior
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,14 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: crossb, engine: chromium, run: 46579774862, artifact: r11-d2-dec01-residual45-crossb-chromium}
-          - {case: pc, engine: webkit, run: 46580354153, artifact: r11-d2-dec01-residual44-pc_method-webkit}
-          - {case: reading, engine: webkit, run: 46580354153, artifact: r11-d2-dec01-residual45b-pc_method-webkit}
-          - {case: single, engine: chromium}
-          - {case: riskw1, engine: chromium}
-          - {case: riskw11, engine: chromium}
-          - {case: single, engine: webkit}
-          - {case: riskw1, engine: webkit}
+          - {case: version, engine: chromium}
+          - {case: version, engine: webkit}
+          - {case: pc, engine: webkit, run: 46580354153, artifact: r11-d2-dec01-residual45b-pc_method-webkit}
+          - {case: crossb_graph, engine: chromium, run: 46643047103, artifact: r11-d2-dec01-residual45b-crossb-chromium}
           - {case: riskw11, engine: webkit}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -28,7 +24,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 24ac9f4113ac36301fbbd7f1cd605e61d3155d06
+      - run: git worktree add --detach /tmp/d-product d81d3d2527a240ec745016a5f432e504c92077aa
       - uses: actions/download-artifact@v4
         if: matrix.run != null
         with:
@@ -49,7 +45,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           s=Path('tools/r11-product/d-r11-d2-dec01-continuation-20261201.py').read_text().split('\ndef main():')[0]
-          s=s.replace('2cd04c699904ed252a774f4f2cb2dc211f6da4c3','24ac9f4113ac36301fbbd7f1cd605e61d3155d06')
+          s=s.replace('2cd04c699904ed252a774f4f2cb2dc211f6da4c3','d81d3d2527a240ec745016a5f432e504c92077aa')
           exec(s)
           def ck(z):
            x['checks'][CASE]=z;save()
@@ -131,13 +127,47 @@ jobs:
            q=[q for q in p.locator('#app [data-action]:visible').all() if norm(rdclean(q))==norm('重叠 1 厘米') and q.get_attribute('data-action')!='rdChar']
            if len(q)==1:q[0].click();rdready(p);rdclick('rdSubmit');z['derivation']='3+4−1=6';z['new']=[e for k,e in events(RKEY).items() if k not in rd and e.get('type')=='attempt'];z['after']=cap('reading-submitted')
            z['oldExact']=old_exact(base,rd);return z
+          def version():
+           p.goto(PUB,wait_until='domcontentloaded');p.locator('[data-home-hub]').wait_for(timeout=30000)
+           z={'hub':cap('version-hub')};ck(z)
+           q=p.locator('footer details summary');assert q.count();q.first.click()
+           q=p.locator('footer a').filter(has_text='查看版本与验收状态');assert q.count()==1;q.click();p.wait_for_load_state('domcontentloaded')
+           z['version']=p.locator('body').inner_text();z['url']=p.url;z['links']=p.locator('a').evaluate_all('es=>es.map(e=>({text:e.innerText,href:e.href}))');z['shot']=snap(p,'version-index');ck(z)
+           assert '唯一依据' in z['version'] and '若回执不可用，不得以历史清单推断当前身份' in z['version']
+           a=p.get_by_role('link',name='查看当前正式发布身份',exact=True);assert a.count()==1
+           with p.expect_navigation(wait_until='domcontentloaded'):a.click()
+           z['currentURL']=p.url;z['receipt']=json.loads(p.locator('body').inner_text());ck(z)
+           assert z['receipt']['sourceSha']==FORMAL and z['receipt']['mode']=='release'
+           p.go_back(wait_until='domcontentloaded');a=p.get_by_role('link',name='W1 历史内容基线与入口校验清单（非当前发布身份）',exact=True);assert a.count()==1
+           with p.expect_navigation(wait_until='domcontentloaded'):a.click()
+           z['legacyURL']=p.url;z['legacy']=json.loads(p.locator('body').inner_text())
+           z['legacyHash']=hashlib.sha256(p.request.get(p.url).body()).hexdigest()
+           assert z['legacy']['sourceCommit']=='f935008b75d79cfc44610b197122c01e1b6b9a6e'
+           assert z['legacyHash']==hashlib.sha256((ROOT/'muse/rc79/manifest.json').read_bytes()).hexdigest()
+           p.go_back(wait_until='domcontentloaded');z['returned']=snap(p,'version-return');return z
+          def crossb_graph():
+           ready_profile(p);base=raw(KEY);rd=events(RKEY);z={'session':base['topicPractice']['session']['id']};ck(z)
+           math_home(p);click('topicResume');q=current();z['cursor']=q;ck(z)
+           if q['id']!='COMP-2200C794':
+            a=loc(p,'topicPrevious');assert a.count() and a.first.is_enabled();a.first.click();ready(p);q=current()
+           z['restored']=q;ck(z);assert q['id']=='COMP-2200C794' and q['answerState']=='correct'
+           box=p.locator('[data-sketch-scope=main]:visible')
+           if not box.count():click('learnerSketchOpen');box=p.locator('[data-sketch-scope=main]:visible')
+           z['beforeGraph']=full()['work']['scopes']['main']['sketch'];ck(z)
+           for label,val in [('每份长度','5'),('长（米）','10'),('周长（米）','30')]:
+            box.locator('[data-learner-sketch-input=labelInput]').fill(label);box.locator('[data-learner-sketch-input=valueInput]').fill(val);box.locator('[data-action=learnerSketchAdd]').click();ready(p)
+           z['graph']=full()['work']['scopes']['main']['sketch'];z['graphUI']=cap('post-answer-graph');ck(z)
+           if not p.locator('[data-competition-input=relation]:visible').count():click('competitionModelToggle')
+           a=p.locator('[data-competition-input=relation][data-scope=main]:visible');assert a.count()==1
+           a.fill('每份=5/1;长=2*5;周长=2*(5+10)');click('competitionRelationCheck');z['relation']=cap('relation-check');z['relationWork']=full()['work']['scopes']['main'];z['oldExact']=old_exact(base,rd);assert all(z['oldExact'].values());return z
+          
           with sync_playwright() as pw:
            browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
            kw={'viewport':{'width':1024,'height':768},'has_touch':True,'record_video_dir':str(OUT/'video'),'record_video_size':{'width':1024,'height':768}}
            fs=list(Path('/tmp/d-latest').rglob('*-storage.json'))
            if fs:assert len(fs)==1,fs;kw['storage_state']=json.loads(fs[0].read_text())
            ctx=browser.new_context(**kw);p=ctx.new_page();p.set_default_timeout(18000);p.on('dialog',lambda d:d.accept() if '家长' in d.message or d.type=='beforeunload' or '草稿' in d.message else d.dismiss())
-           try:x['identityBefore']=ident2();save();ck({'crossb':crossb,'pc':pc,'single':single,'riskw1':risk,'riskw11':risk,'reading':read_semantics}[CASE]())
+           try:x['identityBefore']=ident2();save();ck({'crossb':crossb,'pc':pc,'single':single,'riskw1':risk,'riskw11':risk,'reading':read_semantics,'version':version,'crossb_graph':crossb_graph}[CASE]())
            except Exception as e:x['errors'].append({'message':str(e),'trace':traceback.format_exc()});save()
            finally:
             try:x['identityAfter']=ident2()
@@ -148,5 +178,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec01-residual45b-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-dec01-residual44b-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
