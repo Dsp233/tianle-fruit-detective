@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 actual saved supply and cross profiles
+name: AMC8 R1.1 D2 remaining native assertions
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -11,11 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {case: multi, engine: webkit, run: 46569166505, artifact: 'r11-d2-dec01-residual-multi-webkit'}
-          - {case: crossa, engine: chromium, run: 46569166505, artifact: 'r11-d2-dec01-residual-crossa-chromium'}
-          - {case: crossb, engine: chromium, run: 46569166505, artifact: 'r11-d2-dec01-residual-crossb-chromium'}
-          - {case: fatigue, engine: webkit, run: 46569166505, artifact: 'r11-d2-dec01-residual-crossb-chromium'}
+        case: [axmath, axread, support, singlea, singled, performance, figures]
+        engine: [chromium, webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
@@ -24,12 +21,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ matrix.run }}
-          name: ${{ matrix.artifact }}
-          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
@@ -39,9 +30,87 @@ jobs:
           D_CASE: ${{ matrix.case }}
           D_DAY: 0
           D_ARCHIVE: ''
-        run: python3 tools/r11-product/d2-dec01-resume-supply-cross.py
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tools/r11-product/d-r11-d2-dec01-continuation-20261201.py').read_text()
+          exec(s[:s.index('\ndef main():')])
+          def ck(z):
+           x['checks'][CASE]=z;save()
+          def access():
+           if CASE=='axread':
+            reading_home(p);rdclick('rdPlan');next(q for q in loc(p,'rdStart').all() if q.is_enabled()).click();rdready(p)
+           else:
+            p.goto(PUB+'qa/?familyId=pairedSum&configuration=pairedSum&seed=2&generatorRevision=3',wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
+           z={'views':[]};ck(z)
+           for w,h in [(320,568),(390,844),(768,1024),(1024,768),(1440,900)]:
+            p.set_viewport_size({'width':w,'height':h})
+            v={'width':w,'height':h,'ui':cap(CASE+'-'+str(w)),'ax':p.locator('#app').aria_snapshot()}
+            v['controls']=p.evaluate("""()=>[...document.querySelectorAll('#app button,#app input,#app a[href],#app select,#app [tabindex]')].filter(e=>e.getClientRects().length).map(e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e),b=e;while(b.parentElement&&getComputedStyle(b).backgroundColor==='rgba(0, 0, 0, 0)')b=b.parentElement;return {action:e.dataset.action,name:e.getAttribute('aria-label')||e.innerText,rect:r.toJSON(),font:s.fontSize,lineHeight:s.lineHeight,color:s.color,background:getComputedStyle(b).backgroundColor,disabled:e.disabled,hit:!!document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button,input,select,a,[tabindex]')}})""")
+            v['focus']=[]
+            for i in range(40):
+             p.keyboard.press('Tab');v['focus'].append(p.evaluate("()=>{let e=document.activeElement,s=getComputedStyle(e);return {action:e.dataset.action,name:e.innerText?.slice(0,100),outline:s.outline,shadow:s.boxShadow,rect:e.getBoundingClientRect().toJSON()}}"))
+             if i>5 and v['focus'][-1]==v['focus'][0]:break
+            z['views'].append(v);ck(z)
+           return z
+          def support():
+           math_home(p);select_scope(p,['A01','A02','L01','L02']);choose_group(p,'AMC8-2000-01')
+           z={'original':active(p)};ck(z);assert z['original']['id']=='RTM-2000-01-DECISION'
+           p.locator('[data-action=rtmChoice][data-value="wrong_reference"]:visible').click();ready(p);click('rtmSubmit')
+           click('rtmHint');click('rtmDiagnostic');z['probe']=active(p);assert z['probe']['id']=='RTM-2000-01-CONTRAST'
+           p.locator('[data-action=rtmChoice][data-value="same"]:visible').click();ready(p);click('rtmSubmit');z['unresolved']=active(p);z['ui']=cap('unresolved');ck(z)
+           assert z['unresolved']['feedback']['outcome']=='INCORRECT'
+           b=raw(KEY);math_home(p)
+           q=p.locator('#app summary').filter(has_text='家长查看')
+           if q.count() and not q.first.evaluate('e=>e.parentElement.open'):q.first.click();ready(p)
+           click('progress');z['parent']=cap('parent');z['queues']=p.evaluate("()=>[...document.querySelectorAll('[data-math-independent-errors],[data-math-support-queue]')].map(e=>e.outerHTML)");z['unchanged']=raw(KEY).get('rtm1')==b.get('rtm1');return z
+          def supply():
+           targets=['A01'] if CASE=='singlea' else ['D01'] if CASE=='singled' else ['A01','A02','R01','R02','N01','N02','G01','G02']
+           z={'targets':targets,'rows':[],'requests':[]};ck(z);seen=set();flight=set();peak=[0]
+           def req(q):
+            flight.add(q);peak[0]=max(peak[0],len(flight));z['requests'].append(q.url)
+           def done(q):flight.discard(q)
+           p.on('request',req);p.on('requestfinished',done);p.on('requestfailed',done)
+           for g in range(2 if CASE=='performance' else 1):
+            t=time.monotonic();original_home();select_scope(p,targets);q=loc(p,'topicStart');z['selector']=cap('scope-'+str(g));ck(z)
+            if not q.count() or not q.first.is_enabled():z['blockedSupply']=True;return z
+            click('topicStart');z['initialSeconds']=time.monotonic()-t
+            for i in range(10):
+             q=current();r={'before':q,'group':g,'index':i};z['rows'].append(r);ck(z)
+             assert q['id'] and q['id'] not in seen and q['eligibility']['eligible'];seen.add(q['id'])
+             t=time.monotonic();v,w=solve(q);enter(str(v));r['stimulus']={'value':str(v),'reason':w};click('check');r['responseSeconds']=time.monotonic()-t;r['event']=raw(KEY)['competition']['attempts'][-1];r['heap']=p.evaluate('()=>performance.memory?.usedJSHeapSize||null');ck(z)
+             if not r['event'].get('correct'):return z
+             if i<9:t=time.monotonic();click('next');r['nextSeconds']=time.monotonic()-t
+           z['maxConcurrent']=peak[0];z['resources']=p.evaluate("()=>performance.getEntriesByType('resource').map(e=>({name:e.name,transferSize:e.transferSize,encodedBodySize:e.encodedBodySize,duration:e.duration}))");return z
+          def figures():
+           z={'groups':[]};ck(z)
+           for target in ['AMC8-2025-02','AMC8-2000-24']:
+            math_home(p);select_scope(p,['A01','A02','R01','R02','N01','N02','G01','G02','G03','G04','D01','D02','S01','S02'])
+            q={'target':target};z['groups'].append(q);ck(z)
+            try:
+             choose_group(p,target);q['active']=active(p);q['ui']=cap(target);q['ax']=p.locator('#app').aria_snapshot();q['figures']=p.evaluate("()=>[...document.querySelectorAll('#app img,#app svg,#app figure,#app [role=img]')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,src:e.currentSrc||null,complete:e.complete||null,naturalWidth:e.naturalWidth||null}))")
+             q['images']=[]
+             for f in q['figures']:
+              if f['src']:
+               res=p.request.get(f['src']);q['images'].append({'src':f['src'],'status':res.status,'sha256':hashlib.sha256(res.body()).hexdigest()})
+            except Exception as e:q['error']=str(e)
+            ck(z)
+           return z
+          with sync_playwright() as pw:
+           browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
+           ctx=browser.new_context(viewport={'width':1024,'height':768},has_touch=True,record_har_path=str(OUT/'native.har'))
+           p=ctx.new_page()
+           try:
+            x['identityBefore']=ident2();save();ck({'axmath':access,'axread':access,'support':support,'singlea':supply,'singled':supply,'performance':supply,'figures':figures}[CASE]())
+           except Exception as e:x['errors'].append({'message':str(e),'trace':traceback.format_exc()});save()
+           finally:
+            try:x['identityAfter']=ident2()
+            except Exception as e:x['errors'].append({'identity':str(e)})
+            save();ctx.storage_state(path=str(OUT/'remaining-storage.json'));ctx.close();browser.close();srv.shutdown()
+          
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec01-resume-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-dec01-remaining-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
