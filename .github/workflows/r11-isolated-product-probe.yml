@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 actual saved-profile diagnostic and independent transfer continuation
+name: AMC8 R1.1 D1 saved C unsubmitted variant exact continuation
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -14,9 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {profile: A, engine: chromium, run: 46645054930, artifact: r11-d1-native-transfer-A-chromium}
-          - {profile: C, engine: webkit, run: 46645054930, artifact: r11-d1-native-transfer-C-webkit}
-          - {profile: B, engine: chromium, run: 46645054930, artifact: r11-d1-native-transfer-B-chromium}
+          - {profile: C, engine: webkit, run: 46647078403, artifact: r11-d1-dec01-profile-residual-C-webkit}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -43,56 +41,14 @@ jobs:
           x['formal']=formal
           def save():
               (OUT/'d1-transfer-residual.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
-          # Exact visible-prompt solver; earlier variation solver used only when its specific prompt matches.
-          vs=Path('tools/r11-product/d1-archived-variation-residual-20261130.py').read_text()
-          exec(vs[vs.index('def variant_solve('):vs.index('try:\n with sync_playwright() as pw:')])
-          def diagnostic(q):
-              t=q['prompt'];ns=[F(v) for v in re.findall(r'\d+(?:\.\d+)?(?:/\d+)?',t)]
-              if '等腰三角形的顶角' in t and '外角' in t:return str((180-ns[0])/2),'混淆底角与外角'
-              if '甲、乙两队人数之比' in t and '所有队员的平均分为' in t:
-                  a,b,y,mean=ns;return str(2*mean-y),'将两队人数错误地看成相等'
-              if '长方形围栏的宽与长之比' in t and '围栏一周长' in t:
-                  a,b,w=ns;return str(w+w*b/a),'只求半周长'
-              if '所有整数加起来' in t:return str(ns[-1]*(ns[-1]-1)/2),'漏加最后一项'
-              if '人数比为' in t and '每人得' in t and '平均分' in t:
-                  a,b,c,d=ns;return str((c+d)/2),'直接平均，忽略不同人数'
-              if '外面加一圈宽' in t and '正方阵' in t:return str(ns[0]*4),'四角漏算'
-              if '中间挖去' in t and '新图形的周长' in t:return str(2*(ns[0]+ns[1])),'忽略缺口增加的两条深边'
-              if '乘积' in t and '和最小' in t:return str(ns[0]+1),'选极端因数对而非接近的因数对'
-              return None,None
-          def actual_choices():
-              return loc(p,'competitionPick').all_inner_texts()
-          def legal(v):
-              ch=actual_choices()
-              if not ch:return p.locator('#app [data-competition-input="main"]:visible').count()==1
-              def f(s):
-                  try:return F(norm(s))
-                  except:return None
-              return sum(f(s)==F(v) for s in ch)==1
-          def answer_variant(q,row):
-              qv=loc(p,'competitionIndependentVariation')
-              if not qv.count() or not qv.first.is_enabled():
-                  row['variantGap']='native eligible variant not offered';row['visibleEligibility']=record()['visible'];return
-              before=list(cs().get('extensions',[]))
-              qv.first.click();ready(p)
-              d=p.locator('details.competition-extension[open]:visible');assert d.count()==1
-              v=variant_view();row['variantInitial']=v;row['variantBeforeShot']=snap(p,PROFILE+'-variant-initial-'+str(q['cursor']))
-              if any((s.get('help') or {}).get('revealedHintIds') or (s.get('help') or {}).get('solutionSeen') for s in v['scopes']):
-                  row['variantGap']='already exposed';return
-              sc=p.evaluate("""()=>{let w=competitionState();return {active:w.activeScopeId,scope:w.scopes[w.activeScopeId]}}""");row['variantInitialScope']=sc
-              assert sc['active'].startswith('variation:') and sc['scope']['answerState']=='editing'
-              if sc['scope'].get('attemptIds'):row['variantGap']='previous attempts';return
-              prompt=v.get('prompt') or (d.locator('.task-title').inner_text() if d.locator('.task-title').count()==1 else v['visible'].split('提示')[0])
-              row['exactVariantPrompt']=prompt
-              try:
-                  try:val,why=variant_solve(q,prompt)
-                  except ValueError:val,why=solve({'prompt':prompt,'visible':v['visible']})
-              except Exception as e:row['variantGap']=repr(e);return
-              row['variantDerivation']={'input':val,'why':why}
-              inp=d.locator('[data-competition-input="extension"]:visible');sub=d.locator('[data-action=competitionExtensionCheck]:visible')
-              assert inp.count()==1 and sub.count()==1
-              inp.fill(val);sub.click();ready(p)
-              row['variantAfter']=variant_view();row['variantNewRecords']=cs().get('extensions',[])[len(before):];row['variantAfterShot']=snap(p,PROFILE+'-variant-after-'+str(q['cursor']))
+          def exact_variant(q):
+              if q['id']=='COMP-DE7D4987':
+                  v=re.findall(r'≤\s*\d+分\s*(\d+)\s*人',q['prompt']);assert v==['4','6','9','18'],v
+                  return '9','恰好4分=累计≤4分18−累计≤3分9'
+              if q['id']=='COMP-56DFAAA6':
+                  ns=re.findall(r'\d+',q['prompt']);assert ns==['16','9','6','4'],ns
+                  return '24','交叉矩形宽6、高4，面积6×4=24'
+              raise ValueError(q['id'])
           try:
               with sync_playwright() as pw:
                   b=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
@@ -102,45 +58,33 @@ jobs:
                   math_home(p);x['scope']=selected(p);x['sources']=raw(KEY)['topicPractice']['sourceIds'];assert x['sources']==['original'];assert set(x['scope'])==set(TARGETS[PROFILE])
                   res=loc(p,'topicResume');assert res.count() and res.first.is_enabled(),'no archived native resume'
                   res.first.click();ready(p);q=record();x['resume']=q;save()
-                  # Only new unattempted items. Native resume sometimes advances automatically: never skip an editing task.
-                  frozenIds={v.get('taskId') for v in oldcomp.get('attempts',[])}
-                  frozenSignatures={v.get('signature') for v in oldcomp.get('attempts',[])}
-                  # A currently on historically observed outsideAngle instance. Preserve it rather than re-submit.
-                  for step in range(3):
+                  targets={'COMP-DE7D4987','COMP-56DFAAA6'}
+                  completed=set()
+                  for step in range(6):
                       q=record()
-                      if q['answerState']=='correct':
-                          click('next');q=record()
-                      row={'index':q['cursor'],'before':q,'beforeShot':snap(p,PROFILE+'-new-before-'+str(step))};x['rows'].append(row);save()
-                      if q['id'] in frozenIds or q['signature'] in frozenSignatures:
-                          row['status']='HISTORICAL_ID_NOT_RESUBMITTED';save();break
-                      if PROFILE=='A' and q['id']=='COMP-1B5050FB':
-                          row['status']='PRIOR_FROZEN_EXACT_ID_NOT_RESUBMITTED';save();break
-                      assert not (q.get('help') or {}).get('revealedHintIds') and not (q.get('help') or {}).get('solutionSeen')
-                      try:val,why=solve(q)
-                      except Exception as e:row['status']='UNSOLVED_VISIBLE_PROMPT';row['error']=repr(e);save();break
-                      row['independentValue']=val;row['derivation']=why;row['choices']=actual_choices()
-                      assert legal(val)
-                      wrong,reason=diagnostic(q)
-                      if wrong and F(wrong)!=F(val) and legal(wrong) and not any(z.get('diagnosticWrong') for z in x['rows']):
-                          row['diagnosticWrong']={'input':wrong,'mechanism':reason}
-                          prior=len(cs().get('attempts',[]));enter(wrong);click('check')
-                          row['wrongAttempt']=cs()['attempts'][-1];row['wrongView']=record();row['wrongShot']=snap(p,PROFILE+'-wrong-'+str(step))
-                          assert len(cs()['attempts'])==prior+1 and not row['wrongAttempt'].get('correct') and row['wrongAttempt'].get('firstAttempt')
-                          for h,act in [('H1','competitionHint'),('H2','competitionHintMore')]:
-                              z=loc(p,act)
-                              if z.count() and z.first.is_enabled():z.first.click();ready(p);row[h]=record();row[h+'Shot']=snap(p,PROFILE+'-'+h+'-'+str(step))
-                          save()
-                      else:row['diagnosticUnavailable']={'value':wrong,'reason':reason,'legal':bool(wrong and legal(wrong))}
-                      prior=len(cs().get('attempts',[]));enter(val);click('check');row['after']=record();row['afterShot']=snap(p,PROFILE+'-new-after-'+str(step))
-                      assert len(cs()['attempts'])==prior+1;row['attempt']=cs()['attempts'][-1];row['status']='OBSERVED'
-                      if row['attempt'].get('correct'):
-                          answer_variant(q,row)
-                      save()
-                      if row.get('variantNewRecords'):break
-                      if row['after']['answerState']!='correct':break
-                      z=loc(p,'next')
-                      if not z.count() or not z.first.is_enabled():row['nextGap']='no next';break
-                      click('next');save()
+                      if q['id'] in targets:
+                          row={'before':q,'index':q['cursor'],'beforeShot':snap(p,'variant-resume-'+str(step))};x['rows'].append(row);save()
+                          assert q['answerState']=='correct'
+                          assert not any(v.get('taskId')==q['id'] for v in oldcomp.get('extensions',[])), 'old variant must not replay'
+                          d=p.locator('details.competition-extension[open]:visible')
+                          if not d.count():
+                              loc(p,'competitionIndependentVariation').first.click();ready(p);d=p.locator('details.competition-extension[open]:visible')
+                          assert d.count()==1
+                          sc=p.evaluate("""()=>{let w=competitionState();return {active:w.activeScopeId,scope:w.scopes[w.activeScopeId]}}""");row['beforeScope']=sc;row['variantText']=d.inner_text()
+                          assert sc['active'].startswith('variation:') and sc['scope']['answerState']=='editing'
+                          assert not sc['scope'].get('attemptIds') and not sc['scope']['help'].get('revealedHintIds') and not sc['scope']['help'].get('solutionSeen')
+                          assert ('恰好4分的人有多少' in row['variantText']) if q['id']=='COMP-DE7D4987' else ('只在交叉处涂色' in row['variantText'])
+                          val,why=exact_variant(q);row['derivation']=why;row['input']=val
+                          prior=len(cs().get('extensions',[]));d.locator('[data-competition-input="extension"]:visible').fill(val)
+                          d.locator('[data-action=competitionExtensionCheck]:visible').click();ready(p)
+                          row['newEvents']=cs().get('extensions',[])[prior:];row['afterScope']=p.evaluate("""()=>{let w=competitionState();return {active:w.activeScopeId,scope:w.scopes[w.activeScopeId]}}""");row['afterShot']=snap(p,'variant-submitted-'+str(step));save()
+                          assert len(row['newEvents'])==1 and row['newEvents'][0]['firstAttempt'] and row['newEvents'][0]['correct']
+                          completed.add(q['id'])
+                      if completed==targets:break
+                      z=loc(p,'topicPrevious')
+                      if not z.count() or not z.first.is_enabled():break
+                      z.first.click();ready(p)
+                  x['actualTargets']=sorted(completed)
                   x['oldMathExact']=retained(old,me());x['oldReadingExact']=retained(rb,revents());x['oldCompetitionExact']=all(cs().get(k,[])[:len(oldcomp.get(k,[]))]==oldcomp.get(k,[]) for k in ['attempts','extensions','events']);x['identityAfter']=idhash(p)
                   ctx.storage_state(path=str(OUT/'d1-transfer-storage.json'));ctx.close();b.close()
           except Exception as e:x['errors'].append(repr(e))
@@ -151,5 +95,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-dec01-profile-residual-${{ matrix.profile }}-${{ matrix.engine }}
+          name: r11-d1-dec01-c-unsubmitted-variant-${{ matrix.engine }}
           path: r11-probe-output/
