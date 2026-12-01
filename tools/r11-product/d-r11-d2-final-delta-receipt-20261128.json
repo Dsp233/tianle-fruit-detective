@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 134,
-  "remaining": 60,
+  "incrementalScopeSignoff": 136,
+  "remaining": 58,
   "delta": [
     {
       "id": "R14",
@@ -5371,6 +5371,236 @@
           }
         }
       ]
+    },
+    {
+      "id": "QA-15",
+      "index": 213,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "同旅程连续20道真实页面供题及输入反馈计时范围签收；同一档案从第6题断点续跑，20/20题目与首答事件逐项匹配，原记录不变。非单浏览器进程不间断热负载或实体设备签收。",
+      "evidence": [
+        {
+          "runs": [
+            46343994741,
+            46344223308
+          ],
+          "artifacts": [
+            15343317360,
+            15343576376,
+            15343900300,
+            15343053404,
+            15343781019,
+            15343073484
+          ],
+          "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
+        },
+        {
+          "run": 46576260953,
+          "executionCommit": "8558821ccc40940cca9246f154b0f1ec19b32d2f",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15453350452,
+              "name": "r11-d2-dec01-exact-touch-webkit",
+              "sha256": "32bf7387e591b2e8fb5139fa95c3c913fbd6541b7ab4ff267acfd048fda8495c"
+            },
+            {
+              "id": 15453300345,
+              "name": "r11-d2-dec01-exact-fig2000-chromium",
+              "sha256": "e45720bcb716d1db7c5030079baaaa1cb68306b4fbc9ac0450df06ce615a82e0"
+            },
+            {
+              "id": 15453190741,
+              "name": "r11-d2-dec01-exact-speech-webkit",
+              "sha256": "f060c349f617216e07641d60b3ec91919a9f8f9d2532181cc9068f6dd74aafa0"
+            },
+            {
+              "id": 15452563911,
+              "name": "r11-d2-dec01-exact-version-webkit",
+              "sha256": "e84ae69d1e9a14ab45f25a2bdfdba0e9548ee14ba04804999b81738df3234e1c"
+            },
+            {
+              "id": 15452494112,
+              "name": "r11-d2-dec01-exact-speech-chromium",
+              "sha256": "d972da4bcda6aba3e616838c6ff9e0b90ffa91d3d0934e0a1ac388de6cc65112"
+            },
+            {
+              "id": 15452409610,
+              "name": "r11-d2-dec01-exact-fig2000-webkit",
+              "sha256": "2177c62b56376e57e30245c63b4114ffd7e060d7e598bc0782723bcc21afc210"
+            },
+            {
+              "id": 15452332961,
+              "name": "r11-d2-dec01-exact-fig2025-chromium",
+              "sha256": "c8a981d27af09d35053fc471ff20531f4152c047ba1be624254777fd8b085902"
+            },
+            {
+              "id": 15452298191,
+              "name": "r11-d2-dec01-exact-version-chromium",
+              "sha256": "1b9516d5dc454443680e64b903dd2b489e910de192e446d9315b68b0cdc4d1e5"
+            },
+            {
+              "id": 15452169418,
+              "name": "r11-d2-dec01-exact-perf-chromium",
+              "sha256": "f1bcc8a0174bd8d5a0f04d7482804216a32c525006b88c0dad616a13854d0004"
+            },
+            {
+              "id": 15451908577,
+              "name": "r11-d2-dec01-exact-fig2025-webkit",
+              "sha256": "211bf88ce163187ce89581df3220b78bede35b715747ad6df369b87b794cdb36"
+            },
+            {
+              "id": 15451889711,
+              "name": "r11-d2-dec01-exact-touch-chromium",
+              "sha256": "b0f1e906c6299141a45e85b3c10f27dd334d92f7ab79870163addf2e28806c26"
+            },
+            {
+              "id": 15451508967,
+              "name": "r11-d2-dec01-exact-perf-webkit",
+              "sha256": "d3c92d5a3fc7a1b0e9ebe51feb5860239511ce72d6e02789d862cbee8c9f727a"
+            }
+          ],
+          "verifiedCRC": 12,
+          "verifiedSHA256": 12,
+          "identityBeforeAfterExact": 12,
+          "scriptErrors": 2
+        },
+        {
+          "scope": "Same native archived profile and exact actual 20 questions per engine, first five timed prior run plus fifteen resumed without duplicate task IDs or signatures; all 20 raw final event objects equal timed event rows, all correct first attempts, all earlier stores exact. No uninterrupted page process or physical hardware memory claim.",
+          "artifacts": [
+            15451239597,
+            15452169418,
+            15452078965,
+            15451508967
+          ],
+          "chromium": {
+            "minSeconds": 0.11890479,
+            "medianSeconds": 0.1623597675,
+            "maxSeconds": 0.247814867,
+            "peakSampleJSHeapBytes": 68000000,
+            "harBytes": [
+              5864819,
+              6023317
+            ]
+          },
+          "webkit": {
+            "minSeconds": 0.117563577,
+            "medianSeconds": 0.231809007,
+            "maxSeconds": 1.051054925,
+            "peakSampleJSHeapBytes": null,
+            "harBytes": [
+              5851382,
+              17159469
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIX2-DEVICE-04",
+      "index": 601,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "数学与阅读两频道五种视口、键盘焦点、对比度和实际浏览器触控关键操作的限定范围签收；实体设备、真实音色、全控件无障碍及误触极限仍独立保留。",
+      "evidence": [
+        {
+          "runs": [
+            46342701091,
+            46343174810
+          ],
+          "artifacts": [
+            15342737487,
+            15342244135,
+            15342678616,
+            15342559876
+          ],
+          "scope": "Prior signed 52 actual distinct contexts and 1379 geometry observations; no re-execution."
+        },
+        {
+          "run": 46576260953,
+          "executionCommit": "8558821ccc40940cca9246f154b0f1ec19b32d2f",
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15453350452,
+              "name": "r11-d2-dec01-exact-touch-webkit",
+              "sha256": "32bf7387e591b2e8fb5139fa95c3c913fbd6541b7ab4ff267acfd048fda8495c"
+            },
+            {
+              "id": 15453300345,
+              "name": "r11-d2-dec01-exact-fig2000-chromium",
+              "sha256": "e45720bcb716d1db7c5030079baaaa1cb68306b4fbc9ac0450df06ce615a82e0"
+            },
+            {
+              "id": 15453190741,
+              "name": "r11-d2-dec01-exact-speech-webkit",
+              "sha256": "f060c349f617216e07641d60b3ec91919a9f8f9d2532181cc9068f6dd74aafa0"
+            },
+            {
+              "id": 15452563911,
+              "name": "r11-d2-dec01-exact-version-webkit",
+              "sha256": "e84ae69d1e9a14ab45f25a2bdfdba0e9548ee14ba04804999b81738df3234e1c"
+            },
+            {
+              "id": 15452494112,
+              "name": "r11-d2-dec01-exact-speech-chromium",
+              "sha256": "d972da4bcda6aba3e616838c6ff9e0b90ffa91d3d0934e0a1ac388de6cc65112"
+            },
+            {
+              "id": 15452409610,
+              "name": "r11-d2-dec01-exact-fig2000-webkit",
+              "sha256": "2177c62b56376e57e30245c63b4114ffd7e060d7e598bc0782723bcc21afc210"
+            },
+            {
+              "id": 15452332961,
+              "name": "r11-d2-dec01-exact-fig2025-chromium",
+              "sha256": "c8a981d27af09d35053fc471ff20531f4152c047ba1be624254777fd8b085902"
+            },
+            {
+              "id": 15452298191,
+              "name": "r11-d2-dec01-exact-version-chromium",
+              "sha256": "1b9516d5dc454443680e64b903dd2b489e910de192e446d9315b68b0cdc4d1e5"
+            },
+            {
+              "id": 15452169418,
+              "name": "r11-d2-dec01-exact-perf-chromium",
+              "sha256": "f1bcc8a0174bd8d5a0f04d7482804216a32c525006b88c0dad616a13854d0004"
+            },
+            {
+              "id": 15451908577,
+              "name": "r11-d2-dec01-exact-fig2025-webkit",
+              "sha256": "211bf88ce163187ce89581df3220b78bede35b715747ad6df369b87b794cdb36"
+            },
+            {
+              "id": 15451889711,
+              "name": "r11-d2-dec01-exact-touch-chromium",
+              "sha256": "b0f1e906c6299141a45e85b3c10f27dd334d92f7ab79870163addf2e28806c26"
+            },
+            {
+              "id": 15451508967,
+              "name": "r11-d2-dec01-exact-perf-webkit",
+              "sha256": "d3c92d5a3fc7a1b0e9ebe51feb5860239511ce72d6e02789d862cbee8c9f727a"
+            }
+          ],
+          "verifiedCRC": 12,
+          "verifiedSHA256": 12,
+          "identityBeforeAfterExact": 12,
+          "scriptErrors": 2
+        },
+        {
+          "scope": "Prior dual-engine five actual widths each channel, 20 snapshots, 800 Tab observations, sampled math and reading simple contrast minima 8.29/6.23. New actual browser touch API at five same widths in each channel each engine: 10 reading character taps with five aid events each, 10 math choice taps preserve editing with correct selected option ID (same selection on subsequent widths). Math 84–170.6×62 px, reading 27.45–32.05×42.55–50.11 px. Software voice next-task pending cancellation both engines; no acoustic, native hardware, exhaustive mis-touch, all controls or full WCAG claim.",
+          "artifacts": [
+            15452527857,
+            15452522699,
+            15451824589,
+            15451589146,
+            15453350452,
+            15451889711,
+            15453190741,
+            15452494112
+          ]
+        }
+      ]
     }
   ],
   "partial": [
@@ -5665,6 +5895,19 @@
           "verifiedSHA256": 4
         },
         "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Prior dual-engine five actual widths each channel, 20 snapshots, 800 Tab observations, sampled math and reading simple contrast minima 8.29/6.23. New actual browser touch API at five same widths in each channel each engine: 10 reading character taps with five aid events each, 10 math choice taps preserve editing with correct selected option ID (same selection on subsequent widths). Math 84–170.6×62 px, reading 27.45–32.05×42.55–50.11 px. Software voice next-task pending cancellation both engines; no acoustic, native hardware, exhaustive mis-touch, all controls or full WCAG claim. Full keyboard/AX/IME and all content or reading risk scope retained.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453350452,
+            15451889711
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -5892,6 +6135,18 @@
             "decision": "PARTIAL_RETAINED: review findings recorded, safety boundary follow-up and full risk association remain; do not classify as harmless by default or claim entire corpus safe."
           }
         ],
+        "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Original packet member SHA 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e recovered, exact 20 known risk material IDs reviewed with all text/options/explanations (no new corpus rescan). R-D014-S1 legacy depicts child inserting mains plug, retained safety boundary; R-D071-S1 and DX-W01-F3-S legacy wiring activity, R-D006-S1/R-D080-S1 legacy water edge, R-D069-S1 food cutting all retain adult-context concern. R2-D008/013/024/027/030 CORE+EXTRA retain adult/staff safety gate in text; R2-D066-SUP teacher-guided glass. Distinguish legacy and current active course, no new product defect without active availability proof, full selected-risk denominator/image review not closed.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15339423555
+          ]
+        },
         "originalMissingRetained": true
       }
     },
@@ -6152,6 +6407,19 @@
           ],
           "verifiedCRC": 4,
           "verifiedSHA256": 4
+        },
+        "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Prior dual-engine five actual widths each channel, 20 snapshots, 800 Tab observations, sampled math and reading simple contrast minima 8.29/6.23. New actual browser touch API at five same widths in each channel each engine: 10 reading character taps with five aid events each, 10 math choice taps preserve editing with correct selected option ID (same selection on subsequent widths). Math 84–170.6×62 px, reading 27.45–32.05×42.55–50.11 px. Software voice next-task pending cancellation both engines; no acoustic, native hardware, exhaustive mis-touch, all controls or full WCAG claim. Full keyboard/AX/IME and all content or reading risk scope retained.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453350452,
+            15451889711
+          ]
         },
         "originalMissingRetained": true
       }
@@ -6478,6 +6746,19 @@
             "scope": "Inherit complete D1 receipt, with independently recovered exit and feedback-a pairs. Normal confirmed exit pending speech canceled; synthetic voice only. Equal-weight misconception exact alternate seed feedback relevant. Remaining D1 receipt limitations preserved (18 reported jobs; only four ZIP bytes independently recovered in this round; no blanket visual/feedback/process or T2/T3 pass)."
           }
         ],
+        "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Actual normal math COMP-BEA96194 pending synthetic spoken statement, check then next COMP-579F1348, matching pending old utterance canceled on next both engines. No acoustic or actual audible pause/replay/permission regrant.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453190741,
+            15452494112
+          ]
+        },
         "originalMissingRetained": true
       }
     },
@@ -7756,6 +8037,19 @@
           }
         ],
         "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Actual normal math COMP-BEA96194 pending synthetic spoken statement, check then next COMP-579F1348, matching pending old utterance canceled on next both engines. No acoustic or actual audible pause/replay/permission regrant.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453190741,
+            15452494112
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -8041,6 +8335,18 @@
           }
         ],
         "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Original packet member SHA 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e recovered, exact 20 known risk material IDs reviewed with all text/options/explanations (no new corpus rescan). R-D014-S1 legacy depicts child inserting mains plug, retained safety boundary; R-D071-S1 and DX-W01-F3-S legacy wiring activity, R-D006-S1/R-D080-S1 legacy water edge, R-D069-S1 food cutting all retain adult-context concern. R2-D008/013/024/027/030 CORE+EXTRA retain adult/staff safety gate in text; R2-D066-SUP teacher-guided glass. Distinguish legacy and current active course, no new product defect without active availability proof, full selected-risk denominator/image review not closed.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15339423555
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -8162,153 +8468,17 @@
           "verifiedSHA256": 4
         },
         "originalMissingRetained": true
-      }
-    },
-    {
-      "id": "QA-15",
-      "index": 213,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null,
-      "nov30ClosureDecision": {
+      "dec01ExactResidualContinuation": {
         "status": "PARTIAL_RETAINED",
-        "covered": "四档案各10首答",
-        "missing": "同旅程连续20操作的响应计时",
-        "evidence": [
-          {
-            "runs": [
-              46343994741,
-              46344223308
-            ],
-            "artifacts": [
-              15343317360,
-              15343576376,
-              15343900300,
-              15343053404,
-              15343781019,
-              15343073484
-            ],
-            "scope": "D1 A/B/D ten autonomous correct first answers per archive plus inherited C10; no process verification or structurally new transfer inferred."
-          }
-        ]
-      },
-      "dec01ResidualEvidence": {
-        "status": "PARTIAL_RETAINED",
+        "scope": "Prior dual-engine five actual widths each channel, 20 snapshots, 800 Tab observations, sampled math and reading simple contrast minima 8.29/6.23. New actual browser touch API at five same widths in each channel each engine: 10 reading character taps with five aid events each, 10 math choice taps preserve editing with correct selected option ID (same selection on subsequent widths). Math 84–170.6×62 px, reading 27.45–32.05×42.55–50.11 px. Software voice next-task pending cancellation both engines; no acoustic, native hardware, exhaustive mis-touch, all controls or full WCAG claim. Full keyboard/AX/IME and all content or reading risk scope retained.",
         "evidence": {
-          "run": 46568236069,
-          "artifacts": [
-            15449615202,
-            15448588648
-          ],
-          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-          "verifiedCRC": true,
-          "verifiedSHA256": true,
-          "scope": "One cold question per engine: 843.20ms / 2499.77ms, 59 requests each, peak5, 20 Tab operations each; no 20-question journey, WebKit heap absent, real hardware not tested."
-        }
-      },
-      "dec01ActualContinuation": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "Cold task Chromium 843ms WebKit 2500ms, each 59 requests, peak concurrent 5, 20 keyboard Tabs on one task not 20 real questions; HAR and Chromium heap, no WebKit heap or device memory. Partial only.",
-        "evidence": [
-          {
-            "run": 46568236069,
-            "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-            "artifacts": [
-              {
-                "id": 15449615202,
-                "sha256": "180afcb7a0e141791dd2f3328c445fd897d23c74945cc6ecf4599cf548f314a0",
-                "scope": "Chromium perf"
-              },
-              {
-                "id": 15448588648,
-                "sha256": "3f325afbc640d4242c247a2d2992d4dded770d5fe49c4307abf54f56caee7193",
-                "scope": "WebKit perf"
-              }
-            ],
-            "verifiedCRC": 2,
-            "verifiedSHA256": 2
-          }
-        ],
-        "originalMissingRetained": true
-      },
-      "dec01ResumeBatch": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "20 unique actual first correct and legal route identity now verified; not two equivalent submissions, actual T2/T3, single theme, or fully timed 20 operations. Original specific missing assertions retained.",
-        "evidence": [
-          {
-            "run": 46572517349,
-            "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-            "artifacts": [
-              {
-                "id": 15450968374,
-                "sha256": "920f75ffd7ba0dac332a5e3c4e580d4521a8bf0599666516d36a093898815e26",
-                "memberSHA256": "6657007fcd77d40cbf890caa66a97778d2335eeb70d04c637fd9256b26dbb025",
-                "case": "multi"
-              },
-              {
-                "id": 15451113082,
-                "sha256": "24e285078a84e4ae71040e30e77f871aa5510b796012ca78ea22f03dd6dc10a2",
-                "memberSHA256": "4c3af2ca5e51a22fb9f9293fea61ce3960ad6e8beee5a85987c076ad026c551e",
-                "case": "crossa"
-              },
-              {
-                "id": 15451103039,
-                "sha256": "3eacd958e28814c31a08577ca05b03b30ed2b6a98f6f590521a73cd342bb0c57",
-                "memberSHA256": "3500a2bfac2e7faaf2b73f4e4a2030209b0c6736c3956a65260465a79c2e592e",
-                "case": "crossb"
-              },
-              {
-                "id": 15451620065,
-                "sha256": "22e809aa7ee43045d860c95505d655a4fc3c1f65d24d08b1ff61f69509ce6866",
-                "memberSHA256": "177816a685b9340a6d72f754cdd21e66630c40e048505bd66b29447c7445497c",
-                "case": "fatigue"
-              }
-            ],
-            "verifiedCRC": 4,
-            "verifiedSHA256": 4,
-            "screenshotHashes": 20,
-            "errors": 0,
-            "identityBeforeAfterExact": 4
-          },
-          {
-            "ref": "b04fbba363f6288ae0bde70f042254d6adf9a29b",
-            "batch": "dec01ParallelResidualBatch",
-            "run": 46571791868,
-            "independentlyRecovered": [
-              15449998788,
-              15449828978,
-              15450193541,
-              15449953760
-            ],
-            "verifiedCRC": 4,
-            "verifiedSHA256": 4,
-            "scope": "Inherit complete D1 receipt, with independently recovered exit and feedback-a pairs. Normal confirmed exit pending speech canceled; synthetic voice only. Equal-weight misconception exact alternate seed feedback relevant. Remaining D1 receipt limitations preserved (18 reported jobs; only four ZIP bytes independently recovered in this round; no blanket visual/feedback/process or T2/T3 pass)."
-          }
-        ],
-        "originalMissingRetained": true
-      },
-      "dec01NativeResidualBatch": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "Native performance profile five actual first correct submissions each engine timed, next item COMP-BA684C3A still editing; prompt-only solver missing inverse-area rule, not product defect. Chromium responses 0.177–0.248s, WebKit 0.237–0.719s. HAR bytes retained, no 20 consecutive completed responses or true device memory signoff.",
-        "evidence": {
-          "run": 46575608163,
+          "run": 46576260953,
           "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
           "artifacts": [
-            {
-              "id": 15452078965,
-              "name": "r11-d2-dec01-remaining-performance-webkit",
-              "sha256": "ad5322a5fc78328ea2c45bac5cf86c768afef56287c8e3284abb97d24416b632"
-            },
-            {
-              "id": 15451239597,
-              "name": "r11-d2-dec01-remaining-performance-chromium",
-              "sha256": "0e8da79e140cee5e37b336c552a58792fba6010e0377b7153885090dd9eb6c41"
-            }
-          ],
-          "verifiedCRC": 2,
-          "verifiedSHA256": 2
+            15453350452,
+            15451889711
+          ]
         },
         "originalMissingRetained": true
       }
@@ -8496,6 +8666,21 @@
           "verifiedSHA256": 2
         },
         "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Both engines actual native AMC8-2025-02 and AMC8-2000-24 original exam after three prerequisite stages (authored navigation only). Exact 2025-02 assets f48b408b7f60fc6135218c637ba2ffeebd90731a6f63f2255f01f971f68cccfc and 3a02751eea7f18ebb45ea6b07009cc99916a5c1d48cf6e8383d359e790bbc75b; 2000-24 853bdf3d982ec71022334b4d8c44a729eebf009eb6916ea1b158ac07d43a1a55; HTTP200 and SHA equal filename, native screenshots; no original submission, no forced missing figure, no original three other figures or full semantic stage disclosure adjudication.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453300345,
+            15452409610,
+            15452332961,
+            15451908577
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -8560,6 +8745,19 @@
           ],
           "verifiedCRC": 2,
           "verifiedSHA256": 2
+        },
+        "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Same native archived profile and exact actual 20 questions per engine, first five timed prior run plus fifteen resumed without duplicate task IDs or signatures; all 20 raw final event objects equal timed event rows, all correct first attempts, all earlier stores exact. No uninterrupted page process or physical hardware memory claim. HAR bytes and sampled Chromium heap recorded, WebKit heap unavailable; physical device memory and uninterrupted peak not inferred.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15452169418,
+            15451508967
+          ]
         },
         "originalMissingRetained": true
       }
@@ -9030,6 +9228,19 @@
           "verifiedSHA256": 4
         },
         "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Prior dual-engine five actual widths each channel, 20 snapshots, 800 Tab observations, sampled math and reading simple contrast minima 8.29/6.23. New actual browser touch API at five same widths in each channel each engine: 10 reading character taps with five aid events each, 10 math choice taps preserve editing with correct selected option ID (same selection on subsequent widths). Math 84–170.6×62 px, reading 27.45–32.05×42.55–50.11 px. Software voice next-task pending cancellation both engines; no acoustic, native hardware, exhaustive mis-touch, all controls or full WCAG claim. Full keyboard/AX/IME and all content or reading risk scope retained.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453350452,
+            15451889711
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -9156,6 +9367,21 @@
           ],
           "verifiedCRC": 2,
           "verifiedSHA256": 2
+        },
+        "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Both engines actual native AMC8-2025-02 and AMC8-2000-24 original exam after three prerequisite stages (authored navigation only). Exact 2025-02 assets f48b408b7f60fc6135218c637ba2ffeebd90731a6f63f2255f01f971f68cccfc and 3a02751eea7f18ebb45ea6b07009cc99916a5c1d48cf6e8383d359e790bbc75b; 2000-24 853bdf3d982ec71022334b4d8c44a729eebf009eb6916ea1b158ac07d43a1a55; HTTP200 and SHA equal filename, native screenshots; no original submission, no forced missing figure, no original three other figures or full semantic stage disclosure adjudication.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453300345,
+            15452409610,
+            15452332961,
+            15451908577
+          ]
         },
         "originalMissingRetained": true
       }
@@ -9497,6 +9723,21 @@
           "verifiedSHA256": 2
         },
         "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Both engines actual native AMC8-2025-02 and AMC8-2000-24 original exam after three prerequisite stages (authored navigation only). Exact 2025-02 assets f48b408b7f60fc6135218c637ba2ffeebd90731a6f63f2255f01f971f68cccfc and 3a02751eea7f18ebb45ea6b07009cc99916a5c1d48cf6e8383d359e790bbc75b; 2000-24 853bdf3d982ec71022334b4d8c44a729eebf009eb6916ea1b158ac07d43a1a55; HTTP200 and SHA equal filename, native screenshots; no original submission, no forced missing figure, no original three other figures or full semantic stage disclosure adjudication.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453300345,
+            15452409610,
+            15452332961,
+            15451908577
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -9792,6 +10033,19 @@
           }
         ],
         "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Actual normal math COMP-BEA96194 pending synthetic spoken statement, check then next COMP-579F1348, matching pending old utterance canceled on next both engines. No acoustic or actual audible pause/replay/permission regrant.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453190741,
+            15452494112
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -9912,6 +10166,19 @@
         "status": "PARTIAL_RETAINED",
         "missing": "Prior live current W1 manifest vs formal 16798186 conflict retained; no authorized unique precedence adjudication.",
         "evidence": []
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Both engines public four entry/release hash exact before and after; version lane waited for math runtime on hub and timed out, no new current precedence claim, existing version conflict remains.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15452563911,
+            15452298191
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -10026,6 +10293,19 @@
           ],
           "verifiedCRC": 2,
           "verifiedSHA256": 2
+        },
+        "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Same native archived profile and exact actual 20 questions per engine, first five timed prior run plus fifteen resumed without duplicate task IDs or signatures; all 20 raw final event objects equal timed event rows, all correct first attempts, all earlier stores exact. No uninterrupted page process or physical hardware memory claim. HAR bytes and sampled Chromium heap recorded, WebKit heap unavailable; physical device memory and uninterrupted peak not inferred.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15452169418,
+            15451508967
+          ]
         },
         "originalMissingRetained": true
       }
@@ -10195,6 +10475,21 @@
           "verifiedSHA256": 2
         },
         "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Both engines actual native AMC8-2025-02 and AMC8-2000-24 original exam after three prerequisite stages (authored navigation only). Exact 2025-02 assets f48b408b7f60fc6135218c637ba2ffeebd90731a6f63f2255f01f971f68cccfc and 3a02751eea7f18ebb45ea6b07009cc99916a5c1d48cf6e8383d359e790bbc75b; 2000-24 853bdf3d982ec71022334b4d8c44a729eebf009eb6916ea1b158ac07d43a1a55; HTTP200 and SHA equal filename, native screenshots; no original submission, no forced missing figure, no original three other figures or full semantic stage disclosure adjudication.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453300345,
+            15452409610,
+            15452332961,
+            15451908577
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -10262,6 +10557,21 @@
           ],
           "verifiedCRC": 2,
           "verifiedSHA256": 2
+        },
+        "originalMissingRetained": true
+      },
+      "dec01ExactResidualContinuation": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Both engines actual native AMC8-2025-02 and AMC8-2000-24 original exam after three prerequisite stages (authored navigation only). Exact 2025-02 assets f48b408b7f60fc6135218c637ba2ffeebd90731a6f63f2255f01f971f68cccfc and 3a02751eea7f18ebb45ea6b07009cc99916a5c1d48cf6e8383d359e790bbc75b; 2000-24 853bdf3d982ec71022334b4d8c44a729eebf009eb6916ea1b158ac07d43a1a55; HTTP200 and SHA equal filename, native screenshots; no original submission, no forced missing figure, no original three other figures or full semantic stage disclosure adjudication.",
+        "evidence": {
+          "run": 46576260953,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            15453300345,
+            15452409610,
+            15452332961,
+            15451908577
+          ]
         },
         "originalMissingRetained": true
       }
@@ -10838,66 +11148,17 @@
           }
         ],
         "originalMissingRetained": true
-      }
-    },
-    {
-      "id": "FIX2-DEVICE-04",
-      "index": 601,
-      "route": "storage-remote-resume",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
       },
-      "profile": null,
-      "nov30ClosureDecision": {
+      "dec01ExactResidualContinuation": {
         "status": "PARTIAL_RETAINED",
-        "covered": "双引擎缩放/宽度",
-        "missing": "五宽及键盘触摸对比度联合断言",
-        "evidence": [
-          {
-            "runs": [
-              46342701091,
-              46343174810
-            ],
-            "artifacts": [
-              15342737487,
-              15342244135,
-              15342678616,
-              15342559876
-            ],
-            "scope": "Prior signed 52 actual distinct contexts and 1379 geometry observations; no re-execution."
-          }
-        ]
-      },
-      "dec01NativeResidualBatch": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "Actual 5 widths 320/390/768/1024/1440 each engine each channel; 20 views, 800 Tab observations, math 220 and reading 580 visible control observations. Computed simple foreground/nearest nontransparent background min 8.29 math, 6.23 reading; not composited contrast for all backgrounds. Many centers offscreen before scrolling; actual touch/IME not done, no blanket full focus order/AX disclosure or all reading age/layout signoff.",
+        "scope": "Actual normal math COMP-BEA96194 pending synthetic spoken statement, check then next COMP-579F1348, matching pending old utterance canceled on next both engines. No acoustic or actual audible pause/replay/permission regrant.",
         "evidence": {
-          "run": 46575608163,
+          "run": 46576260953,
           "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
           "artifacts": [
-            {
-              "id": 15452527857,
-              "name": "r11-d2-dec01-remaining-axread-webkit",
-              "sha256": "f49981343d34c9f365fe2a35e37bcddf8a264090a76702c09382a2db151b2a56"
-            },
-            {
-              "id": 15452522699,
-              "name": "r11-d2-dec01-remaining-axmath-webkit",
-              "sha256": "6a81269b4337a5edde162be89135e0e62d26b4813cba3988dcdf1b19a3f04e48"
-            },
-            {
-              "id": 15451824589,
-              "name": "r11-d2-dec01-remaining-axmath-chromium",
-              "sha256": "e1bd4fad00374d21c5c2fbf9afff8b23a0d9e48375eaef5b90626f562f691e1f"
-            },
-            {
-              "id": 15451589146,
-              "name": "r11-d2-dec01-remaining-axread-chromium",
-              "sha256": "7ee939c771a50752af289d46104aeff97340a0b31d0b9ac0fccb29187e1c7361"
-            }
-          ],
-          "verifiedCRC": 4,
-          "verifiedSHA256": 4
+            15453190741,
+            15452494112
+          ]
         },
         "originalMissingRetained": true
       }
@@ -18664,5 +18925,220 @@
       }
     ],
     "limits": "Actual native execution scopes only; no product or shared ledger change. Remaining original conditions unchanged. Two performance solver errors retained; resume exact saved session, not replay completed five."
+  },
+  "dec01ExactResidualContinuation": {
+    "base": "8558821ccc40940cca9246f154b0f1ec19b32d2f",
+    "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+    "evidence": {
+      "run": 46576260953,
+      "executionCommit": "8558821ccc40940cca9246f154b0f1ec19b32d2f",
+      "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+      "artifacts": [
+        {
+          "id": 15453350452,
+          "name": "r11-d2-dec01-exact-touch-webkit",
+          "sha256": "32bf7387e591b2e8fb5139fa95c3c913fbd6541b7ab4ff267acfd048fda8495c"
+        },
+        {
+          "id": 15453300345,
+          "name": "r11-d2-dec01-exact-fig2000-chromium",
+          "sha256": "e45720bcb716d1db7c5030079baaaa1cb68306b4fbc9ac0450df06ce615a82e0"
+        },
+        {
+          "id": 15453190741,
+          "name": "r11-d2-dec01-exact-speech-webkit",
+          "sha256": "f060c349f617216e07641d60b3ec91919a9f8f9d2532181cc9068f6dd74aafa0"
+        },
+        {
+          "id": 15452563911,
+          "name": "r11-d2-dec01-exact-version-webkit",
+          "sha256": "e84ae69d1e9a14ab45f25a2bdfdba0e9548ee14ba04804999b81738df3234e1c"
+        },
+        {
+          "id": 15452494112,
+          "name": "r11-d2-dec01-exact-speech-chromium",
+          "sha256": "d972da4bcda6aba3e616838c6ff9e0b90ffa91d3d0934e0a1ac388de6cc65112"
+        },
+        {
+          "id": 15452409610,
+          "name": "r11-d2-dec01-exact-fig2000-webkit",
+          "sha256": "2177c62b56376e57e30245c63b4114ffd7e060d7e598bc0782723bcc21afc210"
+        },
+        {
+          "id": 15452332961,
+          "name": "r11-d2-dec01-exact-fig2025-chromium",
+          "sha256": "c8a981d27af09d35053fc471ff20531f4152c047ba1be624254777fd8b085902"
+        },
+        {
+          "id": 15452298191,
+          "name": "r11-d2-dec01-exact-version-chromium",
+          "sha256": "1b9516d5dc454443680e64b903dd2b489e910de192e446d9315b68b0cdc4d1e5"
+        },
+        {
+          "id": 15452169418,
+          "name": "r11-d2-dec01-exact-perf-chromium",
+          "sha256": "f1bcc8a0174bd8d5a0f04d7482804216a32c525006b88c0dad616a13854d0004"
+        },
+        {
+          "id": 15451908577,
+          "name": "r11-d2-dec01-exact-fig2025-webkit",
+          "sha256": "211bf88ce163187ce89581df3220b78bede35b715747ad6df369b87b794cdb36"
+        },
+        {
+          "id": 15451889711,
+          "name": "r11-d2-dec01-exact-touch-chromium",
+          "sha256": "b0f1e906c6299141a45e85b3c10f27dd334d92f7ab79870163addf2e28806c26"
+        },
+        {
+          "id": 15451508967,
+          "name": "r11-d2-dec01-exact-perf-webkit",
+          "sha256": "d3c92d5a3fc7a1b0e9ebe51feb5860239511ce72d6e02789d862cbee8c9f727a"
+        }
+      ],
+      "verifiedCRC": 12,
+      "verifiedSHA256": 12,
+      "identityBeforeAfterExact": 12,
+      "scriptErrors": 2
+    },
+    "perf": {
+      "scope": "Same native archived profile and exact actual 20 questions per engine, first five timed prior run plus fifteen resumed without duplicate task IDs or signatures; all 20 raw final event objects equal timed event rows, all correct first attempts, all earlier stores exact. No uninterrupted page process or physical hardware memory claim.",
+      "artifacts": [
+        15451239597,
+        15452169418,
+        15452078965,
+        15451508967
+      ],
+      "chromium": {
+        "minSeconds": 0.11890479,
+        "medianSeconds": 0.1623597675,
+        "maxSeconds": 0.247814867,
+        "peakSampleJSHeapBytes": 68000000,
+        "harBytes": [
+          5864819,
+          6023317
+        ]
+      },
+      "webkit": {
+        "minSeconds": 0.117563577,
+        "medianSeconds": 0.231809007,
+        "maxSeconds": 1.051054925,
+        "peakSampleJSHeapBytes": null,
+        "harBytes": [
+          5851382,
+          17159469
+        ]
+      }
+    },
+    "touch": {
+      "scope": "Prior dual-engine five actual widths each channel, 20 snapshots, 800 Tab observations, sampled math and reading simple contrast minima 8.29/6.23. New actual browser touch API at five same widths in each channel each engine: 10 reading character taps with five aid events each, 10 math choice taps preserve editing with correct selected option ID (same selection on subsequent widths). Math 84–170.6×62 px, reading 27.45–32.05×42.55–50.11 px. Software voice next-task pending cancellation both engines; no acoustic, native hardware, exhaustive mis-touch, all controls or full WCAG claim.",
+      "artifacts": [
+        15452527857,
+        15452522699,
+        15451824589,
+        15451589146,
+        15453350452,
+        15451889711,
+        15453190741,
+        15452494112
+      ]
+    },
+    "newContractSignoffs": [
+      "QA-15",
+      "FIX2-DEVICE-04"
+    ],
+    "cumulative": 136,
+    "remaining": 58,
+    "remainingInternal": 45,
+    "realUAT": 13,
+    "remoteScoped": 47,
+    "remoteRemaining": [
+      "X02",
+      "F03"
+    ],
+    "partial": [
+      {
+        "ids": [
+          "FIX2-P1-01",
+          "FIX2-P1-02",
+          "V12-MATH-15",
+          "R05",
+          "V13-VNL-01"
+        ],
+        "scope": "Both engines actual native AMC8-2025-02 and AMC8-2000-24 original exam after three prerequisite stages (authored navigation only). Exact 2025-02 assets f48b408b7f60fc6135218c637ba2ffeebd90731a6f63f2255f01f971f68cccfc and 3a02751eea7f18ebb45ea6b07009cc99916a5c1d48cf6e8383d359e790bbc75b; 2000-24 853bdf3d982ec71022334b4d8c44a729eebf009eb6916ea1b158ac07d43a1a55; HTTP200 and SHA equal filename, native screenshots; no original submission, no forced missing figure, no original three other figures or full semantic stage disclosure adjudication.",
+        "artifacts": [
+          15453300345,
+          15452409610,
+          15452332961,
+          15451908577
+        ]
+      },
+      {
+        "ids": [
+          "V13-PATH-09",
+          "RD-07",
+          "R-R-A-02",
+          "FIX2-DEVICE-03"
+        ],
+        "scope": "Actual normal math COMP-BEA96194 pending synthetic spoken statement, check then next COMP-579F1348, matching pending old utterance canceled on next both engines. No acoustic or actual audible pause/replay/permission regrant.",
+        "artifacts": [
+          15453190741,
+          15452494112
+        ]
+      },
+      {
+        "ids": [
+          "C10",
+          "Q16",
+          "QA-13",
+          "V12-UI-03"
+        ],
+        "scope": "Prior dual-engine five actual widths each channel, 20 snapshots, 800 Tab observations, sampled math and reading simple contrast minima 8.29/6.23. New actual browser touch API at five same widths in each channel each engine: 10 reading character taps with five aid events each, 10 math choice taps preserve editing with correct selected option ID (same selection on subsequent widths). Math 84–170.6×62 px, reading 27.45–32.05×42.55–50.11 px. Software voice next-task pending cancellation both engines; no acoustic, native hardware, exhaustive mis-touch, all controls or full WCAG claim. Full keyboard/AX/IME and all content or reading risk scope retained.",
+        "artifacts": [
+          15453350452,
+          15451889711
+        ]
+      },
+      {
+        "ids": [
+          "R19",
+          "FIX2-LOAD-05"
+        ],
+        "scope": "Same native archived profile and exact actual 20 questions per engine, first five timed prior run plus fifteen resumed without duplicate task IDs or signatures; all 20 raw final event objects equal timed event rows, all correct first attempts, all earlier stores exact. No uninterrupted page process or physical hardware memory claim. HAR bytes and sampled Chromium heap recorded, WebKit heap unavailable; physical device memory and uninterrupted peak not inferred.",
+        "artifacts": [
+          15452169418,
+          15451508967
+        ]
+      },
+      {
+        "ids": [
+          "FIX2-AG00-03"
+        ],
+        "scope": "Both engines public four entry/release hash exact before and after; version lane waited for math runtime on hub and timed out, no new current precedence claim, existing version conflict remains.",
+        "artifacts": [
+          15452563911,
+          15452298191
+        ]
+      },
+      {
+        "ids": [
+          "C12",
+          "RD-19"
+        ],
+        "scope": "Original packet member SHA 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e recovered, exact 20 known risk material IDs reviewed with all text/options/explanations (no new corpus rescan). R-D014-S1 legacy depicts child inserting mains plug, retained safety boundary; R-D071-S1 and DX-W01-F3-S legacy wiring activity, R-D006-S1/R-D080-S1 legacy water edge, R-D069-S1 food cutting all retain adult-context concern. R2-D008/013/024/027/030 CORE+EXTRA retain adult/staff safety gate in text; R2-D066-SUP teacher-guided glass. Distinguish legacy and current active course, no new product defect without active availability proof, full selected-risk denominator/image review not closed.",
+        "artifacts": [
+          15339423555
+        ]
+      }
+    ],
+    "blind": {
+      "status": "HANDOFF_REQUIRED_INDEPENDENT_CONTEXT",
+      "qualified": 60,
+      "denominator": 120,
+      "remaining": 60,
+      "file": "D2_course_blind_review_60.json",
+      "sha256": "3c2c8143107b7710bcef01cb50a6a78469851a8ac4abf911331ce5abc8c4cfdc",
+      "scope": "Prepared answer-free 60 unique items. No isolated reviewer available in this execution context; provide package only to fresh independent reviewer, freeze each ID/answer/evidence/rejected distractors/ambiguities before key comparison. No ordinary correctness replay or new blind credit."
+    },
+    "limits": "Native execution scope only; no product/shared ledger change. Version hub wait script timed out, no product finding. No true audio, physical Safari, true delay, independent blind remaining 60, or whole-contract pass."
   }
 }
