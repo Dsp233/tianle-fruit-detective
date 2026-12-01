@@ -11956,8 +11956,17 @@
       },
       "dec01D81ResidualReview": {
         "status": "PARTIAL_RETAINED",
-        "type": "PRODUCT_DEFECT",
-        "scope": "Original four configurations repaired both engines; all 151 C evidence independently read, I0296 H2 omits +40 despite correct diagram, current both-engine repro. #167 reopened; remaining 204 route-node scope not fully signed. C formal 1a4d0a9e published; exact independent retest started 19c4ef09, result not yet adjudicated.",
+        "type": "EVIDENCE_INSUFFICIENT",
+        "scope": "Original four configurations independently passed; fractionSharedRemainder I0296 returned quantity regression independently passed current public formal 1a4d0a9e in both engines. #167 closed as defect, not full 204 enabled route-node semantic acceptance; retain exact missing breadth.",
+        "originalMissingRetained": true
+      },
+      "dec01Independent167ReturnedReview": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Original four configurations independently passed; fractionSharedRemainder I0296 returned quantity regression independently passed current public formal 1a4d0a9e in both engines. #167 closed as defect, not full 204 enabled route-node semantic acceptance; retain exact missing breadth.",
+        "artifactIds": [
+          15489320981,
+          15488901918
+        ],
         "originalMissingRetained": true
       }
     },
@@ -13576,7 +13585,7 @@
     ],
     "scope": "实际选择各competitionMethod按钮，读取aria-pressed及解法DOM；非儿童独立推理、非全部种子和独立教学复验"
   },
-  "currentFormal": "24ac9f4113ac36301fbbd7f1cd605e61d3155d06",
+  "currentFormal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
   "versionImpact": {
     "from": "fcef9785",
     "to": "db908d35",
@@ -13587,7 +13596,7 @@
       "scope": "C narrow #163/#164 presentation fixes, targeted D1 public verification only; other historical evidence not relabeled as full current version rerun."
     }
   },
-  "currentD2": "4479d73d95a7d00c926a08e3cf0c3fd237ebe1e9",
+  "currentD2": "6cc9752c12592b24f045e5fe46f014905572ffe7",
   "targetedBehaviorRun": {
     "run": 46245971844,
     "artifacts": [
@@ -24547,14 +24556,12 @@
     },
     "groups": [
       {
-        "type": "PRODUCT_DEFECT",
+        "type": "EVIDENCE_INSUFFICIENT",
         "ids": [
           "RC72-CASE-M72-H-HINT-10"
         ],
-        "issues": [
-          167
-        ],
-        "gap": "Original four configurations repaired both engines; all 151 C evidence independently read, I0296 H2 omits +40 despite correct diagram, current both-engine repro. #167 reopened; remaining 204 route-node scope not fully signed. C formal 1a4d0a9e published; exact independent retest started 19c4ef09, result not yet adjudicated."
+        "issues": [],
+        "gap": "Original four configurations independently passed; fractionSharedRemainder I0296 returned quantity regression independently passed current public formal 1a4d0a9e in both engines. #167 closed as defect, not full 204 enabled route-node semantic acceptance; retain exact missing breadth."
       },
       {
         "type": "EVIDENCE_INSUFFICIENT",
@@ -24661,10 +24668,60 @@
     "internal": 23,
     "external": 14,
     "remainingBreakdown": {
-      "productDefect": 1,
+      "productDefect": 0,
       "originalMaterialMissing": 3,
-      "evidenceInsufficient": 19
+      "evidenceInsufficient": 20
     },
-    "limits": "12 new D1 artifact ZIP CRC and SHA checked. Only original D1 branch workflow and receipt modified. No complete new contract closure. C targeted retest pending."
+    "limits": "12 new D1 d81 artifacts plus 2 current 1a4d0a9e targeted artifacts CRC and SHA checked. Only original D1 branch workflow and receipt changed; #167 independently closed in issue tracker. No full new contract signoff."
+  },
+  "dec01Independent167ReturnedRetest": {
+    "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+    "priorFormal": "d81d3d2527a240ec745016a5f432e504c92077aa",
+    "run": 46648633364,
+    "head": "19c4ef09cc1bdb6b0930b86e9910915cf540bc8f",
+    "jobs": 2,
+    "artifacts": [
+      {
+        "id": 15489320981,
+        "engine": "chromium",
+        "sha256": "178df821f11ebd80e159039fc69222c7692d8829ecffe6ae9954f92b0c54c105",
+        "member": "d1-parallel-residual.json",
+        "memberSha256": "496370fcbb36702b67d7725d54456099aa8db6daa3d914522827918c7a29a0c4"
+      },
+      {
+        "id": 15488901918,
+        "engine": "webkit",
+        "sha256": "ff74a1f9c94d6367ca9dd6f483de7318ed183cdac65f8ddcb6635cd0cbc4ed81",
+        "member": "d1-parallel-residual.json",
+        "memberSha256": "dacd5c2a104454cd64decb478b570eba23f65b509a82c7cab5bb18e01a11ea89"
+      }
+    ],
+    "identityIndex": "9e943731324999552eefd8fe480c8168af2c1d773fd8ebff2f04a55174acb3ba",
+    "verifiedCRC": 2,
+    "verifiedSHA256": 2,
+    "caseId": "M72-I0296",
+    "recipe": {
+      "familyId": "fractionSharedRemainder",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "mainAnswerTransit": 48,
+    "variantRelation": "48-16+40-18=54",
+    "actualH2": "把最初总数看作一整个量，两次取出的量都按题目指定的整体表示；从原量减去第一次取出量，加上中间放回的量，再减去第二次取出量。",
+    "review": "Both native H1/H2 staged disclosure, unchanged correct graphic and actual AX/software utterance; no prefilled or submitted variant, editing and extension events=0. No acoustic claim; no new mathematical grading credit. C own prior seed2/3 results not D1 independent. Original four cases and #168/#169 not replayed.",
+    "issue": 167,
+    "issueState": "closed",
+    "issueComment": 7311583442,
+    "contract": "RC72-CASE-M72-H-HINT-10",
+    "contractStatus": "EVIDENCE_INSUFFICIENT",
+    "newlySigned": [],
+    "cumulative": 177,
+    "internal": 23,
+    "external": 14,
+    "remainingBreakdown": {
+      "productDefect": 0,
+      "originalMaterialMissing": 3,
+      "evidenceInsufficient": 20
+    }
   }
 }
