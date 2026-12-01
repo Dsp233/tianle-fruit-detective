@@ -91,9 +91,9 @@ def revise(raw):
     if OLD in s:
         s=edit(s," function resolve(task,scopeId='main'){",HINTS+" function resolve(task,scopeId='main'){")
         s=edit(s,OLD,"variationHints(c)")
-        s=edit(s," const targeted={\n  missingAverage:", """ const targeted={
+        s=edit(s," const targeted={\n", """ const targeted={
   recurrenceRemainders:(c,v)=>v?'先确认变式的初始余数对及循环起点；把指定项数拆成完整周期和剩余项，核查最后一个项号有没有计入。':'请分别核对完整周期数、末段余数和最后一个项号：只统计完整周期够吗？最后一项是否已经包含在末段？用相邻余数对确认周期，再自己核对总和。',
-  missingAverage:""")
+""")
     if "前一项 = 当前项−紧邻的前项。" in s:
         s=edit(s,"前一项 = 当前项−紧邻的前项。","已知相邻的第k−1项和第k项（k≥3），第k−2项 = 第k项−第k−1项。")
     if "4×包数+6×包数=" in s:
