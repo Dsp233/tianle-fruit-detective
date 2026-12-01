@@ -1,0 +1,76 @@
+name: R1.1 C170 targeted browser validation
+on:
+  push:
+    branches: [codex/r11-c-170-validation-20261201]
+permissions:
+  contents: read
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6582bc56a8c2cffbca9b7b08913462d3dee7abb9
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "6582bc56a8c2cffbca9b7b08913462d3dee7abb9"
+          test "$(git diff --name-only 24ac9f4113ac36301fbbd7f1cd605e61d3155d06 HEAD)" = "muse/rc79/index.html"
+          git diff --exit-code 24ac9f4113ac36301fbbd7f1cd605e61d3155d06 HEAD -- muse/rc79/manifest.json
+          printf '%s\n' '{"mode":"release","sourceSha":"6582bc56a8c2cffbca9b7b08913462d3dee7abb9"}' > amc8-g1-release.json
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.browser }}
+      - env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time, pathlib
+          from playwright.sync_api import sync_playwright
+          root = "http://127.0.0.1:8765/"
+          server = subprocess.Popen(["python3","-m","http.server","8765"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          try:
+              time.sleep(2)
+              with sync_playwright() as p:
+                  browser = getattr(p,os.environ["BROWSER"]).launch()
+                  page = browser.new_page()
+                  page.goto(root)
+                  page.get_by_text("版本信息",exact=True).click()
+                  page.get_by_role("link",name="查看版本与验收状态").click()
+                  assert page.url == root+"muse/rc79/"
+                  current = page.get_by_role("link",name="查看当前正式发布身份",exact=True)
+                  historical = page.get_by_role("link",name="W1 历史内容基线与入口校验清单（非当前发布身份）",exact=True)
+                  assert current.count() == 1 and historical.count() == 1
+                  assert page.get_by_text("当前正式发布身份（优先）",exact=True).is_visible()
+                  assert "唯一依据" in page.locator("body").inner_text()
+                  assert "不得以历史清单推断当前身份" in page.locator("body").inner_text()
+                  page.screenshot(path="version.png",full_page=True)
+                  current.click()
+                  assert page.url == root+"amc8-g1-release.json"
+                  receipt = page.request.get(page.url).json()
+                  assert receipt == {"mode":"release","sourceSha":"6582bc56a8c2cffbca9b7b08913462d3dee7abb9"}
+                  page.go_back()
+                  historical.click()
+                  assert page.url == root+"muse/rc79/manifest.json"
+                  old = page.request.get(page.url).json()
+                  assert old["candidateId"] == "RC79-W1-f935008b75d7"
+                  assert old["sourceCommit"] == "f935008b75d79cfc44610b197122c01e1b6b9a6e"
+                  assert old["sourceCommit"] != receipt["sourceSha"]
+                  browser.close()
+                  print("PASS",os.environ["BROWSER"],receipt,old["candidateId"])
+                  pathlib.Path("c170-result.json").write_text(json.dumps({"browser":os.environ["BROWSER"],"candidate":"6582bc56a8c2cffbca9b7b08913462d3dee7abb9","receipt":receipt,"historical":old["candidateId"],"result":"PASS","receiptOrigin":"local simulation of existing controlled Pages package step"}))
+          finally:
+              server.terminate()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c170-${{ matrix.browser }}
+          path: |
+            version.png
+            c170-result.json
