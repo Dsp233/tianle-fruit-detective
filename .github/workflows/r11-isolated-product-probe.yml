@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 exact recovered N06 four families
+name: AMC8 R1.1 D1 remaining independent grader and six-stage content
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -6,123 +6,109 @@ on:
 permissions:
   contents: read
 jobs:
-  n06:
+  exact:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
-        lane: [exactlyOneSet, digitInsert, divisorPowers, rectanglePointAreas]
+        lane: [grader, curriculum]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
-      - run: pip install playwright && python -m playwright install --with-deps ${{ matrix.engine }}
       - env:
-          D_PRODUCT: /tmp/d-product
-          D_ENGINE: ${{ matrix.engine }}
           D_LANE: ${{ matrix.lane }}
         run: |
-          cat > /tmp/d1-delta.py <<'PY'
-          import os,re,json,hashlib,subprocess,time,traceback,zipfile,csv,io
-          from fractions import Fraction as F
+          cat > /tmp/d1-remaining.py <<'PY'
+          import os,sys,json,re,hashlib,subprocess,collections
           from pathlib import Path
-          from playwright.sync_api import sync_playwright
-          root=Path(os.environ['D_PRODUCT']);out=Path('r11-probe-output');out.mkdir(exist_ok=True)
-          formal='2cd04c699904ed252a774f4f2cb2dc211f6da4c3';assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()==formal
-          pub='https://dsp233.github.io/tianle-fruit-detective/';engine=os.environ['D_ENGINE'];lane=os.environ['D_LANE']
-          report={'formal':formal,'engine':engine,'lane':lane,'rows':[]}
-          f=out/'d1-parallel-residual.json'
-          def save():f.write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          def loc(p,a):return p.locator('#app [data-action="'+a+'"]:visible')
-          def ready(p):p.wait_for_function("typeof progressStore!=='undefined'&&progressStore.getStatus()==='ready'",timeout=30000)
-          def click(p,a):q=loc(p,a);assert q.count() and q.first.is_enabled(),a;q.first.click();ready(p)
-          def state(p):return p.evaluate("""()=>{let w=competitionState();let s=w?.scopes?.main;return {workId:w?.workId,help:s?.help,answerState:s?.answerState,feedback:s?.feedback,model:s?.model,attempts:saved.competition?.attempts||[],extensions:saved.competition?.extensions||saved.competition?.extensionAttempts||[]}}""")
-          def cap(p):
-              return {'text':p.locator('#app').inner_text(),'ax':p.locator('#app').aria_snapshot(),'attributes':p.evaluate("""()=>[...document.querySelectorAll('#app [aria-label],#app [title],#app [alt],#app svg title,#app svg desc,#app [hidden],#app details:not([open])')].map(e=>({tag:e.tagName,visible:!!e.getClientRects().length,aria:e.getAttribute('aria-label'),title:e.getAttribute('title'),alt:e.getAttribute('alt'),text:e.textContent.slice(0,1500)}))"""),'figures':p.evaluate("""()=>[...document.querySelectorAll('#app svg,#app figure,#app [role=img],#app [class*=diagram]')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,rect:e.getBoundingClientRect().toJSON()}))"""),'state':state(p)}
-          def identity(p):
-              r=p.request.get(pub+'index.html?d1='+str(time.time_ns()),headers={'Cache-Control':'no-cache'});h=hashlib.sha256(r.body()).hexdigest();assert r.ok and h==hashlib.sha256((root/'index.html').read_bytes()).hexdigest();return h
-          def load(p,family,config,seed,revision):
-              p.goto(pub+'qa/?familyId='+family+'&configuration='+config+'&seed='+str(seed)+'&generatorRevision='+str(revision),wait_until='domcontentloaded')
-              p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)
-              x=p.evaluate('()=>AMC8_QA.current()');assert (x['familyId'],x['configuration'],x['seed'],x['generatorRevision'])==(family,config,seed,revision),x;return x
-          def parse(v):
-              try:return F(str(v).strip())
-              except:return None
-          def speech(p,a,idx=0,scope=None):
-              q=loc(p,a) if scope is None else scope.locator('[data-action='+a+']:visible')
-              if not q.count():return {'available':False}
-              n=len(p.evaluate('window.__voice'));label=q.nth(idx).inner_text();q.nth(idx).click()
-              try:p.wait_for_function("n=>window.__voice.slice(n).some(x=>x.action==='speak')",arg=n,timeout=5000)
-              except:pass
-              calls=p.evaluate('window.__voice')[n:]
-              if loc(p,'speechStop').count():loc(p,'speechStop').first.click();ready(p)
-              return {'available':True,'label':label,'calls':calls}
-          with zipfile.ZipFile(root/'muse/rc73/rc73-muse-acceptance-kit.zip') as z:
-              cases=[x for x in csv.DictReader(io.StringIO(z.read('ledgers/instance-environments.csv').decode('utf-8-sig'))) if x['environment']=='native_chrome' and int(x['seed'])==1 and x['familyId']==lane]
-          assert cases, lane
-          with sync_playwright() as pw:
-              b=getattr(pw,engine).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if engine=='chromium' else {}))
-              c=b.new_context(viewport={'width':1024,'height':768})
-              c.add_init_script("""(()=>{let pending=null;window.__voice=[];const v={name:'test',lang:'zh-CN',voiceURI:'test',localService:true,default:true};Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}},configurable:true});Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[v],speak(u){pending=u;window.__voice.push({action:'speak',text:u.text})},cancel(){window.__voice.push({action:'cancel',pending:pending?.text||null});pending=null},get speaking(){return !!pending},get pending(){return false},get paused(){return false},addEventListener(){},removeEventListener(){}},configurable:true})})()""")
-              p=c.new_page();p.set_default_timeout(10000);report['identityBefore']=identity(p);save()
-              for r in cases:
-                  o={'caseId':r['caseId'],'family':r['familyId'],'recipe':r};report['rows'].append(o);save()
-                  try:
-                      o['identity']=load(p,r['familyId'],r['configurationId'],1,int(r['generatorRevision']))
-                      o['initial']=cap(p);o['initialSpeech']=speech(p,'competitionRead');p.screenshot(path=str(out/(r['caseId']+'-initial.png')),full_page=True);save()
-                      for k,a in [('H1','competitionHint'),('H2','competitionHintMore')]:
-                          if loc(p,a).count() and loc(p,a).first.is_enabled():
-                              click(p,a);o[k]=cap(p)
-                              q=loc(p,'competitionReadHint')
-                              o[k+'Speech']=speech(p,'competitionReadHint',q.count()-1) if q.count() else {'available':False}
-                              p.screenshot(path=str(out/(r['caseId']+'-'+k+'.png')),full_page=True);save()
-                      # Product-authored answer is used strictly to navigate into a separate variant, never as mathematical oracle.
-                      t=p.evaluate("""()=>{let t=playerTask();return {answer:t.answer,expected:t.expected,correctAnswer:t.correctAnswer,answerContract:t.answerContract,answerSpec:t.answerSpec,model:t.model?.answer,keys:Object.keys(t)}}""")
-                      cand=[t.get('answer'),t.get('expected'),t.get('correctAnswer'),t.get('model')]
-                      for key in ('answerContract','answerSpec'):
-                          v=t.get(key)
-                          if isinstance(v,dict):cand.extend(v.get(k) for k in ('expected','value','answer','correctAnswer'))
-                      cand=[str(v) for v in cand if isinstance(v,(str,int,float))]
-                      o['transitCandidates']=cand;o['taskKeys']=t['keys'];save()
-                      choices=loc(p,'competitionPick');submitted=False
-                      if choices.count():
-                          for a in cand:
-                              hits=[e for e in choices.all() if e.inner_text().strip()==a or (parse(a) is not None and parse(e.inner_text())==parse(a))]
-                              if len(hits)==1:hits[0].click();submitted=True;break
-                      else:
-                          q=p.locator('[data-competition-input=main]:visible,[data-competition-input=final]:visible')
-                          if q.count()==1 and cand:q.fill(cand[0]);submitted=True
-                      if submitted:
-                          click(p,'check');o['transitCorrect']=state(p)['answerState']=='correct';save()
-                      if not loc(p,'competitionIndependentVariation').count() or not loc(p,'competitionIndependentVariation').first.is_enabled():
-                          if loc(p,'competitionShowSolution').count() and loc(p,'competitionShowSolution').first.is_enabled():click(p,'competitionShowSolution')
-                      click(p,'competitionIndependentVariation')
-                      ex=p.locator('details.competition-extension[open]:visible');assert ex.count()==1
-                      o['variantInitial']=cap(p)
-                      q=ex.get_by_role('button',name='朗读变式',exact=True);assert q.count()==1
-                      n=len(p.evaluate('window.__voice'));q.click()
-                      p.wait_for_function("n=>window.__voice.slice(n).some(x=>x.action==='speak')",arg=n,timeout=8000)
-                      o['variantInitialSpeech']=p.evaluate('window.__voice')[n:];save()
-                      for k,a in [('variantH1','competitionHint'),('variantH2','competitionHintMore')]:
-                          q=ex.locator('[data-action='+a+']:visible')
-                          if not q.count():q=ex.locator('[data-action*=Hint]:visible').filter(has_text='提示')
-                          if q.count() and q.first.is_enabled():
-                              q.first.click();ready(p);o[k]=cap(p)
-                              q=ex.locator('[data-action=competitionReadHint]:visible')
-                              if q.count():o[k+'Speech']=speech(p,'competitionReadHint',q.count()-1,ex)
-                              p.screenshot(path=str(out/(r['caseId']+'-'+k+'.png')),full_page=True);save()
-                      o['status']='OBSERVED_WITH_VARIANT';save()
-                  except Exception as e:o['status']='PARTIAL';o['error']=repr(e);save()
-              report['identityAfter']=identity(p);save();c.close();b.close()
-          print('D1_N06 '+json.dumps({'formal':formal,'engine':engine,'lane':lane,'rows':[{'id':o['caseId'],'status':o.get('status'),'error':o.get('error'),'phases':{k:{'text':o[k]['text'][:4000],'speech':o.get(k+'Speech')} for k in ('initial','H1','H2','variantInitial','variantH1','variantH2') if k in o}} for o in report['rows']],'identityBefore':report['identityBefore'],'identityAfter':report['identityAfter'],'memberSHA256':hashlib.sha256(f.read_bytes()).hexdigest()},ensure_ascii=False))
+          root=Path('/tmp/d-product');formal='2cd04c699904ed252a774f4f2cb2dc211f6da4c3'
+          assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()==formal
+          sys.path.insert(0,str(root/'tools'))
+          from g1_reading_packets import config,unpack
+          c=config((root/'index.html').read_text())['math']
+          out=Path('r11-probe-output');out.mkdir(exist_ok=True)
+          report={'formal':formal,'lane':os.environ['D_LANE']}
+          def save(): (out/'d1-remaining.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          if os.environ['D_LANE']=='grader':
+              mods=[(p['id'],unpack(p,lambda n:(root/n).read_bytes()).decode()) for p in c['scripts']]
+              inventory=[]
+              for pid,s in mods:
+                  names=sorted(set(re.findall(r'\b(?:function|const)\s+([A-Za-z_$][\w$]*(?:Grade|Grader|Judge|Judgment|Parser|Expression|Verify|Check|checkExpression|workshopGrade|[Gg]rade|[Pp]arse|[Ee]valuate)[\w$]*)\b',s)))
+                  if names:inventory.append({'packet':pid,'names':names})
+              report['inventory']=inventory;save()
+              src=next(s for pid,s in mods if 'function workshopGrade(task)' in s and 'function checkExpression(tokens,counts' in s)
+              x=src[src.index('const VECTORS='):src.index("if(typeof module!=='undefined')module.exports={VECTORS")]
+              def extract(start,end):return src[src.index(start):src.index(end,src.index(start))]
+              body=x+'\n'+extract('function workshopState(task)','function workshopChoice(')+extract('function tenGiven(task,i)','function inverseLabels(')+extract('function workshopGrade(task)','function workshopAct(')
+              js=r'''
+          let draft={};const rows=[];
+          function t(name,fn,want){try{let actual=fn();rows.push({name,actual,want,pass:JSON.stringify(actual)===JSON.stringify(want)})}catch(e){rows.push({name,error:String(e),want,pass:want==='THROWS'})}}
+          // Exact region coefficients, including coincident totals, distinct legal paths and invalid tokens.
+          for(const [tokens,c,w] of [
+           [['B','+','R'],{a:7,b:8,o:3},true],
+           [['Y','+','A'],{a:7,b:8,o:3},true],
+           [['B','+','A','-','O'],{a:7,b:8,o:3},true],
+           [['R','+','Y','+','O'],{a:7,b:8,o:3},true],
+           [['A','+','B'],{a:7,b:8,o:0},false],
+           [['R','+','R','+','Y'],{a:6,b:9,o:3},false],
+           [['A','-','O','+','B'],{a:7,b:8,o:3},true],
+           [['A','*','B'],{a:7,b:8,o:3},false],
+           [['A','+','Z'],{a:7,b:8,o:3},false],
+           [['A','+'],{a:7,b:8,o:3},false],
+           [['A','+','B','-','O'],{a:2,b:1,o:3},'THROWS'],
+           [['A','+','B','-','O'],{a:0,b:0,o:0},true]
+          ])t('region '+JSON.stringify([tokens,c]),()=>checkExpression(tokens,c).ok,w);
+          function w(name,task,state,want){t(name,()=>{draft={work:state};let r=workshopGrade(task);return [r.ok,!!r.incomplete]},want)}
+          w('counter target reached',{mode:'counterBuild',target:5},{moves:5,count:5},[true,false]);
+          w('counter missing object',{mode:'counterBuild',target:5},{moves:4,count:4},[false,false]);
+          w('counter untouched',{mode:'counterBuild',target:5},{moves:0,count:0},[false,true]);
+          w('compare equality',{mode:'compareBuild',target:[24,24]},{moves:2,left:24,right:24,choice:'equal'},[true,false]);
+          w('compare missing relation',{mode:'compareBuild',target:[24,24]},{moves:2,left:24,right:24,choice:''},[false,true]);
+          w('compare swapped',{mode:'compareBuild',target:[24,42]},{moves:2,left:42,right:24,choice:'left'},[false,false]);
+          w('reverse conserve',{mode:'reverseExchange',targetTens:1,targetOnes:13},{moves:2,tens:1,ones:13,choice:0},[true,false]);
+          w('reverse same total but wrong units',{mode:'reverseExchange',targetTens:1,targetOnes:13},{moves:2,tens:2,ones:3,choice:0},[false,false]);
+          w('forward missing exchange',{mode:'forwardExchange',initialTens:1,initialOnes:14},{moves:2,tens:2,ones:4,choice:0,bundled:false},[false,false]);
+          w('forward actual exchange',{mode:'forwardExchange',initialTens:1,initialOnes:14},{moves:12,tens:2,ones:4,choice:0,bundled:true},[true,false]);
+          w('compose correct',{mode:'placeCompose',tens:3,ones:7},{moves:10,tens:3,ones:7},[true,false]);
+          w('compose swapped',{mode:'placeCompose',tens:3,ones:7},{moves:10,tens:7,ones:3},[false,false]);
+          w('tenfill order independent',{mode:'tenFill',filled:7,filledIndices:[0,1,2,3,4,5,6]},{moves:3,fills:[9,7,8]},[true,false]);
+          w('tenfill repeated cell',{mode:'tenFill',filled:7},{moves:3,fills:[7,7,9]},[false,false]);
+          w('tenfill prefilled collision',{mode:'tenFill',filled:7},{moves:3,fills:[6,8,9]},[false,false]);
+          w('take exact',{mode:'counterRemove',remove:3},{moves:3,removed:[1,2,4]},[true,false]);
+          w('take excess',{mode:'counterRemove',remove:3},{moves:4,removed:[1,2,4,5]},[false,false]);
+          w('add exact',{mode:'counterChange',add:2},{moves:2,addedIds:['A2','A1']},[true,false]);
+          w('add too few',{mode:'counterChange',add:2},{moves:1,addedIds:['A1']},[false,false]);
+          w('inverse original identities',{mode:'inverseMove',initial:3,delta:2},{moves:5,added:2,removed:2,choice:0,activeIds:['I1','I2','I3']},[true,false]);
+          w('inverse equal cardinality wrong objects',{mode:'inverseMove',initial:3,delta:2},{moves:5,added:2,removed:2,choice:0,activeIds:['I1','I2','A1']},[false,false]);
+          w('equal groups legal alternative allocation',{mode:'equalGroups',groups:2,each:2,total:4},{moves:4,bins:[['P4','P1'],['P2','P3']],pool:[]},[true,false]);
+          w('equal groups duplicate original',{mode:'equalGroups',groups:2,each:2,total:4},{moves:4,bins:[['P1','P2'],['P2','P3']],pool:[]},[false,false]);
+          w('equal groups wrong balance',{mode:'equalGroups',groups:2,each:2,total:4},{moves:4,bins:[['P1'],['P2','P3','P4']],pool:[]},[false,false]);
+          w('order groups correct',{mode:'orderGroups',initial:2,add:3,copies:3},{moves:5,first:5,copied:[5,5]},[true,false]);
+          w('order groups copied before addition',{mode:'orderGroups',initial:2,add:3,copies:3},{moves:5,first:5,copied:[2,5]},[false,false]);
+          console.log(JSON.stringify(rows))
+          '''
+              res=subprocess.run(['node','-e',"require('vm').runInNewContext(require('fs').readFileSync(0,'utf8'),{console})"],input=body+'\n'+js,text=True,capture_output=True)
+              report['returncode']=res.returncode;report['stderr']=res.stderr
+              if res.returncode==0:report['rows']=json.loads(res.stdout)
+              report['sourceSHA256']=hashlib.sha256(body.encode()).hexdigest();save()
+              print('D1_GRADER '+json.dumps({'returncode':res.returncode,'inventory':inventory,'rows':report.get('rows'), 'stderr':res.stderr},ensure_ascii=False))
+          else:
+              # Recover original content fields, not repeat the frozen 179 operation-entry probes.
+              for p in c['data']:
+                  if p.get('key') not in ['__AMC8_SKILLS','__AMC8_CURRICULUM','__AMC8_KNOWLEDGE','__AMC8_STATIC_DEMO_TASKS']:continue
+                  raw=unpack(p,lambda n:(root/n).read_bytes());d=json.loads(raw)
+                  (out/(p['key']+'.json')).write_bytes(raw)
+                  sample=next(iter(d.values())) if isinstance(d,dict) else d[0]
+                  report[p['key']]={'sha256':p['id'],'type':type(d).__name__,'count':len(d),'keys':list(d)[:12] if isinstance(d,dict) else list(sample) if isinstance(sample,dict) else [],'sample':str(sample)[:3500]}
+              save();print('D1_CURRICULUM '+json.dumps(report,ensure_ascii=False))
           PY
-          python3 /tmp/d1-delta.py
+          python /tmp/d1-remaining.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-exact-n06-${{ matrix.lane }}-${{ matrix.engine }}
+          name: r11-d1-dec01-remaining-${{ matrix.lane }}
           path: r11-probe-output/
