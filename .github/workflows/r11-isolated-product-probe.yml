@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 exact remaining contract assertions
+name: AMC8 R1.1 D2 remaining contract native continuation
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,14 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: version, engine: chromium}
-          - {case: version, engine: webkit}
-          - {case: missingfig, engine: chromium, run: 46576260953, artifact: r11-d2-dec01-exact-fig2000-chromium}
-          - {case: missingfig, engine: webkit, run: 46576260953, artifact: r11-d2-dec01-exact-fig2000-webkit}
-          - {case: crossa, engine: chromium, run: 46572517349, artifact: r11-d2-dec01-resume-crossa-chromium}
-          - {case: crossb, engine: chromium, run: 46572517349, artifact: r11-d2-dec01-resume-crossb-chromium}
-          - {case: pc, engine: webkit, run: 46572517349, artifact: r11-d2-dec01-resume-multi-webkit}
-          - {case: reading, engine: webkit, run: 46572517349, artifact: r11-d2-dec01-resume-fatigue-webkit}
+          - {case: missingfig, engine: chromium, run: 46579774862, artifact: r11-d2-dec01-residual45-missingfig-chromium}
+          - {case: missingfig, engine: webkit, run: 46579774862, artifact: r11-d2-dec01-residual45-missingfig-webkit}
+          - {case: crossa_finish, engine: chromium, run: 46579774862, artifact: r11-d2-dec01-residual45-crossa-chromium}
+          - {case: pc_method, engine: webkit, run: 46579774862, artifact: r11-d2-dec01-residual45-pc-webkit}
+          - {case: risk_visibility, engine: chromium}
+          - {case: risk_visibility, engine: webkit}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -67,7 +65,7 @@ jobs:
            def reject(route):
             hits.append(route.request.url);route.abort('failed')
            p.route(url,reject);math_home(p);base=raw(KEY);rd=events(RKEY);z={'before':base.get('rtm1',{}).get('sessions',{}),'hits':hits};ck(z)
-           q=loc(p,'topicResume')
+           q=loc(p,'rtmConnectedResume')
            if q.count() and q.first.is_enabled():q.first.click();ready(p);wait_task(p)
            a=active(p);z['active']=a;z['ui']=cap('unavailable');ck(z)
            assert a and a['id']=='AMC8-2000-24' and a['submissionOrdinal']==0
@@ -153,6 +151,50 @@ jobs:
            z['segment']=cap('segment');z['state']=rdstate(p)['snapshot'].get('session');ck(z)
            z['pinyin']=p.locator('#app .rd-char').evaluate_all("es=>es.filter(e=>e.getClientRects().length).map(e=>({text:e.innerText,pinyin:e.querySelector('.rd-pinyin')?.textContent,rect:e.getBoundingClientRect().toJSON(),py:e.querySelector('.rd-pinyin')?.getBoundingClientRect().toJSON(),base:e.querySelector('.rd-base')?.getBoundingClientRect().toJSON()}))")
            z['oldExact']=old_exact(base,rd);return z
+          def crossa_finish():
+           ready_profile(p);base=raw(KEY);rd=events(RKEY);z={'session':base['topicPractice']['session']['id']};ck(z)
+           reading_home(p);rdclick('rdResume')
+           c=p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return {id:c.question?.id,prompt:c.question?.prompt,options:c.question?.options}}")
+           z['readingQuestion']=c;ck(z)
+           assert c['id']=='R2-S04-2' and not any(e.get('questionId')==c['id'] and e.get('type')=='attempt' for e in rd.values())
+           q=[e for e in loc(p,'rdPick').all() if '2格、2格、3格' in norm(rdclean(e))]
+           if len(q)!=1:q=[e for e in loc(p,'rdPick').all() if re.sub(r'\s+','',rdclean(e))=='2格、2格、3格']
+           assert len(q)==1,[rdclean(e) for e in loc(p,'rdPick').all()]
+           z['readingDerivation']='2+2+3=7；其他两组为9、6。';q[0].click();rdclick('rdSubmit');z['readingEvents']=[e for k,e in events(RKEY).items() if k not in rd and e.get('type')=='attempt'];z['readingUI']=cap('reading-Q2');ck(z)
+           math_home(p);click('topicResume');q=current();assert q['id']=='COMP-53ED2081' and q['answerState']=='editing'
+           assert q['id'] not in {a['taskId'] for a in base['competition']['attempts']}
+           z['math']=q;ck(z)
+           # All actual factor pairs independently enumerated from the visible target 24.
+           assert '乘积是 24' in q['prompt'] or '乘积是24' in q['prompt']
+           click('competitionRead');z['speech']=cap('read-current');ck(z)
+           click('learnerSketchOpen');box=p.locator('[data-sketch-scope=main]:visible').first
+           values=[('正整数乘积','24'),('1与24的和','25'),('2与12的和','14'),('3与8的和','11'),('4与6的和','10')]
+           for label,val in values:
+            box.locator('[data-learner-sketch-input=labelInput]').fill(label);box.locator('[data-learner-sketch-input=valueInput]').fill(val);box.locator('[data-action=learnerSketchAdd]').click();ready(p)
+           z['annotation']=full()['work']['scopes']['main']['sketch'];z['annotationUI']=cap('candidate-pairs');z['proof']='所有无序正整数因数对为(1,24),(2,12),(3,8),(4,6)；和25,14,11,10；最小10。';ck(z)
+           enter('10');click('check');z['answerUI']=cap('answer');z['newMath']=raw(KEY)['competition']['attempts'][len(base['competition']['attempts']):];z['oldExact']=old_exact(base,rd);z['voice']=p.evaluate('()=>window.__d2Voice');assert all(z['oldExact'].values());return z
+          def pc_method():
+           ready_profile(p);base=raw(KEY);rd=events(RKEY);z={'before':base['competition']['attempts'][-1]};ck(z)
+           math_home(p);click('topicResume');q=current()
+           if q['id']!='COMP-3DAADF89':
+            if loc(p,'topicPrevious').count() and loc(p,'topicPrevious').first.is_enabled():click('topicPrevious');q=current()
+           assert q['id']=='COMP-3DAADF89' and q['answerState']=='correct'
+           z['question']=q;z['method1']='7×7−5×5=24';z['method2']='上、下各7块，左右中间各5块；7+7+5+5=24。';ck(z)
+           click('competitionModelToggle');z['tools']=cap('available-method-tools');z['inputs']=p.locator('#app input:visible,#app select:visible,#app textarea:visible').evaluate_all("es=>es.map(e=>({html:e.outerHTML,options:e.tagName==='SELECT'?[...e.options].map(o=>({value:o.value,label:o.text})):null}))");ck(z)
+           # Do not resubmit previously accepted answer or force method status.
+           z['oldExact']=old_exact(base,rd);return z
+          def risk_visibility():
+           d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
+           ids=['R-D014-S1','R-D062-S2','R-D071-S1','R-D006-S1','R-D080-S1','R-D069-S1','DX-W01-F3-S','DX-W11-F1-S']
+           allm={m['id']:m for m in j['materials']}
+           for ss in j['diagnostics']['sets']:
+            for f in ss['forms']:
+             for m in f['materials']:allm[m['id']]=m
+           z={'scope':j['courseScope'],'activeLessonRefs':{k:[a['day'] for a in j['lessons'] if k in a['coreIds']+a['optionalIds']+a['reserveIds']] for k in ids},'materials':[{k:m.get(k) for k in ['id','courseId','title','text']} for k,m in allm.items() if k in ids],'legacyDiagnosticSets':[{'id':ss['id'],'courseId':ss['courseId'],'hits':[m['id'] for f in ss['forms'] for m in f['materials'] if m['id'] in ids]} for ss in j['diagnostics']['sets'] if any(m['id'] in ids for f in ss['forms'] for m in f['materials'])]};ck(z)
+           reading_home(p);z['entry']=cap('reading-home');ck(z)
+           if loc(p,'rdParent').count():rdclick('rdParent');z['parent']=cap('parent');ck(z)
+           return z
+          
           with sync_playwright() as pw:
            browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
            kw={'viewport':{'width':1024,'height':768},'has_touch':True,'record_video_dir':str(OUT/'video'),'record_video_size':{'width':1024,'height':768}}
@@ -161,7 +203,7 @@ jobs:
            ctx=browser.new_context(**kw)
            ctx.add_init_script("""(()=>{const c=[];window.__d2Voice=c;let pending=null;const f={getVoices:()=>[{name:'D2 trace',lang:'zh-CN',voiceURI:'d2',localService:true,default:true}],speak(u){pending=u;c.push({action:'speak',text:u.text});if(u.onstart)u.onstart({})},cancel(){c.push({action:'cancel',pending:pending?.text||null});pending=null},pause(){c.push({action:'pause'})},resume(){c.push({action:'resume'})},get speaking(){return !!pending},get pending(){return false},get paused(){return false},addEventListener(){},removeEventListener(){}};Object.defineProperty(window,'speechSynthesis',{value:f,configurable:true});window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}}})()""")
            p=ctx.new_page();p.set_default_timeout(18000);p.on('dialog',lambda d:d.accept() if '家长' in d.message or d.type=='beforeunload' or '草稿' in d.message else d.dismiss())
-           try:x['identityBefore']=ident2();save();ck({'version':version,'missingfig':missingfig,'crossa':cross,'crossb':cross,'pc':pc,'reading':reading}[CASE]())
+           try:x['identityBefore']=ident2();save();ck({'version':version,'missingfig':missingfig,'crossa':cross,'crossb':cross,'pc':pc,'reading':reading,'crossa_finish':crossa_finish,'pc_method':pc_method,'risk_visibility':risk_visibility}[CASE]())
            except Exception as e:x['errors'].append({'message':str(e),'trace':traceback.format_exc()});save()
            finally:
             try:x['identityAfter']=ident2()
@@ -172,5 +214,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec01-residual45-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-dec01-residual45b-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
