@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 second parallel residual assertions
+name: AMC8 R1.1 D1 third exact residual assertions
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        lane: [feedback-coordinate, disclosure-a, disclosure-b, qa-exit, mean-admission, score-training, length-border]
+        lane: [disclosure-a, disclosure-b, mean-admission, score-training, length-border]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -139,9 +139,7 @@ jobs:
                           o={'caseId':r['caseId'],'family':r['familyId']};report['rows'].append(o);save()
                           try:
                               o['identity']=load(p,r['familyId'],r['configurationId'],1,int(r['generatorRevision']))
-                              click(p,'competitionHint');click(p,'competitionHintMore')
-                              o['H2']=cap(p);o['H2Speech']=speech(p,'competitionReadHint',-1);save()
-                              # Frozen main result is navigation only, never new math or independence credit.
+                              # No repeat of earlier qualified main/variant H1/H2 speech; use only frozen main answer to navigate.
                               a={'telescopingDifferences':'40','natural-angleRatio':'90','riverTravel':'60','mixedPacks':'24'}[family]
                               choices=loc(p,'competitionPick')
                               if choices.count():
@@ -152,11 +150,11 @@ jobs:
                               click(p,'check');assert state(p)['answerState']=='correct'
                               click(p,'competitionIndependentVariation')
                               ex=p.locator('details.competition-extension[open]:visible');assert ex.count()==1
-                              o['variantInitial']=cap(p);o['variantInitialSpeech']=speech(p,'competitionRead',scope=ex);save()
-                              for k,act in [('variantH1','competitionHint'),('variantH2','competitionHintMore')]:
-                                  q=ex.locator('[data-action='+act+']:visible')
-                                  if q.count() and q.first.is_enabled():
-                                      q.first.click();ready(p);o[k]=cap(p);o[k+'Speech']=speech(p,'competitionReadHint',-1,ex);save()
+                              o['variantInitial']=cap(p)
+                              q=ex.get_by_role('button',name='朗读变式',exact=True);assert q.count()==1
+                              n=len(p.evaluate('window.__voice'));q.click()
+                              p.wait_for_function("n=>window.__voice.slice(n).some(x=>x.action==='speak')",arg=n,timeout=8000)
+                              o['variantInitialSpeech']={'available':True,'label':'朗读变式','calls':p.evaluate('window.__voice')[n:]};save()
                               o['status']='OBSERVED';save()
                           except Exception as e:o['status']='NOT_PROVEN';o['error']=repr(e);save()
               elif lane=='qa-exit':
@@ -177,9 +175,9 @@ jobs:
                       fam='integratedRatioPlan' if lane=='length-border' else 'integratedWeightedPlan'
                       o['identity']=load(p,fam,lane,1,5);o['initial']=cap(p);click(p,'competitionModelToggle')
                       rel={
-                        'mean-admission':['活动人数=总人数+新增人数','材料份数=4*活动人数','最少整包=(包数-1)*8<材料份数','整包条件=包数*8>=材料份数','红队人数=2*总人数/5','蓝队人数=总人数-红队人数','原总分=蓝队人数*蓝队均分+红队人数*红队均分','新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)','总费用=18*包数'],
-                        'score-training':['所需增分=总人数*目标均分-总人数*全体均分','红队人数=总人数*2/5','蓝队人数=总人数-红队人数','红队原分=(总人数*全体均分-蓝队人数*蓝队均分)/红队人数','小组增分=3*(小组班目标分-红队原分)','个人增分=个人班目标分-红队原分','总费用=个人数*12+小组数*16'],
-                        'length-border':['长宽和=周长/2','宽=长宽和*2/5','内宽=宽-2*边框宽','长=长宽和-宽','内长=长-2*边框宽','边框面积=长*宽-内长*内宽','砖块数=边框面积/0.25','最少整包=(包数-1)*10<砖块数','整包条件=包数*10>=砖块数','总费用=每包价格*包数']}[lane]
+                        'mean-admission':['红队人数=2*总人数/5','蓝队人数=总人数-红队人数','原总分=红队人数*红队均分+蓝队人数*蓝队均分','新均分=(原总分+新增均分*新增人数)/(新增人数+总人数)','活动人数=新增人数+总人数','材料份数=活动人数*4','整包条件=8*包数>=材料份数','最少整包=8*(包数-1)<材料份数','总费用=包数*18'],
+                        'score-training':['红队人数=总人数*2/5','蓝队人数=总人数-红队人数','红队原分=(总人数*全体均分-蓝队人数*蓝队均分)/红队人数','所需增分=总人数*(目标均分-全体均分)','小组增分=(小组班目标分-红队原分)*3','个人增分=个人班目标分-红队原分','总费用=16*小组数+12*个人数'],
+                        'length-border':['长宽和=周长/2','宽=长宽和*2/5','内宽=宽-2*边框宽','长=长宽和-宽','内长=长-2*边框宽','边框面积=宽*长-内宽*内长','砖块数=边框面积/0.25','整包条件=10*包数>=砖块数','最少整包=10*(包数-1)<砖块数','总费用=包数*每包价格']}[lane]
                       o['relations']=[]
                       for t in rel:
                           q=p.locator('[data-competition-input=relation][data-scope=main]:visible');assert q.count()==1;q.fill(t)
@@ -197,5 +195,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-parallel2-${{ matrix.lane }}-${{ matrix.engine }}
+          name: r11-d1-parallel3-${{ matrix.lane }}-${{ matrix.engine }}
           path: r11-probe-output/
