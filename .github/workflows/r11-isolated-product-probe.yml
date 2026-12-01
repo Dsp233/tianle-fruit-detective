@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 independent public retest 163 164
+name: AMC8 R1.1 D1 independent public C163 C164 retest
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -9,11 +9,15 @@ permissions:
 jobs:
   residual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        include:
+          - {engine: chromium, case: visual, artifact: 15345425330, digest: '2155c4db70537fb41c1716e5ca065ceae6e8f8671a43b06ad343330d96d5bb05'}
+          - {engine: webkit, case: visual, artifact: 15345051677, digest: 'e59fbff28dbb61902c61ea5df7ea6f3043b83d68f833190aa74762a67b74e64f'}
+          - {engine: chromium, case: rotation, artifact: 15392588908, digest: '1bedf20f75d3961a62f05c0d8481f375d55cccb47ad2800f1c7f307bece62f60'}
+          - {engine: webkit, case: rotation, artifact: 15393736431, digest: '1db2e6f7b37af04b8eb0930bd46efe10c52f67548e4c5bbb0b4edf5c3006bfef'}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -22,66 +26,90 @@ jobs:
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
       - run: pip install playwright==1.57.0 && python -m playwright install --with-deps ${{ matrix.engine }}
       - env:
+          GH_TOKEN: ${{ github.token }}
+          D_ARTIFACT: ${{ matrix.artifact }}
+          D_DIGEST: ${{ matrix.digest }}
           D_PRODUCT: /tmp/d-product
           D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
-          D_CASE: visual
+          D_CASE: ${{ matrix.case }}
           D_SHARD: 0
-          GH_TOKEN: ${{ github.token }}
         run: |
-          git show 6b090043ff81d0f82da665bb2e6e7698571ce0f2:tools/r11-product/d1-original-visual-association-20261130.py > /tmp/d1-pair.py
-          git show c623abff:tools/r11-product/d1-rotation-voice-residual-20261130.py > /tmp/d1-rotate.py
+          mkdir -p r11-probe-output
+          gh api repos/"$GITHUB_REPOSITORY"/actions/artifacts/"$D_ARTIFACT"/zip > /tmp/d1-original.zip
           python3 - <<'PY'
-          import os, pathlib, hashlib, subprocess, zipfile, json, io
-          out=pathlib.Path('r11-probe-output');out.mkdir(exist_ok=True)
-          engine=os.environ['D_ENGINE']
-          originals={
-            'chromium':[(15345425330,'2155c4db70537fb41c1716e5ca065ceae6e8f8671a43b06ad343330d96d5bb05','d1-current-visual.json'),(15392588908,'1bedf20f75d3961a62f05c0d8481f375d55cccb47ad2800f1c7f307bece62f60','d1-rotation-voice.json')],
-            'webkit':[(15345051677,'e59fbff28dbb61902c61ea5df7ea6f3043b83d68f833190aa74762a67b74e64f','d1-current-visual.json'),(15393736431,'1db2e6f7b37af04b8eb0930bd46efe10c52f67548e4c5bbb0b4edf5c3006bfef','d1-rotation-voice.json')]
-          }
-          evidence=[]
-          for aid,expected,member in originals[engine]:
-            raw=subprocess.check_output(['gh','api',f'/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{aid}/zip'])
-            assert hashlib.sha256(raw).hexdigest()==expected,(aid,'SHA mismatch')
-            with zipfile.ZipFile(io.BytesIO(raw)) as z:
-              assert z.testzip() is None
-              name=next(n for n in z.namelist() if n.endswith('/'+member) or n==member)
-              data=z.read(name);(out/('original-'+member)).write_bytes(data)
-              evidence.append({'artifact':aid,'sha256':expected,'member':name,'memberSha256':hashlib.sha256(data).hexdigest()})
-          (out/'original-integrity.json').write_text(json.dumps(evidence))
-          for file in ('/tmp/d1-pair.py','/tmp/d1-rotate.py'):
-            p=pathlib.Path(file);s=p.read_text().replace('167981868986a3ee8c63de294565c6055daa9b5e','2cd04c699904ed252a774f4f2cb2dc211f6da4c3')
-            if 'pair' in file:
-              s=s.replace("in (276,246)","in (276,)")
-              s=s.replace(";assert legacy['id']=='f12930312b8e007ab222216e6f478d87b24a0856ed7b0e191a98326ce32bec85'","")
-            compile(s,file,'exec');p.write_text(s)
-          PY
-          python3 /tmp/d1-pair.py
-          D_CASE=rotation python3 /tmp/d1-rotate.py
-          python3 - <<'PY'
-          import json,hashlib,re
+          import os,hashlib,zipfile,json
           from pathlib import Path
-          out=Path('r11-probe-output')
-          pair=json.loads((out/'d1-current-visual.json').read_text())
-          rot=json.loads((out/'d1-rotation-voice.json').read_text())
-          oldpair=json.loads((out/'original-d1-current-visual.json').read_text())
-          oldrot=json.loads((out/'original-d1-rotation-voice.json').read_text())
-          assert len(pair['rows'])==1
-          row=pair['rows'][0];old=next(x for x in oldpair['rows'] if x['caseId']==row['caseId'])
-          assert not row['errors'] and not rot['errors'],(row['errors'],rot['errors'])
-          assert row['actualRecipe']==old['actualRecipe'],(row['actualRecipe'],old['actualRecipe'])
-          hs={}
-          for stage in ['H1','H2']:
-            dom=row[stage]['dom']; html=dom['html'];oldhtml=old[stage]['dom']['html']
-            hs[stage]={'parts':re.findall(r'data-parts="(\d+)"',html),'oldParts':re.findall(r'data-parts="(\d+)"',oldhtml),'graphics':dom['graphics'],'text':dom['text'],'shot':row[stage+'Shot']}
-          rz=rot['checks']['rotation'];oz=oldrot['checks']['rotation']
-          report={'engine':pair['engine'],'formal':pair['formal'],'originals':json.loads((out/'original-integrity.json').read_text()),'recipe':row['actualRecipe'],'hints':hs,'rotation':{'recipe':rz['recipe'],'oldRecipe':oz['recipe'],'text':rz['renderedExplanation'],'oldText':oz['renderedExplanation'],'enumeration':rz['enumeration'],'shot':rz['solution'],'identityBefore':rot['identityBefore'],'identityAfter':rot['identityAfter']}}
-          p=out/'d1-independent-c-retest.json';p.write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          print('D1_RETEST '+json.dumps(report,ensure_ascii=False))
-          print('D1_MEMBER_SHA '+hashlib.sha256(p.read_bytes()).hexdigest())
+          p=Path('/tmp/d1-original.zip')
+          digest=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert digest==os.environ['D_DIGEST'],digest
+          case=os.environ['D_CASE']
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              name=next(n for n in z.namelist() if n.endswith('d1-current-visual.json' if case=='visual' else 'd1-rotation-voice.json'))
+              raw=z.read(name)
+              j=json.loads(raw)
+              if case=='visual':
+                  x=next(r for r in j['rows'] if r['caseId']=='M72-I0276')
+                  assert all('data-parts="10"' in x[k]['dom']['html'] for k in ['H1','H2'])
+              else:
+                  x=j['checks']['rotation']
+                  assert '不能把所有有序涂法统一除以' in x['renderedExplanation']
+              Path('r11-probe-output/original-reproduction.json').write_text(json.dumps({'artifact':os.environ['D_ARTIFACT'],'zipSHA256':digest,'member':name,'memberSHA256':hashlib.sha256(raw).hexdigest(),'original':x},ensure_ascii=False))
+          PY
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          case=os.environ['D_CASE']
+          p=Path('tools/r11-product/'+('d1-original-visual-association-20261130.py' if case=='visual' else 'd1-rotation-voice-residual-20261130.py'))
+          s=p.read_text().replace('167981868986a3ee8c63de294565c6055daa9b5e','2cd04c699904ed252a774f4f2cb2dc211f6da4c3')
+          if case=='visual':
+              assert 'in (276,246)' in s
+              s=s.replace('in (276,246)','in (276,)')
+              for phase in ['H1','H2']:
+                  old="x['"+phase+"']=snap(p,scope)"
+                  assert old in s
+                  s=s.replace(old,old+";x['"+phase+"']['parts']=p.evaluate("+repr("""()=>[...document.querySelectorAll('details.competition-extension [data-parts]')].filter(e=>e.getClientRects().length).map(e=>({parts:e.dataset.parts,text:e.innerText||e.textContent,html:e.outerHTML}))""")+")")
+          compile(s,str(p),'exec')
+          p.write_text(s)
+          PY
+          if [ "$D_CASE" = visual ]; then
+            python3 tools/r11-product/d1-original-visual-association-20261130.py
+          else
+            python3 tools/r11-product/d1-rotation-voice-residual-20261130.py
+          fi
+          python3 - <<'PY'
+          import os,json,hashlib,urllib.request,time
+          from pathlib import Path
+          out=Path('r11-probe-output');root=Path(os.environ['D_PRODUCT']);case=os.environ['D_CASE']
+          p=out/('d1-current-visual.json' if case=='visual' else 'd1-rotation-voice.json')
+          j=json.loads(p.read_text());old=json.loads((out/'original-reproduction.json').read_text())
+          identity={}
+          for name in ['index.html','amc8/index.html','source/index.html','qa/index.html']:
+              req=urllib.request.Request('https://dsp233.github.io/tianle-fruit-detective/'+name+'?d1='+str(time.time_ns()),headers={'Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=30) as r: h=hashlib.sha256(r.read()).hexdigest()
+              assert h==hashlib.sha256((root/name).read_bytes()).hexdigest(),name
+              identity[name]=h
+          if case=='visual':
+              assert len(j['rows'])==1
+              x=j['rows'][0]; assert not x['errors'],x['errors']
+              assert x['actualRecipe']==old['original']['actualRecipe'],(x['actualRecipe'],old['original']['actualRecipe'])
+              for k in ['H1','H2']:
+                  phase=x[k];assert phase['id']==old['original'][k]['id']
+                  assert phase['input']==old['original'][k]['input']
+                  assert phase['key']==old['original'][k]['key']
+              result={k:{'parts':x[k]['parts'],'text':x[k]['dom']['text'],'graphics':[g['html'] for g in x[k]['dom']['graphics'] if 'data-parts' in g['html']]} for k in ['H1','H2']}
+          else:
+              assert not j['errors'],j['errors']
+              x=j['checks']['rotation'];assert x['recipe']==old['original']['recipe']
+              result={'recipe':x['recipe'],'explanation':x['renderedExplanation'],'enumeration':x['enumeration']}
+          shots={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in out.glob('*.png')}
+          receipt={'formal':j['formal'],'case':case,'engine':j['engine'],'originalArtifact':old['artifact'],'originalZipSHA256':old['zipSHA256'],'originalMemberSHA256':old['memberSHA256'],'memberSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'publicIdentity':identity,'screenshots':shots,'result':result}
+          (out/'d1-targeted-retest-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
+          print('D1_TARGETED_RESULT '+json.dumps(receipt,ensure_ascii=False),flush=True)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-independent-c-retest-${{ matrix.engine }}
+          name: r11-d1-c163-c164-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
