@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 137,
-  "remaining": 57,
+  "incrementalScopeSignoff": 138,
+  "remaining": 56,
   "delta": [
     {
       "id": "R14",
@@ -5654,6 +5654,54 @@
           "identityBeforeAfterExact": 6
         }
       ]
+    },
+    {
+      "id": "FIX2-AG00-03",
+      "index": 558,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "双浏览器真实公网首页→版本信息→版本与验收状态→当前正式发布身份回执及历史W1清单；当前回执 mode=release/sourceSha=d81d3d2527a240ec745016a5f432e504c92077aa；历史 sourceCommit=f935008b75d79cfc44610b197122c01e1b6b9a6e，原始manifest SHA256 7a55c64747616376a8ed3fef9dce41d3b42fc3249c5ce29459a9c0b235fd0d31 与正式树匹配。明确当前回执唯一优先，回执不可用不得推定当前身份。仅原版本身份及冲突优先规则范围，不承诺每个旧验收收据或旧合同已完整闭合。",
+      "evidence": [
+        {
+          "run": 46579774862,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15454466217,
+              "name": "r11-d2-dec01-residual45-version-chromium",
+              "sha256": "65a76abbc99a7dae083be05d58ab9250e780c17fa4bfc5bbd3660a328c77bbb4"
+            },
+            {
+              "id": 15454890668,
+              "name": "r11-d2-dec01-residual45-version-webkit",
+              "sha256": "8ff76923d62b9ab34104845c4f6a616c2b2e7039da237980d6a5933714f2acfc"
+            }
+          ]
+        },
+        {
+          "run": 46643861594,
+          "executionCommit": "4f0919c398974342a2307b939557aeb66cc0b917",
+          "formal": "d81d3d2527a240ec745016a5f432e504c92077aa",
+          "artifacts": [
+            {
+              "id": 15486676835,
+              "name": "r11-d2-dec01-residual44b-version-webkit",
+              "sha256": "56770c9c8cabbcbc2bcab29ce445eded8315d7a6447e540e23bece703d54912f"
+            },
+            {
+              "id": 15484773996,
+              "name": "r11-d2-dec01-residual44b-version-chromium",
+              "sha256": "bff25c639eb8e262b95798e1468ba0059798b7f45c79c95d2ca55b55f282d923"
+            }
+          ],
+          "verifiedCRC": 5,
+          "verifiedSHA256": 5,
+          "identityValidBeforeAfter": 5,
+          "errors": [
+            "PC resumed cursor1 COMP-CF772841 rather than answered cursor0; no new submission"
+          ]
+        }
+      ]
     }
   ],
   "partial": [
@@ -6284,6 +6332,22 @@
           ]
         },
         "originalMissingRetained": true
+      },
+      "dec01Residual44SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Independent WebKit actual legacy W11 F1 DX-W11-F1-S diagnostic access on d81d3d25, matching Chromium earlier; text differentiates two toy failures, no direct mains operation. Exact W01 F3 not reached, original risk text and image audit remain.",
+        "evidence": {
+          "run": 46643861594,
+          "formal": "d81d3d2527a240ec745016a5f432e504c92077aa",
+          "artifacts": [
+            {
+              "id": 15487440507,
+              "name": "r11-d2-dec01-residual44b-riskw11-webkit",
+              "sha256": "836a4915215fa01a1df98955d22ed159bb7d7ccd894f4423b993e81e38d55e93"
+            }
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -6795,6 +6859,27 @@
           "identityBeforeAfterExact": 6
         },
         "originalMissingRetained": true
+      },
+      "dec01Residual44SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "P-B resume cursor2→actual previous COMP-2200C794, correct existing assisted item, add 3 quantities post-answer, six nodes retained; native expression checker explicitly 暂未自动核验, no independent pre-answer proof, no edge semantics verified. All five original history families exact. P-C automatic normal resume advanced cursor1 COMP-CF772841 (unsubmitted), preserve it; no method test performed because original assertion expected cursor0. No old answer replay.",
+        "evidence": {
+          "run": 46643861594,
+          "formal": "d81d3d2527a240ec745016a5f432e504c92077aa",
+          "artifacts": [
+            {
+              "id": 15486138747,
+              "name": "r11-d2-dec01-residual44b-pc-webkit",
+              "sha256": "6a193cf451d90d681ce54cbc06e4a4d8ffab056fccd8ede7590f58fac205b439"
+            },
+            {
+              "id": 15486108747,
+              "name": "r11-d2-dec01-residual44b-crossb_graph-chromium",
+              "sha256": "6588703027b0c732d70b732bc63a5e95b98a045e064bb1006820455bfcfa6765"
+            }
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -7146,6 +7231,27 @@
               "id": 15485274751,
               "name": "r11-d2-dec01-residual45b-crossb-chromium",
               "sha256": "b1760492f2597ca52af76a2a40d20f74b6b522ecf840d6155c2000ff1b0110db"
+            }
+          ]
+        },
+        "originalMissingRetained": true
+      },
+      "dec01Residual44SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "P-B resume cursor2→actual previous COMP-2200C794, correct existing assisted item, add 3 quantities post-answer, six nodes retained; native expression checker explicitly 暂未自动核验, no independent pre-answer proof, no edge semantics verified. All five original history families exact. P-C automatic normal resume advanced cursor1 COMP-CF772841 (unsubmitted), preserve it; no method test performed because original assertion expected cursor0. No old answer replay.",
+        "evidence": {
+          "run": 46643861594,
+          "formal": "d81d3d2527a240ec745016a5f432e504c92077aa",
+          "artifacts": [
+            {
+              "id": 15486138747,
+              "name": "r11-d2-dec01-residual44b-pc-webkit",
+              "sha256": "6a193cf451d90d681ce54cbc06e4a4d8ffab056fccd8ede7590f58fac205b439"
+            },
+            {
+              "id": 15486108747,
+              "name": "r11-d2-dec01-residual44b-crossb_graph-chromium",
+              "sha256": "6588703027b0c732d70b732bc63a5e95b98a045e064bb1006820455bfcfa6765"
             }
           ]
         },
@@ -7975,6 +8081,27 @@
           ]
         },
         "originalMissingRetained": true
+      },
+      "dec01Residual44SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "P-B resume cursor2→actual previous COMP-2200C794, correct existing assisted item, add 3 quantities post-answer, six nodes retained; native expression checker explicitly 暂未自动核验, no independent pre-answer proof, no edge semantics verified. All five original history families exact. P-C automatic normal resume advanced cursor1 COMP-CF772841 (unsubmitted), preserve it; no method test performed because original assertion expected cursor0. No old answer replay.",
+        "evidence": {
+          "run": 46643861594,
+          "formal": "d81d3d2527a240ec745016a5f432e504c92077aa",
+          "artifacts": [
+            {
+              "id": 15486138747,
+              "name": "r11-d2-dec01-residual44b-pc-webkit",
+              "sha256": "6a193cf451d90d681ce54cbc06e4a4d8ffab056fccd8ede7590f58fac205b439"
+            },
+            {
+              "id": 15486108747,
+              "name": "r11-d2-dec01-residual44b-crossb_graph-chromium",
+              "sha256": "6588703027b0c732d70b732bc63a5e95b98a045e064bb1006820455bfcfa6765"
+            }
+          ]
+        },
+        "originalMissingRetained": true
       }
     },
     {
@@ -8613,6 +8740,22 @@
               "id": 15485599641,
               "name": "r11-d2-dec01-residual45b-riskw1-chromium",
               "sha256": "9ca525de883a8d838755d906c3195fcd64c339ee38815c4b83310c2aaf4df534"
+            }
+          ]
+        },
+        "originalMissingRetained": true
+      },
+      "dec01Residual44SecondBatch": {
+        "status": "PARTIAL_RETAINED",
+        "scope": "Independent WebKit actual legacy W11 F1 DX-W11-F1-S diagnostic access on d81d3d25, matching Chromium earlier; text differentiates two toy failures, no direct mains operation. Exact W01 F3 not reached, original risk text and image audit remain.",
+        "evidence": {
+          "run": 46643861594,
+          "formal": "d81d3d2527a240ec745016a5f432e504c92077aa",
+          "artifacts": [
+            {
+              "id": 15487440507,
+              "name": "r11-d2-dec01-residual44b-riskw11-webkit",
+              "sha256": "836a4915215fa01a1df98955d22ed159bb7d7ccd894f4423b993e81e38d55e93"
             }
           ]
         },
@@ -10589,70 +10732,6 @@
       "latestDecision": {
         "status": "BLOCKED_REAL_UAT",
         "reason": "Original requires actual child/adult/physical iPad or audible listening; no synthetic substitution."
-      }
-    },
-    {
-      "id": "FIX2-AG00-03",
-      "index": 558,
-      "route": "holdout-supply-identity",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null,
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "首页版本链接、十个历史收据200及正式release SHA",
-        "missing": "首页称当前的W1清单指向f935008b而正式为16798186；未证明唯一当前优先级，保留版本冲突",
-        "evidence": [
-          {
-            "run": 46347935215,
-            "artifacts": [
-              15344289836,
-              15345043015
-            ],
-            "scope": "Actual footer and release index, ten receipts HTTP 200; manifest W1 f935008b, formal release SHA 16798186."
-          }
-        ]
-      },
-      "nov30TargetedClosure": {
-        "status": "PARTIAL_RETAINED",
-        "missing": "Prior live current W1 manifest vs formal 16798186 conflict retained; no authorized unique precedence adjudication.",
-        "evidence": []
-      },
-      "dec01ExactResidualContinuation": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "Both engines public four entry/release hash exact before and after; version lane waited for math runtime on hub and timed out, no new current precedence claim, existing version conflict remains.",
-        "evidence": {
-          "run": 46576260953,
-          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-          "artifacts": [
-            15452563911,
-            15452298191
-          ]
-        },
-        "originalMissingRetained": true
-      },
-      "dec01Residual45Batch": {
-        "status": "PRODUCT_DEFECT_BLOCKED",
-        "scope": "Both actual hub/version routes expose '当前构建身份与入口校验' linking historical W1 f935008b75d79cfc44610b197122c01e1b6b9a6e; actual formal release is 2cd04c69. No explicit current release identity or precedence on index. Original BLOCKED_VERSION condition reproduced. Issue #170 created; do not repeat until formal C repair.",
-        "issue": 170,
-        "evidence": {
-          "run": 46579774862,
-          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-          "artifacts": [
-            {
-              "id": 15454466217,
-              "name": "r11-d2-dec01-residual45-version-chromium",
-              "sha256": "65a76abbc99a7dae083be05d58ab9250e780c17fa4bfc5bbd3660a328c77bbb4"
-            },
-            {
-              "id": 15454890668,
-              "name": "r11-d2-dec01-residual45-version-webkit",
-              "sha256": "8ff76923d62b9ab34104845c4f6a616c2b2e7039da237980d6a5933714f2acfc"
-            }
-          ]
-        },
-        "originalMissingRetained": true
       }
     },
     {
@@ -20093,5 +20172,90 @@
       }
     ],
     "limits": "C #170 main merged d81d3d25, issue state closed but C comment says public verification pending; no D2 independent signoff yet. No product or public ledger edits. Remaining F03 gate at 23:03 Beijing, physical Safari and strict blind review unchanged."
+  },
+  "dec01Residual44SecondBatch": {
+    "base": "b69d949a2fb11ceb5f27231d7f3e251c5374903a",
+    "run": 46643861594,
+    "executionCommit": "4f0919c398974342a2307b939557aeb66cc0b917",
+    "formal": "d81d3d2527a240ec745016a5f432e504c92077aa",
+    "artifacts": [
+      {
+        "id": 15487440507,
+        "name": "r11-d2-dec01-residual44b-riskw11-webkit",
+        "sha256": "836a4915215fa01a1df98955d22ed159bb7d7ccd894f4423b993e81e38d55e93"
+      },
+      {
+        "id": 15486676835,
+        "name": "r11-d2-dec01-residual44b-version-webkit",
+        "sha256": "56770c9c8cabbcbc2bcab29ce445eded8315d7a6447e540e23bece703d54912f"
+      },
+      {
+        "id": 15486138747,
+        "name": "r11-d2-dec01-residual44b-pc-webkit",
+        "sha256": "6a193cf451d90d681ce54cbc06e4a4d8ffab056fccd8ede7590f58fac205b439"
+      },
+      {
+        "id": 15486108747,
+        "name": "r11-d2-dec01-residual44b-crossb_graph-chromium",
+        "sha256": "6588703027b0c732d70b732bc63a5e95b98a045e064bb1006820455bfcfa6765"
+      },
+      {
+        "id": 15484773996,
+        "name": "r11-d2-dec01-residual44b-version-chromium",
+        "sha256": "bff25c639eb8e262b95798e1468ba0059798b7f45c79c95d2ca55b55f282d923"
+      }
+    ],
+    "verifiedCRC": 5,
+    "verifiedSHA256": 5,
+    "identityValidBeforeAfter": 5,
+    "errors": [
+      "PC resumed cursor1 COMP-CF772841 rather than answered cursor0; no new submission"
+    ],
+    "newContractSignoffs": [
+      "FIX2-AG00-03"
+    ],
+    "cumulative": 138,
+    "remaining": 56,
+    "internalRemaining": 43,
+    "realUAT": 13,
+    "issue170": {
+      "status": "INDEPENDENT_PASS",
+      "scope": "双浏览器真实公网首页→版本信息→版本与验收状态→当前正式发布身份回执及历史W1清单；当前回执 mode=release/sourceSha=d81d3d2527a240ec745016a5f432e504c92077aa；历史 sourceCommit=f935008b75d79cfc44610b197122c01e1b6b9a6e，原始manifest SHA256 7a55c64747616376a8ed3fef9dce41d3b42fc3249c5ce29459a9c0b235fd0d31 与正式树匹配。明确当前回执唯一优先，回执不可用不得推定当前身份。仅原版本身份及冲突优先规则范围，不承诺每个旧验收收据或旧合同已完整闭合。",
+      "artifacts": [
+        15484773996,
+        15486676835
+      ],
+      "url": "https://github.com/Dsp233/tianle-fruit-detective/issues/170"
+    },
+    "groups": [
+      {
+        "ids": [
+          "X02",
+          "X07",
+          "M-P-C-05"
+        ],
+        "scope": "P-B resume cursor2→actual previous COMP-2200C794, correct existing assisted item, add 3 quantities post-answer, six nodes retained; native expression checker explicitly 暂未自动核验, no independent pre-answer proof, no edge semantics verified. All five original history families exact. P-C automatic normal resume advanced cursor1 COMP-CF772841 (unsubmitted), preserve it; no method test performed because original assertion expected cursor0. No old answer replay.",
+        "artifactIds": [
+          15486108747,
+          15486138747
+        ]
+      },
+      {
+        "ids": [
+          "C12",
+          "RD-19"
+        ],
+        "scope": "Independent WebKit actual legacy W11 F1 DX-W11-F1-S diagnostic access on d81d3d25, matching Chromium earlier; text differentiates two toy failures, no direct mains operation. Exact W01 F3 not reached, original risk text and image audit remain.",
+        "artifactIds": [
+          15487440507
+        ]
+      }
+    ],
+    "remoteScoped": 47,
+    "remoteRemaining": [
+      "X02",
+      "F03"
+    ],
+    "limits": "No product/shared ledger edits. PC cursor assertion only, no answer replay. Original mandatory blind/physical/delay and remaining evidence conditions unchanged."
   }
 }
