@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 parallel original residual assertions
+name: AMC8 R1.1 D1 second parallel residual assertions
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -6,90 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  residual:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, webkit]
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
-      - run: pip install playwright && python -m playwright install --with-deps ${{ matrix.engine }}
-      - env:
-          D_PRODUCT: /tmp/d-product
-          D_EVIDENCE: ${{ github.workspace }}
-          D_ENGINE: ${{ matrix.engine }}
-          D_CASE: chartAverage
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('tools/r11-product/d1-cold-scaffold-residual-20261130.py')
-          s=p.read_text().replace('167981868986a3ee8c63de294565c6055daa9b5e','2cd04c699904ed252a774f4f2cb2dc211f6da4c3')
-          a=s.index('def voice(p):');b=s.index('def cold(p):',a)
-          s=s[:a]+'''def voice(p):
-              z={};report['checks']['nativeTopicExit']=z
-              p.goto(PUB+'index.html#math',wait_until='domcontentloaded');ready(p)
-              if not loc(p,'topicParentUnlock').count():
-                  q=p.locator('[data-home-hub] [data-action=home]:visible')
-                  if q.count():q.first.click();ready(p)
-              gate=loc(p,'topicParentUnlock').first
-              if '确认调整' in gate.inner_text():gate.click();ready(p)
-              for e in loc(p,'topicSelect').all():
-                  code=e.get_attribute('data-code')
-                  if (e.get_attribute('aria-pressed')=='true')!=(code in ('A01','A02','G02')):
-                      p.locator('[data-action=topicSelect][data-code="'+code+'"]:visible').first.click();ready(p)
-              for code,want in [('AMC8',False),('original',True)]:
-                  q=p.locator('[data-action=sourceToggle][data-code="'+code+'"]:visible')
-                  if not q.count():
-                      more=p.get_by_text('细化已掌握知识 / 指定真题',exact=True)
-                      if more.count():more.click();ready(p)
-                  assert q.count(),code
-                  if (q.first.get_attribute('aria-pressed')=='true')!=want:q.first.click();ready(p)
-              z['entryText']=p.locator('#app').inner_text();save()
-              q=loc(p,'topicStart');assert q.count() and q.first.is_enabled()
-              q.first.click();ready(p)
-              p.wait_for_function("typeof playerTask==='function'&&!!playerTask()?.id&&!!document.querySelector('#app [data-action=competitionRead]')",timeout=20000)
-              z['before']=cap(p,'native-before');save()
-              loc(p,'competitionRead').first.click()
-              p.wait_for_function("window.__d1Voice.some(x=>x.action==='speak')",timeout=12000)
-              z['beforeExitCalls']=p.evaluate('window.__d1Voice');save()
-              z['dialogs']=[]
-              def handle(d):
-                  z['dialogs'].append({'type':d.type,'message':d.message})
-                  if d.type in ('confirm','beforeunload'):d.accept()
-                  else:d.dismiss()
-              p.on('dialog',handle)
-              loc(p,'topicExit').first.click();ready(p)
-              z['afterText']=p.locator('#app').inner_text()
-              z['activeAfter']=p.evaluate("()=>({task:playerTask()?.id,session:topicSession()?.id})")
-              z['topicPickerVisible']=bool(loc(p,'topicParentUnlock').count());save()
-              try:
-                  p.wait_for_function("n=>window.__d1Voice.slice(n).some(x=>x.action==='cancel'&&x.pending&&window.__d1Voice.slice(0,n).some(y=>y.action==='speak'&&y.text===x.pending))",arg=len(z['beforeExitCalls']),timeout=8000)
-              except Exception as e:z['cancelWait']=type(e).__name__
-              z['afterCalls']=p.evaluate('window.__d1Voice');z['shot']=shot(p,'native-after');save()
-          '''+s[b:]
-          s=s.replace("p.goto(PUB+'qa/?familyId='+FAMILY+'&configuration='+FAMILY+'&seed='+str(SEED)+'&generatorRevision=3',wait_until='domcontentloaded')","p.goto(PUB+'index.html#math',wait_until='domcontentloaded')")
-          s=s.replace("p.wait_for_function('Boolean(window.AMC8_QA)',timeout=60000);ready(p)","ready(p)")
-          s=s.replace("report['recipe']=p.evaluate('()=>AMC8_QA.current()');save()","save()")
-          compile(s,str(p),'exec');p.write_text(s)
-          PY
-          python3 tools/r11-product/d1-cold-scaffold-residual-20261130.py
-          python3 - <<'PY'
-          import json,hashlib
-          from pathlib import Path
-          p=Path('r11-probe-output/d1-cold-scaffold.json');j=json.loads(p.read_text());z=j.get('checks',{}).get('nativeTopicExit',{})
-          print('D1_NATIVE_TOPIC_EXIT '+json.dumps({'formal':j['formal'],'engine':j['engine'],'errors':j['errors'],'identityBefore':j.get('identityBefore'),'identityAfter':j.get('identityAfter'),'task':z.get('before',{}).get('state',{}).get('taskId'),'result':{k:v for k,v in z.items() if k not in ('before','entryText')},'entryText':z.get('entryText','')[:1500],'memberSHA256':hashlib.sha256(p.read_bytes()).hexdigest()},ensure_ascii=False))
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: r11-d1-native-topic-exit-${{ matrix.engine }}
-          path: r11-probe-output/
   content:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -97,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        lane: [feedback-a, feedback-b, feedback-c, feedback-d, disclosure-a, disclosure-b, wording, order]
+        lane: [feedback-coordinate, disclosure-a, disclosure-b, qa-exit, mean-admission, score-training, length-border]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -136,15 +52,15 @@ jobs:
           def parse(v):
               try:return F(str(v).strip())
               except:return None
-          def speech(p,a):
-              q=loc(p,a)
+          def speech(p,a,idx=0,scope=None):
+              q=loc(p,a) if scope is None else scope.locator('[data-action='+a+']:visible')
               if not q.count():return {'available':False}
-              n=len(p.evaluate('window.__voice'));q.first.click()
+              n=len(p.evaluate('window.__voice'));label=q.nth(idx).inner_text();q.nth(idx).click()
               try:p.wait_for_function("n=>window.__voice.slice(n).some(x=>x.action==='speak')",arg=n,timeout=5000)
               except:pass
               calls=p.evaluate('window.__voice')[n:]
               if loc(p,'speechStop').count():loc(p,'speechStop').first.click();ready(p)
-              return {'available':True,'calls':calls}
+              return {'available':True,'label':label,'calls':calls}
           def derived(d,prompt):
               f=d['familyId'];path=int(d['pathNumber']);ns=[int(x) for x in re.findall(r'\d+',prompt)]
               if f=='natural-fractionWeighted':
@@ -157,7 +73,7 @@ jobs:
                   a,b,c=ns;right=F(180*max(a,b,c),a+b+c);wrong=F(180,3) if path==1 else 2*right
               elif f=='natural-coordinateDistance':
                   from math import isqrt
-                  a,b,c,e=ns;wrong=F((c-a)**2+(e-b)**2);right=F(isqrt(wrong.numerator));assert right*right==wrong
+                  m=re.search(r'A\s*=\s*[（(]\s*(-?\d+)\s*[,，]\s*(-?\d+)\s*[）)].*?B\s*=\s*[（(]\s*(-?\d+)\s*[,，]\s*(-?\d+)\s*[）)]',prompt,re.S);assert m,prompt[:500];a,b,c,e=map(int,m.groups());wrong=F((c-a)**2+(e-b)**2);right=F(isqrt(wrong.numerator));assert right*right==wrong
               elif f=='recurrenceRemainders':
                   assert '前两项都是 1' in prompt
                   m=re.search(r'前\s*(\d+)\s*项各自除以\s*(\d+)',prompt);assert m
@@ -179,7 +95,7 @@ jobs:
           with zipfile.ZipFile(root/'muse/rc73/rc73-muse-acceptance-kit.zip') as z:
               designs=list(csv.DictReader(io.StringIO(z.read('ledgers/misconceptions-64.csv').decode('utf-8-sig'))))
               cases=[x for x in csv.DictReader(io.StringIO(z.read('ledgers/instance-environments.csv').decode('utf-8-sig'))) if x['environment']=='native_chrome' and int(x['seed'])==1]
-          groups={'feedback-a':[3,4,11,12],'feedback-b':[13,14,17,18],'feedback-c':[24,39,40],'feedback-d':[51,52,54]}
+          groups={'feedback-coordinate':[24]}
           with sync_playwright() as pw:
               b=getattr(pw,engine).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if engine=='chromium' else {}))
               c=b.new_context(viewport={'width':1024,'height':768})
@@ -196,7 +112,7 @@ jobs:
                               x['identity']=load(p,d['familyId'],d['configurationId'],seed,int(d['generatorRevision']))
                               prompt=p.evaluate('()=>playerTask().prompt');x['prompt']=prompt
                               if d['familyId']=='natural-coordinateDistance':
-                                  prompt=p.locator('#app').inner_text().split('从 A 到 B')[0].split('坐标图上')[-1]
+                                  prompt=p.locator('#app').inner_text();x['prompt']=prompt
                               right,wrong=derived(d,prompt);x['derived']={'right':right,'wrong':wrong}
                               choices=loc(p,'competitionPick');x['options']=choices.all_inner_texts()
                               if choices.count():
@@ -223,37 +139,63 @@ jobs:
                           o={'caseId':r['caseId'],'family':r['familyId']};report['rows'].append(o);save()
                           try:
                               o['identity']=load(p,r['familyId'],r['configurationId'],1,int(r['generatorRevision']))
-                              if lane=='wording':click(p,'competitionShowSolution');o['solution']=cap(p)
+                              click(p,'competitionHint');click(p,'competitionHintMore')
+                              o['H2']=cap(p);o['H2Speech']=speech(p,'competitionReadHint',-1);save()
+                              # Frozen main result is navigation only, never new math or independence credit.
+                              a={'telescopingDifferences':'40','natural-angleRatio':'90','riverTravel':'60','mixedPacks':'24'}[family]
+                              choices=loc(p,'competitionPick')
+                              if choices.count():
+                                  hits=[e for e in choices.all() if parse(e.inner_text())==parse(a)]
+                                  assert len(hits)==1;hits[0].click()
                               else:
-                                  o['initial']=cap(p);o['initialSpeech']=speech(p,'competitionRead');save()
-                                  for k,a in [('H1','competitionHint'),('H2','competitionHintMore')]:
-                                      if loc(p,a).count() and loc(p,a).first.is_enabled():
-                                          click(p,a);o[k]=cap(p);o[k+'Speech']=speech(p,'competitionReadHint');save()
+                                  q=p.locator('[data-competition-input=main]:visible,[data-competition-input=final]:visible');assert q.count()==1;q.fill(a)
+                              click(p,'check');assert state(p)['answerState']=='correct'
+                              click(p,'competitionIndependentVariation')
+                              ex=p.locator('details.competition-extension[open]:visible');assert ex.count()==1
+                              o['variantInitial']=cap(p);o['variantInitialSpeech']=speech(p,'competitionRead',scope=ex);save()
+                              for k,act in [('variantH1','competitionHint'),('variantH2','competitionHintMore')]:
+                                  q=ex.locator('[data-action='+act+']:visible')
+                                  if q.count() and q.first.is_enabled():
+                                      q.first.click();ready(p);o[k]=cap(p);o[k+'Speech']=speech(p,'competitionReadHint',-1,ex);save()
                               o['status']='OBSERVED';save()
                           except Exception as e:o['status']='NOT_PROVEN';o['error']=repr(e);save()
-              else:
-                  # Specific missing native alternate legal ordering: reverse independent prerequisite branches in a distinct exact integrated route.
-                  o={'configuration':'perimeter-fence'};report['rows'].append(o);save()
+              elif lane=='qa-exit':
+                  o={'configuration':'chartAverage'};report['rows'].append(o);save()
                   try:
-                      o['identity']=load(p,'integratedRatioPlan','perimeter-fence',1,5)
-                      o['initial']=cap(p);click(p,'competitionModelToggle')
-                      rel=['长=宽/2*3','周长=2*(长+宽)','围栏长度=周长-门洞宽','板材长度=板数*2','整板条件=板数*2>=围栏长度','最少整板=(板数-1)*2<围栏长度','板材费用=整包数*70+单块数*15','总费用=板材费用+4*6']
+                      o['identity']=load(p,'chartAverage','chartAverage',197,3)
+                      loc(p,'competitionRead').first.click()
+                      p.wait_for_function("window.__voice.some(x=>x.action==='speak')",timeout=10000)
+                      o['before']=p.evaluate('window.__voice');o['dialogs']=[]
+                      def handle(d):
+                          o['dialogs'].append({'type':d.type,'message':d.message});d.accept() if d.type in ('confirm','beforeunload') else d.dismiss()
+                      p.on('dialog',handle);click(p,'topicExit')
+                      o['after']=p.evaluate('window.__voice');o['activeAfter']=p.evaluate("()=>({task:playerTask()?.id,session:topicSession()?.id})");o['picker']=bool(loc(p,'topicParentUnlock').count());o['status']='OBSERVED_EXIT_CONFIRM';save()
+                  except Exception as e:o['error']=repr(e);o['status']='NOT_PROVEN';save()
+              else:
+                  o={'configuration':lane};report['rows'].append(o);save()
+                  try:
+                      fam='integratedRatioPlan' if lane=='length-border' else 'integratedWeightedPlan'
+                      o['identity']=load(p,fam,lane,1,5);o['initial']=cap(p);click(p,'competitionModelToggle')
+                      rel={
+                        'mean-admission':['活动人数=总人数+新增人数','材料份数=4*活动人数','最少整包=(包数-1)*8<材料份数','整包条件=包数*8>=材料份数','红队人数=2*总人数/5','蓝队人数=总人数-红队人数','原总分=蓝队人数*蓝队均分+红队人数*红队均分','新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)','总费用=18*包数'],
+                        'score-training':['所需增分=总人数*目标均分-总人数*全体均分','红队人数=总人数*2/5','蓝队人数=总人数-红队人数','红队原分=(总人数*全体均分-蓝队人数*蓝队均分)/红队人数','小组增分=3*(小组班目标分-红队原分)','个人增分=个人班目标分-红队原分','总费用=个人数*12+小组数*16'],
+                        'length-border':['长宽和=周长/2','宽=长宽和*2/5','内宽=宽-2*边框宽','长=长宽和-宽','内长=长-2*边框宽','边框面积=长*宽-内长*内宽','砖块数=边框面积/0.25','最少整包=(包数-1)*10<砖块数','整包条件=包数*10>=砖块数','总费用=每包价格*包数']}[lane]
                       o['relations']=[]
                       for t in rel:
                           q=p.locator('[data-competition-input=relation][data-scope=main]:visible');assert q.count()==1;q.fill(t)
                           click(p,'competitionRelationCheck');o['relations'].append({'input':t,'state':state(p)['model'],'feedback':p.locator('[data-model-feedback]:visible').all_inner_texts()});save()
                       o['status']='OBSERVED_ORDER_VARIATION'
-                  except Exception as e:o['error']=repr(e);o['status']='NOT_PROVEN'
+                  except Exception as e:o['error']=repr(e);o['status']='NOT_PROVEN';save()
               report['identityAfter']=identity(p);save();c.close();b.close()
           compact=[]
           for x in report['rows']:
               if 'attempted' in x:compact.append({'id':x['original'],'attempted':[{'seed':a['seed'],'status':a.get('status'),'derived':a.get('derived'),'error':a.get('error'),'feedback':a.get('wrong',{}).get('state',{}).get('feedback')} for a in x['attempted']]})
-              else:compact.append({'id':x.get('caseId',x.get('configuration',x.get('family'))),'status':x.get('status'),'error':x.get('error'),'solutionText':x.get('solution',{}).get('text','')[-6000:],'phases':{k:{'text':x[k]['text'][:3500],'speech':x.get(k+'Speech')} for k in ('initial','H1','H2') if k in x},'relationResults':[(a['input'],a['feedback']) for a in x.get('relations',[])]})
+              else:compact.append({'id':x.get('caseId',x.get('configuration',x.get('family'))),'status':x.get('status'),'error':x.get('error'),'solutionText':x.get('solution',{}).get('text','')[-6000:],'phases':{k:{'text':x[k]['text'][:3500],'speech':x.get(k+'Speech')} for k in ('initial','H1','H2','variantInitial','variantH1','variantH2') if k in x},'relationResults':[(a['input'],a['feedback']) for a in x.get('relations',[])],'exit':{k:x[k] for k in ('before','after','dialogs','picker','activeAfter') if k in x}})
           print('D1_PARALLEL '+json.dumps({'formal':formal,'lane':lane,'engine':engine,'identityBefore':report['identityBefore'],'identityAfter':report['identityAfter'],'rows':compact,'memberSHA256':hashlib.sha256(f.read_bytes()).hexdigest()},ensure_ascii=False))
           PY
           python3 /tmp/d1-delta.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-parallel-${{ matrix.lane }}-${{ matrix.engine }}
+          name: r11-d1-parallel2-${{ matrix.lane }}-${{ matrix.engine }}
           path: r11-probe-output/
