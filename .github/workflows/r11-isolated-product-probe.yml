@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 original C17 diagnostic return only
+name: AMC8 R1.1 D1 residual QA exit and exact original N06 channels
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -6,9 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  residual:
+  qa_exit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -19,31 +19,80 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
-      - run: python3 -m pip install playwright && python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - run: pip install playwright && python -m playwright install --with-deps ${{ matrix.engine }}
       - env:
           D_PRODUCT: /tmp/d-product
-          D_EVIDENCE: ${{ github.workspace }}
           D_ENGINE: ${{ matrix.engine }}
-          D_CASE: native-remediation
-          D_SHARD: 0
+          D_CASE: chartAverage
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('tools/r11-product/d1-native-remediation-residual-20261130.py')
+          p=Path('tools/r11-product/d1-cold-scaffold-residual-20261130.py')
           s=p.read_text().replace('167981868986a3ee8c63de294565c6055daa9b5e','2cd04c699904ed252a774f4f2cb2dc211f6da4c3')
-          compile(s,str(p),'exec')
-          p.write_text(s)
+          a=s.index('def voice(p):')
+          b=s.index('def cold(p):',a)
+          s=s[:a]+'''def voice(p):
+              z={};report['checks']['qaExit']=z
+              z['before']=cap(p,'qa-exit-before');save()
+              q=loc(p,'competitionRead');assert q.count()==1
+              q.click()
+              p.wait_for_function("window.__d1Voice.some(x=>x.action==='speak')",timeout=12000)
+              z['beforeExitCalls']=p.evaluate('window.__d1Voice')
+              z['exitControl']=loc(p,'topicExit').first.inner_text();save()
+              loc(p,'topicExit').first.click();ready(p)
+              z['afterExitText']=p.locator('#app').inner_text()
+              z['afterExitControls']=p.locator('#app [data-action]:visible').evaluate_all("els=>els.map(e=>({a:e.dataset.action,text:e.innerText}))")
+              z['callsImmediatelyAfterExit']=p.evaluate('window.__d1Voice');save()
+              try:
+                  p.wait_for_function("n=>window.__d1Voice.slice(n).some(x=>x.action==='cancel'&&x.pending&&window.__d1Voice.slice(0,n).some(y=>y.action==='speak'&&y.text===x.pending))",arg=len(z['beforeExitCalls']),timeout=8000)
+              except Exception as e:z['cancelWait']=type(e).__name__
+              z['finalCalls']=p.evaluate('window.__d1Voice')
+              z['afterExitText']=p.locator('#app').inner_text()
+              z['activeAfter']=p.evaluate("()=>({task:playerTask()?.id,session:topicSession()?.id})")
+              z['shot']=shot(p,'qa-exit-after');save()
+          '''+s[b:]
+          compile(s,str(p),'exec');p.write_text(s)
           PY
-          python3 tools/r11-product/d1-native-remediation-residual-20261130.py
+          python3 tools/r11-product/d1-cold-scaffold-residual-20261130.py
           python3 - <<'PY'
           import json,hashlib
           from pathlib import Path
-          p=Path('r11-probe-output/d1-native-remediation.json')
-          j=json.loads(p.read_text())
-          print('C17_RESULT',json.dumps({'formal':j['formal'],'identity':j.get('identity'),'disposition':j.get('disposition'),'errors':j['errors'],'steps':[{'label':s['label'],'active':s['active']} for s in j['steps']],'memberSHA256':hashlib.sha256(p.read_bytes()).hexdigest()},ensure_ascii=False))
+          p=Path('r11-probe-output/d1-cold-scaffold.json')
+          j=json.loads(p.read_text());z=j.get('checks',{}).get('qaExit',{})
+          print('D1_QA_EXIT '+json.dumps({'formal':j['formal'],'engine':j['engine'],'recipe':j.get('recipe'),'errors':j['errors'],'identityBefore':j.get('identityBefore'),'identityAfter':j.get('identityAfter'),'result':{k:v for k,v in z.items() if k!='before'},'memberSHA256':hashlib.sha256(p.read_bytes()).hexdigest()},ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d1-c17-remediation-${{ matrix.engine }}
+          name: r11-d1-qa-exit-${{ matrix.engine }}
+          path: r11-probe-output/
+  original_association:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          import zipfile,csv,io,json,hashlib,re
+          from pathlib import Path
+          p=Path('muse/rc73/rc73-muse-acceptance-kit.zip')
+          out=Path('r11-probe-output');out.mkdir()
+          result={'kitSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'matches':[]}
+          with zipfile.ZipFile(p) as z:
+              for n in z.namelist():
+                  if not n.startswith('ledgers/') or not n.endswith('.csv'):continue
+                  if not re.search('issue|contract|disclos|speech|phase|test',n,re.I):continue
+                  rows=list(csv.DictReader(io.StringIO(z.read(n).decode('utf-8-sig'))))
+                  for row in rows:
+                      if any(re.search(r'(?<![A-Za-z0-9])(?:N06|DS-01|DS-07|SP-02|FB-01|FB-02|FB-03|FB-04)(?![A-Za-z0-9])',str(v)) for v in row.values()):
+                          result['matches'].append({'member':n,'row':row})
+          (out/'d1-exact-original-channel-association.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print('D1_ORIGINAL_ASSOCIATION '+json.dumps(result,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r11-d1-original-channel-association
           path: r11-probe-output/
