@@ -1,0 +1,98 @@
+name: AMC8 R1.1 D1 exact necessary figure paint
+on:
+  push:
+    branches: [codex/r11-d1-final-20261128]
+    paths: ['.github/workflows/r11-d1-necessary-figure-paint.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  residual:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: fig2025, engine: chromium}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
+      - run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          D_PRODUCT: /tmp/d-product
+          D_ENGINE: ${{ matrix.engine }}
+          D_CASE: ${{ matrix.case }}
+          D_DAY: 0
+          D_ARCHIVE: ''
+        run: |
+          mkdir -p /tmp/d1-d2-harness
+          git archive 5ac7ebfd3c166490d447fa36fa24be5632f88a53 tools/r11-product | tar -x -C /tmp/d1-d2-harness
+          cd /tmp/d1-d2-harness
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tools/r11-product/d-r11-d2-dec01-continuation-20261201.py').read_text()
+          exec(s[:s.index('\ndef main():')])
+          def ck(z):
+           x['checks'][CASE]=z;save()
+          def figure_exam():
+           z={'groups':[]};ck(z)
+           for target in (['AMC8-2025-02'] if CASE=='fig2025' else ['AMC8-2000-24']):
+            math_home(p);select_scope(p,['A01','A02','R01','R02','N01','N02','G01','G02','G03','G04','D01','D02','S01','S02']);choose_group(p,target)
+            g={'group':target,'rows':[]};z['groups'].append(g);ck(z)
+            for i in range(10):
+             a=active(p);r={'active':a,'ui':cap('step-'+str(i)),'figures':p.evaluate("()=>[...document.querySelectorAll('#app img,#app svg,#app figure,#app [role=img]')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,src:e.currentSrc||null,complete:e.complete||null,naturalWidth:e.naturalWidth||null}))"),'ax':p.locator('#app').aria_snapshot()};g['rows'].append(r);ck(z)
+             if a['id']==target or a.get('kind')=='exam':
+              r['images']=[]
+              q=p.locator('#app img[data-rtm-statement-image]:visible')
+              r['expectedVisibleImages']=q.count();assert q.count()==2
+              r['decoded']=q.evaluate_all("async es=>{await Promise.all(es.map(e=>e.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return es.map(e=>({src:e.currentSrc,complete:e.complete,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,rect:e.getBoundingClientRect().toJSON()}))}")
+              r['settledUI']=cap('settled-figure');r['settledAX']=p.locator('#app').aria_snapshot()
+              assert all(e['complete'] and e['naturalWidth']>0 and e['rect']['height']>0 for e in r['decoded']);ck(z)
+              for f in r['figures']:
+               if f['src']:
+                rr=p.request.get(f['src']);r['images'].append({'src':f['src'],'status':rr.status,'sha256':hashlib.sha256(rr.body()).hexdigest()})
+              ck(z);break
+             # Advance necessary preparatory stages in native UI only, not an independent accuracy test.
+             contract=a.get('definition',{}).get('answerContract',{});v=contract.get('expected')
+             if contract.get('kind')=='choice' and v is not None:
+              q=p.locator('[data-action=rtmChoice][data-value="'+str(v)+'"]:visible')
+              if q.count()!=1:break
+              q.click();ready(p);click('rtmSubmit')
+             else:
+              q=p.locator('[data-rtm-input]:visible')
+              if q.count()!=1 or v is None:break
+              q.fill(str(v));ready(p);click('rtmSubmit')
+             r['navigationFeedback']=active(p).get('feedback');ck(z)
+             q=loc(p,'rtmNext')
+             if not q.count() or not q.first.is_enabled():break
+             q.first.click();ready(p);wait_task(p)
+           return z
+          with sync_playwright() as pw:
+           browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
+           kw={'viewport':{'width':1024,'height':768},'has_touch':True,'record_har_path':str(OUT/'native.har')}
+           if CASE=='perf':
+            q=list(Path('/tmp/d-latest').rglob('remaining-storage.json'));assert len(q)==1;kw['storage_state']=json.loads(q[0].read_text())
+           ctx=browser.new_context(**kw)
+           if CASE=='speech':
+            ctx.add_init_script("""(()=>{let p=null;const c=[];window.__d2Voice=c;const f={getVoices:()=>[{name:'D2 test',lang:'zh-CN',voiceURI:'d2'}],speak(u){p=u;c.push({action:'speak',text:u.text})},cancel(){c.push({action:'cancel',pending:p?.text||null});p=null},pause(){c.push({action:'pause'})},resume(){c.push({action:'resume'})},get speaking(){return !!p},get pending(){return false},get paused(){return false},addEventListener(){},removeEventListener(){}};Object.defineProperty(window,'speechSynthesis',{value:f,configurable:true});window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}}})()""")
+           p=ctx.new_page()
+           try:
+            x['identityBefore']=ident2();save();ck(figure_exam())
+           except Exception as e:x['errors'].append({'message':str(e),'trace':traceback.format_exc()});save()
+           finally:
+            try:x['identityAfter']=ident2()
+            except Exception as e:x['errors'].append({'identity':str(e)})
+            save();ctx.storage_state(path=str(OUT/'continuation-storage.json'));ctx.close();browser.close();srv.shutdown()
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-d1-necessary-figure-paint-${{ matrix.engine }}
+          path: /tmp/d1-d2-harness/r11-probe-output/
