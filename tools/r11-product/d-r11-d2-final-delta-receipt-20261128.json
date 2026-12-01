@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 128,
-  "remaining": 66,
+  "incrementalScopeSignoff": 129,
+  "remaining": 65,
   "delta": [
     {
       "id": "R14",
@@ -4969,6 +4969,68 @@
           "scope": "Original both-engine outsideAngle seed3 prehint DOM, accessibility, actual request and keyboard evidence."
         }
       ]
+    },
+    {
+      "id": "V13-VIC-08",
+      "index": 517,
+      "status": "PASS_EXECUTION_SCOPE",
+      "fullOriginalContractPass": false,
+      "scope": "补足原VIC-08实际当前阶段朗读脚本与题干、图表条件和提示图标签对应；真实双引擎语音API与AX证据，真声依原合同另列，不扩展为全部配置或真实声学通过。",
+      "evidence": [
+        {
+          "run": 46569166505,
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "artifacts": [
+            {
+              "id": 15449561280,
+              "engine": "chromium",
+              "sha256": "3715ef93630fe5c0a01a9e1e47f7bef8e37f55c5d626e0d591093cd6171e19fa"
+            },
+            {
+              "id": 15449446902,
+              "engine": "webkit",
+              "sha256": "2dae93e4f3162bf3cdcd5a35ae91081d7a27958ee9f889c945b04b158e9bffd3"
+            }
+          ],
+          "verifiedCRC": 2,
+          "verifiedSHA256": 2,
+          "task": "COMP-B29EB76B",
+          "recipe": "chartAverage/chartAverage/2/revision3",
+          "scope": "Native question read in both engines emitted exact visible question and all three actual frequency conditions (2 points/4 people, 4/1, 6/5); H1 AX SVG labels 2/4/6 and y-axis 0..5, question counts preserved; actual H1 read emitted only 图中所有人数合计是多少？. Exact utterance cancellation when switching to H1; reload retains main-h1 only, solutionSeen=false, editing, no attempts or extensions. Original contract explicitly separates real voice. Scope correspondence on observed representative case, not acoustic output/all configurations."
+        },
+        {
+          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+          "priorFormal": "167981868986a3ee8c63de294565c6055daa9b5e",
+          "releaseRun": 46534926825,
+          "run": 46535506820,
+          "artifacts": [
+            {
+              "id": 15435040582,
+              "sha256": "3460b9c636e70973dc3a3ec326caaf5379248810901c37cbf199e0b89d62cd90"
+            },
+            {
+              "id": 15433108864,
+              "sha256": "f3aa64f90934f2e31c85ad9e53177fd2d8f1b9536a13d66ae37a18a270d5c8aa"
+            }
+          ],
+          "verifiedCRC": 2,
+          "verifiedSHA256": 2,
+          "errors": 0,
+          "scope": "Independent public exact recipe pairedSum COMP-3F7E4F7B seed1 revision3; H1/H2 two rows five actual cells, exact even order/reverse, aligned x/width and pair sums12. rotatingColors COMP-3C31976D seed1 revision3 actual explanation explicitly gcd(5,3)=1, 10/5=2 and general periodic exception; independently enumerated 10 arrangements 2 orbits size5. Both engines before/after 4 entry hashes and release sourceSha match; identity/signature and attempt arrays exact, no submissions. PASS affected assertions only. No D2 production change, no entire contract promotion or issue close."
+        },
+        {
+          "ref": "1d656d51be66200254fa27562f41b6a78a9431d8",
+          "runs": [
+            46448279452,
+            46449160368,
+            46444906778,
+            46445808200
+          ],
+          "verifiedCRC": 12,
+          "verifiedSHA256": 12,
+          "scope": "Four cold scaffold cases actual wrong first→H1/H2→repair→variant first correct but independent=false; reload keys/main preserved, feedback normalized. ChartAverage question reading text matches quantities, explicit stop, synthetic speech backend only; no actual audio or route cancellation. Parser44/44 judgment36/36 pure module tests; not learner actions. Original D1 process/method/transfer preserved."
+        }
+      ]
     }
   ],
   "partial": [
@@ -8043,77 +8105,6 @@
       }
     },
     {
-      "id": "V13-VIC-08",
-      "index": 517,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null,
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "语音请求和真实图示",
-        "missing": "实际朗读文本和图示标签完整对应",
-        "evidence": [
-          {
-            "run": 46331678718,
-            "artifacts": [
-              15338491250,
-              15337529274,
-              15337104972
-            ],
-            "scope": "Actual no_voice/access events, prehint audio request, hint persistence; no acoustic claim."
-          },
-          {
-            "run": 46347935215,
-            "artifacts": [
-              15344469236,
-              15344643711
-            ],
-            "scope": "Same archived graph and attempts exact after reading entry, plan, reload and math return."
-          }
-        ]
-      },
-      "dec01Continuation": {
-        "status": "PARTIAL_RETAINED",
-        "evidence": [
-          {
-            "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-            "priorFormal": "167981868986a3ee8c63de294565c6055daa9b5e",
-            "releaseRun": 46534926825,
-            "run": 46535506820,
-            "artifacts": [
-              {
-                "id": 15435040582,
-                "sha256": "3460b9c636e70973dc3a3ec326caaf5379248810901c37cbf199e0b89d62cd90"
-              },
-              {
-                "id": 15433108864,
-                "sha256": "f3aa64f90934f2e31c85ad9e53177fd2d8f1b9536a13d66ae37a18a270d5c8aa"
-              }
-            ],
-            "verifiedCRC": 2,
-            "verifiedSHA256": 2,
-            "errors": 0,
-            "scope": "Independent public exact recipe pairedSum COMP-3F7E4F7B seed1 revision3; H1/H2 two rows five actual cells, exact even order/reverse, aligned x/width and pair sums12. rotatingColors COMP-3C31976D seed1 revision3 actual explanation explicitly gcd(5,3)=1, 10/5=2 and general periodic exception; independently enumerated 10 arrangements 2 orbits size5. Both engines before/after 4 entry hashes and release sourceSha match; identity/signature and attempt arrays exact, no submissions. PASS affected assertions only. No D2 production change, no entire contract promotion or issue close."
-          },
-          {
-            "ref": "1d656d51be66200254fa27562f41b6a78a9431d8",
-            "runs": [
-              46448279452,
-              46449160368,
-              46444906778,
-              46445808200
-            ],
-            "verifiedCRC": 12,
-            "verifiedSHA256": 12,
-            "scope": "Four cold scaffold cases actual wrong first→H1/H2→repair→variant first correct but independent=false; reload keys/main preserved, feedback normalized. ChartAverage question reading text matches quantities, explicit stop, synthetic speech backend only; no actual audio or route cancellation. Parser44/44 judgment36/36 pure module tests; not learner actions. Original D1 process/method/transfer preserved."
-          }
-        ],
-        "originalMissingRetained": true
-      }
-    },
-    {
       "id": "V13-VNL-01",
       "index": 519,
       "route": "parent-history-scope",
@@ -8369,6 +8360,37 @@
             "verifiedCRC": 12,
             "verifiedSHA256": 12,
             "scope": "Four cold scaffold cases actual wrong first→H1/H2→repair→variant first correct but independent=false; reload keys/main preserved, feedback normalized. ChartAverage question reading text matches quantities, explicit stop, synthetic speech backend only; no actual audio or route cancellation. Parser44/44 judgment36/36 pure module tests; not learner actions. Original D1 process/method/transfer preserved."
+          }
+        ],
+        "originalMissingRetained": true
+      },
+      "dec01SharedQAExit": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "ref": "c0cb590385c3467b883a6c7488077d583bc2483d",
+            "run": 46569811223,
+            "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+            "artifacts": [
+              {
+                "id": 15450051016,
+                "engine": "webkit",
+                "sha256": "ba606e85802056befa736580c05b076f65452921fa96d7cc30cfcf95a4a1c547"
+              },
+              {
+                "id": 15449253715,
+                "engine": "chromium",
+                "sha256": "b4e0b88a9bced27d286e1642356a1f96c2aaef6433ee49e21df2cd507ec84be6"
+              },
+              {
+                "id": 15449811113,
+                "scope": "original source association",
+                "sha256": "060e4113c637182c6dce2d3b4a858d5db03494c441c8b54212d9cc5216f397ab"
+              }
+            ],
+            "verifiedCRC": 3,
+            "verifiedSHA256": 3,
+            "scope": "QA seed197 COMP-5DFC803E actual ←换主题 click leaves same active task/session, after click no new cancel of pending utterance in either engine, wait TimeoutError. No actual exit observed, no pass; distinguish from shared normal math-reading switch pass. Original channel association is source provenance, not runtime verification."
           }
         ],
         "originalMissingRetained": true
@@ -16739,5 +16761,50 @@
       }
     ],
     "limits": "Original 13 human UAT retained; all prior signoffs and dec01Continuation unchanged. Product and public ledger untouched. New P-D teaching continuation write was blocked by execution environment; no new attempt or signoff claimed. Exact original residual list maintained, no full internal closure asserted."
+  },
+  "dec01SharedVICClosure": {
+    "base": "db0b9f1afaa8350b4e52c38ccc6056d7dc3829e5",
+    "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+    "newContractSignoffs": [
+      "V13-VIC-08"
+    ],
+    "sharedD1": {
+      "ref": "c0cb590385c3467b883a6c7488077d583bc2483d",
+      "run": 46569811223,
+      "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
+      "artifacts": [
+        {
+          "id": 15450051016,
+          "engine": "webkit",
+          "sha256": "ba606e85802056befa736580c05b076f65452921fa96d7cc30cfcf95a4a1c547"
+        },
+        {
+          "id": 15449253715,
+          "engine": "chromium",
+          "sha256": "b4e0b88a9bced27d286e1642356a1f96c2aaef6433ee49e21df2cd507ec84be6"
+        },
+        {
+          "id": 15449811113,
+          "scope": "original source association",
+          "sha256": "060e4113c637182c6dce2d3b4a858d5db03494c441c8b54212d9cc5216f397ab"
+        }
+      ],
+      "verifiedCRC": 3,
+      "verifiedSHA256": 3,
+      "scope": "QA seed197 COMP-5DFC803E actual ←换主题 click leaves same active task/session, after click no new cancel of pending utterance in either engine, wait TimeoutError. No actual exit observed, no pass; distinguish from shared normal math-reading switch pass. Original channel association is source provenance, not runtime verification."
+    },
+    "cumulative": 129,
+    "remaining": 65,
+    "internal": 52,
+    "realUAT": 13,
+    "remote": {
+      "scoped": 47,
+      "total": 49,
+      "remaining": [
+        "X02",
+        "F03"
+      ]
+    },
+    "limits": "Original exact residuals retained; no new test, duplicated signoff, global ledger, product or workflow mutation."
   }
 }
