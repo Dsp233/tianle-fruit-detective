@@ -65,7 +65,8 @@ DESIGN=r"""
  const variationGuidance={};
  function guidance(ids,h1,h2){for(const id of ids.split(' '))variationGuidance[id]=[h1,h2]}
  guidance('reverseDigits','先把交换前后的两位数与它们的十位、个位分别对应。变式保留的是哪一个和？','设两个数字为a、b。交换前后的数可写成10a+b和10b+a；用两数的和确定数字和，再用新数字差判断较小两位数。');
- guidance('fractionBackwards fractionSharedRemainder','给每次取走的分数圈出它对应的整体；后一次还以剩余量为整体吗？','把最初总数看作一整个量，两次取出的量都按题目指定的整体表示；用原量减去两次用量。');
+ guidance('fractionBackwards','给每次取走的分数圈出它对应的整体；后一次还以剩余量为整体吗？','把最初总数看作一整个量，两次取出的量都按题目指定的整体表示；用原量减去两次用量。');
+ guidance('fractionSharedRemainder','给每次取走的分数圈出它对应的整体；后一次还以剩余量为整体吗？','把最初总数看作一整个量，两次取出的量都按题目指定的整体表示；从原量减去第一次取出量，加上中间放回的量，再减去第二次取出量。');
  guidance('percentRoundTrip percentRestore','要恢复到原价，先找出第一次变价后与原价之间的差额。百分比以哪个价格为整体？','把恢复时需要增加或减少的金额作为分子，变价后的价格作为分母；再换算成百分比。');
  guidance('squareBorder','沿新边框的左侧和上侧描线；看看相接的角属于哪几条边。','把两条新增边分别计数，再核对左上相接处是否被重复计入。');
  guidance('ratioEqualize','变式只改变蓝球数，红球的原来数量如何保持？','用原来的比和两种球的数量差还原各组数量；只从蓝球中扣掉题给数量，再求新的合计。');
