@@ -1,0 +1,34 @@
+name: R1.1 C167 returned quantity public release verification
+on:
+  push:
+    branches: [codex/r11-c-167-returned-validation-20261201]
+    paths: ['.github/workflows/r11-c-167-returned-public.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage exact frozen baseline and merged release
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/c-old" d81d3d2527a240ec745016a5f432e504c92077aa
+          git worktree add --detach "$RUNNER_TEMP/c-new" 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Verify actual public identity, exact changed bytes and affected browser paths
+        run: python3 tools/final-integration/r11_c_167_returned_test.py --baseline "$RUNNER_TEMP/c-old" --candidate "$RUNNER_TEMP/c-new" --out c-public-evidence --engine ${{ matrix.engine }} --sha 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc --public https://dsp233.github.io/tianle-fruit-detective/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c167-returned-public-${{ matrix.engine }}
+          path: c-public-evidence/
