@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 independent version and residual archived behavior
+name: AMC8 R1.1 D2 exact new native residual continuation
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,11 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: version, engine: chromium}
-          - {case: version, engine: webkit}
-          - {case: pc, engine: webkit, run: 46580354153, artifact: r11-d2-dec01-residual45b-pc_method-webkit}
-          - {case: crossb_graph, engine: chromium, run: 46643047103, artifact: r11-d2-dec01-residual45b-crossb-chromium}
-          - {case: riskw11, engine: webkit}
+          - {case: nexta, engine: chromium, run: 46645054930, artifact: r11-d1-native-transfer-A-chromium}
+          - {case: nextb, engine: chromium, run: 46645054930, artifact: r11-d1-native-transfer-B-chromium}
+          - {case: nextc, engine: webkit, run: 46645054930, artifact: r11-d1-native-transfer-C-webkit}
+          - {case: readc, engine: webkit, run: 46645054930, artifact: r11-d1-native-transfer-C-webkit}
+          - {case: legacyw1, engine: chromium, run: 46643047103, artifact: r11-d2-dec01-residual45b-riskw1-chromium}
+          - {case: legacyw1, engine: webkit, run: 46643047103, artifact: r11-d2-dec01-residual45b-riskw1-webkit}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -50,116 +51,72 @@ jobs:
           def ck(z):
            x['checks'][CASE]=z;save()
           def reading_question():
-           return p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return {id:c.question?.id,prompt:c.question?.prompt,options:c.question?.options,material:c.material?.id}}")
-          def crossb():
-           ready_profile(p);base=raw(KEY);rd=events(RKEY);z={'session':base['topicPractice']['session']['id']};ck(z)
-           reading_home(p);rdclick('rdResume');c=reading_question();z['reading']=c;z['before']=cap('reading-before');ck(z)
-           assert c['id']=='R2-S04-2' and not any(e.get('questionId')==c['id'] and e.get('type')=='attempt' for e in rd.values())
-           q=[e for e in loc(p,'rdPick').all() if re.sub(r'\s+','',rdclean(e))=='2格、2格、3格'];assert len(q)==1
-           q[0].click();rdclick('rdSubmit');z['newRead']=[e for k,e in events(RKEY).items() if k not in rd and e.get('type')=='attempt'];z['readAfter']=cap('reading-correct');ck(z)
-           math_home(p);click('topicResume');q=current();assert q['id']=='COMP-2200C794' and q['answerState']=='correct';z['oldMath']=q;ck(z)
-           # Do not re-answer. Finish semantic graph on the already saved assisted problem, explicitly post-answer.
-           box=p.locator('[data-sketch-scope=main]:visible')
-           if not box.count():click('learnerSketchOpen');box=p.locator('[data-sketch-scope=main]:visible')
-           z['beforeGraph']=full()['work']['scopes']['main']['sketch'];ck(z)
-           for label,val in [('每份长度','5'),('长（米）','10'),('周长（米）','30')]:
-            box.locator('[data-learner-sketch-input=labelInput]').fill(label);box.locator('[data-learner-sketch-input=valueInput]').fill(val);box.locator('[data-action=learnerSketchAdd]').click();ready(p)
-           nodes=full()['work']['scopes']['main']['sketch']['nodes']
-           z['graphInputs']=box.locator('input,select').evaluate_all("es=>es.map(e=>({html:e.outerHTML,options:e.tagName==='SELECT'?[...e.options].map(o=>({value:o.value,label:o.text})):null}))");ck(z)
-           z['postAnswerGraph']=full()['work']['scopes']['main']['sketch'];z['afterGraph']=cap('graph')
-           # Verify relation via actual native relation tool, no claim of retrospective independent reasoning.
-           if not p.locator('[data-competition-input=relation]:visible').count():click('competitionModelToggle')
-           q=p.locator('[data-competition-input=relation][data-scope=main]:visible');assert q.count()==1
-           q.fill('每份=5/1;长=2*5;周长=2*(5+10)');click('competitionRelationCheck');z['relation']=cap('relation-check');z['relationWork']=full()['work']['scopes']['main'];z['oldExact']=old_exact(base,rd);assert all(z['oldExact'].values());return z
-          def pc():
-           ready_profile(p);base=raw(KEY);rd=events(RKEY);z={'session':base['topicPractice']['session']['id']};ck(z)
-           math_home(p);click('topicResume');q=current();assert q['id']=='COMP-3DAADF89' and q['answerState']=='correct'
-           # Original answered item remains untouched. Only actual relation verification, not second answer.
-           if not p.locator('[data-competition-input=relation]:visible').count():click('competitionModelToggle')
-           for code in ['A02.01','A02.04','G01.03']:
-            a=p.locator('[data-action=competitionTool][data-code="'+code+'"]:visible')
-            if a.count() and a.first.get_attribute('aria-pressed')!='true':a.first.click();ready(p)
-           a=p.locator('[data-competition-input=relation][data-scope=main]:visible');assert a.count()==1
-           a.fill('新增=7*7-5*5');click('competitionRelationCheck');z['firstMethod']=cap('area-method');z['firstWork']=full()['work']['scopes']['main'];ck(z)
-           # Alternate method is mathematically valid but not licensed by this original profile. Do not force it.
-           z['alternate']='7+7+5+5=24; boundary-strips not licensed (C01)';z['eligibility']=q['eligibility'];z['oldExact']=old_exact(base,rd);ck(z)
-           click('next');q=current();z['next']=q;assert q['answerState']=='editing' and q['id'] not in {e['taskId'] for e in base['competition']['attempts']};ck(z)
-           v,w=solve(q);z['derived']={'value':v,'reason':w};ck(z)
-           enter(str(v));click('check');z['first']=cap('new-first');z['event']=raw(KEY)['competition']['attempts'][-1];z['oldExact']=old_exact(base,rd);ck(z)
-           assert z['event']['correct'] and z['event']['firstAttempt']
-           a=loc(p,'competitionIndependentVariation')
-           if a.count() and a.first.is_enabled():
-            a.first.click();ready(p);z['variant']=cap('new-variant');z['variantWork']=full();ck(z)
+           return p.evaluate("()=>{let c=window.__AMC8_ReadingRuntime.engine().current();return {id:c.question?.id,prompt:c.question?.prompt,options:c.question?.options,material:c.material?.id,text:c.material?.text}}")
+          def next_native():
+           ready_profile(p);base=raw(KEY);rd=events(RKEY);z={'session':base['topicPractice']['session']['id'],'rows':[]};ck(z)
+           math_home(p);click('topicResume');q=current();z['resume']=q;ck(z)
+           seen={e.get('taskId') for e in base['competition']['attempts']}
+           if q['id'] in seen or q['answerState']!='editing':
+            a=loc(p,'next');assert a.count() and a.first.is_enabled(),q['id'];a.first.click();ready(p);q=current()
+           for i in range(3):
+            row={'before':q,'screen':cap('fresh-'+str(i))};z['rows'].append(row);ck(z)
+            assert q['id'] not in seen and q['answerState']=='editing' and q['eligibility']['eligible'];seen.add(q['id'])
+            assert not q['help']['revealedHintIds'] and not q['help']['solutionSeen']
+            # Derive solely from prompt. Existing solver must support the new family; otherwise retain its untouched archive.
+            val,why=solve(q);row['derived']={'value':str(val),'reason':why};ck(z)
+            if CASE=='nextb' and i==0:
+             row['graph']=sketch_actual(q);row['graphScreen']=cap('fresh-graph');ck(z)
+             choices=loc(p,'competitionPick')
+             if choices.count():
+              a=next((a for a in choices.all() if norm(a.inner_text())!=norm(str(val))),None);assert a is not None;a.click()
+             else:enter(str(F(val)+1))
+             click('check');row['wrong']=raw(KEY)['competition']['attempts'][-1];row['wrongUI']=cap('fresh-wrong');ck(z);assert not row['wrong']['correct']
+             click('competitionHint');row['H1']=cap('fresh-h1');ck(z)
+             a=loc(p,'competitionHintMore')
+             if a.count() and a.first.is_enabled():a.first.click();ready(p);row['H2']=cap('fresh-h2');ck(z)
+            if CASE=='nextc' and i==0:
+             # Record actual available legal tools and relation interface prior to any answer; do not assert equivalence on UI alone.
+             a=loc(p,'competitionModelToggle')
+             if a.count() and a.first.is_enabled():
+              a.first.click();ready(p);row['modelUI']=cap('fresh-model');row['modelControls']=p.locator('#app [data-action]:visible').evaluate_all('es=>es.map(e=>({a:e.dataset.action,code:e.dataset.code,t:e.innerText}))');ck(z)
+            n=len(raw(KEY)['competition']['attempts']);enter(str(val));click('check');row['event']=raw(KEY)['competition']['attempts'][-1];row['after']=cap('fresh-answer-'+str(i));row['afterTask']=current();row['oldExact']=old_exact(base,rd);ck(z)
+            assert len(raw(KEY)['competition']['attempts'])==n+1 and row['event']['correct'] and all(row['oldExact'].values())
+            # Test only an available new extension. Leave it unsubmitted for independent semantic review.
+            a=loc(p,'competitionIndependentVariation')
+            if a.count() and a.first.is_enabled():
+             a.first.click();ready(p);row['newVariant']=cap('fresh-variant-'+str(i));row['variantWork']=full();ck(z);break
+            if i<2:
+             a=loc(p,'next')
+             if not a.count() or not a.first.is_enabled():break
+             a.first.click();ready(p);q=current()
            return z
-          def single():
-           # Distinct cold single-topic scope; previously blocked A01/A02/D01 are frozen.
-           original_home();select_scope(p,['R01']);z={'scope':cap('single-r01'),'rows':[]};ck(z)
-           q=loc(p,'topicStart')
-           if not q.count() or not q.first.is_enabled():z['blocked']=True;return z
-           q.first.click();ready(p);base=raw(KEY);rd=events(RKEY);seen=set()
-           for i in range(10):
-            q=current();a={'before':q};z['rows'].append(a);ck(z)
-            assert q['id'] not in seen and q['eligibility']['eligible'] and q['answerState']=='editing';seen.add(q['id'])
-            v,w=solve(q);a['derivation']=w;enter(str(v));click('check');a['event']=raw(KEY)['competition']['attempts'][-1];ck(z)
-            if not a['event']['correct']:break
-            if i<9:click('next')
-           z['oldExact']=old_exact(base,rd);return z
-          def risk():
-           # Original two flagged historical diagnostic sets; exact native availability, no answer submission.
-           d=config((ROOT/'index.html').read_text())['reading']['data'][0];j=json.loads(unpack(d,lambda n:(ROOT/n).read_bytes()))
-           wanted='DX-W01-F3-S' if CASE=='riskw1' else 'DX-W11-F1-S'
-           sets=[ss for ss in j['diagnostics']['sets'] if any(m['id']==wanted for f in ss['forms'] for m in f['materials'])]
-           assert len(sets)==1;ss=sets[0];z={'wanted':wanted,'set':ss['id'],'forms':[{k:f.get(k) for k in ['id','condition','materials']} for f in ss['forms']]};ck(z)
-           reading_home(p);rdclick('rdParent');q=p.locator('[data-action=rdDxSet][data-set="'+ss['id']+'"]:visible');assert q.count()==1;q.click();rdready(p);z['selected']=cap('legacy-selected');ck(z)
-           q=loc(p,'rdKnowledgeConfirm')
-           if q.count() and loc(p,'rdDiagnostic').first.is_disabled():q.first.click();rdready(p)
-           q=loc(p,'rdDiagnostic');z['enabled']=q.count()>0 and q.first.is_enabled();ck(z)
-           if z['enabled']:
-            q.first.click();rdready(p);z['entered']=cap('legacy-entry');z['current']=reading_question();z['session']=rdstate(p)['snapshot'].get('session')
+          def reading_continue():
+           ready_profile(p);base=raw(KEY);rd=events(RKEY);reading_home(p);rdclick('rdResume');z={'session':rdstate(p)['snapshot'].get('session'),'rows':[]};ck(z)
+           # Continue beyond an already answered question only via actual next control; no duplicate answer.
+           c=reading_question();z['initial']=c;z['initialUI']=cap('read-initial');ck(z)
+           old={e.get('questionId') for e in rd.values() if e.get('type')=='attempt'}
+           if c['id'] in old:
+            actions=p.locator('#app [data-action]:visible').evaluate_all('es=>es.map(e=>({a:e.dataset.action,t:e.innerText,disabled:e.disabled}))');z['actions']=actions;ck(z)
+            a=loc(p,'rdNext')
+            if not a.count() or not a.first.is_enabled():return z
+            a.first.click();rdready(p);c=reading_question()
+           z['newQuestion']=c;z['newUI']=cap('read-new');z['geometry']=p.locator('.rd-char:visible').evaluate_all('es=>es.map(e=>({text:e.innerText,rect:e.getBoundingClientRect().toJSON(),font:getComputedStyle(e).fontSize,display:getComputedStyle(e).display}))');z['oldExact']=old_exact(base,rd);ck(z)
            return z
-          def read_semantics():
-           # Resume exact P-C reading archive, day64 unsubmitted item; inspect only new actual question.
-           ready_profile(p);base=raw(KEY);rd=events(RKEY);reading_home(p);rdclick('rdResume')
-           z={'session':rdstate(p)['snapshot'].get('session'),'story':cap('day64-resume')};ck(z)
-           if loc(p,'rdReadDone').count() and loc(p,'rdReadDone').first.is_enabled():rdclick('rdReadDone')
-           c=reading_question();z['question']=c;z['controls']=p.locator('#app [data-action]:visible').evaluate_all('es=>es.map(e=>({a:e.dataset.action,d:{...e.dataset},t:e.innerText}))');z['ui']=cap('question');ck(z)
-           assert c['id']=='R2-S64-1' and not any(e.get('questionId')==c['id'] and e.get('type')=='attempt' for e in rd.values())
-           q=[q for q in p.locator('#app [data-action]:visible').all() if norm(rdclean(q))==norm('重叠 1 厘米') and q.get_attribute('data-action')!='rdChar']
-           if len(q)==1:q[0].click();rdready(p);rdclick('rdSubmit');z['derivation']='3+4−1=6';z['new']=[e for k,e in events(RKEY).items() if k not in rd and e.get('type')=='attempt'];z['after']=cap('reading-submitted')
+          def legacy_continue():
+           ready_profile(p);base=raw(KEY);rd=events(RKEY);reading_home(p);z={'session':raw(RKEY).get('session'),'rows':[]};ck(z)
+           a=loc(p,'rdResume')
+           if a.count() and a.first.is_enabled():a.first.click();rdready(p)
+           else:return z
+           for i in range(8):
+            c=reading_question();row={'current':c,'session':rdstate(p)['snapshot'].get('session'),'UI':cap('legacy-'+str(i))};z['rows'].append(row);ck(z)
+            if c['material']=='DX-W01-F3-S':break
+            # No answer key use or submission; only legitimate continuation via visible skip/next/reading controls.
+            a=loc(p,'rdNext')
+            if not a.count() or not a.first.is_enabled():
+             a=loc(p,'rdReadDone')
+            if not a.count() or not a.first.is_enabled():break
+            a.first.click();rdready(p)
            z['oldExact']=old_exact(base,rd);return z
-          def version():
-           p.goto(PUB,wait_until='domcontentloaded');p.locator('[data-home-hub]').wait_for(timeout=30000)
-           z={'hub':cap('version-hub')};ck(z)
-           q=p.locator('footer details summary');assert q.count();q.first.click()
-           q=p.locator('footer a').filter(has_text='查看版本与验收状态');assert q.count()==1;q.click();p.wait_for_load_state('domcontentloaded')
-           z['version']=p.locator('body').inner_text();z['url']=p.url;z['links']=p.locator('a').evaluate_all('es=>es.map(e=>({text:e.innerText,href:e.href}))');z['shot']=snap(p,'version-index');ck(z)
-           assert '唯一依据' in z['version'] and '若回执不可用，不得以历史清单推断当前身份' in z['version']
-           a=p.get_by_role('link',name='查看当前正式发布身份',exact=True);assert a.count()==1
-           with p.expect_navigation(wait_until='domcontentloaded'):a.click()
-           z['currentURL']=p.url;z['receipt']=json.loads(p.locator('body').inner_text());ck(z)
-           assert z['receipt']['sourceSha']==FORMAL and z['receipt']['mode']=='release'
-           p.go_back(wait_until='domcontentloaded');a=p.get_by_role('link',name='W1 历史内容基线与入口校验清单（非当前发布身份）',exact=True);assert a.count()==1
-           with p.expect_navigation(wait_until='domcontentloaded'):a.click()
-           z['legacyURL']=p.url;z['legacy']=json.loads(p.locator('body').inner_text())
-           z['legacyHash']=hashlib.sha256(p.request.get(p.url).body()).hexdigest()
-           assert z['legacy']['sourceCommit']=='f935008b75d79cfc44610b197122c01e1b6b9a6e'
-           assert z['legacyHash']==hashlib.sha256((ROOT/'muse/rc79/manifest.json').read_bytes()).hexdigest()
-           p.go_back(wait_until='domcontentloaded');z['returned']=snap(p,'version-return');return z
-          def crossb_graph():
-           ready_profile(p);base=raw(KEY);rd=events(RKEY);z={'session':base['topicPractice']['session']['id']};ck(z)
-           math_home(p);click('topicResume');q=current();z['cursor']=q;ck(z)
-           if q['id']!='COMP-2200C794':
-            a=loc(p,'topicPrevious');assert a.count() and a.first.is_enabled();a.first.click();ready(p);q=current()
-           z['restored']=q;ck(z);assert q['id']=='COMP-2200C794' and q['answerState']=='correct'
-           box=p.locator('[data-sketch-scope=main]:visible')
-           if not box.count():click('learnerSketchOpen');box=p.locator('[data-sketch-scope=main]:visible')
-           z['beforeGraph']=full()['work']['scopes']['main']['sketch'];ck(z)
-           for label,val in [('每份长度','5'),('长（米）','10'),('周长（米）','30')]:
-            box.locator('[data-learner-sketch-input=labelInput]').fill(label);box.locator('[data-learner-sketch-input=valueInput]').fill(val);box.locator('[data-action=learnerSketchAdd]').click();ready(p)
-           z['graph']=full()['work']['scopes']['main']['sketch'];z['graphUI']=cap('post-answer-graph');ck(z)
-           if not p.locator('[data-competition-input=relation]:visible').count():click('competitionModelToggle')
-           a=p.locator('[data-competition-input=relation][data-scope=main]:visible');assert a.count()==1
-           a.fill('每份=5/1;长=2*5;周长=2*(5+10)');click('competitionRelationCheck');z['relation']=cap('relation-check');z['relationWork']=full()['work']['scopes']['main'];z['oldExact']=old_exact(base,rd);assert all(z['oldExact'].values());return z
           
           with sync_playwright() as pw:
            browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
@@ -167,7 +124,7 @@ jobs:
            fs=list(Path('/tmp/d-latest').rglob('*-storage.json'))
            if fs:assert len(fs)==1,fs;kw['storage_state']=json.loads(fs[0].read_text())
            ctx=browser.new_context(**kw);p=ctx.new_page();p.set_default_timeout(18000);p.on('dialog',lambda d:d.accept() if '家长' in d.message or d.type=='beforeunload' or '草稿' in d.message else d.dismiss())
-           try:x['identityBefore']=ident2();save();ck({'crossb':crossb,'pc':pc,'single':single,'riskw1':risk,'riskw11':risk,'reading':read_semantics,'version':version,'crossb_graph':crossb_graph}[CASE]())
+           try:x['identityBefore']=ident2();save();ck({'nexta':next_native,'nextb':next_native,'nextc':next_native,'readc':reading_continue,'legacyw1':legacy_continue}[CASE]())
            except Exception as e:x['errors'].append({'message':str(e),'trace':traceback.format_exc()});save()
            finally:
             try:x['identityAfter']=ident2()
@@ -178,5 +135,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec01-residual44b-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-dec01-residual43-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
