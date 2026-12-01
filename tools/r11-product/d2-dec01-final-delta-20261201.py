@@ -98,6 +98,80 @@ def pd_continue():
  # Strictly do not accept empty visual or mismatched scope.
  z['figureExact']=bool(z.get('beforeFigure')) and z['beforeFigure']==z['afterFigure']==z['refreshFigure']
  return z
+def parent_support():
+ # Restore exact D1 C17 state, no resubmission and no synthetic record creation.
+ report=json.loads(next(Path('/tmp/d-latest').rglob('d1-native-remediation.json')).read_text())
+ assert report['formal']==FORMAL and not report['errors'] and report['disposition']=='OBSERVED'
+ orig=report['steps'][-1]['record']; probe=next(s['active']['attemptId'] for s in report['steps'] if s['label']=='04-probe')
+ parent=report['steps'][0]['active']['attemptId']; assert probe!=parent
+ pe=[e for e in orig['eventsById'].values() if e.get('attemptId')==probe and e.get('type')=='response_submitted']
+ assert len(pe)==2 and all(e.get('evidenceScope')=='remediation_support_only' for e in pe),pe
+ ready_profile(p); before=raw(KEY); assert retained(orig['eventsById'],events(KEY))
+ math_home(p); q=p.locator('#app summary').filter(has_text='家长查看').first
+ if loc(p,'progress').count()==0 and q.count() and not q.evaluate('e=>e.parentElement.open'):q.click();ready(p)
+ click('progress')
+ def projection():
+  return p.evaluate("""()=>[...document.querySelectorAll('[data-math-independent-errors],[data-math-support-queue]')].map(e=>({section:e.hasAttribute('data-math-independent-errors')?'independent':'support',html:e.outerHTML,text:e.innerText,links:[...e.querySelectorAll('[data-action],a')].map(q=>({action:q.dataset.action||null,id:q.dataset.id||null,code:q.dataset.code||null,href:q.getAttribute('href'),text:q.innerText,html:q.outerHTML}))}))""")
+ z={'probe':probe,'parent':parent,'supportEvents':pe,'before':orig,'projection':projection(),'parentUI':cap('c17-parent-projection')}
+ # Only click a native exact attempt link; a task-level link cannot prove probe identity.
+ qs=p.locator('[data-math-support-queue] [data-action=rtmReview]:visible')
+ z['supportReviewCandidates']=qs.evaluate_all("xs=>xs.map(e=>({html:e.outerHTML,text:e.innerText}))")
+ for q in qs.all():
+  if probe in q.evaluate('e=>e.outerHTML'):
+   q.click();ready(p);z['review']=cap('c17-support-review');z['activeReview']=active(p);break
+ z['after']=projection(); z['oldExact']=retained(orig['eventsById'],events(KEY)) and before.get('competition',{}).get('attempts')==raw(KEY).get('competition',{}).get('attempts')
+ return z
+def pd_figure():
+ # Exact original P-D answered graphic variation; reveal only post-answer help.
+ ready_profile(p); old=raw(KEY);r0=events(RKEY);s=old['topicPractice']['session'];assert s['id']=='1796007506254-qo5vc3'
+ wanted='COMP-1B5050FB'
+ def reach():
+  if not p.evaluate("()=>typeof playerTask==='function'&&playerTask()?.id==='COMP-1B5050FB'"):
+   math_home(p);click('topicResume')
+   for i in range(8):
+    if work()['id']==wanted:break
+    click('topicPrevious')
+  v=work();assert v['id']==wanted
+  if not v['active'].startswith('variation:'):click('competitionIndependentVariation')
+  v=work();assert v['scopes'][v['active']]['answerState']=='correct'
+  return v
+ def figures():
+  return p.evaluate("""()=>[...document.querySelectorAll('#app svg,#app figure,#app .scene-strip-rows')].filter(e=>e.getClientRects().length).map(e=>({html:e.outerHTML,text:e.textContent,rect:e.getBoundingClientRect().toJSON()}))""")
+ z={'before':reach()}
+ ext=p.locator('details.competition-extension:visible').first
+ q=ext.locator('[data-action=competitionHint]:visible').first
+ assert q.count() and q.is_enabled();q.click();ready(p)
+ z['h1']=work();z['h1Figures']=figures();z['h1UI']=cap('pd-answered-h1')
+ q=ext.locator('[data-action=competitionHintMore]:visible:enabled')
+ if q.count():q.first.click();ready(p)
+ z['h2']=work();z['h2Figures']=figures();z['h2UI']=cap('pd-answered-h2')
+ z['preExit']=work()
+ click('topicExit');z['exit']=cap('pd-figure-exit');z['return']=reach();z['returnFigures']=figures();z['returnUI']=cap('pd-figure-return')
+ p.reload(wait_until='domcontentloaded');ready(p);z['reload']=reach();z['reloadFigures']=figures();z['reloadUI']=cap('pd-figure-reload')
+ scope=z['preExit']['active']
+ def stable(v):return {k:v['scopes'][scope][k] for k in ('input','answerState','key')}
+ z['answerStable']=stable(z['preExit'])==stable(z['return'])==stable(z['reload'])
+ z['helpStable']=z['preExit']['scopes'][scope]['help']==z['return']['scopes'][scope]['help']==z['reload']['scopes'][scope]['help']
+ z['figureExact']=bool(z['h2Figures']) and z['h2Figures']==z['returnFigures']==z['reloadFigures']
+ z['figureMarkupExact']=bool(z['h2Figures']) and [v['html'] for v in z['h2Figures']]==[v['html'] for v in z['returnFigures']]==[v['html'] for v in z['reloadFigures']]
+ now=raw(KEY);z['attemptsExact']=old['competition']['attempts']==now['competition']['attempts'] and old['competition']['extensions']==now['competition']['extensions'];z['oldReadingExact']=retained(r0,events(RKEY));z['oldMathExact']=retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY))
+ return z
+def ungraded_gate():
+ # Actual ungraded original P-D current task, no new answer or hint.
+ ready_profile(p);old=raw(KEY);r0=events(RKEY);math_home(p);click('topicResume')
+ a=work();assert a['id']=='COMP-BA684C3A' and a['scopes']['main']['answerState']=='editing'
+ def observed():
+  v=work();return {'work':v,'controls':controls(p),'aria':p.locator('#app').aria_snapshot(),'visible':p.locator('#app').inner_text(),'solutionControls':p.locator('#app [data-action=competitionShowSolution]:visible').count(),'solutionText':p.locator('#app .competition-solutions:visible').count()}
+ z={'before':observed(),'beforeShot':snap(p,'ungraded-before')}
+ p.reload(wait_until='domcontentloaded');ready(p)
+ if loc(p,'topicResume').count() and loc(p,'topicResume').first.is_enabled():click('topicResume')
+ z['after']=observed();z['afterShot']=snap(p,'ungraded-after')
+ z['stateExact']=z['before']['work']==z['after']['work']
+ z['permissionUnchanged']=z['before']['solutionControls']==z['after']['solutionControls'] and z['before']['solutionText']==z['after']['solutionText']
+ z['ungraded']=z['after']['work']['scopes']['main']['answerState']=='editing' and z['after']['solutionText']==0
+ now=raw(KEY);z['oldExact']=old['competition']['attempts']==now['competition']['attempts'] and old['competition']['extensions']==now['competition']['extensions'] and retained(old.get('rtm1',{}).get('eventsById',{}),events(KEY)) and retained(r0,events(RKEY))
+ return z
+
 try:
  with sync_playwright() as pw:
   browser=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
@@ -105,12 +179,12 @@ try:
   q=list(Path('/tmp/d-latest').rglob('*-storage.json'))
   if q:
    assert len(q)==1,q;kw['storage_state']=json.loads(q[0].read_text())
-  if CASE in ('pdchain','review'):kw.update(record_video_dir=str(OUT/'video'),record_video_size={'width':1024,'height':768})
+  if CASE in ('pdchain','review','pdfigure','support','ungraded'):kw.update(record_video_dir=str(OUT/'video'),record_video_size={'width':1024,'height':768})
   ctx=browser.new_context(**kw);p=ctx.new_page();p.set_default_timeout(18000)
   p.on('pageerror',lambda e:x['errors'].append(str(e)))
   p.on('dialog',lambda d:d.accept() if d.type=='beforeunload' or '草稿' in d.message or '家长' in d.message else d.dismiss())
   x['identityBefore']=identity_exact()
-  section(CASE,{'pdchain':pd_continue,'review':review_gate,'x02zoom':remote_zoom,'perf':perf_access}[CASE])
+  section(CASE,{'pdchain':pd_continue,'review':review_gate,'x02zoom':remote_zoom,'perf':perf_access,'support':parent_support,'pdfigure':pd_figure,'ungraded':ungraded_gate}[CASE])
   x['identityAfter']=identity_exact()
   ctx.storage_state(path=str(OUT/'d2-dec01-delta-storage.json'));ctx.close();browser.close()
 except Exception:x['errors'].append(traceback.format_exc())

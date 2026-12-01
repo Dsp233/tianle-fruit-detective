@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 dec01 original remaining behavior only
+name: AMC8 R1.1 D2 targeted original remaining parent and saved graph
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,11 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: pdchain, engine: webkit, run: 46533973554, artifact: r11-d2-final-internal-pdcross-webkit-0}
-          - {case: review, engine: chromium, run: 46533973554, artifact: r11-d2-final-internal-pdcross-webkit-0}
-          - {case: x02zoom, engine: webkit, run: 0, artifact: ''}
-          - {case: perf, engine: chromium, run: 0, artifact: ''}
-          - {case: perf, engine: webkit, run: 0, artifact: ''}
+          - {case: support, engine: chromium, run: 46567581683, artifact: r11-d1-c17-remediation-chromium}
+          - {case: support, engine: webkit, run: 46567581683, artifact: r11-d1-c17-remediation-webkit}
+          - {case: pdfigure, engine: webkit, run: 46568236069, artifact: r11-d2-dec01-delta-pdchain-webkit}
+          - {case: ungraded, engine: chromium, run: 46568236069, artifact: r11-d2-dec01-delta-review-chromium}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -26,7 +25,6 @@ jobs:
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 2cd04c699904ed252a774f4f2cb2dc211f6da4c3
       - uses: actions/download-artifact@v4
-        if: matrix.run != 0
         with:
           github-token: ${{ github.token }}
           run-id: ${{ matrix.run }}
@@ -43,5 +41,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec01-delta-${{ matrix.case }}-${{ matrix.engine }}
+          name: r11-d2-dec01-target-${{ matrix.case }}-${{ matrix.engine }}
           path: r11-probe-output/
