@@ -1,0 +1,73 @@
+name: R1.1 C167 returned quantity targeted candidate
+on:
+  push:
+    branches: [codex/r11-c-167-returned-validation-20261201]
+    paths: ['.github/workflows/r11-c-167-returned.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      candidate: ${{ steps.patch.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Compile only the affected packet and commit to isolated release branch
+        id: patch
+        run: |
+          set -euo pipefail
+          base=d81d3d2527a240ec745016a5f432e504c92077aa
+          branch=codex/r11-c-167-returned-release-20261201
+          test "$(git ls-remote origin refs/heads/$branch | cut -f1)" = "$base"
+          git worktree add --detach "$RUNNER_TEMP/c-product" "$base"
+          python3 tools/final-integration/r11_c_167_returned_patch.py "$RUNNER_TEMP/c-product" "$RUNNER_TEMP/candidate-manifest.json"
+          cd "$RUNNER_TEMP/c-product"
+          git add index.html amc8/index.html source/index.html qa/index.html tools/final-integration/r11_c_167_169_fixes.py assets/final-integration
+          git -c user.name='AMC8 C targeted build' -c user.email='amc8-c@users.noreply.github.com' commit -m 'Fix #167 fractionSharedRemainder H2: retain intermediate returned quantity'
+          candidate=$(git rev-parse HEAD)
+          test "$(git rev-parse HEAD^)" = "$base"
+          git diff --name-only "$base" HEAD
+          git diff --check "$base" HEAD
+          git push origin "HEAD:refs/heads/$branch"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+          echo "C167_RETURNED_CANDIDATE=$candidate"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c167-returned-candidate-manifest
+          path: ${{ runner.temp }}/candidate-manifest.json
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage frozen and exact candidate
+        env:
+          CANDIDATE: ${{ needs.build.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$CANDIDATE"
+          git worktree add --detach "$RUNNER_TEMP/c-old" d81d3d2527a240ec745016a5f432e504c92077aa
+          git worktree add --detach "$RUNNER_TEMP/c-new" "$CANDIDATE"
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          CANDIDATE: ${{ needs.build.outputs.candidate }}
+        run: python3 tools/final-integration/r11_c_167_returned_test.py --baseline "$RUNNER_TEMP/c-old" --candidate "$RUNNER_TEMP/c-new" --out c-evidence --engine ${{ matrix.engine }} --sha "$CANDIDATE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c167-returned-${{ matrix.engine }}
+          path: c-evidence/
