@@ -40,6 +40,6 @@ for name in (*ENTRIES,"qa/index.html"):
     expected["math"]["scripts"]=[changes.get(x["id"],x) for x in expected["math"]["scripts"]]
     assert cfg==expected
     put(name,replace_config(html,cfg).encode())
-assert len(changes)==1,changes
+assert len(changes)==2,changes  # normal and QA packets; exactly one per entry
 print("C167_RETURNED_PATCH "+json.dumps({"files":files,"packetChanges":changes,"allOtherConfigurationUnchanged":True},ensure_ascii=False),flush=True)
 Path(sys.argv[2]).write_text(json.dumps({"files":files,"packetChanges":changes,"allOtherConfigurationUnchanged":True},ensure_ascii=False,indent=2))
