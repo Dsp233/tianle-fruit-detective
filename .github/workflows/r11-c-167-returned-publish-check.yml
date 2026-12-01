@@ -1,0 +1,46 @@
+name: Verify exact C167 returned-quantity candidate registration
+on:
+  push:
+    branches: [codex/r11-c-167-returned-validation-20261201]
+    paths: ['.github/workflows/r11-c-167-returned-publish-check.yml']
+permissions:
+  contents: read
+jobs:
+  exact-existing-gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Existing exact registration and rejection checks
+        run: |
+          set -euo pipefail
+          export GIT_AUTHOR_NAME='AMC8 isolated verification' GIT_AUTHOR_EMAIL='verify@localhost'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          base=d81d3d2527a240ec745016a5f432e504c92077aa
+          candidate=d753e541afe454798d3bfb362e013ab6495c3eb5
+          policy=167abca34438051b1267abec91813f23367afcd1
+          test "$(git rev-parse "$candidate^")" = "$base"
+          test "$(git diff --name-only "$base" "$candidate" | sort)" = "$(printf '%s\n' amc8/index.html assets/final-integration/1260abde649c8986fd52b9c09e59703e96081ce686cef0bc095934ff3ff07569.json assets/final-integration/382e391350b5cc52909866e1dd72027d629787a97c8e4d11bf9c9ae4cdd5a917.json index.html qa/index.html source/index.html tools/final-integration/r11_c_167_169_fixes.py)"
+          test "$(git diff --name-only "$base" "$policy" | sort)" = "$(printf '%s\n' code-review/G1/auto_release.py code-review/G1/production_gate.py)"
+          for file in production_gate.py auto_release.py; do
+            git show "$policy:code-review/G1/$file" > "$RUNNER_TEMP/$file"
+            git show "$base:code-review/G1/$file" > "$RUNNER_TEMP/old-$file"
+          done
+          tree=$(git merge-tree --write-tree "$policy" "$candidate")
+          merge=$(echo 'isolated exact C test merge' | git commit-tree "$tree" -p "$policy" -p "$candidate")
+          python3 -I -B "$RUNNER_TEMP/production_gate.py" --target main --base "$policy" --head "$candidate" --merge "$merge"
+          python3 -I -B "$RUNNER_TEMP/auto_release.py" --mode release --ref "$merge" --main "$merge" --base "$policy" --head "$candidate"
+          python3 -I -B "$RUNNER_TEMP/auto_release.py" --mode release --ref "$policy" --main "$policy"
+          if python3 -I -B "$RUNNER_TEMP/old-production_gate.py" --target main --base "$policy" --head "$candidate" --merge "$merge"; then exit 1; fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/negative-index"
+          git read-tree "$tree"
+          blob=$(printf 'unapproved drift\n' | git hash-object -w --stdin)
+          git update-index --add --cacheinfo "100644,$blob,assets/r11-unapproved-proof.txt"
+          badtree=$(git write-tree)
+          bad=$(echo 'isolated negative' | git commit-tree "$badtree" -p "$policy" -p "$candidate")
+          if python3 -I -B "$RUNNER_TEMP/production_gate.py" --target main --base "$policy" --head "$candidate" --merge "$bad"; then exit 1; fi
+          if python3 -I -B "$RUNNER_TEMP/auto_release.py" --mode release --ref "$bad" --main "$bad"; then exit 1; fi
+          echo 'C167_RETURNED_EXACT_POLICY_PIN_PASS'
