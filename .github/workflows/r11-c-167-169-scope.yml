@@ -1,0 +1,46 @@
+name: AMC8 R1.1 C #167 exact affected variation scope
+on:
+  push:
+    branches: [codex/r11-c-167-169-20261201]
+    paths: ['.github/workflows/r11-c-167-169-scope.yml','tools/final-integration/r11_c_167_169_scope.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage frozen and candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/frozen" "$RUNNER_TEMP/candidate" c-scope-build c-scope-evidence
+          git archive 2cd04c699904ed252a774f4f2cb2dc211f6da4c3 | tar -x -C "$RUNNER_TEMP/frozen"
+          cp -a "$RUNNER_TEMP/frozen/." "$RUNNER_TEMP/candidate/"
+          python3 tools/final-integration/r11_c_167_169_fixes.py --site "$RUNNER_TEMP/candidate" --out c-scope-build
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46150701685
+          github-token: ${{ github.token }}
+          name: r11-d1-visual-semantic-chromium-${{ matrix.shard }}
+          path: d1-scope
+      - name: Install established browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps chromium
+      - name: Compare actual QA contract identities and changed hints
+        run: python3 tools/final-integration/r11_c_167_169_scope.py --frozen "$RUNNER_TEMP/frozen" --candidate "$RUNNER_TEMP/candidate" --original d1-scope --out c-scope-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-c-167-scope-${{ matrix.shard }}
+          path: c-scope-evidence
+          if-no-files-found: error
