@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D1 missing native competition topic exit
+name: AMC8 R1.1 D1 native topic exit after declaring missing prerequisites
 on:
   push:
     branches: [codex/r11-d1-final-20261128]
@@ -41,7 +41,7 @@ jobs:
               if '确认调整' in gate.inner_text():gate.click();ready(p)
               for e in loc(p,'topicSelect').all():
                   code=e.get_attribute('data-code')
-                  if (e.get_attribute('aria-pressed')=='true')!=(code=='G02'):
+                  if (e.get_attribute('aria-pressed')=='true')!=(code in ('A01','A02','G02')):
                       p.locator('[data-action=topicSelect][data-code="'+code+'"]:visible').first.click();ready(p)
               for code,want in [('AMC8',False),('original',True)]:
                   q=p.locator('[data-action=sourceToggle][data-code="'+code+'"]:visible')
