@@ -1,4 +1,4 @@
-name: AMC8 R1.1 D2 three original figure hint continuation
+name: AMC8 R1.1 D2 exact remaining figure assertion
 on:
   push:
     branches: [codex/r11-d2-final-20261128]
@@ -12,8 +12,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
-        exam: [AMC8-2010-03, AMC8-2001-07, AMC8-2024-14]
+        include:
+          - {engine: chromium, exam: AMC8-2010-03, run: 47011419846, artifact: 'r11-d2-dec03-figure-AMC8-2010-03-chromium', storage: d2-figure-storage.json}
+          - {engine: chromium, exam: AMC8-2024-14, run: 47011419846, artifact: 'r11-d2-dec03-figure-AMC8-2024-14-chromium', storage: d2-figure-storage.json}
+          - {engine: chromium, exam: AMC8-2001-07, run: 47012395063, artifact: 'r11-d2-dec03-figure-hint-AMC8-2001-07-chromium', storage: d2-figure-hint-storage.json}
+          - {engine: webkit, exam: AMC8-2001-07, run: 47012395063, artifact: 'r11-d2-dec03-figure-hint-AMC8-2001-07-webkit', storage: d2-figure-hint-storage.json}
+          - {engine: chromium, exam: AMC8-2025-02, run: 46576260953, artifact: 'r11-d2-dec01-exact-fig2025-chromium', storage: continuation-storage.json}
+          - {engine: webkit, exam: AMC8-2025-02, run: 46576260953, artifact: 'r11-d2-dec01-exact-fig2025-webkit', storage: continuation-storage.json}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -23,9 +28,9 @@ jobs:
       - run: git worktree add --detach /tmp/d-product 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc
       - uses: actions/download-artifact@v4
         with:
-          run-id: 47011419846
+          run-id: ${{ matrix.run }}
           github-token: ${{ github.token }}
-          name: r11-d2-dec03-figure-${{ matrix.exam }}-${{ matrix.engine }}
+          name: ${{ matrix.artifact }}
           path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
@@ -35,9 +40,10 @@ jobs:
           D_ENGINE: ${{ matrix.engine }}
           D_CASE: fig-hint-resume
           D_EXAM: ${{ matrix.exam }}
+          D_STORAGE_NAME: ${{ matrix.storage }}
         run: python3 tools/r11-product/d2-dec03-figure-hint-resume.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec03-figure-hint-${{ matrix.exam }}-${{ matrix.engine }}
+          name: r11-d2-dec03-figure-hint-final-${{ matrix.exam }}-${{ matrix.engine }}
           path: r11-probe-output/
