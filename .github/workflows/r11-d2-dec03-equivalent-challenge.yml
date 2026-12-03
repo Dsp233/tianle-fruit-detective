@@ -14,10 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {case: methods, engine: chromium, run: 47050158154, artifact: 'r11-d2-dec03-equivalent-methods-chromium', storage: method-search-storage.json}
-          - {case: methods, engine: webkit, run: 47050158154, artifact: 'r11-d2-dec03-equivalent-methods-webkit', storage: method-search-storage.json}
-          - {case: challenge, engine: chromium, run: 46646963390, artifact: r11-d2-dec01-residual43-nexta-chromium, storage: residual44-storage.json}
-          - {case: challenge, engine: webkit, run: 46646963390, artifact: r11-d2-dec01-residual43-nexta-chromium, storage: residual44-storage.json}
+          - {case: methods, engine: chromium, run: 47050947016, artifact: 'r11-d2-dec03-equivalent-methods-chromium', storage: method-search-storage.json}
+          - {case: methods, engine: webkit, run: 47050947016, artifact: 'r11-d2-dec03-equivalent-methods-webkit', storage: method-search-storage.json}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -48,3 +46,5 @@ jobs:
 # Retry archive page origin initialization before localStorage reads.
 
 # Resume recovered method-search cursors and one eligible new challenge trigger.
+
+# Only method cursor navigation: native confirmation after preserved archive; PRE-06 frozen.

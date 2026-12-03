@@ -47,7 +47,15 @@ def candidate():
     x['candidate']=q;x['initial']=cap('two-method-unexposed');x['oldExact']=preserve(base,read);save();return q
   # No additional routine correct answer. Navigate passed cursors or explicitly skip untouched task.
   if q['passed'] and loc(p,'next').count() and loc(p,'next').first.is_enabled():click('next')
-  elif not q['passed'] and loc(p,'topicSkip').count():click('topicSkip')
+  elif not q['passed'] and loc(p,'topicSkip').count():
+   # Explicitly preserve exact archive before native navigation confirmation.
+   ctx.storage_state(path=str(OUT/('pre-skip-'+str(q['cursor'])+'.json')))
+   r['dialogs']=[]
+   def dialog(d):
+    r['dialogs'].append({'type':d.type,'message':d.message})
+    if d.type=='confirm' and '离开可能丢失草稿' in d.message:d.accept()
+    else:d.dismiss()
+   p.once('dialog',dialog);click('topicSkip')
   else:break
   p.wait_for_timeout(700)
   r['afterNavigation']={'state':p.evaluate('()=>({view,topicActive,match:topicSessionMatches(),frontier:topicFrontier(),cursor:topicSession()?.cursor})'),'current':cur(),'controls':controls_actual()};save()
