@@ -1,0 +1,45 @@
+name: R1.1 D2 F03 actual delayed D
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec03-f03.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  f03:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage exact formal product
+        run: git worktree add --detach /tmp/d-product 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc
+      - uses: actions/download-artifact@v4
+        with:
+          name: r11-d2-final-internal-proofnative-${{ matrix.engine }}-0
+          run-id: 46445615391
+          github-token: ${{ github.token }}
+          path: /tmp/d-latest
+      - name: Reuse original browser runtime
+        run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Resume original G I1 I2 C and complete D only
+        env:
+          D_PRODUCT: /tmp/d-product
+          D_CASE: delaygate
+          D_ENGINE: ${{ matrix.engine }}
+          D_STORAGE: /tmp/d-latest/d2-final-internal-storage.json
+        run: python3 tools/r11-product/d2-dec03-f03-delay.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-d2-dec03-f03-${{ matrix.engine }}
+          path: r11-probe-output/
