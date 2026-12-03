@@ -11,10 +11,10 @@ assert prior['engine']==ENGINE and prior['errors']
 x={'formal':FORMAL,'engine':ENGINE,'shard':prior['shard'],'errors':[],'rows':[]}
 def save(): (outroot/'d2-legacy-figure-resume.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
 def images():
- ims=p.locator('#app img:visible')
- p.wait_for_function("n=>[...document.querySelectorAll('#app img')].filter(e=>e.getClientRects().length).length===n",arg=len(expected),timeout=30000)
+ ims=p.locator('#app [data-rtm-statement-image]')
+ p.wait_for_function("n=>[...document.querySelectorAll('#app [data-rtm-statement-image]')].length===n",arg=len(expected),timeout=30000)
  for im in ims.all():
-  im.scroll_into_view_if_needed();im.evaluate('async e=>{await e.decode();return e.naturalWidth}')
+  im.scroll_into_view_if_needed();im.evaluate('async e=>{await e.decode();return e.naturalWidth}');assert im.is_visible()
  out=[]
  for f in ims.evaluate_all("es=>es.map(e=>({src:e.currentSrc,width:e.naturalWidth,height:e.naturalHeight,alt:e.alt,complete:e.complete}))"):
   rr=p.request.get(f['src']);f.update(status=rr.status,sha256=hashlib.sha256(rr.body()).hexdigest());out.append(f)
@@ -39,7 +39,10 @@ try:
     if loc(p,'rtmHint').count():click('rtmHint');z['hint']=cap('actual-h1');z['hintImages']=images()
     v=active(p);z['sameAttempt']=v['id']==target and v['attemptId']==a['attemptId'] and v['submissionOrdinal']==0
     z['oldExact']=old_exact(b0,r0);assert z['sameAttempt'] and all(z['oldExact'].values());z['identityAfter']=ident2();assert z['identityBefore']==z['identityAfter'];z['disposition']='RESUMED_ORIGINAL_UNSUBMITTED_AND_SOURCE_IMAGE_VERIFIED'
-   except Exception:z['error']=traceback.format_exc();x['errors'].append(target)
+   except Exception:
+    z['error']=traceback.format_exc();x['errors'].append(target)
+    try:z['last']=cap('error');z['domImages']=p.locator('#app img').evaluate_all("es=>es.map(e=>({outer:e.outerHTML,rect:e.getBoundingClientRect().toJSON(),naturalWidth:e.naturalWidth,src:e.currentSrc,complete:e.complete}))")
+    except:pass
    finally:
     ctx.storage_state(path=str(OUT/'storage.json'));ctx.close();save()
   b.close()
