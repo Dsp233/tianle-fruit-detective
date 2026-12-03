@@ -9,7 +9,7 @@ assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=Tr
 sys.path.insert(0,str(root/'tools'))
 from g1_reading_packets import config,unpack
 srcs={p['id']:unpack(p,lambda n:(root/n).read_bytes()).decode() for p in config((root/'index.html').read_text())['math']['scripts']}
-for pid,s in srcs.items()():assert hashlib.sha256(s.encode()).hexdigest()==pid
+for pid,s in srcs.items():assert hashlib.sha256(s.encode()).hexdigest()==pid
 names='setsBelongs setsFlags setsState setsMembers setsTally setsCoverage setsRouteCategory setsGrade factorPairs factorValues factorState factorGrade groupingTotals groupingState groupingDigitAnswers groupingGrade combinItems combinCanonical combinValid combinAll combinRule combinState combinGrade jointState jointNumber jointExtendedNumber jointSignatureKey jointSignatureEquivalent raffleEventKey raffleNominal raffleTickets raffleTicketSignature rafflePoolMember raffleWinner raffleState raffleResponseReady raffleGrade raffleAct'.split()
 parts={};manifest={}
 for n in names:
