@@ -10,7 +10,7 @@ x={'formal':FORMAL,'case':CASE,'engine':ENGINE,'observations':[],'errors':[]}
 def save(): (OUT/'d2-equivalent-challenge.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
 def controls_actual():return p.evaluate("()=>[...document.querySelectorAll('#app [data-action]')].filter(e=>e.getClientRects().length).map(e=>({action:e.dataset.action,code:e.dataset.code,text:e.innerText,disabled:e.disabled}))")
 def cur():
- return p.evaluate("""()=>{let t=playerTask(),s=topicSession(),r=t&&SourceCatalog.taskAllowed(t,topicSessionSettings());return {id:t?.id,prompt:t?.prompt,recipe:t?.competition?.recipe,signature:t?.competition?.signature,level:t?.competition?.level,structure:t?.competition?.structureKey,topics:t?.competition?.topicIds,session:s?.id,cursor:s?.cursor,total:s?.total,n:s?.items?.length,passed:s?.items?.[s.cursor]?.passed,allowed:r?.map(q=>q.id),profile:SourceCatalog.profile(s),history:t?CompetitionIdentity.exposure(saved.competition,t):null}}""")
+ return p.evaluate("""()=>{let t=playerTask(),s=topicSession(),r=t&&SourceCatalog.taskEligibility(t,SourceCatalog.profile(s));return {id:t?.id,prompt:t?.prompt,recipe:s?.items?.[s.cursor]?.recipe,signature:t?.competition?.signature,level:t?.competition?.level,structure:t?.competition?.structureKey,topics:t?.competition?.topicIds,session:s?.id,cursor:s?.cursor,total:s?.total,n:s?.items?.length,passed:s?.items?.[s.cursor]?.passed,allowed:r?.allowedRouteIds,profile:SourceCatalog.profile(s),history:t?CompetitionIdentity.exposure(saved.competition,t):null}}""")
 def navigate_resume():
  math_home(p);q=loc(p,'topicResume')
  if q.count() and q.first.is_enabled():q.first.click();ready(p)
@@ -106,7 +106,7 @@ try:
   b=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
   archive=next(Path('/tmp/d-latest').rglob(os.environ['D_STORAGE_NAME']));x['archiveSha256']=hashlib.sha256(archive.read_bytes()).hexdigest()
   ctx=b.new_context(viewport={'width':1024,'height':768},has_touch=True,storage_state=json.loads(archive.read_text()))
-  p=ctx.new_page();x['identityBefore']=ident2();save()
+  p=ctx.new_page();x['identityBefore']=ident2();ready_profile(p);save()
   if CASE=='challenge':
    challenge();ctx.storage_state(path=str(OUT/'challenge-storage.json'))
   else:
@@ -116,7 +116,7 @@ try:
     frozen=ctx.storage_state();(OUT/'method-cold-storage.json').write_text(json.dumps(frozen))
     ctx.close()
     for route in q['allowed'][:2]:
-     trial=b.new_context(viewport={'width':1024,'height':768},has_touch=True,storage_state=frozen);p=trial.new_page()
+     trial=b.new_context(viewport={'width':1024,'height':768},has_touch=True,storage_state=frozen);p=trial.new_page();ready_profile(p)
      method_trial(q,route);trial.storage_state(path=str(OUT/(route+'-storage.json')));trial.close()
     x['twoAcceptedMethods']=len(x['methods'])==2 and all(m['finalProcess']['processVerified'] for m in x['methods'])
     ctx=b.new_context();p=ctx.new_page()
