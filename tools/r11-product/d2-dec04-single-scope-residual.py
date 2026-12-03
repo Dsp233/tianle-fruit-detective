@@ -20,8 +20,9 @@ try:
    z['settings']=p.evaluate("()=>SourceCatalog.profile({...saved.topicPractice,topicIds:saved.topicPractice.selectedTopicIds})")
    assert z['settings']['topicIds']==[t] and z['settings']['sourceIds']==['original']
    z['availability']=p.evaluate("()=>{let q=SourceCatalog.profile({...saved.topicPractice,topicIds:saved.topicPractice.selectedTopicIds});return {eligible:SourceCatalog.eligible(COMPETITION_REVIEWED,q).map(f=>({id:f.id,topicIds:f.topicIds,level:f.level})),explanation:SourceCatalog.explain(COMPETITION_REVIEWED,q)}}")
-   q=loc(p,'topicStart');assert q.count()==1
-   z['startDisabled']=q.first.is_disabled();z['screen']=cap('single-'+t);z['oldExact']=old_exact(base,rd);assert all(z['oldExact'].values());save()
+   q=loc(p,'topicStart');z['startControls']=[{'text':v.inner_text(),'disabled':v.is_disabled()} for v in q.all()]
+   z['startDisabled']=not any(not v['disabled'] for v in z['startControls']);z['screen']=cap('single-'+t);
+   z['nativeGuardEvidence']=z['startDisabled'] and z['availability']['explanation'].get('message','') in z['screen']['text'];z['oldExact']=old_exact(base,rd);assert all(z['oldExact'].values());save()
    # Any eligible theme is retained as exact next test input; do not risk consuming
    # first responses without the original ten-question trajectory.
    if not z['startDisabled']:z['nextNeeded']='Actual ten consecutive supplied problem identities and legal skill tags.'
