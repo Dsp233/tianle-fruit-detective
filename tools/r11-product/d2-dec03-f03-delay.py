@@ -43,7 +43,33 @@ try:
   now=int(time.time()*1000);browserNow=p.evaluate('Date.now()')
   x['timing']={'i2At':i2,'hostNow':now,'browserNow':browserNow,'elapsedMs':now-i2,'oldRecordCount':len(records)}
   assert now-i2>=86400000 and browserNow-i2>=86400000
-  x['checks']['D']=invariant_proof_native()
+  # The first execution already completed the actual operations and three probe types;
+  # restore exactly its saved draft, then supply ONLY missing budget fields and proof.
+  savedDrafts=[(k,v) for k,v in before['workingMathDrafts'].items() if 'J-S02-05-D' in k]
+  assert len(savedDrafts)==1
+  draft=savedDrafts[0][1];w=draft['work']
+  assert draft['submissions']==0 and len(w['history'])==3 and len(w['ledger'])==4 and all(q['done'] and q['delta']==0 for q in w['probes'])
+  x['draftBefore']=draft
+  gate=delayed_role_gate();x['checks']['Dgate']=gate
+  t=gate['task'];assert t['id']=='J-S02-05-D' and t['rule']=='swapAdjacent'
+  assert tuple(c['color'] for c in t['coins'])==('蓝','蓝','蓝') and t['goal']==['红','蓝','蓝']
+  assert raw(KEY)['workingMathDrafts'][savedDrafts[0][0]]['work']['history']==w['history']
+  params=p.evaluate("()=>taskNow().joint.params")
+  assert params['operator']=='extended-budget'
+  q=p.locator('[data-action=invariantQuantity][data-value=redParity]:visible')
+  if q.get_attribute('aria-pressed')!='true':q.click();ready(p)
+  for k in ('total','red','redParity'):
+   assert p.locator('[data-action=invariantQuantity][data-value='+k+']:visible').get_attribute('aria-pressed')=='true'
+  # Adjacent swaps preserve number of red cards; 0 red cannot reach 1 red.
+  # Reject the order: quantity=0, hence no fixed fee. Remaining budget=100.
+  vals={'quantity':0,'enough':1,'left':params['budget'],'short':0}
+  assert set(vals)==set(p.locator('[data-joint-field]:visible').evaluate_all("xs=>xs.map(e=>e.dataset.jointField)"))
+  for k,v in vals.items():
+   q=p.locator('[data-joint-field="'+k+'"]:visible');assert q.count()==1;q.fill(str(v));ready(p)
+  p.locator('[data-action=invariantProof][data-value=count]:visible').click();ready(p)
+  x['readyForSubmit']=cap('D-final-proof-ready')
+  click('check')
+  x['feedback']=cap('D-final-proof-feedback')
   after=raw(KEY);allrec=after['jointProgress']['J-S02-05']['records']
   x['oldRecordsExact']=allrec[:len(records)]==records
   x['newRecords']=allrec[len(records):]
