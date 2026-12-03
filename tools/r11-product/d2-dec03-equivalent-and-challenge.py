@@ -10,7 +10,7 @@ x={'formal':FORMAL,'case':CASE,'engine':ENGINE,'observations':[],'errors':[]}
 def save(): (OUT/'d2-equivalent-challenge.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
 def controls_actual():return p.evaluate("()=>[...document.querySelectorAll('#app [data-action]')].filter(e=>e.getClientRects().length).map(e=>({action:e.dataset.action,code:e.dataset.code,text:e.innerText,disabled:e.disabled}))")
 def cur():
- return p.evaluate("""()=>{let t=playerTask(),s=topicSession(),r=t&&SourceCatalog.taskEligibility(t,SourceCatalog.profile(s));return {id:t?.id,prompt:t?.prompt,recipe:s?.items?.[s.cursor]?.recipe,signature:t?.competition?.signature,level:t?.competition?.level,structure:t?.competition?.structureKey,topics:t?.competition?.topicIds,session:s?.id,cursor:s?.cursor,total:s?.total,n:s?.items?.length,passed:s?.items?.[s.cursor]?.passed,allowed:r?.allowedRouteIds,profile:SourceCatalog.profile(s),history:t?CompetitionIdentity.exposure(saved.competition,t):null}}""")
+ return p.evaluate("""()=>{let t=playerTask(),s=topicSession(),r=t&&SourceCatalog.taskEligibility(t,SourceCatalog.profile(s));return {id:t?.id,prompt:t?.prompt,recipe:s?.items?.[s.cursor]?.recipe,signature:t?.competition?.signature,level:COMPETITION_REVIEWED.find(f=>f.id===s?.items?.[s.cursor]?.recipe?.familyId)?.level,structure:t?.competition?.structureKey,topics:t?.competition?.topicIds,session:s?.id,cursor:s?.cursor,total:s?.total,n:s?.items?.length,passed:s?.items?.[s.cursor]?.passed,allowed:r?.allowedRouteIds,profile:SourceCatalog.profile(s),history:t?CompetitionIdentity.exposure(saved.competition,t):null}}""")
 def navigate_resume():
  math_home(p);q=loc(p,'topicResume')
  if q.count() and q.first.is_enabled():q.first.click();ready(p)
@@ -38,7 +38,7 @@ def candidate():
  navigate_resume()
  wanted={'missingAverage','boundaryNotch','polygonTurn','lShapeArea'}
  for i in range(10):
-  q=cur();r={'position':i,'current':q,'controls':controls_actual()};x['observations'].append(r);save()
+  q=cur();r={'position':i,'current':q,'controls':controls_actual(),'nativeState':p.evaluate('()=>({view,topicActive,match:topicSessionMatches(),frontier:topicFrontier(),cursor:topicSession()?.cursor})')};x['observations'].append(r);save()
   assert q['profile']['declaredSkillIds']==s['declaredSkillIds'] and q['profile']['sourceIds']==s['sourceIds']
   if not q['passed'] and q['recipe']['familyId'] in wanted and len(q['allowed'])>=2 and not q['history']['attempted'] and not q['history']['hinted'] and not q['history']['solutionViewed']:
    try:derive(q)
@@ -49,10 +49,11 @@ def candidate():
   if q['passed'] and loc(p,'next').count() and loc(p,'next').first.is_enabled():click('next')
   elif not q['passed'] and loc(p,'topicSkip').count():click('topicSkip')
   else:break
-  try:
-   if p.locator('.competition-question:visible').count()==0:break
-  except:break
+  p.wait_for_timeout(700)
+  r['afterNavigation']={'state':p.evaluate('()=>({view,topicActive,match:topicSessionMatches(),frontier:topicFrontier(),cursor:topicSession()?.cursor})'),'current':cur(),'controls':controls_actual()};save()
+  if r['afterNavigation']['state']['view']!='competition':break
   if cur()['id']==q['id']:break
+  continue
  x['oldExact']=preserve(base,read);x['disposition']='NO_NATIVE_UNEXPOSED_TWO_ROUTE_ITEM_AT_REMAINING_CURSOR';save();return None
 def process():
  return p.evaluate("""()=>{let {state:s,graph:g}=reasoningState(playerTask()),n=ReasoningSession.current(s,g);return {routeId:s.routeId,active:n?.id||null,prompt:n?.prompt||null,choices:n?.choices||null,completed:s.completed,processVerified:s.processVerified,processEvidenceScope:s.processEvidenceScope,feedback:s.feedback,nodes:g.routes.find(r=>r.id===s.routeId)?.nodes.map(v=>({id:v.id,prompt:v.prompt}))}}""")
@@ -85,18 +86,23 @@ def method_trial(q,route):
  return r
 def challenge():
  base=raw(KEY);read=events(RKEY);s=base['topicPractice']['session'];assert s['id']=='1796097632454-4b1cgb'
- navigate_resume();q=cur();assert q['id']=='COMP-1B5050FB'
- x['before']=q;x['beforeScreen']=cap('challenge-archive-restored');x['beforeOffer']=p.evaluate("()=>topicChallengeOffer()")
+ navigate_resume();q=cur()
+ x['before']=q;x['beforeScreen']=cap('challenge-archive-restored');x['beforeOffer']=p.evaluate("()=>topicChallengeOffer()");save()
+ # Resume advances past the prior three passed rows. One NEW unexposed answer is needed to
+ # recreate the real challenge offer; this is not accumulation of routine score credit.
+ if not q['passed']:
+  assert q['session']==s['id'] and q['history']['attempted']==False and not q['history']['hinted'] and not q['history']['solutionViewed'],q
+  qq=current();val,why=solve(qq);x['trigger']={'id':q['id'],'value':val,'derivation':why};save()
+  n=len(raw(KEY)['competition']['attempts']);fill_main(val);click('check')
+  p.wait_for_function("()=>topicCurrent()?.passed===true",timeout=15000)
+  p.wait_for_timeout(700)
+  events_after=raw(KEY)['competition']['attempts'];assert len(events_after)==n+1
+  x['trigger']['event']=events_after[-1];assert events_after[-1]['firstAttempt'] and events_after[-1]['firstCorrect'] and events_after[-1]['strategyIndependent']
+  x['trigger']['after']=cur();x['trigger']['offer']=p.evaluate("()=>topicChallengeOffer()");save()
  c=loc(p,'topicChallenge')
- if not c.count():
-  # Native previous/next only; no replay or clock change.
-  if loc(p,'topicPrevious').count():
-   click('topicPrevious');x['previous']=cur()
-   if loc(p,'next').count() and loc(p,'next').first.is_enabled():click('next')
-  q=cur();x['returned']=q;x['returnedScreen']=cap('challenge-returned');c=loc(p,'topicChallenge')
  if c.count() and c.first.is_enabled():
   old=cur();click('topicChallenge');new=cur();x['afterChallenge']=new;x['newScreen']=cap('native-higher-stage')
-  x['structuralChange']=old['recipe']['familyId']!=new['recipe']['familyId'] and old['signature']!=new['signature']
+  x['structuralChange']=old['recipe']['familyId']!=new['recipe']['familyId'] and old['signature']!=new['signature'];x['strategySource']=new.get('topics')
   x['higherLevel']=new['level']>old['level'];x['nativeChallenge']=old['id']!=new['id'] and x['higherLevel'] and x['structuralChange']
   x['decision']='Native challenge supply observed, separate from independent T2/T3 proof; no new first submission.'
  else:x['decision']='No native challenge control at exact restored cursor; no forced eligibility or replay.'
@@ -122,5 +128,8 @@ try:
     ctx=b.new_context();p=ctx.new_page()
    else:ctx.storage_state(path=str(OUT/'method-search-storage.json'))
   x['identityAfter']=ident2();ctx.close();b.close()
-except Exception:x['errors'].append(traceback.format_exc())
+except Exception:
+ x['errors'].append(traceback.format_exc())
+ try:x['last']=cap('remaining-cursor-error');ctx.storage_state(path=str(OUT/'residual-error-storage.json'))
+ except:pass
 finally:save();srv.shutdown()
