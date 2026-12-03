@@ -14,7 +14,7 @@ a=data('__AMC8_CHILD_FORMS')['problems'];b=data('__AMC8_EXAM_MAPPING')['problems
 todo=json.loads(Path('tools/r11-product/d2-dec04-figure-residual-input.json').read_text())
 rows=[]
 for r in todo:
- id=r['examId'];p=a[id];base=b[id]['presentation'];st=r['stage']
+ id=r['examId'];p=a[id];base=b[id].get('presentation',{});st=r['stage']
  if st=='original':
   t={**base,**p};fs=p.get('givenFigures',[])
  else:t=p['tasks'][st];fs=t.get('givenFigures',[])
