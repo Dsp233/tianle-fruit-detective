@@ -1,0 +1,43 @@
+name: R1.1 D2 exact remaining keyboard AX and composited contrast
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec04-accessible-residual.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  residual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        case: [math, reading]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/d-product 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc
+      - uses: actions/download-artifact@v4
+        if: matrix.case == 'math'
+        with:
+          run-id: 47051530726
+          github-token: ${{ github.token }}
+          name: r11-d2-dec03-equivalent-methods-${{ matrix.engine }}
+          path: /tmp/d-latest
+      - run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          D_PRODUCT: /tmp/d-product
+          D_ENGINE: ${{ matrix.engine }}
+          D_CASE: ${{ matrix.case }}
+        run: python3 tools/r11-product/d2-dec04-accessible-residual.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-d2-dec04-accessible-${{ matrix.engine }}-${{ matrix.case }}
+          path: r11-probe-output/
