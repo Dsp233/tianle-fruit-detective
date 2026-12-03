@@ -1,0 +1,46 @@
+name: R1.1 D2 native remaining method and challenge assertions
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec03-equivalent-challenge.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  residual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {case: methods, engine: chromium, run: 46647802034, artifact: 'r11-d1-dec01-c-unsubmitted-variant-webkit', storage: d1-transfer-storage.json}
+          - {case: methods, engine: webkit, run: 46647802034, artifact: 'r11-d1-dec01-c-unsubmitted-variant-webkit', storage: d1-transfer-storage.json}
+          - {case: challenge, engine: chromium, run: 46646963390, artifact: r11-d2-dec01-residual43-nexta-chromium, storage: residual44-storage.json}
+          - {case: challenge, engine: webkit, run: 46646963390, artifact: r11-d2-dec01-residual43-nexta-chromium, storage: residual44-storage.json}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/d-product 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.artifact }}
+          path: /tmp/d-latest
+      - run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          D_PRODUCT: /tmp/d-product
+          D_ENGINE: ${{ matrix.engine }}
+          D_CASE: ${{ matrix.case }}
+          D_STORAGE_NAME: ${{ matrix.storage }}
+        run: python3 tools/r11-product/d2-dec03-equivalent-and-challenge.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-d2-dec03-equivalent-${{ matrix.case }}-${{ matrix.engine }}
+          path: r11-probe-output/
