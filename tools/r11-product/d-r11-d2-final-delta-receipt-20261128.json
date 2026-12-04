@@ -11619,6 +11619,12 @@
           "scope": "Actual visible foreground 16-minute elapsed time, no clock manipulation. Manual pause, actual 90s rest, active clock delta 0, same task resumed, five old histories exact, no new attempts/errors. No automatic fatigue recognition or adaptive recovery observed; original fatigue recognition requirement remains partial."
         },
         "originalMissingRetained": true
+      },
+      "dec04FatigueResidualSourceAndTimeline": {
+        "status": "PARTIAL_RETAINED",
+        "evidenceRef": "dec04FatigueResidualSourceAndTimeline",
+        "originalMissingRetained": true,
+        "scope": "Original two raw ZIP CRC/SHA and minute-by-minute telemetry rejoined to exact remaining criterion, no browser rerun. Pause control was enabled in all 34 pre-rest snapshots; no automatic pause at 15 or 16 minutes. Actual 90s rest and same-task resumption already retained. Synthetic browser activity does not demonstrate child fatigue identification. No new C defect asserted absent a specific automatic requirement, and no promotion."
       }
     },
     {
@@ -24295,5 +24301,71 @@
     "actualActionCalls": 274,
     "scope": "D1 isolated synthetic tests invoking actual frozen state/action/grade code for six grader pairs; share exact legal order and invalid/unknown boundary evidence. No new D2 real learner, profile, T2/T3, actual browser journey or contract credit.",
     "newlySigned": []
+  },
+  "dec04SharedD1E07ActionResidual2": {
+    "ref": "a78d6540dff8bd19c32e311a6163c2cd5b2a7bd7",
+    "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+    "rawRef": "4f7e39494fbe3505516e66d8e2e5b01175fb5a1c",
+    "rawPath": "tools/r11-product/d1-dec04-e07-action-residual2-raw.json",
+    "rawSHA256": "72e4882402188bd48316be9f2e6fba3b04c05073c989c74c6bdfbfdaee3964af",
+    "tests": 40,
+    "passed": 40,
+    "actualActionCalls": 241,
+    "combinedNew": {
+      "tests": 77,
+      "passed": 77,
+      "actions": 515,
+      "distinctPrimaryGraderPairs": 14
+    },
+    "scope": "Exact source/action/grade evidence only; no new actual browser journey, learner or D2 contract promotion."
+  },
+  "dec04FatigueResidualSourceAndTimeline": {
+    "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+    "originalContract": {
+      "source": "tools/r11-product/d-r11-original-contract-source-20261127.json",
+      "row": 374,
+      "goal": "阅读课程连续性与疲劳",
+      "explicitAutomaticRequirement": false,
+      "scope": "Original row does not specify an automatic fatigue algorithm or threshold. Existing residual acceptance retains actual fatigue recognition/recovery gap; do not invent mandatory 15-minute automatic pause."
+    },
+    "readingPacket": "f47a57375ed2ee328345f3ba4f1ecf423e58b30e5fe44c564e5dece7a803ba51",
+    "readingPacketBytes": 368116,
+    "readingPacketCRC32": 2012409732,
+    "sourceObservations": [
+      {
+        "line": 247,
+        "behavior": "touch accumulates active time, not itself a fatigue trigger"
+      },
+      {
+        "line": 248,
+        "behavior": "pause records activeMs and sets paused"
+      },
+      {
+        "line": 1212,
+        "behavior": "rest control and resume screen depend on session paused"
+      }
+    ],
+    "run": 47229870895,
+    "timeline": [
+      {
+        "engine": "webkit",
+        "artifact": 15787278267,
+        "sha256": "967521cc39b57b7eee9b89a49b2499afa3e37907a627ac6371525258985b5e58",
+        "minute15ActiveMs": 901883,
+        "minute16ActiveMs": 961905,
+        "manualPauseAvailable": 17,
+        "unpausedSnapshots": 17
+      },
+      {
+        "engine": "chromium",
+        "artifact": 15786933488,
+        "sha256": "15f205fa9955d5c91908ed72ceb69c75616948d16ad8690fac0a2aa473be0d18",
+        "minute15ActiveMs": 901476,
+        "minute16ActiveMs": 961475,
+        "manualPauseAvailable": 17,
+        "unpausedSnapshots": 17
+      }
+    ],
+    "scope": "Original two raw ZIP CRC/SHA and minute-by-minute telemetry rejoined to exact remaining criterion, no browser rerun. Pause control was enabled in all 34 pre-rest snapshots; no automatic pause at 15 or 16 minutes. Actual 90s rest and same-task resumption already retained. Synthetic browser activity does not demonstrate child fatigue identification. No new C defect asserted absent a specific automatic requirement, and no promotion."
   }
 }
