@@ -26,10 +26,21 @@ try:
   if q.count() and q.first.is_enabled():
    q.first.click();ready(p)
   else:raise AssertionError(('normal resume unavailable',controls(p)))
-  x['before']=inspect();assert x['before']['id']=='COMP-8262DBA3';x['beforeUI']=cap('pc-cursor8-resumed');save()
-  q=loc(p,'next');x['nextControl']={'count':q.count(),'enabled':q.count()>0 and q.first.is_enabled()}
-  assert x['nextControl']['enabled'];q.first.click();ready(p);p.wait_for_timeout(350)
-  x['after']=inspect();x['afterUI']=cap('pc-next-actual');x['afterAX']=p.locator('#app').aria_snapshot()
+  x['resumed']=inspect()
+  # The existing normal resume action can automatically advance an already-passed slot.
+  # In that case do not issue a second next action or resubmit any answer.
+  if x['resumed']['id']=='COMP-8262DBA3':
+   x['resumeBehavior']='same-passed-slot';q=loc(p,'next');x['nextControl']={'count':q.count(),'enabled':q.count()>0 and q.first.is_enabled()}
+   assert x['nextControl']['enabled'];q.first.click();ready(p);p.wait_for_timeout(350)
+  else:
+   x['resumeBehavior']='auto-advance-passed-slot'
+   assert x['resumed']['cursor']==9 and x['resumed']['id'] not in x['existingTaskIds'],x['resumed']
+  x['after']=inspect();x['afterUI']=cap('pc-next-actual');x['afterAX']=p.locator('#app').aria_snapshot();save()
+  assert x['after']['cursor']==9 and x['after']['answerState']=='editing'
+  x['relatedPriorRecipes']=[v['recipe'] for v in ss['items'] if v.get('recipe',{}).get('familyId')==x['after']['recipe'].get('familyId')]
+  x['sameFamilyEarlier']=bool(x['relatedPriorRecipes'])
+  x['priorExactSignature']=any(v.get('signature')==x['after']['signature'] for v in ss['items'])
+  x['scope']='Normal native resume and new task identity; no new submission, no T2/T3 classification based on seed change.'
   new=raw(KEY);x['oldExact']=old_exact(base,rd);assert all(x['oldExact'].values())
   x['noSubmission']=new['competition']['attempts']==base['competition']['attempts'] and new['competition']['extensions']==base['competition']['extensions'];assert x['noSubmission']
   x['sameDeclaration']=new['topicPractice']['session']['declaredSkillIds']==ss['declaredSkillIds'];assert x['sameDeclaration']
