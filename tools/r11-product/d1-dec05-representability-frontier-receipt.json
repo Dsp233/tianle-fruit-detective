@@ -1,0 +1,106 @@
+{
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "contract": "RC72-CASE-M72-H-HINT-06",
+  "status": "PARTIAL_RETAINED_ONE_MORE_NATIVE_ERROR",
+  "run": 47527679535,
+  "executionRef": "1eaa4193209babfa59b66736d3f11ed1223a0a0b",
+  "artifacts": [
+    {
+      "engine": "chromium",
+      "lane": "frontier-a",
+      "id": 15935154816,
+      "zipSHA256": "b146dcdb888f6165b12a77a4d3450806f5bf351aba5ffc1857d040da09b2eb8a",
+      "memberSHA256": "0fcf9ad13f3246f976c70535fda84d2a0a6c506326d718e1b3eecc1ba2dfc0a1"
+    },
+    {
+      "engine": "webkit",
+      "lane": "frontier-a",
+      "id": 15936415225,
+      "zipSHA256": "13f75978d7dde460497b4b6a70239d178d176b2b48a35d278564eb8f38dc9121",
+      "memberSHA256": "2c2f14957831541a9a0389a83d0725aee16f1ec08263b666db9f209b935dbf3e"
+    },
+    {
+      "engine": "chromium",
+      "lane": "frontier-b",
+      "id": 15936276251,
+      "zipSHA256": "f9a952ae8066c0dad1f268dcc389cbeba76199bfa4a79cfe4b378dd30d7c1d13",
+      "memberSHA256": "c3d43407047222a30efec9a25a29b24315a251ed7aa70a9bad1f1f3fab840d5a"
+    },
+    {
+      "engine": "webkit",
+      "lane": "frontier-b",
+      "id": 15935513938,
+      "zipSHA256": "8dde108e561004937d33d91584b5011ff126633edf594320efa177d180b51dca",
+      "memberSHA256": "19571366dace0130e7dd78c337dc535a52e94edc2b17bd85d5e45eaa22aba760"
+    }
+  ],
+  "member": "d1-representability-frontier.json",
+  "crcVerified": 4,
+  "shaVerified": 4,
+  "searchRange": [
+    15,
+    80
+  ],
+  "sourceEvaluationsAcrossEngines": 792,
+  "distinctCaseTaskPairsPerEngine": 162,
+  "distinctCaseTaskPairsBothEngines": 324,
+  "rows": [
+    {
+      "id": "misconceptions-0004",
+      "uniqueCaseTaskPairs": 33,
+      "unrepresentable": 28,
+      "representable": 5,
+      "status": "OBSERVED_NATIVE_DESIGNED_ERROR"
+    },
+    {
+      "id": "misconceptions-0017",
+      "uniqueCaseTaskPairs": 2,
+      "unrepresentable": 2,
+      "representable": 0,
+      "status": "NOT_REPRESENTABLE_IN_BOUNDED_SEARCH"
+    },
+    {
+      "id": "misconceptions-0018",
+      "uniqueCaseTaskPairs": 2,
+      "unrepresentable": 2,
+      "representable": 0,
+      "status": "NOT_REPRESENTABLE_IN_BOUNDED_SEARCH"
+    },
+    {
+      "id": "misconceptions-0024",
+      "uniqueCaseTaskPairs": 26,
+      "unrepresentable": 26,
+      "representable": 0,
+      "status": "NOT_REPRESENTABLE_IN_BOUNDED_SEARCH"
+    },
+    {
+      "id": "misconceptions-0052",
+      "uniqueCaseTaskPairs": 65,
+      "unrepresentable": 65,
+      "representable": 0,
+      "status": "NOT_REPRESENTABLE_IN_BOUNDED_SEARCH"
+    },
+    {
+      "id": "misconceptions-0054",
+      "uniqueCaseTaskPairs": 34,
+      "unrepresentable": 34,
+      "representable": 0,
+      "status": "NOT_REPRESENTABLE_IN_BOUNDED_SEARCH"
+    }
+  ],
+  "native": {
+    "id": "misconceptions-0004",
+    "taskId": "COMP-6E510D44",
+    "seed": 17,
+    "correct": "5",
+    "wrong": "4",
+    "derivation": "(1*3+2*6)/3=5; reversed weighting (2*3+1*6)/3=4",
+    "engines": 2,
+    "feedback": "你得到的是 4。这个数表示总量、每人量还是位置？先核对参与的人数或项数。",
+    "H1": "代表组共有多少人数份？",
+    "H2": "红队代表部分共得多少分？",
+    "adjudication": "Both engines actual incorrect submission and progressive hints; feedback is generic quantity/participation prompt, not specific to reversal of weights. Do not count as targeted misconception diagnostic success."
+  },
+  "limits": "No old seed1..14 UI submission replay; source-generated candidate checks are not learner actions. Dedup within each case; duplicate task ID may hide different option permutations or values, so finite search is not proof globally impossible. 5 other cases still unrepresented, not automatically product defects. No full contract closure; no ordinary correctness increment.",
+  "newlySigned": []
+}
