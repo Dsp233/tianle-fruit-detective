@@ -1,0 +1,96 @@
+{
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "contract": "FIX2-STATE-07",
+  "status": "PARTIAL_RETAINED_NEGATIVE_REDUCTION_OBSERVATION",
+  "sourceRun": 47477823567,
+  "run": 47482562440,
+  "executionRef": "60c362efb3a834da305001db01ab5e961e8c45a7",
+  "sourceRefs": [
+    "7d1b6e7e7ffcad15ae165c2c5a2bab346b4d73e2",
+    "a27d60ed9bad152c00cbd57a034efd57af3c0f18"
+  ],
+  "artifacts": [
+    {
+      "engine": "chromium",
+      "id": 15917255846,
+      "source": 15914442171,
+      "zipSHA256": "c157322d65006019ed3d73f0b0f9157e7818dd32865ce3dd34059a6a48b5b56a",
+      "rawSHA256": "d36172c6087de40d29073d8dc73cd4fb0c4b73b4ccc5daf4b1d7ad4eb8fb14f5",
+      "inputStorageSHA256": "bab59c0ab13336ebfd2e8d4f597b72c31d0beee2ae7d5825393885e165c516a4",
+      "nextStorageSHA256": "af6b8f7a8d010c47940a1f389d6d6ae699820d2abf578e6c09dc3d19112760fb",
+      "videoSHA256": "8167319824a9ad998064196dd0dda1de8f91d223fc3fcbd75970ad250129e7ff"
+    },
+    {
+      "engine": "webkit",
+      "id": 15917320678,
+      "source": 15914506867,
+      "zipSHA256": "6042fe36dd20e2e3815ca7bc244b1a14dc8aa09602d6109a98bcd1a0e872bf9e",
+      "rawSHA256": "74bdd8612e97543e4161bd6573b37c6e42aa1630d1b22ba67ad40f03abf73612",
+      "inputStorageSHA256": "e4cc0b7d95ffef40f857f3c3f9c20b0fb3fbff006f41989952ea64cb53481e5b",
+      "nextStorageSHA256": "3b45c10592a1f2b6c716f90eb025d4ae6369286d8f8d1388ac6ed712e6ccc410",
+      "videoSHA256": "ff71ebd03f12fa839cb08367476869af12d099cdd2f56232c894eb9dcde6b9c6"
+    }
+  ],
+  "verifiedCRC": 4,
+  "verifiedZipSHA256": 4,
+  "rawStorage": {
+    "sourceCheckpointSHAExact": 2,
+    "unchangedReadingAndIntroBytes": 2,
+    "oldAttemptsPrefixExact": 2,
+    "declaredSkillsExact": 2,
+    "sessionIdentityExact": 2,
+    "allFiveReportedHistoryChecksAtAllSevenSteps": 14
+  },
+  "observed": {
+    "task": "COMP-748EF452",
+    "recipe": {
+      "familyId": "overlapAverages",
+      "seed": 709,
+      "generatorRevision": 3
+    },
+    "level": 3,
+    "wrong": [
+      9,
+      11
+    ],
+    "correct": 6,
+    "derivation": "4*8+4*11-7*10=6",
+    "steps": [
+      "cold-level3",
+      "new-wrong-1",
+      "new-wrong-2",
+      "H1",
+      "H2",
+      "repair",
+      "next-unsolved"
+    ],
+    "next": {
+      "task": "COMP-86AEEA65",
+      "level": 3,
+      "recipe": {
+        "familyId": "boundaryNotch",
+        "seed": 723,
+        "generatorRevision": 3
+      },
+      "cursor": 7,
+      "total": 10,
+      "answerState": "editing",
+      "challengeOffer": null
+    },
+    "sameResultBothEngines": true,
+    "autoLoweringObserved": false,
+    "loadReductionObserved": false
+  },
+  "limitation": "Final Python comparison raised IndexError in both shards after all seven actual browser actions and next-unsolved checkpoint were saved: session generates next item dynamically, so original list had only 7 materialized items. Independently re-read actual raw ZIPs, hashes, storage and captured UI, not preplanned item comparison; formal identity at start exact, final in-run identity checkpoint not emitted, main ref rechecked unchanged. Do not treat Actions green status as complete test. No replay, no whole contract signoff, no automatic-reduction claim. Only two controlled consecutive errors in one level3 item and corrected transition; no inference about all possible cross-task conditions. Preserve completed original P-C group and test fork separately.",
+  "newlySigned": [],
+  "counts": {
+    "d1": 178,
+    "d2": 152,
+    "total": 330,
+    "internalRemaining": 51,
+    "externalRemaining": 27
+  },
+  "next": "If exact policy requires a multi-task error pattern, use next-unsolved isolated checkpoint only; no ordinary correct-first repetition.",
+  "group": "D1",
+  "applicability": "Shared supporting evidence only; FIX2-STATE-07 assigned to D2; do not count in D1"
+}
