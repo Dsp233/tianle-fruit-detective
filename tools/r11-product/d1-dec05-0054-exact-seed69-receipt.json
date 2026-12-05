@@ -1,0 +1,47 @@
+{
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "contract": "RC72-CASE-M72-H-HINT-06",
+  "status": "PARTIAL_RETAINED_TWO_ADDITIONAL_ERROR_PATHS",
+  "priorFrontier": "2b5fd8732e587e33e9acae2fcbf94dc18f43715b",
+  "optionSetRecheck": "61f553ec5b88154fe31f76d8b80220b93871011e",
+  "run": 47528016195,
+  "executionRef": "0984dff0a5bc835f47370dc3b1e67833081fa6ba",
+  "artifacts": [
+    {
+      "engine": "chromium",
+      "id": 15935544082,
+      "zipSHA256": "9bc21e9808ee442d4ad2104a6a2287fd02418947753478e75edc5ac236e788b4",
+      "memberSHA256": "424177712397f3504873e85d3a7f5f447362d3fafa77a8ab6c3fd00939588f40"
+    },
+    {
+      "engine": "webkit",
+      "id": 15935723866,
+      "zipSHA256": "3021f11731fbc936fd4ba50e09b584fd01731daff5721dd48d79dbada10617e8",
+      "memberSHA256": "9d7eddb06985c26012f94c56c4544ae1f2029ce566cb26ce99862c9d73bfe36a"
+    }
+  ],
+  "member": "d1-dec05-0054-exact-seed69.json",
+  "verifiedCRC": 2,
+  "verifiedSHA256": 2,
+  "native": {
+    "id": "misconceptions-0054",
+    "taskId": "COMP-1637F3DF",
+    "seed": 69,
+    "prompt": "长方形围栏的宽与长之比是 1:2，一周长 12 米。长是多少米？",
+    "derivedCorrect": "4",
+    "designedWrong": "2",
+    "reason": "half perimeter6, one share2, long two shares4; wrong reports width",
+    "feedback": "你得到的是 2。比例对应长宽还是一周？标出所求边，核对所有边与周长条件。",
+    "H1": "一长加一宽对应多少米？",
+    "H2": "长加宽共有几份？",
+    "adjudication": "Actual feedback directs attention to ratio, perimeter and sought side, relevant to width/length reversal without uniquely diagnosing mental state. Both hints supply distinct relation nodes and no final answer. Two engines observed wrong submission only; no correct repair or independent variant claimed."
+  },
+  "remainingRepresentabilityIds": [
+    "0017",
+    "0018",
+    "0024",
+    "0052"
+  ],
+  "limits": "Both new paths 0004 and 0054 are representable and observed. 0004 feedback remains generic; 0054 relevant feedback. Bounded source search seeds15..80 with option-set recheck; four remaining designs not representable within tested bounds, not globally proven impossible. Do not continue open-ended seed search or change official answer options to force wrong input. No full HINT06/N04/N05 contract signoff.",
+  "newlySigned": []
+}
