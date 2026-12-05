@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-05",
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "priorD1": "c7d2850623390d3100b9f977e3a1e2a5390ae4cf",
+  "sourceD2": "591e91122b9a9d5e9b9a9624123142de599e9d51",
+  "contract": "FIX2-STATE-06",
+  "originalIndex": 595,
+  "status": "PARTIAL_RETAINED",
+  "newAssertion": "Actual released source distinguishes a structurally changed extension from independence; same-task hints cause a 24-hour method exposure gate.",
+  "sourcePackets": [
+    {
+      "manifestId": "198e1aec776b563c059daba2509c37eec75b856998439e323ce53726fbd9932e",
+      "path": "assets/final-integration/9e65b11fe9d109a9fba4208ce19115283d1b999ce27be507a8bad4d176e301f1.json",
+      "decodedBytes": 213318,
+      "CRC32": 2102842703,
+      "functions": [
+        "methodKey",
+        "noteMethodExposure",
+        "methodContext",
+        "exposure"
+      ],
+      "facts": [
+        "METHOD_WINDOW_MS=24*60*60*1000",
+        "methodKey derives from task.competition.recipe.familyId or explicit affinity mapping",
+        "methodContext computes recent from exact last exposure or upper-bound uncertain history",
+        "extension exposure uses the same task methodContext and relatedMainSolutionViewed"
+      ]
+    },
+    {
+      "manifestId": "7c93cbfccd7a6a8a6b7322272c8d131021cee146e81f22bcee692548a890dfe1",
+      "path": "assets/final-integration/b3ec07a5ac99119537cf8437dc453801e562fdd2194e0d00d74cea06acb780c5.json",
+      "decodedBytes": 190797,
+      "CRC32": 2946715799,
+      "functions": [
+        "historySolutionExposure",
+        "extension submission independent expression",
+        "method exposure recording"
+      ],
+      "facts": [
+        "Help records method exposure with actual timestamp.",
+        "Extension independence explicitly requires !exposure.relatedMethod.recent, !exposure.relatedMainSolutionViewed, !exposure.attempted, no hint/solution and independent variation mode.",
+        "Main-solution exposure and already-attempted extension are separate barriers. Passing 24h is necessary for a previously hinted same-affinity candidate, not sufficient."
+      ]
+    }
+  ],
+  "verification": "Fetched immutable formal index and gzip packet bytes via GitHub, independently inflated and verified gzip CRC32/ISIZE. Manifest SHA identifiers copied from actual formal index, not independently recomputed SHA-256 in this turn. Prior UI evidence already confirms the gate.",
+  "decision": "Do not repeat immediate hinted same-affinity structural variation or splice earlier separate cold forks. Do not roll back to already submitted variation snapshots and claim new independent credit. Find an actually unsubmitted structurally distinct variation after hint-only corrected main, with no prior main solution and known method timestamp; only real elapsed time, no artificial clock. An immediate new unrelated-affinity task is not automatically the specified variant. Preserve as missing exact chain, not new C defect or external reclassification.",
+  "nextCandidatesExcluded": [
+    {
+      "run": 47479980170,
+      "reason": "same topology variant already submitted as non-independent; cannot replay as new independent evidence"
+    },
+    {
+      "run": 47474453384,
+      "reason": "both A/B numberAppend extensions already submitted as exposed practice; pre-variant archives are not new unseen test items"
+    },
+    {
+      "run": 46570630886,
+      "reason": "P-D main solution seen, separate independent gate persists"
+    }
+  ],
+  "counts": {
+    "D1": 178,
+    "D2": 155,
+    "total": 333,
+    "internal": 48,
+    "external": 27,
+    "whole": 529
+  },
+  "newlySigned": []
+}
