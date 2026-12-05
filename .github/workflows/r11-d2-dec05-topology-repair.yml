@@ -24,7 +24,7 @@ jobs:
         with:
           run-id: 47467741895
           github-token: ${{ github.token }}
-          name: r11-d2-dec05-topology-repair-${{ matrix.engine }}
+          name: r11-d2-dec05-continuous-scaffold-${{ matrix.engine }}
           path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
@@ -37,5 +37,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r11-d2-dec05-continuous-scaffold-${{ matrix.engine }}
+          name: r11-d2-dec05-topology-repair-${{ matrix.engine }}
           path: r11-probe-output/
