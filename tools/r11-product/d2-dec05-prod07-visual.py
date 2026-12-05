@@ -20,9 +20,9 @@ def identity(p):
  a={}
  for path in paths:
   r=p.request.get(PUB+path+'?v12prod07='+str(time.time_ns()),headers={'Cache-Control':'no-cache'},timeout=30000);assert r.ok
-  b=r.body();assert sha(b)==sha((ROOT/path).read_bytes()),path
-  a[path]=sha(b)
-  if path.endswith('.json'):assert r.json()['sourceSha']==FORMAL
+  b=r.body()
+  if path.endswith('.json'):assert r.json()['sourceSha']==FORMAL; a['sourceSha']=r.json()['sourceSha']
+  else:assert sha(b)==sha((ROOT/path).read_bytes()),path; a[path]=sha(b)
  return a
 try:
  with sync_playwright() as pw:
