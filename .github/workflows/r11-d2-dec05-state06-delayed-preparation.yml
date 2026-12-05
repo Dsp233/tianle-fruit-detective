@@ -5,6 +5,7 @@ on:
     paths: ['.github/workflows/r11-d2-dec05-state06-delayed-preparation.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   residual:
     runs-on: ubuntu-24.04
@@ -19,6 +20,12 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: git worktree add --detach /tmp/d-product 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47515006272
+          github-token: ${{ github.token }}
+          name: r11-d2-dec05-state06-delayed-preparation-${{ matrix.engine }}
+          path: /tmp/d-latest
       - run: |
           python3 -m pip install --user playwright==1.57.0
           python3 -m playwright install --with-deps ${{ matrix.engine }}
