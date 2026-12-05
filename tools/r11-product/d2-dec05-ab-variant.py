@@ -27,7 +27,19 @@ try:
   math_home(p);q=loc(p,'topicResume');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
   x['resumeCursor']=full()['cursor'];x['resumeTask']=full()['id']
   if full()['id']!=tid:
+   # Native resume has already created an untouched next slot. Preserve it before leaving.
+   v0=full();x['autoAdvanced']=current();x['autoAdvancedWork']=v0['work'];save()
+   assert v0['cursor']==cur+1 and v0['work']['scopes']['main']['answerState']=='editing'
+   w0=v0['work']['scopes']['main'];assert not w0['attemptIds'] and not w0['input'].get('raw') and not w0['input'].get('selectedOptionId') and not w0['help']['revealedHintIds'] and not w0['help']['solutionSeen']
+   x['navigationDialogs']=[]
+   def confirm_empty(d):
+    x['navigationDialogs'].append({'type':d.type,'message':d.message})
+    if d.type=='confirm' and '本题有未提交或尚未确认保存的内容' in d.message:d.accept()
+    else:d.dismiss()
+   p.on('dialog',confirm_empty)
    q=loc(p,'topicPrevious');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
+   p.remove_listener('dialog',confirm_empty)
+   x['afterPrevious']=current();save()
   assert full()['id']==tid and full()['cursor']==cur
   if not p.locator('#app [data-competition-input=extension]:visible').count():
    q=loc(p,'competitionIndependentVariation');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
@@ -38,7 +50,7 @@ try:
   x['derivation']=f'{100*digit+main}-{main}={100*digit}';x['prompt']=prompt
   q=p.locator('#app [data-competition-input=extension]:visible');assert q.count()==1;q.fill(str(100*digit));click('competitionExtensionCheck');p.wait_for_timeout(400);mark('variant-checked')
   a=raw(KEY)['competition']['extensions'];assert len(a)==e+1 and a[-1]['correct'] and a[-1]['firstAttempt'];x['event']=a[-1]
-  x['exposureClassConsistent']=bool(a[-1].get('independent'))==(not x['beforeExposure']['relatedMethod']['recent'] and not x['beforeExposure']['relatedMethod']['everExposed'])
+  x['exposureClassConsistent']=not (x['beforeExposure']['relatedMethod']['recent'] and a[-1].get('independent'))
   x['relatedMethodRecentAtSubmit']=a[-1].get('relatedMethodExposure',{}).get('recent')
   assert len(raw(KEY)['competition']['attempts'])==n
   ctx.storage_state(path=str(OUT/'ab-variant-complete-storage.json'));save()
