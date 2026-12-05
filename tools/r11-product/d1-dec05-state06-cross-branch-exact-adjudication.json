@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-05",
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "priorD1": "8c9db857af1abe7b8b9dee99911cc9082809abfe",
+  "sourceD2": "591e91122b9a9d5e9b9a9624123142de599e9d51",
+  "contract": "FIX2-STATE-06",
+  "originalIndex": 595,
+  "original": "冷启动错答→提示→独立变式；反馈指向关键判断、不直接泄露；T2/T3需真结构变化",
+  "status": "PARTIAL_RETAINED",
+  "evidence": [
+    {
+      "path": "tools/r11-product/d2-dec05-topology-repair-receipt.json",
+      "ref": "591e91122b9a9d5e9b9a9624123142de599e9d51",
+      "run": 47479980170,
+      "artifacts": [
+        {
+          "id": 15915533703,
+          "engine": "chromium",
+          "zipSHA256": "489049c7c867f1e1ac476115a1aecbd37fd8809540bfe8698c3ca57f369393be",
+          "memberSHA256": "b2be169900b752005d315f150d92e927068f07bc36407585ffd0d422717da97b",
+          "storageSHA256": "8e131c52dcd02dcb31e0fbe6d8535ed84f02fb969a2674079ad0abe54cbf9eef",
+          "available": true,
+          "metadataDigestMatches": true
+        },
+        {
+          "id": 15914734243,
+          "engine": "webkit",
+          "zipSHA256": "4ea707c5c4d8f5ab048a48a27ffbef814ea67ede5cadffd1743fe96d211fc8e5",
+          "memberSHA256": "d0649bf8b3ff09a7bd6b567414d992f11b1931b93f47dd0b67669465f20e5138",
+          "storageSHA256": "e3b14748791f692e7e32808426b2089c2b98bb91a84b4d7bb3b4815b3aea1310",
+          "available": true,
+          "metadataDigestMatches": true
+        }
+      ],
+      "scope": "Actual same-fork cold wrong→H1/H2→repair→topologically changed variant first correct on both engines. No answer leakage in observed hints, but related method exposure correctly makes independent=false. No independent T2/T3 claim or whole FIX2-STATE-06 closure. Existing separate cold T2 and T3 proofs not substituted for this exact chain. Input artifact name typo caused two initial jobs to fail before any browser execution; corrected and actual results retained."
+    },
+    {
+      "path": "tools/r11-product/d2-dec05-ab-fresh-main-receipt.json",
+      "ref": "591e91122b9a9d5e9b9a9624123142de599e9d51",
+      "run": 47475109218,
+      "artifacts": [
+        {
+          "id": 15913731315,
+          "engine": "chromium",
+          "case": "vara",
+          "zipSHA256": "92e15bb5b054eedde0adc52b57e476917860d2d424cd8c0dbc571a9e9fc43213",
+          "memberSHA256": "2f1fea7210fa6e9b38fd2a8db6dc1bf612674877fbe1f8ae13325f1317de6c83",
+          "storageSHA256": "cbd4594fcafc4bca901c964deee20df2493bc8b1f6586bf356804231c4d5d789",
+          "available": true,
+          "metadataDigestMatches": true
+        },
+        {
+          "id": 15913901501,
+          "engine": "webkit",
+          "case": "vara",
+          "zipSHA256": "308457415684e11b3a446176d58a1f0f666e1acf6e2356fd8836ad2c406344f6",
+          "memberSHA256": "4ea4079ab23281e8480538892157c68625e15a65f25c279c50abd6335945163d",
+          "storageSHA256": "a70d9180dee224749887ec5360a3ab4997460811138696d391440123a52b51b5",
+          "available": true,
+          "metadataDigestMatches": true
+        },
+        {
+          "id": 15913641363,
+          "engine": "chromium",
+          "case": "varb",
+          "zipSHA256": "9c5b42c0bd90955f1e0334960571648d0fd261daa6b2b3b389ba936bb22abe36",
+          "memberSHA256": "063b914d7eee662bc306893a75d34d62cf831cce61fd8bf3ff137f4b056a51e2",
+          "storageSHA256": "faa7d720664f5c07192f88652a69e6b7f7459f493a30289ee40b9599f1572885",
+          "available": true,
+          "metadataDigestMatches": true
+        },
+        {
+          "id": 15914106123,
+          "engine": "webkit",
+          "case": "varb",
+          "zipSHA256": "aad4d607cdd9e474c6979eccbc670b8c02cc1a405a3d9897ad7dca38308c20b1",
+          "memberSHA256": "f0a5770048d13ba06de3b1540fec920dc4afb1a8ae06c3ee51bb08e2f5ec2c99",
+          "storageSHA256": "778e581c2e6bcb173cff7be61f5065adc2b34d49fa34e8a369e21d48dd260897",
+          "available": true,
+          "metadataDigestMatches": true
+        }
+      ],
+      "scope": "Continuous exact archived wrong→H1/H2→correction→exposed practice→fresh different-family task independent first correct on both engines. No learner process proof or same-domain unseen structural T2/T3 inference; no contract promotion. New variants opened without submission. Next resume ab-fresh-main-storage.json; avoid replay of main, use actual guard/previous confirmation if needed."
+    }
+  ],
+  "adjudication": {
+    "P_C": "Cold wrong 71→H1/H2→correct72→interior-hole variant88 in both engines. True topology change; both extension records independent=false and relatedMethodRecent=true. No hint answer leakage in observed H1/H2. Do not repeat.",
+    "P_A_B": "Same archived wrong→H1/H2→correction→exposed variant→fresh distinct-family independent main; 4 events, not same-chain independent structural variant. Both future variant candidates remain unsubmitted in source receipts.",
+    "other": "X03 independently verifies native higher T3 before the later P-C intervention; M10 cold separate forks and FIX2-STATE-07 actual downgrade retained in D2. No cross-fork splice or duplicate credit.",
+    "remaining": "Actual unexposed genuinely changed structure variant after wrong-to-scaffold chain; do not reclassify an assisted variant as independent, or ordinary independent different-family main as T2/T3."
+  },
+  "relatedD1": [
+    "M13",
+    "R25",
+    "MT-16",
+    "RC72-CASE-M72-H-VAR-04",
+    "V13-VIC-09"
+  ],
+  "verification": "Current GitHub artifact IDs and API metadata digest match existing independently verified ZIP receipts 6/6. This turn did not download or independently recompute ZIP member CRC/SHA; inherited prior receipt only.",
+  "newlySigned": [],
+  "counts": {
+    "D1": 178,
+    "D2": 155,
+    "total": 333,
+    "internal": 48,
+    "external": 27,
+    "whole": 529
+  },
+  "unchanged": [
+    "formal product",
+    "global ledger",
+    "prior signoffs"
+  ]
+}
