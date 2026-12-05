@@ -1,0 +1,32 @@
+name: R1.1 D2 current deployed network and process memory
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec05-load-current-process-memory.yml']
+permissions:
+  contents: read
+jobs:
+  residual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/d-product 1a4d0a9ececcc806b836d0e39dc3f003a2352dcc
+      - run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          D_ENGINE: ${{ matrix.engine }}
+        run: python3 tools/r11-product/d2-dec05-load-current-process-memory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-d2-dec05-load-current-process-memory-${{ matrix.engine }}
+          path: r11-probe-output/
