@@ -68,8 +68,11 @@ try:
     if resp:row.update({'status':resp.status,'headers':{k:v for k,v in resp.headers.items() if k.lower() in ('content-length','content-encoding','cache-control','etag','content-type')},'serviceWorker':resp.from_service_worker})
    except Exception as e:row['sizeError']=repr(e)
   p.on('request',req);p.on('requestfinished',lambda q:done(q,True));p.on('requestfailed',lambda q:done(q,False))
-  def stable(label,url,expr):
-   phase[0]=label;start=time.monotonic();first=len(x['requests']);p.goto(url,wait_until='domcontentloaded');p.wait_for_function(expr,timeout=60000)
+  def stable(label,url,expr,action=None):
+   phase[0]=label;start=time.monotonic();first=len(x['requests'])
+   if action:action()
+   else:p.goto(url,wait_until='domcontentloaded')
+   p.wait_for_function(expr,timeout=45000)
    ready=time.monotonic()-start
    # Bounded idle window: failures/long-poll not silently marked as completed.
    p.wait_for_timeout(2500)
@@ -79,15 +82,30 @@ try:
   reading="window.__AMC8_ReadingRuntime&&window.__AMC8_ReadingRuntime.engine().status().status==='ready'"
   stable('cold-math',PUB+'index.html#math',math)
   # Hash transitions retain the original uninterrupted browser. No answering or storage mutation by test code.
-  stable('reading',PUB+'index.html#reading',reading)
-  stable('return-math',PUB+'index.html#math',math)
-  stable('return-reading',PUB+'index.html#reading',reading)
+  def enter_reading():
+   q=p.get_by_text('进入中文阅读',exact=False)
+   if q.count():q.first.click()
+   else:
+    q=p.locator('[data-home-hub] [data-action=reading]:visible,#app [data-action=reading]:visible');assert q.count();q.first.click()
+  def enter_math():
+   q=p.get_by_text('回到数学',exact=False).filter(visible=True)
+   if q.count():q.first.click()
+   else:
+    q=p.locator('[data-action=home]:visible');assert q.count();q.first.click()
+   q=p.locator('[data-home-hub] [data-action=home]:visible')
+   if q.count():q.first.click()
+  stable('reading',None,reading,enter_reading)
+  stable('return-math',None,math,enter_math)
+  stable('return-reading',None,reading,enter_reading)
   x['peakConcurrent']=maxc[0];x['pendingFinal']=[v['url'] for v in inflight.values()]
   x['identityAfter']=ident();assert x['identityAfter']==x['identityBefore']
   x['status']='OBSERVED_DEPLOYED_NETWORK_AND_PROCESS_MEMORY';save()
   ctx.close();browser.close()
 except Exception:
  x['errors'].append(traceback.format_exc())
+ try:
+  x['lastUI']=p.locator('#app').inner_text()[:4000];p.screenshot(path=str(OUT/'error.png'));ctx.close()
+ except Exception:pass
 finally:
  stop.set();thread.join(timeout=2)
  (OUT/'memory-samples.json').write_text(json.dumps(samples,ensure_ascii=False))
