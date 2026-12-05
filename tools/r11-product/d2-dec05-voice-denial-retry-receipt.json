@@ -1,0 +1,51 @@
+{
+  "contract": "FIX2-DEVICE-03",
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "status": "PARTIAL_RETAINED_SOFTWARE_FAILURE_RETRY_PASS",
+  "run": 47527438484,
+  "executionRef": "075d286f98ae9a12d547a5989cc7d9dac5469d91",
+  "sourceRun": 47228948281,
+  "session": "mx4556a2-baq9dbw7-session-1",
+  "question": "R2-S04-2",
+  "questionIndex": 1,
+  "artifacts": [
+    {
+      "engine": "chromium",
+      "id": 15936091189,
+      "zipSHA256": "f0e3916a600ffb0874eea8c80ce4d2b76fbdae4eddf953bb709883547f3567b4",
+      "memberSHA256": "1746d45bb1eb899e1d464755844f17c1b0a90d1d58dbd00e6131b2e6ac94edc0",
+      "sourceArchiveSHA256": "79c0e38ae88d6cbbce2367be50a854c2ea114470d560aa9d2976c79e513c31a7"
+    },
+    {
+      "engine": "webkit",
+      "id": 15935448667,
+      "zipSHA256": "1b45f0eb9866893515b69ee12edba145419256b0d393c98ca3a3d7512ec9cffa",
+      "memberSHA256": "bf12b99d5b3971c509a8bfd25381115997fe1514e15eb46555bea03a3b7ce998",
+      "sourceArchiveSHA256": "d10c31706438c076f280b7211564e6686df0ad488b824c775d6c173bf97a8c10"
+    }
+  ],
+  "member": "d2-voice-denial-retry.json",
+  "crcVerified": 2,
+  "shaVerified": 2,
+  "observations": {
+    "deniedSequence": [
+      "requested",
+      "failed"
+    ],
+    "retrySequence": [
+      "requested",
+      "started",
+      "ended"
+    ],
+    "deniedNoFalseStartedEnded": 2,
+    "visibleFallback": "这次朗读未完成，请再试或请家长代读。",
+    "sameQuestion": 2,
+    "explicitRetryAvailable": 2,
+    "oldFiveHistoriesExact": 2,
+    "identityBeforeAfterExact": 2,
+    "newLearnerAttempts": 0,
+    "pageErrors": 0
+  },
+  "scope": "Actual Chromium and WebKit native reading UI, restored archive, injected not-allowed speech callback and explicit retry after backend state changed to synthetic recovered; verified distinct request IDs, failed request has no success events, retry gets synthetic callbacks, same question/history. This is software failure handling only, not real OS permission prompt, actual permission regrant, audible speech or physical device UAT. No complete contract signature.",
+  "newlySigned": []
+}
