@@ -1,0 +1,119 @@
+{
+  "schema": "dec05-exact-six-dimension-increment-v1",
+  "date": "2026-12-05",
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "originalRubric": {
+    "artifact": 12631263617,
+    "member": "RC79_A9_R12_NATIVE2_candidate.zip/docs/rc79/specifications/persona-acceptance-spec.json",
+    "sha256": "893b9257248471f3dc3aaee454ed70390910c16018e0a9523be8787e05b254ec",
+    "id": "RC79-SEMANTIC-RC72-SCALE-1",
+    "scope": "New exact synthetic fork stage only; no replacement of prior frozen 216 score rows or actual learner score."
+  },
+  "sourceRun": 47482562440,
+  "sourceReceiptD1": "05788ddcab5a540e247f188241cec9fbe11ac46e",
+  "sourceReceiptD2": "538fe12e21a9906156c4f3a6579f6bd64a745174",
+  "artifacts": [
+    {
+      "id": 15917255846,
+      "engine": "chromium",
+      "H2": "c5db798928bd967560df07e7631a4ce041af08160f28ff68f0120976d82b67d7",
+      "repair": "501de921de445ed4669288a29521248f529be7c98370d51fa570ed2ef7a39513",
+      "next": "0449369bf535effef75bbf9ca180b6931c9d3643cd77d57d15c5ec4b8362b0a8"
+    },
+    {
+      "id": 15917320678,
+      "engine": "webkit",
+      "H2": "d1e81899ac909d2307b70804adfbdccda80ebec3f2194da1ca53b8f939d7131e",
+      "repair": "ca85dab1b27adef706fc4b117fd3cf2e03595f980daa61aa07c3e486e2d52b6f",
+      "next": "2ff33d29d0964c172b6601b9a6a84aad8af1eac51be5542f615da2af14f11a17"
+    }
+  ],
+  "case": {
+    "profile": "P-C",
+    "kind": "SEPARATE_CONTROLLED_INTERVENTION_FORK_NOT_ORIGINAL_TEN_UNASSISTED",
+    "task": "COMP-748EF452",
+    "recipe": {
+      "familyId": "overlapAverages",
+      "seed": 709,
+      "generatorRevision": 3
+    },
+    "observations": [
+      "Wrong 9",
+      "wrong 11",
+      "H1: 先得到全部数的总和",
+      "H2: 后段总和是多少？",
+      "H2 graphic explicitly marks position 4 overlap and both means",
+      "correct 6",
+      "next COMP-86AEEA65 level3, 8/10"
+    ],
+    "rawFinal": {
+      "correct": true,
+      "firstCorrect": false,
+      "strategyIndependent": false,
+      "processVerification": "insufficient",
+      "revealedHintIds": [
+        "main-h1",
+        "main-h2"
+      ],
+      "solutionSeen": false
+    }
+  },
+  "sixDimensionScope": {
+    "MAIN": {
+      "MATH": {
+        "score": 2,
+        "scope": "Exact 4*8+4*11-7*10=6; wrong inputs rejected; correct accepted. Software and independent mathematical oracle only, not a new first-correct."
+      },
+      "THINKING": {
+        "score": 1,
+        "scope": "Actual scripted two errors and H1/H2 guided correction; H1/H2 plus diagram expose overlap but no independent student-authored complete relation chain; final processVerification insufficient."
+      },
+      "LOAD": {
+        "score": "NE",
+        "scope": "Real-child load not observed. Engineering proxy: level3 and ten-task allocation unchanged after this exact error sequence, no automatic reduction observed. No universal policy failure inferred."
+      },
+      "DIAGRAM": {
+        "score": 2,
+        "scope": "H2 stage only, both actual screenshots visually inspected: 7 positions, first 4 and last 4 overlap at 4, means 8/11, whole mean10, no individual result; initial prompt has no mandatory figure claim. Not all phases or all channels."
+      },
+      "TRANSFER": {
+        "score": "NE",
+        "scope": "Native variant explicitly unavailable for undeclared knowledge; next boundaryNotch is distinct problem, not a demonstrated independent transfer. No T2/T3."
+      },
+      "USABILITY": {
+        "score": 2,
+        "scope": "Only actual visible submission, hint expansion, correct feedback, next and stored old-history preservation in both engines. No physical touch, audible speech or new refresh claim."
+      }
+    },
+    "VARIANT": {
+      "MATH": "NE",
+      "THINKING": "NE",
+      "LOAD": "NE",
+      "DIAGRAM": "NE",
+      "TRANSFER": "NE",
+      "USABILITY": "NE",
+      "reason": "Variant not legally supplied for declared knowledge; no behavior PASS."
+    }
+  },
+  "limitations": "Exact narrow per-phase engineering adjudication, not six-dimensional whole-persona qualified result. First wrong strategyIndependent flag does not mean correct or verified process. End identity missing in source test; no inference beyond captured steps. 216 existing records preserved, no replay.",
+  "newlySigned": [],
+  "counts": {
+    "D1": 178,
+    "D2": 152,
+    "total": 330,
+    "internal": 51,
+    "external": 27
+  },
+  "group": "D1",
+  "contracts": [
+    "M13",
+    "R25",
+    "MT-16",
+    "FIX2-STATE-06"
+  ],
+  "readingShared": {
+    "ref": "4b13642c9c65ac1a1b4b37149e9ee2f51c183556",
+    "path": "tools/r11-product/d2-dec05-reading-semantic-receipt.json",
+    "scope": "D2 RD-10/V12-READ-02 only; no D1 scope promotion"
+  }
+}
