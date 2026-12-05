@@ -1,0 +1,79 @@
+{
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "sourceRun": 47467741895,
+  "failedDownloadOnlyRun": 47479779698,
+  "run": 47479980170,
+  "executionRef": "0ee6ed50971ee4651d9bd2a99564f7561ce8bf28",
+  "artifacts": [
+    {
+      "engine": "chromium",
+      "id": 15915533703,
+      "source": 15910416117,
+      "zipSHA256": "489049c7c867f1e1ac476115a1aecbd37fd8809540bfe8698c3ca57f369393be",
+      "memberSHA256": "b2be169900b752005d315f150d92e927068f07bc36407585ffd0d422717da97b",
+      "storageSHA256": "8e131c52dcd02dcb31e0fbe6d8535ed84f02fb969a2674079ad0abe54cbf9eef",
+      "videoSHA256": "881d9c2494e4e7064228400393077343fe9da21315438bf8acdcaf3ba4c0eb17"
+    },
+    {
+      "engine": "webkit",
+      "id": 15914734243,
+      "source": 15910525633,
+      "zipSHA256": "4ea707c5c4d8f5ab048a48a27ffbef814ea67ede5cadffd1743fe96d211fc8e5",
+      "memberSHA256": "d0649bf8b3ff09a7bd6b567414d992f11b1931b93f47dd0b67669465f20e5138",
+      "storageSHA256": "e3b14748791f692e7e32808426b2089c2b98bb91a84b4d7bb3b4815b3aea1310",
+      "videoSHA256": "fcc4387737d4f862bf3861d0475b2312bf7011b00eef3cea3bd835660cbb4f71"
+    }
+  ],
+  "verifiedCRC": 2,
+  "verifiedZipSHA256": 2,
+  "identityBeforeAfterExact": 2,
+  "rawComparison": {
+    "mainPrefix": 2,
+    "extensionPrefix": 2,
+    "legacyExact": 2,
+    "rtmExact": 2,
+    "otherLocalStorageByteExact": 2
+  },
+  "errors": 0,
+  "task": "COMP-8262DBA3",
+  "seed": 557,
+  "sourceProfile": "Exact untouched P-C experimental fork, not merged into finished P-C groups",
+  "stimulus": "Legal controlled off-by-one 71; no unique cause or learner diagnosis",
+  "main": {
+    "wrong": 71,
+    "correct": 72,
+    "derivation": "2(22+10)+2×4=72",
+    "H1": "原来的长方形周长是多少？",
+    "H2": "缺口替换掉的原边长度是多少？",
+    "solutionSeen": false
+  },
+  "variant": {
+    "scope": "variation:internal-hole-count-both-boundaries",
+    "derived": 88,
+    "derivation": "2(22+10)+2(8+4)=88",
+    "condition": "Outer notch to internal hole; topology changes, both boundary components counted",
+    "actualFirstCorrect": 2,
+    "actualHinted": 0,
+    "relatedMethodRecent": 2,
+    "independent": 0
+  },
+  "newMainEvents": 4,
+  "newExtensions": 2,
+  "scope": "Actual same-fork cold wrong→H1/H2→repair→topologically changed variant first correct on both engines. No answer leakage in observed hints, but related method exposure correctly makes independent=false. No independent T2/T3 claim or whole FIX2-STATE-06 closure. Existing separate cold T2 and T3 proofs not substituted for this exact chain. Input artifact name typo caused two initial jobs to fail before any browser execution; corrected and actual results retained.",
+  "newlySigned": [],
+  "counts": {
+    "d1": 178,
+    "d2": 152,
+    "total": 330,
+    "internalRemaining": 51,
+    "externalRemaining": 27
+  },
+  "group": "D1",
+  "affected": [
+    "FIX2-STATE-06",
+    "M13",
+    "MT-16",
+    "R25"
+  ],
+  "status": "PARTIAL_RETAINED"
+}
