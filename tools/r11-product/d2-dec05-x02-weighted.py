@@ -130,7 +130,7 @@ try:
   p=ctx.new_page();p.on('pageerror',lambda e:x['errors'].append(str(e)));x['identityBefore']=ident2();ready_profile(p)
   base=raw(KEY);rd=events(RKEY);ss=base['topicPractice']['session'];rs=raw(RKEY)['session'];n=len(base['competition']['attempts']);e=len(base['competition']['extensions'])
   assert ss['id']=='1796097631753-ysrtxr' and ss['cursor']==1 and ss['items'][2]['taskId']=='COMP-0BBB1F17' and not ss['items'][2]['passed']
-  assert rs['id']=='mx455d3b-ocryarg5-session-1' and rs['day']==4 and len(ss['declaredSkillIds'])==53
+  assert rs['id']=='mx455d3b-ocryarg5-session-1' and rs['day']==4 and len(ss['declaredSkillIds'])==54
   x['fork']='Exact earlier X02 R-B / P-B graph branch; weighted task was solved in separate later B completion fork. This is a new error/model intervention, not new independent or routine correct credit. No merge or overwrite of other fork.'
   x['readPrior']=[v for v in rd.values() if v.get('type')=='attempt' and v.get('questionId','').startswith('R2-S04-')]
   reading_home(p);rdclick('rdResume');rdready(p);r=readstate('rb-restored')
