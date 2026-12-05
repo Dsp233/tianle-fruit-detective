@@ -18,7 +18,10 @@ def mark(label):
 try:
  with sync_playwright() as pw:
   b=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-shm-usage']} if ENGINE=='chromium' else {}))
-  ctx=b.new_context(viewport={'width':1024,'height':768},has_touch=True,record_video_dir=str(OUT/'video'))
+  archive=next(Path('/tmp/d-latest').rglob('cold-main-storage.json'))
+  x['sourceRun']=47515006272;x['archiveSHA256']=hashlib.sha256(archive.read_bytes()).hexdigest()
+  assert x['archiveSHA256']=={'chromium':'3124cb632502add9bdbde8b7a6fbe194859925a202dfe873438e78ec50fba322','webkit':'ffd7940d081c339a1c670abe330d3f162d96a385eeae2ed983d8531e46cc9c2c'}[ENGINE]
+  ctx=b.new_context(storage_state=json.loads(archive.read_text()),viewport={'width':1024,'height':768},has_touch=True,record_video_dir=str(OUT/'video'))
   p=ctx.new_page();p.set_default_timeout(18000);p.on('pageerror',lambda e:x['errors'].append(str(e)))
   x['identityBefore']=ident2()
   p.goto(PUB+f'qa/?familyId=paintedCube&seed={SEED}&generatorRevision=3',wait_until='domcontentloaded');p.wait_for_function('Boolean(window.AMC8_QA)&&!!AMC8_QA.current()',timeout=60000);ready(p)
@@ -27,8 +30,8 @@ try:
   main=a['mainPrompt'];variant=a['variantPrompt']
   assert '正方体' in main and '涂色' in main and any(t in main for t in ('两个面涂色','两个面被涂色','2个面涂色','恰好两面')),main
   assert '顶面和底面' in variant and '恰好一个面' in variant,variant
-  m=re.search(r'(?:每条棱|每棱|每边|每条边|每个方向|每个面每边)[^\\d]{0,16}(\\d+)',main)
-  nums=list(map(int,re.findall(r'\\d+',main)));assert m or len(nums)==1 or (len(nums)==2 and nums[1]==2),main
+  m=re.search(r'(?:每条棱|每棱|每边|每条边|每个方向|每个面每边)[^\d]{0,16}(\d+)',main)
+  nums=list(map(int,re.findall(r'\d+',main)));assert m or len(nums)==1 or (len(nums)==2 and nums[1]==2),main
   n=int(m.group(1)) if m else nums[0];assert n>=3
   correct=12*(n-2);options=[v.strip() for v in current()['options']]
   x['frozenMainDerivation']={'n':n,'correct':correct,'reason':'12条棱，每棱去两角；角块三面涂色，不计入。','variantReasoningChange':'原棱中间去角计数，变式只涂互不相邻顶底两个完整面；不同空间计数关系。','variantSignature':a['variantSignature']}
