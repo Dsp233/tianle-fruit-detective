@@ -1,0 +1,77 @@
+{
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "contract": "RD-06",
+  "related": "C03",
+  "status": "PARTIAL_RETAINED_PRODUCT_DATA_MISMATCH",
+  "executionRef": "ed1e798f3bedae7f652d8fe70ee4189f33619006",
+  "run": 47493597733,
+  "artifact": {
+    "id": 15921194026,
+    "zipSHA256": "f5a5d6a2b502d79e60797ddb42a41ecc685de24b021e43cdaa67bd294f126fac",
+    "jsonSHA256": "533a7b434ca73fab8de0ad3c95fe4611ca9f8cff85047238a665baaf63420575",
+    "crcVerified": true
+  },
+  "priorHarnessRun": {
+    "id": 47493434401,
+    "artifact": 15921831864,
+    "zipSHA256": "3fdabe90f127943d75757223107e0e3b38cce6649d0e189d7ebd95d098e3def7",
+    "crcVerified": true,
+    "disposition": "Harness failed because exact shipped function also references P_UI_PINYIN; only test harness extraction corrected. No original product change."
+  },
+  "dataSHA256": "5b5b1a5865e6f344b0a41439c7d88b2fde457c09d9682d7fd3896630912e1077",
+  "expectedFreezeSHA256": "6a302e9e3ac62c3a9d720461522ede31c5de289a172bc859c4d7f0ee16ecf45c",
+  "exactFunctionSHA256": "588a4b8331cb541bc6d907b5142a74a01de32d1607eae431991c341470a9fa74",
+  "denominator": {
+    "declaredContextKeys": 296,
+    "positions": 336,
+    "exactTextMatches": 200,
+    "fallbackMatches": 129,
+    "exactTextMismatches": 4,
+    "erhuaNotationReview": 3
+  },
+  "rows": [
+    {
+      "i": 2,
+      "material": "R-D040-M",
+      "field": "questions[3].explanation",
+      "expected": "dé",
+      "actual": "de"
+    },
+    {
+      "i": 178,
+      "material": "R-D022-S2",
+      "field": "questions[1].explanation",
+      "expected": "zhǐ",
+      "actual": "zhī"
+    },
+    {
+      "i": 219,
+      "material": "R-D062-S1",
+      "field": "questions[0].explanation",
+      "expected": "dì",
+      "actual": "de"
+    },
+    {
+      "i": 23,
+      "text": "两种种子袋",
+      "expected": "zhǒng",
+      "actual": "zhòng",
+      "materialReference": null
+    }
+  ],
+  "erhua": [
+    151,
+    273,
+    307
+  ],
+  "issue": 184,
+  "scope": "All specified released context positions executed by exact shipped algorithm in isolated Node VM including UI precedence, exact sentence mapping and fallback. 329 contextual matches, 3 source-identified legacy mismatches and one unmatched material key. Three current course erhua r differences not adjudicated as errors; isolated 干 label context provisional. Independent manual contextual expectations, no external teacher/dictionary-certified full corpus, no browser rendering/acoustics, no active legacy reachability claim. Prior 52 rendered contexts unchanged. Do not rerun 329 matches absent relevant data/function change; targeted C fix and scope confirmation only.",
+  "counts": {
+    "D1": 178,
+    "D2": 154,
+    "total": 332,
+    "internal": 49,
+    "external": 27
+  },
+  "newSignoff": 0
+}
