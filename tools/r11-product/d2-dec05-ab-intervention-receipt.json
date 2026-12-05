@@ -1,0 +1,103 @@
+{
+  "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+  "sourceRun": 46647603805,
+  "run": 47469135498,
+  "executionRef": "5f91e66fa374dd04709ba36f3f7c8a2d1b3f1a3a",
+  "sourceArchives": [
+    {
+      "profile": "P-A",
+      "id": 15489145226,
+      "zipSHA256": "e3b3a4c83fce20cdfddbaa330b73095126f74a5e1f5869a3bc7c3bfa1ce88be5",
+      "storageSHA256": "04a476dc2d6f58653baa9ef5b7ec87c395f559001f86cb3a5a178e9c00fe804c"
+    },
+    {
+      "profile": "P-B",
+      "id": 15487014929,
+      "zipSHA256": "8a313c722ddbefb796289000c8bb4641b32bbc0b58a169422061b29ebf6d76f5",
+      "storageSHA256": "22aefd4534b35c4bc126fdd567313e6527fb3a296d4c1b9783aa4f36541502f0"
+    }
+  ],
+  "artifacts": [
+    {
+      "case": "vara",
+      "engine": "chromium",
+      "id": 15910493794,
+      "zipSHA256": "32aab0d4122c5701e520e0e8be55061847dd1e12480d7ab8e0a68ad6ae4bb479",
+      "memberSHA256": "a6b5a0ed15e55a52255094c563864ae3dd97278982d30afbbbc70e4cac9842f7",
+      "storageSHA256": "4501855c8c39c81bae0d07c98df010e42865ee5ee03695d4df707049768d7b3f"
+    },
+    {
+      "case": "vara",
+      "engine": "webkit",
+      "id": 15910756805,
+      "zipSHA256": "f4cccb0fd32db5d723b10f31313eb417177b42845c287cd5e2c1afbe8dceb58a",
+      "memberSHA256": "96576cba8ed89bc39ecacdfa8b68eb3c502c89a44e04687924d344d6730b769f",
+      "storageSHA256": "54772cc0dd777f8c6e329506b1b4c6d982048de4cfaa5e8488c2008807de0297"
+    },
+    {
+      "case": "varb",
+      "engine": "chromium",
+      "id": 15910124170,
+      "zipSHA256": "92808665d7185fa5409923f5056c8d976113baae73d572a128da7dfc8078351b",
+      "memberSHA256": "cfeb82d054a2ab8abfce9462482ee51a0fee8c2f2c5a6e93207bba8e186b03c6",
+      "storageSHA256": "5398fa3549bd226c0daab774810c02ff11dc3be2d4d85a2c847f866a5d47433d"
+    },
+    {
+      "case": "varb",
+      "engine": "webkit",
+      "id": 15910458977,
+      "zipSHA256": "9d9501c5e353591bef1a9a4b49120bd33572267f2a2620dfe5119cf5f757e688",
+      "memberSHA256": "c16e55602ef081976a6999669fad6dcca3652edfb96086c9808fa04f77d66e1d",
+      "storageSHA256": "38faa553262047e0363d29feff0e1adab84fe432e58db17af68f05ee0f58c393"
+    }
+  ],
+  "verifiedZipCRC": 4,
+  "verifiedZipSHA256": 4,
+  "identityBeforeAfterExact": 4,
+  "oldHistoriesExact": 4,
+  "declaredSkillsExact": 4,
+  "errors": 0,
+  "profiles": [
+    {
+      "name": "P-A",
+      "task": "COMP-1DB721F0",
+      "seed": 37,
+      "wrong": 52,
+      "correct": 51,
+      "reason": "wrong sign of digit then rounding; constructed plausible compound error, not unique diagnosis",
+      "variant": "prepend 3",
+      "variantAnswerIndependentDerivation": 300
+    },
+    {
+      "name": "P-B",
+      "task": "COMP-4D67A2EE",
+      "seed": 131,
+      "wrong": 32,
+      "correct": 31,
+      "reason": "omit appended digit then rounding; constructed plausible compound error, not unique diagnosis",
+      "variant": "prepend 7",
+      "variantAnswerIndependentDerivation": 700
+    }
+  ],
+  "newWrongEvents": 4,
+  "newCorrectedEvents": 4,
+  "newExtensions": 0,
+  "actualFeedback": "把得到的数放回每个数位，检查顺序、是否允许重复和全部数位条件。",
+  "actualH1": "末尾添一位后，原数被放大几倍？",
+  "actualH2": "与原数比较差额，原数还剩几倍？",
+  "assessment": "Feedback generic and not differentiated for two constructed errors; H1/H2 provide genuine position-value and difference guidance without final answer, but do not explicitly direct subtract appended digit. No structural diagnosis claim. Variants opened only; observed method-exposure boundary, no independent transfer credit; no child inference. Both Chromium archives transferred to WebKit for replication, not native WebKit history.",
+  "newlySigned": [],
+  "next": "Restore ab-intervention-storage.json of each exact shard, no repeat wrong/hints/repair. Verify current active variant and method exposure, then actual 300/700 submission only to test exposed practice classification, preserve history, do not sign T2/T3 from this. Seek truly unseen structural task separately.",
+  "group": "D2",
+  "counts": {
+    "signed": 148,
+    "internal": 33,
+    "external": 13
+  },
+  "affected": [
+    "M10",
+    "X03",
+    "FIX2-STATE-07"
+  ],
+  "status": "PARTIAL_RETAINED"
+}
