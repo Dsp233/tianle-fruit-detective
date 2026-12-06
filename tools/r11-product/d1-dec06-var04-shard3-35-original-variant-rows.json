@@ -1,0 +1,824 @@
+{
+  "source": {
+    "run": 46150701685,
+    "artifact": 15265761495,
+    "zipCRC": "PASS",
+    "archiveSHA256": "75b30e4248d6c0df7a48b8c942835f7d39281e5a3868f555091bb94e16cb4451",
+    "member": "d1-visual-semantic-chromium-3.json",
+    "memberSHA256": "ec987a26702f61f138c102e6cf9a5c845e51ecbf0d1f1a38c71be547515a1fc4",
+    "priorDistinctBatch": "b30d9fdfb9f1dadc79273bd892dbf9224197dbdb"
+  },
+  "checks": [
+    {
+      "case": "M72-I0016",
+      "task": "COMP-F20B33CD",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "ae7fc75d16ed973b680d2b4bf7948bc203291ff184b1e3fdfc1a27a2c3678a1d",
+          "labels": "原来 12×12，黄色为新增\n四个外角各计一次\n外侧加一圈，原有格子不算新增"
+        },
+        "variantH1": {
+          "figureSHA256": "1527ab4ede7bd0fb7cb2066a4bc4f9e16565f514e68438de40b7cb098fbf84c5",
+          "labels": "原来 12×12，黄色为新增\n左上角归上边，左边不再重复计\n只加左、上；外角不重复"
+        },
+        "variantH2": {
+          "figureSHA256": "adb3793ca3c26ea0cce43c457dd5b1d6d9c5f7f75e644f74aca1b4a03375dbe6",
+          "labels": "原来 12×12，黄色为新增\n左上角归上边，左边不再重复计\n只加左、上；外角不重复"
+        }
+      },
+      "solutionSHA256": "576d15b827567871d9425ad72e94429e0913c7530094269481a1566ad0722d02",
+      "variant": "改成只在左侧与上侧加宽1块的一条边框，两侧在左上角相接。需要增加多少块？ 🔊",
+      "solution": "大阵每边只多1；新增两条各长n的边和一个公共外角，计2n+1。",
+      "observedHistoricalAcceptedInput": "25",
+      "review": "New cells only upper and left strips, corner assigned once; 12+12+1=25. Figure explicitly marks added cells."
+    },
+    {
+      "case": "M72-I0076",
+      "task": "COMP-1FD56004",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "1ea62098181848a04358ff560ad0ab916344a533369ee55fd3e5fb9ff60d77ad",
+          "labels": "底数\n3\n→\n指数\n69\n→\n个位\n?\n寻找从一次方开始的个位循环"
+        },
+        "variantH1": {
+          "figureSHA256": "3efea7dabca29c71fe2d31d6a79bfc717dd856125a3968303761b9d5ef6c6920",
+          "labels": "底数\n3\n→\n指数\n69 与 70\n→\n相邻幂相加个位\n?\n寻找从一次方开始的个位循环"
+        },
+        "variantH2": {
+          "figureSHA256": "3efea7dabca29c71fe2d31d6a79bfc717dd856125a3968303761b9d5ef6c6920",
+          "labels": "底数\n3\n→\n指数\n69 与 70\n→\n相邻幂相加个位\n?\n寻找从一次方开始的个位循环"
+        }
+      },
+      "solutionSHA256": "372c6fc5850c67eaae3710ddfdf606746a04755cf513153995ab2c924fde3acc",
+      "variant": "把两个连续幂 3 的 69 次方与 70 次方相加，和的个位是多少？ 🔊",
+      "solution": "分别定位两个相邻幂的末位，再把末位相加取个位；循环位置不直接成为和的末位。",
+      "observedHistoricalAcceptedInput": "2",
+      "review": "Single power becomes adjacent power sum; first digits 3 and 9 by mod4 cycle, sum ends 2."
+    },
+    {
+      "case": "M72-I0136",
+      "task": "COMP-59B8AEEE",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "d47953b4a90c95b320505222f7bdc4f19e6846e717c52a45fce0e6185635c26b",
+          "labels": "0…9\n1\n0…9\n2\n0…9\n3\n至少一位 9"
+        },
+        "variantH1": {
+          "figureSHA256": "c1210155e9556ccd2dab32496952a7ae9415774a7e286a2bbf51467e4c10dc7e",
+          "labels": "0…9\n1\n0…9\n2\n0…9\n3\n恰好一位 9"
+        },
+        "variantH2": {
+          "figureSHA256": "c1210155e9556ccd2dab32496952a7ae9415774a7e286a2bbf51467e4c10dc7e",
+          "labels": "0…9\n1\n0…9\n2\n0…9\n3\n恰好一位 9"
+        }
+      },
+      "solutionSHA256": "072a495119301e21e736bb2f60508c317e6d7438c39e52e3e6d0972a297f13e3",
+      "variant": "改为恰好一位是 9，密码有多少个？ 🔊",
+      "solution": "先选唯一一次出现的位置，其他每位都不能再用它；不是原题的“至少一次”。",
+      "observedHistoricalAcceptedInput": "243",
+      "review": "Digits still 0–9 in three ordered slots; exactly one nine replaces at least one, 3×9²=243."
+    },
+    {
+      "case": "M72-I0196",
+      "task": "COMP-4E7EB9D8",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "26c78e4044fa7b6ea5b18b6e4328b4b02316867352922088c06a9d4db8da43ac",
+          "labels": "甲组 5\n乙组 6\n交集 2\n全体 14\n两组交叠区域属于两组；圈外属于都没参加"
+        },
+        "variantH1": {
+          "figureSHA256": "d6fe7d30cbe2301c90b35baff9abfbecd0dd187fd9630ba44f3917b571213322",
+          "labels": "甲组 5\n乙组 6\n交集 2\n原全体 14\n圈外排除；只在两圈的覆盖区域取样\n已知至少参加一组；圈外不属于本次取样范围"
+        },
+        "variantH2": {
+          "figureSHA256": "f7d48232bbd90382832cb2491dcf90c6ad2f6915241c982f08d28642f88f9be4",
+          "labels": "甲组 5\n乙组 6\n交集 2\n原全体 14\n圈外排除；只在两圈的覆盖区域取样\n已知至少参加一组；圈外不属于本次取样范围"
+        }
+      },
+      "solutionSHA256": "606768c820ebe371d3783248843b05362f06e25a3bc28c5115eebcfa9a4fadd7",
+      "variant": "改为已知抽到的人至少参加了其中一组。这个人参加两组的概率是多少？ 🔊",
+      "solution": "条件已缩到至少参加一组：只红3、只蓝4、两组2，共9人。两组人数除以这个新整体，概率为2/9。",
+      "observedHistoricalAcceptedInput": "2/9",
+      "review": "Outside both sets excluded, A/B counts unchanged, denominator 5+6−2=9; intersection 2/9. Same math as a different shard row but distinct original ID and raw capture."
+    },
+    {
+      "case": "M72-I0256",
+      "task": "COMP-229AE65B",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "f562b6ea4ee5f94d33468d6c6273b6027306d0e07427fbe0074b4efae0bad8b7",
+          "labels": "1\n1\n2\n2\n3\n3\n4\n4\n5\n5\n6\n6\n7\n7\n8\n8\n偶数彼此不能相邻"
+        },
+        "variantH1": {
+          "figureSHA256": "55d313fb4878de990cea6cfb1b92b9ad19952d448a970512c58f2e9e81c4ec5a",
+          "labels": "1\n1\n2\n2\n3\n3\n4\n4\n5\n5\n6\n6\n7\n7\n8\n8\n偶数彼此不能相邻，首位必须是奇数"
+        },
+        "variantH2": {
+          "figureSHA256": "55d313fb4878de990cea6cfb1b92b9ad19952d448a970512c58f2e9e81c4ec5a",
+          "labels": "1\n1\n2\n2\n3\n3\n4\n4\n5\n5\n6\n6\n7\n7\n8\n8\n偶数彼此不能相邻，首位必须是奇数"
+        }
+      },
+      "solutionSHA256": "b5b45a61948cb5ce8100cf1ff05af41e5796c9f2179f39d25acc2a4c14c4ba1a",
+      "variant": "偶数仍彼此不能相邻，再增加首位必须是奇数的条件。共有多少种排列？ 🔊",
+      "solution": "先安排全部奇数，首位前的空隙不能放偶数。可用空隙由 5 个变为 4 个，选择 4 个后排列偶数，共 24×1×24=576 种。",
+      "observedHistoricalAcceptedInput": "576",
+      "review": "Adds first-slot odd requirement to even separation. Four odd arrangements and four available even gaps, 4!²=576; slots are explanatory, not an enumerated seating sample."
+    },
+    {
+      "case": "M72-I0326",
+      "task": "COMP-2254D046",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "d6b6d5447c44e027e5c872e3effbae6f48f150713868504c880e046b75ba9673",
+          "labels": "红\n?\n蓝\n?\n两色原来合计 72 块"
+        },
+        "variantH1": {
+          "figureSHA256": "6dc13c704eae5bb6af420bb4a473a1b43221d939ec8d5e351db779baa94c8075",
+          "labels": "红\n?\n蓝\n?\n变化前的红蓝份数；增加的是实际红积木数量"
+        },
+        "variantH2": {
+          "figureSHA256": "6dc13c704eae5bb6af420bb4a473a1b43221d939ec8d5e351db779baa94c8075",
+          "labels": "红\n?\n蓝\n?\n变化前的红蓝份数；增加的是实际红积木数量"
+        }
+      },
+      "solutionSHA256": "5a210fce6d9087bab839694b842d0ce31a586c2175c6900757d94b9390a7af09",
+      "variant": "如果只增加 2 块红积木，红蓝数量之差是多少？ 🔊",
+      "solution": "原差 24，只增加红色会把差缩小 2，剩 22。",
+      "observedHistoricalAcceptedInput": "22",
+      "review": "Keeps two-group baseline and labels external red +2 conceptually; stocks are 24 and 48 initially, new gap22."
+    },
+    {
+      "case": "M72-I0386",
+      "task": "COMP-67A54BBB",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "22abbe42437480eb624a9283ed984e2992fa5f12da70417931b6769a619a2d1d",
+          "labels": "2\n第1项\n6\n第2项\n?\n第3项\n?\n第4项\n…\n第5项\n5 项；从第3项起前两项相加"
+        },
+        "variantH1": {
+          "figureSHA256": "eff224617f75a3931a82e854b784d65fc06183dff07358156c95657e7a7be02c",
+          "labels": "6\n第1项\n2\n第2项\n?\n第3项\n?\n第4项\n…\n第5项\n5 项；从第3项起前两项相加"
+        },
+        "variantH2": {
+          "figureSHA256": "eff224617f75a3931a82e854b784d65fc06183dff07358156c95657e7a7be02c",
+          "labels": "6\n第1项\n2\n第2项\n?\n第3项\n?\n第4项\n…\n第5项\n5 项；从第3项起前两项相加"
+        }
+      },
+      "solutionSHA256": "12149306e7a818736c84f2c11cd95cc8e33d195e473f98d987d43b9b04aa27ee",
+      "variant": "把前两项交换，规则不变，同一个项号的数是多少？ 🔊",
+      "solution": "交换初始条件后要重新推进，不能只把最后答案的数字交换。",
+      "observedHistoricalAcceptedInput": "18",
+      "review": "Swaps seeds 2,6→6,2, preserves five-term target and rule. 6,2,8,10,18; figure holds unknown terms."
+    },
+    {
+      "case": "M72-I0446",
+      "task": "COMP-C202F836",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "f39a7719e89e209fbd9c0ee5237db404036a0afe421c9479c531abe8e3bfc66f",
+          "labels": "1\n第1位\n1\n第2位\n…\n…\n1\n第17位\n17 个1；除以7取余"
+        },
+        "variantH1": {
+          "figureSHA256": "a60d8fff6cccbb9fe3015a6bfee2889ea78a0dfa1f19a1553ac714110b0e8ec6",
+          "labels": "1\n第1位\n1\n第2位\n…\n…\n1\n第18位\n18 个1；除以7取余"
+        },
+        "variantH2": {
+          "figureSHA256": "a60d8fff6cccbb9fe3015a6bfee2889ea78a0dfa1f19a1553ac714110b0e8ec6",
+          "labels": "1\n第1位\n1\n第2位\n…\n…\n1\n第18位\n18 个1；除以7取余"
+        }
+      },
+      "solutionSHA256": "5d55988d4748b13dfe81ef9439b8ef18015235c37840ec2bb500436367ea3122",
+      "variant": "末尾再添一个1，余数是多少？ 🔊",
+      "solution": "使用当前余数×10+1，再对7取余，得到 0。",
+      "observedHistoricalAcceptedInput": "0",
+      "review": "17→18 ones with modulus 7 unchanged. Independently 18 is multiple of six, and 111111 divisible 7, so remainder 0."
+    },
+    {
+      "case": "M72-I0506",
+      "task": "COMP-48CF7322",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "ea848ed716c22f76b229d93e6e4f9fd3de95d66d9d67531b0d1911d8c83aa19c",
+          "labels": "A(-1,7)\nB(10,7)\n两点同一纵坐标"
+        },
+        "variantH1": {
+          "figureSHA256": "49630ec73fe405dc01bbfdfebc6770a84f8fb8100b4f42fb90f2d3cf853fcc0e",
+          "labels": "A(4,7)\nB(15,7)\n两点同一纵坐标"
+        },
+        "variantH2": {
+          "figureSHA256": "eb4197e02388608543af6afdbddc79b27d72bd04aff767fee4e9d88b056d29b1",
+          "labels": "A(4,7)\nB(15,7)\n两点同一纵坐标"
+        }
+      },
+      "solutionSHA256": "160e16d49e49947f7a2bc49f0dc53136dcd0fe7be8591f0c9d8940827b7e1762",
+      "variant": "若只把两点横坐标都增加5，距离是多少？ 🔊",
+      "solution": "新的两点为(4,7)和(15,7)。纵坐标仍相同，两横坐标相差11，所以距离为11。",
+      "observedHistoricalAcceptedInput": "11",
+      "review": "Both points shift +5 horizontally, no vertical movement, differences stay 11."
+    },
+    {
+      "case": "M72-I0566",
+      "task": "COMP-FD79F757",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "33e0639a3ebf95bd8043f47f7ce4d4e554ce68760f310fc32ede2dbb5bbee82a",
+          "labels": "60\n70\n80\n95\n甲\n乙"
+        },
+        "variantH1": {
+          "figureSHA256": "7b85c07eaed560e62eca437e41a6a64042df256e0c7f7438d95d20a58bc837dc",
+          "labels": "60\n70\n80\n95\n甲\n乙\n求乙比甲多的人数，刻度起点仍相同"
+        },
+        "variantH2": {
+          "figureSHA256": "7b85c07eaed560e62eca437e41a6a64042df256e0c7f7438d95d20a58bc837dc",
+          "labels": "60\n70\n80\n95\n甲\n乙\n求乙比甲多的人数，刻度起点仍相同"
+        }
+      },
+      "solutionSHA256": "0324392e5ad97f1b51748150531e48697f193026dea6336684f8c5f23341bab5",
+      "variant": "乙组比甲组多多少人？ 🔊",
+      "solution": "比较差时共同起点会抵消，只有格数差乘每格人数。",
+      "observedHistoricalAcceptedInput": "20",
+      "review": "Same two bars with measured normalized heights 3 and 7 grid intervals above 60. Variant caption asks difference, 4×5=20; visual not re-marked."
+    },
+    {
+      "case": "M72-I0686",
+      "task": "COMP-EBB48BFA",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "2e12cb4c8056442b4129223215a931af4b394cb401d49e04fdf3d1fa7853ccdc",
+          "labels": "甲\n1 人数份\n每人\n7\n分\n乙\n3 人数份\n每人\n× 16\n分\n\n全体平均：? 分\n\n用比例中的一组作代表；不是实际总人数"
+        },
+        "variantH1": {
+          "figureSHA256": "1f6daa52b21b7316fbbd0e2ac99902f5d9bc741a8fc8ab717e08ab4eedc43220",
+          "labels": "甲\n1 人数份\n每人\n× ?\n分\n乙\n3 人数份\n每人\n× 16\n分\n\n全体平均：14 分\n\n用比例中的一组作代表；不是实际总人数"
+        },
+        "variantH2": {
+          "figureSHA256": "1f6daa52b21b7316fbbd0e2ac99902f5d9bc741a8fc8ab717e08ab4eedc43220",
+          "labels": "甲\n1 人数份\n每人\n× ?\n分\n乙\n3 人数份\n每人\n× 16\n分\n\n全体平均：14 分\n\n用比例中的一组作代表；不是实际总人数"
+        }
+      },
+      "solutionSHA256": "41242b1863bab5d4e1ae1e04e310314cff3b060f06d7d43b13f65af4784f93fe",
+      "variant": "条件变化：甲、乙两队人数之比是 1:3。甲队每人得分相同，乙队每人得 16 分，所有队员的平均分为 14。甲队每人得多少分？ 🔊",
+      "solution": "按甲 1 人、乙 3 人，共 4 人计算，总分 4 × 14 = 56。 乙队总分 3 × 16 = 48；甲队总分 56 − 48 = 8。 甲每人 8 ÷ 1 = 8 分。",
+      "observedHistoricalAcceptedInput": "8",
+      "review": "Switch unknown from all-team mean to A's score; mean fixed14, rights 3×16, then A=8."
+    },
+    {
+      "case": "M72-I0746",
+      "task": "COMP-I-integratedWeightedPlan-mean-admission-1",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "d74e4d7b4e2abc5724e109a2e1b016b4e917b2b1b1a5ccd4c71ffec3f900573f",
+          "labels": "红队\n2 人数份\n每人\n× 60\n分\n蓝队\n3 人数份\n每人\n× 80\n分\n\n全体平均：? 分\n\n比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。"
+        },
+        "variantH1": {
+          "figureSHA256": "d74e4d7b4e2abc5724e109a2e1b016b4e917b2b1b1a5ccd4c71ffec3f900573f",
+          "labels": "红队\n2 人数份\n每人\n× 60\n分\n蓝队\n3 人数份\n每人\n× 80\n分\n\n全体平均：? 分\n\n比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。"
+        },
+        "variantH2": {
+          "figureSHA256": "d74e4d7b4e2abc5724e109a2e1b016b4e917b2b1b1a5ccd4c71ffec3f900573f",
+          "labels": "红队\n2 人数份\n每人\n× 60\n分\n蓝队\n3 人数份\n每人\n× 80\n分\n\n全体平均：? 分\n\n比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。"
+        }
+      },
+      "solutionSHA256": "877895db9cf17ff1f5c2e1aac0eac6bd8ce39342c07894a85bea1dcaae281096",
+      "variant": "其余条件不变，但最多只能增加5人。若仍能达到平均分目标，填最少材料费；无法达到则填0。 🔊",
+      "solution": "按变式的新目标重新检查整体、可行条件与最优性。",
+      "observedHistoricalAcceptedInput": "0",
+      "review": "HISTORICAL EXPLANATORY GAP. Figure unchanged baseline only; generic solution. True need m≥6 from (2160+90m)/(30+m)≥75; cap 5 makes impossible, response 0. No current defect claim."
+    },
+    {
+      "case": "M72-I0036",
+      "task": "COMP-7AFB9956",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "ed74b96e55c49508269494b31c94acca2311b9fe7f42f50d2edcdfe79bde6e54",
+          "labels": "原长\n3份\n新长\n5份\n原宽\n20\n新宽\n?\n面积不变：宽须使用反向倍率"
+        },
+        "variantH1": {
+          "figureSHA256": "7981e19d59ec6d8e43f2ebe527d15dea845aabd52eb5d84e4828a67c8c900ab4",
+          "labels": "原长\n3份\n新长\n5份\n原宽\n20\n新宽\n?\n长宽使用同一倍率，面积不再固定"
+        },
+        "variantH2": {
+          "figureSHA256": "7981e19d59ec6d8e43f2ebe527d15dea845aabd52eb5d84e4828a67c8c900ab4",
+          "labels": "原长\n3份\n新长\n5份\n原宽\n20\n新宽\n?\n长宽使用同一倍率，面积不再固定"
+        }
+      },
+      "solutionSHA256": "186d3425c26c1cea6bb694f720cc3521ee194b1efb94372fae0e05c0b54b9553",
+      "variant": "长和宽都变成原来的 5/3，面积是原来的几倍？ 🔊",
+      "solution": "取原长3、原宽20。新长5，新宽为20×5÷3。新旧面积之比为5×(20×5÷3)÷(3×20)=25/9，各步保留精确值。",
+      "observedHistoricalAcceptedInput": "25/9",
+      "review": "Caption changes reciprocal width adjustment to same 5/3 scaling; area factor 25/9, new width 100/3 in independent working."
+    },
+    {
+      "case": "M72-I0096",
+      "task": "COMP-912DA62A",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "82848c5c340eab3744f4c47a579adbe1b19a50f3b00c0d17a58fd25854c52e6f",
+          "labels": "A\nB\n12 段等长弧"
+        },
+        "variantH1": {
+          "figureSHA256": "82848c5c340eab3744f4c47a579adbe1b19a50f3b00c0d17a58fd25854c52e6f",
+          "labels": "A\nB\n12 段等长弧"
+        },
+        "variantH2": {
+          "figureSHA256": "82848c5c340eab3744f4c47a579adbe1b19a50f3b00c0d17a58fd25854c52e6f",
+          "labels": "A\nB\n12 段等长弧"
+        }
+      },
+      "solutionSHA256": "f01e3ba84f29d4d7b67a345d820af5464e501e20f51516aa96239c99df6fd544",
+      "variant": "若要从A到B再回A，并且必须经过跑道的每一段至少一次，最短总路程是多少米？ 🔊",
+      "solution": "走完整圆周可满足要求；每段至少走一次意味着总长不能少于圆周长，两条补弧分别用于去和回。",
+      "observedHistoricalAcceptedInput": "36",
+      "review": "Ring unchanged with 12 intervals; variant full-segment route condition is prompt-only. Shortest 36 by covering the whole circle once using complement arcs. No claim graphic highlights closed traversal."
+    },
+    {
+      "case": "M72-I0156",
+      "task": "COMP-93ABBDD4",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "0b29702b7da67e2788ff2f50ec336b32bb9df9197fc24da50dff9fcfb2622652",
+          "labels": "上边、左边是折痕\n折成四层后的示意图"
+        },
+        "variantH1": {
+          "figureSHA256": "6a56dbc4539bf0d1a74532f4b77f63b55198146cda0e987c22b9d47f4cb82357",
+          "labels": "上边、左边是折痕\n折成四层后的示意图"
+        },
+        "variantH2": {
+          "figureSHA256": "6a56dbc4539bf0d1a74532f4b77f63b55198146cda0e987c22b9d47f4cb82357",
+          "labels": "上边、左边是折痕\n折成四层后的示意图"
+        }
+      },
+      "solutionSHA256": "0870bf87bb4066a614de415eb9d6d5d360e36c5cd8e1e9de56320847fbdba2f3",
+      "variant": "把其中一个位于单条折痕边的孔移到内部，其余孔不变。展开后总孔数是多少？ 🔊",
+      "solution": "该孔由两个镜像位置变成四个位置，增加2；不是一律乘4或总数加4。",
+      "observedHistoricalAcceptedInput": "15",
+      "review": "Parsed five circles, one center moves off sole fold boundary into strict interior, categories 2/2/1→3/1/1. Reflected total 3×4+1×2+1=15."
+    },
+    {
+      "case": "M72-I0216",
+      "task": "COMP-F54A89FC",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "8e3a495bf27cb7582e2e2a46159c5793a7c704048456ed320b64429989f89a2a",
+          "labels": "1\n2\n6\n9\n?\n十位\n?\n个位\n\n不能重复同一张卡\n\n十位与个位有序；数字和须被3整除"
+        },
+        "variantH1": {
+          "figureSHA256": "8b0950b250ccd25c76027b3bb580a373c4f1205c87673d41ad55a636ae921fa7",
+          "labels": "1\n2\n6\n9\n?\n十位\n?\n个位\n\n允许重复\n\n十位与个位有序；数字和须被3整除"
+        },
+        "variantH2": {
+          "figureSHA256": "8b0950b250ccd25c76027b3bb580a373c4f1205c87673d41ad55a636ae921fa7",
+          "labels": "1\n2\n6\n9\n?\n十位\n?\n个位\n\n允许重复\n\n十位与个位有序；数字和须被3整除"
+        }
+      },
+      "solutionSHA256": "f97af4e739fcf7e3df84fd9051ed43400523106c9120152f3d18e0b1dd5f7dae",
+      "variant": "如果改成允许重复，有多少个符合的两位数？ 🔊",
+      "solution": "重新检查同一个数字能否用两次，符合的是 12、21、66、69、96、99。",
+      "observedHistoricalAcceptedInput": "6",
+      "review": "Allows repeats while same ordered slots and mod3 condition persist; valid 12,21,66,69,96,99, six."
+    },
+    {
+      "case": "M72-I0276",
+      "task": "COMP-3F7E4F7B",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "5d444c5638d5802ff045dca3bd6e65fdee89cc7d6d524a0a20b39559ab1497cc",
+          "labels": "连续整数\n1、2、…、10\n反向排列\n10、…、2、1\n对应位置配对"
+        },
+        "variantH1": {
+          "figureSHA256": "59d32025f9e259372356043deed7b5bd52e9381479aba66142d158d9fed6ed33",
+          "labels": "只取偶数\n1、2、…、10\n反向排列\n10、…、2、1\n对应位置配对"
+        },
+        "variantH2": {
+          "figureSHA256": "59d32025f9e259372356043deed7b5bd52e9381479aba66142d158d9fed6ed33",
+          "labels": "只取偶数\n1、2、…、10\n反向排列\n10、…、2、1\n对应位置配对"
+        }
+      },
+      "solutionSHA256": "ace1d75b546059983d2125b9963f37f976f5301fe6484ad85937765872daec46",
+      "variant": "只加其中的偶数，和是多少？ 🔊",
+      "solution": "偶数是 1 到 5 各乘 2，先求这些数的和，再乘 2。",
+      "observedHistoricalAcceptedInput": "30",
+      "review": "PARTIAL VISUAL: caption adds even-only but original 1…10 listed unchanged; no assertion odd labels hidden or filter realized. Independent 2+4+6+8+10=30. Current team issue #163 not reopened."
+    },
+    {
+      "case": "M72-I0346",
+      "task": "COMP-B60E770F",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "9f57c233edbe8d7b9ff22fcae02c3e2dc1ad923295f8863820bc6e89c442aebe",
+          "labels": "甲\n1 人\n每人\n4\n个/分钟\n乙\n1 人\n每人\n3\n个/分钟\n每分钟分别完成图中数量；目标 56 个盒子"
+        },
+        "variantH1": {
+          "figureSHA256": "78b01ff127754992470bca6e279ff602439b674e08f8f8c9f369ebeada740e23",
+          "labels": "甲\n1 人\n每人\n4\n个/分钟\n每分钟分别完成图中数量；目标 56 个盒子"
+        },
+        "variantH2": {
+          "figureSHA256": "78b01ff127754992470bca6e279ff602439b674e08f8f8c9f369ebeada740e23",
+          "labels": "甲\n1 人\n每人\n4\n个/分钟\n每分钟分别完成图中数量；目标 56 个盒子"
+        }
+      },
+      "solutionSHA256": "a6c27ec330d9684c61a5cd9c093665e2b9c66d86e4abd236c6b77a9dbf2f4054",
+      "variant": "如果只有甲完成同样的总量，需要多少分钟？ 🔊",
+      "solution": "只有甲的速率 4，总量不变，时间为 56/4。",
+      "observedHistoricalAcceptedInput": "14",
+      "review": "B rate removed while A=4/min and total56 persist. 56/4=14."
+    },
+    {
+      "case": "M72-I0406",
+      "task": "COMP-ED564A9D",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "16444eea70c830f98e965917865d3bd3100c2e05c1bed266e29662b6bf2a37ed",
+          "labels": "2\n1\n1…9\n2\n个位作除数"
+        },
+        "variantH1": {
+          "figureSHA256": "934a81d8a0e4cbbe747a0b3503b106ef71c2b26091a1169f6390aa97ab487f1f",
+          "labels": "2\n1\n0…9\n2\n个位作除数：0能作除数吗？"
+        },
+        "variantH2": {
+          "figureSHA256": "934a81d8a0e4cbbe747a0b3503b106ef71c2b26091a1169f6390aa97ab487f1f",
+          "labels": "2\n1\n0…9\n2\n个位作除数：0能作除数吗？"
+        }
+      },
+      "solutionSHA256": "67d15599c8d4772a317e0c5e6d780a9dee18598764169b34b0ba6e972870deb0",
+      "variant": "允许个位为0，并把它也当作一个符合的数，规则是否有意义？有意义填1，没有意义填0。 🔊",
+      "solution": "除以0没有定义，不能通过放宽个位条件把这种数加入整除计数。",
+      "observedHistoricalAcceptedInput": "0",
+      "review": "Pattern figure allows 0 alongside prior 1…9 only as question; division by zero undefined; response 0 as instructed, not a valid divisor."
+    },
+    {
+      "case": "M72-I0466",
+      "task": "COMP-CD601F25",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "33ff228afd40aca4fd8f68c41f7beb3135470491cb0919d6b87c09c898464025",
+          "labels": "经过 6 个顶点\n沿边行走，外转角在顶点标出"
+        },
+        "variantH1": {
+          "figureSHA256": "d59a0d2faf8a0796ad5ec50805e19d0e8979dfcc3a5882745173ae886e1f7dea",
+          "labels": "经过 3 个顶点\n沿边行走，外转角在顶点标出"
+        },
+        "variantH2": {
+          "figureSHA256": "010f43999f771de204ce59f0be90e7400071455bfb438bbb7b2207cf3cc57143",
+          "labels": "经过 3 个顶点\n沿边行走，外转角在顶点标出"
+        }
+      },
+      "solutionSHA256": "4b7b82d95b769a45989fa200e2b1079d7c5156f72ced04eccfa5fa3442e56952",
+      "variant": "如果只走到经过一半数量的顶点，累计转了多少度？顶点数为奇数时，经过 (n−1)/2 个。 🔊",
+      "solution": "累计转角是每次转角乘实际经过顶点数，不是直接取180°。",
+      "observedHistoricalAcceptedInput": "180",
+      "review": "Actually traversed vertices 6→3; standard figure of six similarly turning vertices implies 3×60°=180 for this task; not universal arbitrary polygon claim."
+    },
+    {
+      "case": "M72-I0526",
+      "task": "COMP-7ABB15D0",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "b0ecd05e0113531c7a20148c70b4bc66d1974a0e38d5ef738a64f7ac60de3378",
+          "labels": "甲组 16\n乙组 17\n交集 7\n全体 33\n两组交叠区域属于两组；圈外属于都没参加"
+        },
+        "variantH1": {
+          "figureSHA256": "37739209fb7ecb9323c8531ddc323c3266d46f1d46b9516ba13b761c876db023",
+          "labels": "甲组 17\n乙组 18\n交集 8\n全体 33\n一个圈外的人 → 同时加入两组\n若每个组各增加一人，而且是同一个原来组外的人，两个组都没参加的还有多少人？"
+        },
+        "variantH2": {
+          "figureSHA256": "c87ea60b00ac348400739f5c24cc8e1ad3041b2c74e582335333a599babcbc41",
+          "labels": "甲组 17\n乙组 18\n交集 8\n全体 33\n一个圈外的人 → 同时加入两组\n若每个组各增加一人，而且是同一个原来组外的人，两个组都没参加的还有多少人？"
+        }
+      },
+      "solutionSHA256": "47cd2705ce4035c72d10efcea2b1223e4a348a80c504ae8bc3e5a1814971f1d3",
+      "variant": "若每个组各增加一人，而且是同一个原来组外的人，两个组都没参加的还有多少人？ 🔊",
+      "solution": "组员计数增加两次，但不同的人只增加一个，组外只减少一个。",
+      "observedHistoricalAcceptedInput": "6",
+      "review": "Counts 16/17/7→17/18/8 with same participant added; union 27, outside 33−27=6."
+    },
+    {
+      "case": "M72-I0586",
+      "task": "COMP-F3B51541",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "4d014fe8d4e54682e4cf77584e306a08bf99dbd5bf9ab8c50b2729d15686bfa2",
+          "labels": "?\n1\n?\n2\n?\n3\n?\n4\n?\n5\n?\n6\n?\n7\n前 4 个平均 5\n后 4 个平均 8\n全部 7 个平均 46/7\n第 4 个位置同时属于前后两段；只给平均，不给各数"
+        },
+        "variantH1": {
+          "figureSHA256": "b8433bd9414e3aa6e2bba1871ebdf7bad88fd081d00e88d50f9e7eac8bafe7d0",
+          "labels": "?\n1\n?\n2\n?\n3\n?\n4\n?\n5\n?\n6\n?\n7\n?\n8\n?\n9\n前 5 个平均 28/5\n后 5 个平均 8\n全部 9 个平均 20/3\n第 5 个位置同时属于前后两段；只给平均，不给各数"
+        },
+        "variantH2": {
+          "figureSHA256": "5bf798abd09d04135e572c5a3f2a6c938e85bff784e2fd4e37f60616b52ae1c4",
+          "labels": "?\n1\n?\n2\n?\n3\n?\n4\n?\n5\n?\n6\n?\n7\n?\n8\n?\n9\n前 5 个平均 28/5\n后 5 个平均 8\n全部 9 个平均 20/3\n第 5 个位置同时属于前后两段；只给平均，不给各数"
+        }
+      },
+      "solutionSHA256": "85e0e11ff9298e8a64c66f2daf05c63bf025bd3e2861762f44e47d9352c44285",
+      "variant": "9个数，前5个平均 28/5，后5个平均 8，全部平均 20/3。第5个数是多少？ 🔊",
+      "solution": "新的共同位置是第5个。还原总和后：28+40−60=8。",
+      "observedHistoricalAcceptedInput": "8",
+      "review": "Overlap marker moves position 4→5, population 7→9, sum data now 28+40−60=8."
+    },
+    {
+      "case": "M72-I0646",
+      "task": "COMP-CA4A96ED",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "44e0376173a36a357809b7aae14f757f6ee221470ba16213c82ff120f848b008",
+          "labels": "卡片范围：1 到 46；除以 7，目标余数 4\n\n?\n余 0\n?\n余 1\n?\n余 2\n?\n余 3\n?\n余 4\n?\n余 5\n?\n余 6\n\n每种余数对应哪些卡？请自己分组。\n\n每张卡等可能；分组与尾段由你建立"
+        },
+        "variantH1": {
+          "figureSHA256": "48d6db7dd9eaeb78a270dcb267e09ded70fda48d2ea56f99117aed4a3768ac94",
+          "labels": "卡片范围：0，1 到 46；除以 7，目标余数 4\n\n?\n余 0\n?\n余 1\n?\n余 2\n?\n余 3\n?\n余 4\n?\n余 5\n?\n余 6\n\n每种余数对应哪些卡？请自己分组。\n\n每张卡等可能；分组与尾段由你建立"
+        },
+        "variantH2": {
+          "figureSHA256": "48d6db7dd9eaeb78a270dcb267e09ded70fda48d2ea56f99117aed4a3768ac94",
+          "labels": "卡片范围：0，1 到 46；除以 7，目标余数 4\n\n?\n余 0\n?\n余 1\n?\n余 2\n?\n余 3\n?\n余 4\n?\n余 5\n?\n余 6\n\n每种余数对应哪些卡？请自己分组。\n\n每张卡等可能；分组与尾段由你建立"
+        }
+      },
+      "solutionSHA256": "09bcc44449c41850f5c1b55fbcd6005ea3088e19990ae1000bf4f424c7db9576",
+      "variant": "加入一张写0的卡，其余卡片不变，仍等概率抽一张。得到原目标余数的概率是多少？ 🔊",
+      "solution": "分母增加到 47；0除以 7 余0，所以原目标余数不是0，分子不变，概率 7/47。",
+      "observedHistoricalAcceptedInput": "7/47",
+      "review": "Added 0 changes universe 46→47, not residue4 numerator; qualifying 4,11,18,25,32,39,46, hence 7/47."
+    },
+    {
+      "case": "M72-I0706",
+      "task": "COMP-1FAD19E0",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "2a49100d3a935ea7f4278acb0f3369e952a358ca9af26ac0e3269f758928f289",
+          "labels": "最初：? 张\n用\n留\n留\n留\n第一次的整体是最初全部\n第二次整体：第一次剩余\n用\n留\n留\n留\n用掉这个整体的 1/4\n\n最后剩 63 张\n\n第二次分数的整体用括号标出"
+        },
+        "variantH1": {
+          "figureSHA256": "5e9fc462028ba1eadb8391fe57c46b474e9c5a91ffc96b9e4e160d8463777a39",
+          "labels": "最初：112 张\n用\n留\n留\n留\n第一次的整体是最初全部\n第二次整体：第一次用掉\n用\n留\n留\n留\n用掉这个整体的 1/4\n\n最后剩 ? 张\n\n第二次分数的整体用括号标出"
+        },
+        "variantH2": {
+          "figureSHA256": "5e9fc462028ba1eadb8391fe57c46b474e9c5a91ffc96b9e4e160d8463777a39",
+          "labels": "最初：112 张\n用\n留\n留\n留\n第一次的整体是最初全部\n第二次整体：第一次用掉\n用\n留\n留\n留\n用掉这个整体的 1/4\n\n最后剩 ? 张\n\n第二次分数的整体用括号标出"
+        }
+      },
+      "solutionSHA256": "407688df22ccf18f1ddd0a516cfe9266953f281381dc90498f90056ddf67b70c",
+      "variant": "沿用原来的 112 张。第一次仍用掉原量的 1/4，第二次改为用掉“第一次用掉的量”的 1/4。最后剩多少张？ 🔊",
+      "solution": "第二次的整体是第一次用量 28，不是余量。第二次用 28÷4=7；原量减两次用量，112−28−7=77 张。",
+      "observedHistoricalAcceptedInput": "77",
+      "review": "Second quarter's whole becomes first used amount, not remainder. 112−28−28/4=77."
+    },
+    {
+      "case": "M72-I0056",
+      "task": "COMP-2B4E2DC1",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": null,
+          "labels": null
+        },
+        "variantH1": {
+          "figureSHA256": "2960330f551293f049a5962e39d3c3eb124be029fcebeb87bd9e6070661cd342",
+          "labels": "输入\n10\n→\n先加\n5\n→\n后乘\n3\n→\n输出\n?\n沿用从原表发现的两个固定数"
+        },
+        "variantH2": {
+          "figureSHA256": "2960330f551293f049a5962e39d3c3eb124be029fcebeb87bd9e6070661cd342",
+          "labels": "输入\n10\n→\n先加\n5\n→\n后乘\n3\n→\n输出\n?\n沿用从原表发现的两个固定数"
+        }
+      },
+      "solutionSHA256": "3ce6748bc6eeaa9514b2994db1d113a7b39fc6f1e0cc423a79ceea3335969ade",
+      "variant": "把每次规则改为先加原来的固定加数、再乘原来的固定乘数，输入 10 的输出是多少？ 🔊",
+      "solution": "先由两个已知对应求乘数和加数，再按新顺序计算；两个步骤不可任意交换。",
+      "observedHistoricalAcceptedInput": "45",
+      "review": "No main FIGURE captured (source table not claimed absent); variant diagram itself marks new order add5 then multiply3, (10+5)×3=45."
+    },
+    {
+      "case": "M72-I0116",
+      "task": "COMP-F9A262F3",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "e240da91f77fa37e361239b639f452ded884f5f9c6f4d955babaa47033d43c46",
+          "labels": "甲组 15\n乙组 18\n交集 14\n两组交叠区域属于两组；圈外属于都没参加"
+        },
+        "variantH1": {
+          "figureSHA256": "fc02bdb3038974f1ed83f7ff6cca20915993857ab31c72875c59068e1258a3ce",
+          "labels": "甲组 15\n乙组 19\n交集 15\n一个只在甲组的人 → 也加入乙组\n有一个原来只在棋类组的人又加入球类组，总人数不变。此后恰好参加一组的人数是多少？"
+        },
+        "variantH2": {
+          "figureSHA256": "c59af865446fad5c5fa11a542d533654ed8ae9a077e2d8b10399781103f87abb",
+          "labels": "甲组 15\n乙组 19\n交集 15\n一个只在甲组的人 → 也加入乙组\n有一个原来只在棋类组的人又加入球类组，总人数不变。此后恰好参加一组的人数是多少？"
+        }
+      },
+      "solutionSHA256": "f38135ea44b8135c35e1846a9357a35cfd1bfcde33255ead3bc482d04dbf9864",
+      "variant": "有一个原来只在棋类组的人又加入球类组，总人数不变。此后恰好参加一组的人数是多少？ 🔊",
+      "solution": "棋类不变，球类与交集各增1；只有这一个人由恰好一组变为两组。",
+      "observedHistoricalAcceptedInput": "4",
+      "review": "Variant diagram marks one A-only participant now in both, resulting A=15, B=19, intersection=15; exclusive exactly one=4."
+    },
+    {
+      "case": "M72-I0176",
+      "task": "COMP-960705B6",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "d045a7d9cda41a835b5b4cbcd360397476ebc9e12ee1568bc1da6970342998a7",
+          "labels": "小乐\n→\n2 米/分钟\n小明\n→\n3 米/分钟\n\n先行时间 3 分钟\n\n先行距离 6 米\n\n小乐先走 3 分钟，小明再出发"
+        },
+        "variantH1": {
+          "figureSHA256": "b23cbfb3da9284274dad110ee551f869f68996a6991d9172cb31ba7a61da37db",
+          "labels": "小乐\n→\n2 米/分钟\n小明\n停\n0 米/分钟\n\n追上后经过 3 分钟\n\n追上后小明停，小乐再走 3 分钟"
+        },
+        "variantH2": {
+          "figureSHA256": "b23cbfb3da9284274dad110ee551f869f68996a6991d9172cb31ba7a61da37db",
+          "labels": "小乐\n→\n2 米/分钟\n小明\n停\n0 米/分钟\n\n追上后经过 3 分钟\n\n追上后小明停，小乐再走 3 分钟"
+        }
+      },
+      "solutionSHA256": "7b9c1e65611a18fd410fd8f58c33dc6dcf9c900ed947f752aa8bfefaf733b27f",
+      "variant": "小明追上后立即停住，让小乐再走原来的延迟时长，两人的距离是多少米？ 🔊",
+      "solution": "追上时领先距离归零；此后只有小乐移动，距离按他的速度与这段时间计算，差速不再适用。",
+      "observedHistoricalAcceptedInput": "6",
+      "review": "After catch-up only slower runner keeps speed 2 m/min for 3 min, other shown stopped. 6 m."
+    },
+    {
+      "case": "M72-I0296",
+      "task": "COMP-927E83C0",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "758d7d1e072dd279bd581c7d66a73ecae5620cc0401b65106ff00a40c80c7745",
+          "labels": "最初\n?\n→\n取原量1/3\n−\n→\n放回\n40 个\n→\n取现有3/8\n−\n→\n最后\n45 个\n两个分数是否对应同一整体？"
+        },
+        "variantH1": {
+          "figureSHA256": "c2ea730f99039ca94a9ed1c4111e22c69d65c0c77747fc8df018852d0887a211",
+          "labels": "最初\n?\n→\n取原量1/3\n−\n→\n放回\n40 个\n→\n取原量3/8\n−\n→\n最后\n?\n两个分数是否对应同一整体？"
+        },
+        "variantH2": {
+          "figureSHA256": "c2ea730f99039ca94a9ed1c4111e22c69d65c0c77747fc8df018852d0887a211",
+          "labels": "最初\n?\n→\n取原量1/3\n−\n→\n放回\n40 个\n→\n取原量3/8\n−\n→\n最后\n?\n两个分数是否对应同一整体？"
+        }
+      },
+      "solutionSHA256": "05c4b79ea7907cbf58fad18edb40b8a473cd355f208c9d2fe8dc3954ef3a2eff",
+      "variant": "最后一次改为取出最初总数的3/8，其余不变，最后剩多少个？ 🔊",
+      "solution": "这次两个分数都以最初总数为整体，剩原量的7/24，再加中途放回的 40 个，得 54。",
+      "observedHistoricalAcceptedInput": "54",
+      "review": "Graphic uses 1/3 and 3/8 of original, retaining +40 intermediate. Solve original N=48; N(1−1/3−3/8)+40=54. No initial answer supplied in figure."
+    },
+    {
+      "case": "M72-I0366",
+      "task": "COMP-F23A674C",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "7e099137d5875a9f35b539d29fb5dcbb357bb302252f48f1747abfb369aab547",
+          "labels": "孩子\n2年前 ?\n→\n现在 ?\n→\n未来 ?\n大人\n2年前 ?\n→\n现在 ?\n→\n未来 ?\n\n同一时刻，年龄差总为 10\n\n2 年前大人是孩子3倍；求孩子现在年龄"
+        },
+        "variantH1": {
+          "figureSHA256": "42ffcfdc06f9a67c4f7bad531bea822b5ed5d3d990d0fb0a2cf40eb0dba8fe5f",
+          "labels": "孩子\n2年前 ?\n→\n现在 7\n→\n未来 ?\n大人\n2年前 ?\n→\n现在 17\n→\n未来 ?\n\n同一时刻，年龄差总为 10\n\n年龄差不变，找未来2倍时刻"
+        },
+        "variantH2": {
+          "figureSHA256": "42ffcfdc06f9a67c4f7bad531bea822b5ed5d3d990d0fb0a2cf40eb0dba8fe5f",
+          "labels": "孩子\n2年前 ?\n→\n现在 7\n→\n未来 ?\n大人\n2年前 ?\n→\n现在 17\n→\n未来 ?\n\n同一时刻，年龄差总为 10\n\n年龄差不变，找未来2倍时刻"
+        }
+      },
+      "solutionSHA256": "5eb3c159470a629914ef579535ca248ce32b9754468019a270e5ed52bb42b4e4",
+      "variant": "再过多少年，大人的年龄是孩子的 2 倍？ 🔊",
+      "solution": "年龄差保持 10。成为 2 倍时孩子年龄等于这个差，减现在年龄。",
+      "observedHistoricalAcceptedInput": "3",
+      "review": "Age visuals remain 7 and17 with invariant difference10. Future ratio 2 makes child10, +3 years; goal caption changes time relation."
+    },
+    {
+      "case": "M72-I0426",
+      "task": "COMP-190E8165",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "ee985fb4ff335cf4bc5c596ca90107f65c005739bf9bf44b24e003da2e9cf60e",
+          "labels": "2的指数上限\n6\n3的指数上限\n3\n请自己确定每个指数的合法取值"
+        },
+        "variantH1": {
+          "figureSHA256": "65f578d6e4996eb56c9f532792c51dc5a411927d3654b51d6ceb07c0354f8803",
+          "labels": "2的指数：0…6；3的指数：0…3\n每个位置对应一个正因数\n两个指数都须为偶数"
+        },
+        "variantH2": {
+          "figureSHA256": "df6e2c142aa3ea4c0dbf912e52c1a6be2fffbc1934f83a9303c4a55394957735",
+          "labels": "2的指数：0…6；3的指数：0…3\n每个位置对应一个正因数\n两个指数都须为偶数"
+        }
+      },
+      "solutionSHA256": "81f16f35e44d7a27383b8efa14813033fa95f19e80544e22a91b4643a68179c2",
+      "variant": "其中是完全平方数的正因数有几个？ 🔊",
+      "solution": "平方因数要求两个质因数的指数都是偶数，分别列出可选的偶数指数再配对。",
+      "observedHistoricalAcceptedInput": "8",
+      "review": "Caption restricts both prime exponents to even values; 2 power options 0/2/4/6, 3 exponents 0/2, gives 8."
+    },
+    {
+      "case": "M72-I0486",
+      "task": "COMP-393F7F01",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "810c62e6a58aa457248504ec42c8ceda75e4a22ba297b8850bbd72b00bb56fcd",
+          "labels": "半径 11"
+        },
+        "variantH1": {
+          "figureSHA256": "f00984185e7780c63197941f19954212f63c58b4c869f7f03086a6a365a6de8c",
+          "labels": "半径 11；π=3\n两条直径拼到内部，不属于外周"
+        },
+        "variantH2": {
+          "figureSHA256": "ce2b30d356a0c147d64cadf62e6e0ebb5a238feedbd35024796e12cd4ad204d1",
+          "labels": "半径 11；π=3\n两条直径拼到内部，不属于外周"
+        }
+      },
+      "solutionSHA256": "98b1139a4af71e7908efc796be2c7905c844ef84ca359e60bfd8c4564f0a1eae",
+      "variant": "把两个半圆沿直径重新拼成原圆，仍取 π=3，外周长近似是多少？ 🔊",
+      "solution": "两条直径接触后成为内部边，不再计入外周长。",
+      "observedHistoricalAcceptedInput": "66",
+      "review": "Variant caption puts diameters inside boundary after rejoining; radius11 and π=3 retained. Outer circle 66."
+    },
+    {
+      "case": "M72-I0546",
+      "task": "COMP-D99C061B",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "76515ef8de2a8b6df20464422bd522789053ce76c24c16df834bb7e879a92829",
+          "labels": "不同小朋友\n14 人\n选2人作搭档，不分先后"
+        },
+        "variantH1": {
+          "figureSHA256": "262fa839d174f599f4a37d1a958b407690d116d9d7ba7e0152f5dfd543a84a4d",
+          "labels": "不同小朋友\n14 人\n每对搭档指定角色"
+        },
+        "variantH2": {
+          "figureSHA256": "262fa839d174f599f4a37d1a958b407690d116d9d7ba7e0152f5dfd543a84a4d",
+          "labels": "不同小朋友\n14 人\n每对搭档指定角色"
+        }
+      },
+      "solutionSHA256": "fa621ecc36d797d84499d2d6f87384988cd0b4633ce6a0e33f4633085487a127",
+      "variant": "如果给两人分别担任队长和记录员，有多少种安排？ 🔊",
+      "solution": "有职位时交换两人会形成另一种安排，不再除以2。",
+      "observedHistoricalAcceptedInput": "182",
+      "review": "Same pool 14 but assigns two ordered roles; 14×13=182."
+    },
+    {
+      "case": "M72-I0606",
+      "task": "COMP-2BD62E06",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "931918564e17ee1191a4c0dee5faf90fed9f3afe3f4a9f3f97c316ba1d587132",
+          "labels": "上0\n右1\n下2\n左3\n顺时针 3×90°\n先旋转后镜像\n上0、右1、下2、左3；按条件顺序追踪"
+        },
+        "variantH1": {
+          "figureSHA256": "79c2e41c960fa7fe3cbc6a065659083af47c8badfca2138d599fb7dad31522e0",
+          "labels": "上0\n右1\n下2\n左3\n顺时针 3×90°\n先镜像后旋转\n上0、右1、下2、左3；按条件顺序追踪"
+        },
+        "variantH2": {
+          "figureSHA256": "06f69c769de9ff9a70af4e4b26645e39e2657b40ff2bb18cf1f716825246b292",
+          "labels": "上0\n右1\n下2\n左3\n顺时针 3×90°\n先镜像后旋转\n上0、右1、下2、左3；按条件顺序追踪"
+        }
+      },
+      "solutionSHA256": "7ef085d6f77e2d99e53ab1b02b7bf29da6c50724fc1c2124320eeae6e684dfe9",
+      "variant": "先镜像、再做相同旋转，最终方向填几？ 🔊",
+      "solution": "先镜像到 左，再顺时针转 3 次，到 下，填 2。每一步都合法，次序改变了结果。",
+      "observedHistoricalAcceptedInput": "2",
+      "review": "Picture indicates mirror first, then three clockwise quarter-turns. Starting right becomes left then down, code2."
+    },
+    {
+      "case": "M72-I0666",
+      "task": "COMP-DFBF2547",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "98f5d91149168462a563913231d1cc74925d3322cd75532936cbe6a6ab6db361",
+          "labels": "段1\n段2\n段3\n每段 22 厘米\n每处重叠 2 厘米\n首尾闭合；每个连接处只计一次重叠"
+        },
+        "variantH1": {
+          "figureSHA256": "d57ee76511149aeb0ba124fe8214319e78469d9e245d008ad7eaf64b6a6cc7d0",
+          "labels": "段1\n段2\n段3\n每段 22 厘米；搭接 2 厘米\n长条总长 ? 厘米\n展示板接成长条"
+        },
+        "variantH2": {
+          "figureSHA256": "ba4f1ea44ec16f16953a9ecae93ceebc107f4673ee436f39bb00604fc7011a83",
+          "labels": "段1\n段2\n段3\n每段 22 厘米；搭接 2 厘米\n长条总长 ? 厘米\n展示板接成长条"
+        }
+      },
+      "solutionSHA256": "915a3e620cbb4d258cf636ff6a9d7355abb80ca18ad69793144e21cd940d5440",
+      "variant": "条件变化：把 3 块同样的展示板首尾搭接成长条，每块长 22 厘米，相邻两块重叠 2 厘米。长条总长多少厘米？ 🔊",
+      "solution": "各段长度合计 3 × 22 = 66 厘米。 3 段排成长条，共有 2 个连接处，重叠合计 2 × 2 = 4 厘米。 每处重复的长度扣一次：66 − 4 = 62 厘米。",
+      "observedHistoricalAcceptedInput": "62",
+      "review": "Open chain diagram three segments, two joints not three, 3×22−2×2=62."
+    },
+    {
+      "case": "M72-I0726",
+      "task": "COMP-86C7F712",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "d90284a76981dc42260cbce88792f8b493e441e5bc9fe9fdd2d2c05adceba47e",
+          "labels": "甲组\n?\n乙组\n?\n丙组\n?\n\n总共 54 人；甲比乙多 6 人；丙是乙 2 倍"
+        },
+        "variantH1": {
+          "figureSHA256": "60febc232de5a0e605a2408d15adcc070122c8e2198f58a867b943a3bb06efe2",
+          "labels": "甲组\n?\n乙组\n?\n丙组\n?\n\n总共 54 人；甲比乙少 6 人；丙是乙 2 倍"
+        },
+        "variantH2": {
+          "figureSHA256": "60febc232de5a0e605a2408d15adcc070122c8e2198f58a867b943a3bb06efe2",
+          "labels": "甲组\n?\n乙组\n?\n丙组\n?\n\n总共 54 人；甲比乙少 6 人；丙是乙 2 倍"
+        }
+      },
+      "solutionSHA256": "d1d9638363c86cd367dbb582f18667bafbae17dae85f570aaeea2ee38d01060e",
+      "variant": "三组仍共 54 人，甲比乙少 6 人，丙是乙 2 倍。丙有多少人？ 🔊",
+      "solution": "先统一成乙组的份量，总量扣去带符号差额 -6，乙=15，丙=30；代回检验。",
+      "observedHistoricalAcceptedInput": "30",
+      "review": "Caption flips sign of difference while retaining B as referent, total54. B=(54+6)/4=15, C=30."
+    }
+  ],
+  "scope": "35 new fourth-shard historical original case-specific figure observations and independent math. I0626/I0236 inherited. Does not certify unchanged labels as diagrams conveying changed decisions; one historical pedagogical failure and partial visual not waived. No current public, cross-engine, acoustic, human/Q10/whole contract claims.",
+  "counts": {
+    "D1Signed": 178,
+    "D1Total": 214,
+    "newlySigned": 0
+  }
+}
