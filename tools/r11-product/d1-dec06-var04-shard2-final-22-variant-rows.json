@@ -1,0 +1,503 @@
+{
+  "source": {
+    "run": 46150701685,
+    "artifact": 15264938586,
+    "zipCRC": "PASS",
+    "archiveSHA256": "b208355d7ed74e2f7eb033fd483a280b28e0a102f2ebb66aa8ed7693af2ab410",
+    "member": "d1-visual-semantic-chromium-2.json",
+    "memberSHA256": "7fe11b394608f16f67c41c5ab86820bf2ac11a718c714426f391382f60f8a8a8",
+    "priorDistinctBatch": "a9ca8e407385fb26e5ef74bb29bf95830a641cda"
+  },
+  "checks": [
+    {
+      "case": "M72-I0071",
+      "task": "COMP-A3FEADC6",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "6609cd43a595f49af21c910090c502894f04ae72a58f0e23c9ceeade0e7e27af",
+          "labels": "甲\n0\n4\n8\n12\n16\n20\n24\n28\n32\n36\n40\n44\n乙\n0\n8\n16\n24\n32\n40\n不算起点，结束时刻计入"
+        },
+        "variantH1": {
+          "figureSHA256": "f65e90684e99a8348b1852dfe0a2d10671837dc63aef598b1bfd96092bb56e6e",
+          "labels": "甲\n0\n4\n8\n乙\n0\n8\n起点和终点都计入"
+        },
+        "variantH2": {
+          "figureSHA256": "da35e8421092ac4e1a44711d0b5d50c354c1675280e0f418ee33ff71b599b751",
+          "labels": "甲\n0\n4\n8\n乙\n0\n8\n起点和终点都计入"
+        }
+      },
+      "solutionSHA256": "3800b5db9969a58a7e0866b7905ffeba36d76d6feb06b7ba5eb99afec7fc76e2",
+      "variant": "时间改为恰好 8 分钟，而且起点与终点都计入。两铃同时响几次？ 🔊",
+      "solution": "区间是闭区间，0与一个完整共同周期这两个端点都应计入。",
+      "review": "Closed interval 0–8 includes both common multiples 0 and 8; two simultaneous rings."
+    },
+    {
+      "case": "M72-I0191",
+      "task": "COMP-2F11A408",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "26c78e4044fa7b6ea5b18b6e4328b4b02316867352922088c06a9d4db8da43ac",
+          "labels": "甲组 5\n乙组 6\n交集 2\n全体 14\n两组交叠区域属于两组；圈外属于都没参加"
+        },
+        "variantH1": {
+          "figureSHA256": "d6fe7d30cbe2301c90b35baff9abfbecd0dd187fd9630ba44f3917b571213322",
+          "labels": "甲组 5\n乙组 6\n交集 2\n原全体 14\n圈外排除；只在两圈的覆盖区域取样\n已知至少参加一组；圈外不属于本次取样范围"
+        },
+        "variantH2": {
+          "figureSHA256": "f7d48232bbd90382832cb2491dcf90c6ad2f6915241c982f08d28642f88f9be4",
+          "labels": "甲组 5\n乙组 6\n交集 2\n原全体 14\n圈外排除；只在两圈的覆盖区域取样\n已知至少参加一组；圈外不属于本次取样范围"
+        }
+      },
+      "solutionSHA256": "606768c820ebe371d3783248843b05362f06e25a3bc28c5115eebcfa9a4fadd7",
+      "variant": "改为已知抽到的人至少参加了其中一组。这个人参加两组的概率是多少？ 🔊",
+      "solution": "条件已缩到至少参加一组：只红3、只蓝4、两组2，共9人。两组人数除以这个新整体，概率为2/9。",
+      "review": "Outside both circles excluded, original counts 5+6−2=9 eligible; both groups 2/9."
+    },
+    {
+      "case": "M72-I0381",
+      "task": "COMP-57BDC804",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "807fb2c5d9627e918304986d6d5ee9367a354f024f39a8c47747253a0d64f113",
+          "labels": "3元邮票\n? 张\n?\n每张\n3\n元\n5元邮票\n? 张\n?\n每张\n5\n元\n恰好 18 元；每种至少一张"
+        },
+        "variantH1": {
+          "figureSHA256": "bcc660afc803c3a6b5a2fb4956a1487921d0ac0fb6b14d6f1a3f1307980c3066",
+          "labels": "3元邮票\n? 张\n?\n每张\n3\n元\n5元邮票\n? 张\n?\n每张\n5\n元\n恰好 18 元；允许一种不用"
+        },
+        "variantH2": {
+          "figureSHA256": "bcc660afc803c3a6b5a2fb4956a1487921d0ac0fb6b14d6f1a3f1307980c3066",
+          "labels": "3元邮票\n? 张\n?\n每张\n3\n元\n5元邮票\n? 张\n?\n每张\n5\n元\n恰好 18 元；允许一种不用"
+        }
+      },
+      "solutionSHA256": "f9e6286a0ddc057e143f528d9e4104418695185b2cc2a26ee27fc8b97bd40470",
+      "variant": "如果允许某一种邮票完全不用，共有多少种方案？ 🔊",
+      "solution": "增加的方案只能来自全用3元或全用5元，需要分别检查整除，不是总能加2。",
+      "review": "Allowing no stamps of one kind adds 6 three-yuan stamps; only mixed solution 1×3+3×5, total 2 ways."
+    },
+    {
+      "case": "M72-I0501",
+      "task": "COMP-F570B4BE",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "e499690a142034472b3000744733b7bea17d133e91b3ce4baea1983d2ef71ac6",
+          "labels": "对应边长比 2:4\n示意图，尺寸或角度以标注为准。"
+        },
+        "variantH1": {
+          "figureSHA256": "26ef93bd5151b351282766dffad060a71534626f3e37846a1a81da4875a73860",
+          "labels": "对应边长比 1:2\n示意图，尺寸或角度以标注为准。"
+        },
+        "variantH2": {
+          "figureSHA256": "26ef93bd5151b351282766dffad060a71534626f3e37846a1a81da4875a73860",
+          "labels": "对应边长比 1:2\n示意图，尺寸或角度以标注为准。"
+        }
+      },
+      "solutionSHA256": "6e7ee64359274237759ec89d52d8d120a7ce1254950fa2f02090af95e13f9798",
+      "variant": "若线段改为对应边长度的一半，下方梯形占原面积的几分之几？ 🔊",
+      "solution": "上方相似三角形占1/4，下方占3/4；不能把边长的一半直接当面积的一半。",
+      "review": "Half-length top similar region gives quarter of area, remaining lower trapezoid 3/4."
+    },
+    {
+      "case": "M72-I0621",
+      "task": "COMP-DE334445",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "7f76dfb5055a59143fc4e968a6990596fa9a5ad933c6d49968349d18ebacafad",
+          "labels": "甲\n?\n乙\n?\n从乙移 14 块给甲后相等"
+        },
+        "variantH1": {
+          "figureSHA256": "6de07529ed46175830e790ba8f24c8ab7418e12da063ff0ebd5a71e2f389cc47",
+          "labels": "甲\n?\n乙\n?\n外部只向甲加入 14 块"
+        },
+        "variantH2": {
+          "figureSHA256": "6de07529ed46175830e790ba8f24c8ab7418e12da063ff0ebd5a71e2f389cc47",
+          "labels": "甲\n?\n乙\n?\n外部只向甲加入 14 块"
+        }
+      },
+      "solutionSHA256": "8822dcb125d177a7a3b1edf22e93a1361550fb2d4c001c831d8ed47181fc81b8",
+      "variant": "回到原来的两盒。改为从外部只向甲加入 14 块，乙不变。乙还比甲多多少块？ 🔊",
+      "solution": "原差 28。从外部加入只缩小一次差，剩 28−14=14；不能按盒间转移缩小两倍来算。",
+      "review": "Diagram replaces internal transfer with external addition to A only. Original gap 28, new gap 14."
+    },
+    {
+      "case": "M72-I0741",
+      "task": "COMP-DB01C844",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "d90284a76981dc42260cbce88792f8b493e441e5bc9fe9fdd2d2c05adceba47e",
+          "labels": "甲组\n?\n乙组\n?\n丙组\n?\n\n总共 54 人；甲比乙多 6 人；丙是乙 2 倍"
+        },
+        "variantH1": {
+          "figureSHA256": "d90284a76981dc42260cbce88792f8b493e441e5bc9fe9fdd2d2c05adceba47e",
+          "labels": "甲组\n?\n乙组\n?\n丙组\n?\n\n总共 54 人；甲比乙多 6 人；丙是乙 2 倍"
+        },
+        "variantH2": {
+          "figureSHA256": "d90284a76981dc42260cbce88792f8b493e441e5bc9fe9fdd2d2c05adceba47e",
+          "labels": "甲组\n?\n乙组\n?\n丙组\n?\n\n总共 54 人；甲比乙多 6 人；丙是乙 2 倍"
+        }
+      },
+      "solutionSHA256": "5c44e2e5b498f1a79382087c5e3497210d35b1d93b9a87be0dcd336fed70f5f8",
+      "variant": "三组仍共 54 人，甲比乙多 6 人，丙是乙 2 倍。丙有多少人？ 🔊",
+      "solution": "先统一成乙组的份量，总量扣去带符号差额 6，乙=12，丙=24；代回检验。",
+      "review": "Conditions unchanged so diagram should stay; goal prompt goes B→C. B=(54−6)/4=12; C=24. No distinct highlighted role in figure."
+    },
+    {
+      "case": "M72-I0031",
+      "task": "COMP-45276E23",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "b1fa320cbb02f135b4bdba5ce84917dac19a43bddfe1aee473a1524d30ed07c1",
+          "labels": "去\n→\n11 千米/时\n回\n←\n22 千米/时\n去回路程相同，时间未必相同"
+        },
+        "variantH1": {
+          "figureSHA256": "13254322f6c936062e61218dd532eba388504c32433d23fe408ed2774e6e6edd",
+          "labels": "去\n→\n11 千米/时\n回\n←\n22 千米/时\n去回时间相同"
+        },
+        "variantH2": {
+          "figureSHA256": "13254322f6c936062e61218dd532eba388504c32433d23fe408ed2774e6e6edd",
+          "labels": "去\n→\n11 千米/时\n回\n←\n22 千米/时\n去回时间相同"
+        }
+      },
+      "solutionSHA256": "18b983b1e47cb78ba6d553ec88724868bf84cefa58cd6c212ddec06982aeceb3",
+      "variant": "两段速度不变，改为在两个方向行走同样长的时间，平均速度是多少？ 🔊",
+      "solution": "这次权重是相同时间，两个速度可以等权平均；原题是相同路程，不能照搬。",
+      "review": "Caption switches equal distance to equal time, speeds 11 and 22 retained; arithmetic mean 16.5."
+    },
+    {
+      "case": "M72-I0091",
+      "task": "COMP-4DDFC326",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "2cb442e17f57c5d295cc211845b463504e2d16f0ae5d1b07b71f0e79646bccf5",
+          "labels": "边长 6，右移 5，上移 2"
+        },
+        "variantH1": {
+          "figureSHA256": "9f7dedfb60e201477e2ab2e87400514de6ada531ec520990f5a8cb17ececa2cc",
+          "labels": "边长 6，右移 5，上移 2"
+        },
+        "variantH2": {
+          "figureSHA256": "9f7dedfb60e201477e2ab2e87400514de6ada531ec520990f5a8cb17ececa2cc",
+          "labels": "边长 6，右移 5，上移 2"
+        }
+      },
+      "solutionSHA256": "54adda11c1a6099eb37d5c02821a85266f866fe9cbb7cec911bac1a15411b7f9",
+      "variant": "改为只给恰好被一张纸覆盖的部分上色，面积是多少？ 🔊",
+      "solution": "两张面积相加后，重叠中的每一点出现两次；现在两次都要扣除。",
+      "review": "Same geometry; answer must exclude both counted copies of the overlap: 72−2×(1×4)=64. No claim the unchanged diagram distinctly shades the exclusive region."
+    },
+    {
+      "case": "M72-I0271",
+      "task": "COMP-F73507B7",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "ee79176c775b3036c65841e0feec77df3db63c0f69a80120505a0bb8e13b1c1f",
+          "labels": "原数\n?\n十位\n?\n个位\n末添\n?\n百位\n?\n十位\n9\n个位\n新数比原数多 450"
+        },
+        "variantH1": {
+          "figureSHA256": "39de02413cae7ef4dee71a451b97d2aac7c512695ceea96148a296da7e4a4cfd",
+          "labels": "原数\n?\n十位\n?\n个位\n前添\n9\n百位\n?\n十位\n?\n个位\n前添的数字占百位"
+        },
+        "variantH2": {
+          "figureSHA256": "39de02413cae7ef4dee71a451b97d2aac7c512695ceea96148a296da7e4a4cfd",
+          "labels": "原数\n?\n十位\n?\n个位\n前添\n9\n百位\n?\n十位\n?\n个位\n前添的数字占百位"
+        }
+      },
+      "solutionSHA256": "3dbac460d20747f2670716a2614b0e150add7f26d78fcf39b3616dcac56210ec",
+      "variant": "改为在原数前面添 9，新数比原数大多少？ 🔊",
+      "solution": "添在前面增加的是 9 个百，原来的两位保持不变。",
+      "review": "9 moves from new ones slot to hundreds; previous tens/ones untouched. +900."
+    },
+    {
+      "case": "M72-I0341",
+      "task": "COMP-FE5D420A",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "45bcec093be9acefc339c5d3c145eb41dfdf989a9ec55f37024eb2de2b70ae5a",
+          "labels": "每包 4 支\n每包 12 元\n每包 6 支\n每包 12 元\n需要 恰好 8\n支笔\n不能拆包；分别比较4支装与6支装"
+        },
+        "variantH1": {
+          "figureSHA256": "1ff2df66b0736a7e88a3b621b8f8086dbb7773533493c1559ec5d45b28edf813",
+          "labels": "每包 4 支\n每包 12 元\n每包 6 支\n每包 12 元\n需要 至少 8\n支笔\n不能拆包；分别比较4支装与6支装"
+        },
+        "variantH2": {
+          "figureSHA256": "1ff2df66b0736a7e88a3b621b8f8086dbb7773533493c1559ec5d45b28edf813",
+          "labels": "每包 4 支\n每包 12 元\n每包 6 支\n每包 12 元\n需要 至少 8\n支笔\n不能拆包；分别比较4支装与6支装"
+        }
+      },
+      "solutionSHA256": "d5d0ad94ecedab7ae735638ab275f7043a316224eb0d9223038c18288d3f0db6",
+      "variant": "如果允许买超过需要的数量，最少花多少元？ 🔊",
+      "solution": "分别检查4支装至 2 包、6支装至 2 包，数量至少 8。最低买4支装 2 包、6支装 0 包，共 8 支，24 元。边界外的方案也必须比较，不能只看原来的恰好方案。",
+      "review": "At least replaces exactly, pack count grid both 4 and 6 at 12. Single pack fails 8; two cost 24. Existing live issue work not reopened."
+    },
+    {
+      "case": "M72-I0401",
+      "task": "COMP-7C20C20D",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "d5d712d1660d599006f2ffedce84f5e033753c3dca7ae0846341f0c2479baff5",
+          "labels": "先甲后乙\n8\n→\n×6+4\n→\n×3+8\n→\n?\n先乙后甲\n8\n→\n×3+8\n→\n×6+4\n→\n?\n同一个输入，两种顺序"
+        },
+        "variantH1": {
+          "figureSHA256": "f0b80e81aa7e3a845ac89257d97ae7abc695718f006d4ab0ccd829ae1d1337d2",
+          "labels": "先甲后乙\n16\n→\n×6+4\n→\n×3+8\n→\n?\n先乙后甲\n16\n→\n×3+8\n→\n×6+4\n→\n?\n同一个输入，两种顺序"
+        },
+        "variantH2": {
+          "figureSHA256": "f0b80e81aa7e3a845ac89257d97ae7abc695718f006d4ab0ccd829ae1d1337d2",
+          "labels": "先甲后乙\n16\n→\n×6+4\n→\n×3+8\n→\n?\n先乙后甲\n16\n→\n×3+8\n→\n×6+4\n→\n?\n同一个输入，两种顺序"
+        }
+      },
+      "solutionSHA256": "03196bdeb57d9eced9ca4825bd8dd8eef9624912fced0a4e2461e005b936dc2f",
+      "variant": "原输入改为原来两倍，两种顺序的结果相差多少？ 🔊",
+      "solution": "输入共同部分一起改变，差只来自加数被乘的不同方式，所以不变。",
+      "review": "Input 8→16 in both diagram chains; output difference remains (18x+52)−(18x+20)=32."
+    },
+    {
+      "case": "M72-I0581",
+      "task": "COMP-8A162CA0",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "51874cefdb70faee74002aae458bbbe7e06f95c2093a6e3c93f302ae47465635",
+          "labels": "?\n1\n?\n2\n?\n3\n?\n4\n?\n5\n?\n6\n?\n7\n前 4 个平均 8\n后 4 个平均 12\n全部 7 个平均 10\n第 4 个位置同时属于前后两段；只给平均，不给各数"
+        },
+        "variantH1": {
+          "figureSHA256": "30c3712d6caa4743831273b9aa66bab38fcb50b5d9b50449817966e53c7158bb",
+          "labels": "?\n1\n?\n2\n?\n3\n?\n4\n?\n5\n?\n6\n?\n7\n?\n8\n?\n9\n前 5 个平均 44/5\n后 5 个平均 59/5\n全部 9 个平均 91/9\n第 5 个位置同时属于前后两段；只给平均，不给各数"
+        },
+        "variantH2": {
+          "figureSHA256": "7a700678b6a675e55968909f97467b9591c3e6aa6f588ec64265cf2c2155f347",
+          "labels": "?\n1\n?\n2\n?\n3\n?\n4\n?\n5\n?\n6\n?\n7\n?\n8\n?\n9\n前 5 个平均 44/5\n后 5 个平均 59/5\n全部 9 个平均 91/9\n第 5 个位置同时属于前后两段；只给平均，不给各数"
+        }
+      },
+      "solutionSHA256": "fed64b2dffb08bd582f1a98b79794a514b4211be80b987e2e47e7df01c1d072d",
+      "variant": "另有9个数，前5个平均 44/5，后5个平均 59/5，全部平均 91/9。第5个数是多少？ 🔊",
+      "solution": "重叠位置改为第5个。全部总和91减后段59，得到前段不重叠总和32；前段总和44再减它，所求数为12。",
+      "review": "Actual diagram shifts overlap position 4→5 and scope 7→9; corresponding sums 44+59−91=12."
+    },
+    {
+      "case": "M72-I0641",
+      "task": "COMP-7BE4C829",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "0b81ae341590f7fc648de80d27e8071ae04f7f136367dafafad37de9492c96a6",
+          "labels": "连续数\na≥1\n总和 63；至少2项；首项、项数都未知"
+        },
+        "variantH1": {
+          "figureSHA256": "a0958c06059101f43eb028a67566cd174668213c314028f6f18e8c8f1668f769",
+          "labels": "连续数\na≥0\n总和 63；至少2项；首项、项数都未知"
+        },
+        "variantH2": {
+          "figureSHA256": "a0958c06059101f43eb028a67566cd174668213c314028f6f18e8c8f1668f769",
+          "labels": "连续数\na≥0\n总和 63；至少2项；首项、项数都未知"
+        }
+      },
+      "solutionSHA256": "05191dfaaa16b4f53abd44f15ff5e08aabbe4a9f7519ec521ff7cf1d740580eb",
+      "variant": "其余不变，允许首项为0，即改为至少两个连续非负整数的和。有多少种写法？ 🔊",
+      "solution": "正整数写法保留。新写法只能从0开始，需要0+1+……+(k−1)=63，即k(k−1)÷2=63；没有整数k满足，没有新增写法，共 5 种。",
+      "review": "Caption lowers smallest start 1→0. Independently enumerated positive starts 3,6,8,20,31, lengths 9,7,6,3,2; no start 0 makes 63. Five ways."
+    },
+    {
+      "case": "M72-I0761",
+      "task": "COMP-I-integratedRatioPlan-perimeter-fence-1",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "df30e1c54a6a4b3281db84739264834916919629143fb62068bb9e7de80ce2ed",
+          "labels": "长3份；宽2份\n周长 ? 米；宽 8 米\n门洞 3 米\n只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。"
+        },
+        "variantH1": {
+          "figureSHA256": "ec041a6837cc38418a4cbfd400d276352ffd9693f7cce6a62032ff3ce167f997",
+          "labels": "长3份；宽2份\n周长 ? 米；宽 8 米\n门洞 0 米\n只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。"
+        },
+        "variantH2": {
+          "figureSHA256": "ef15d58eadaaf327a3069117b2dae2049948e24c090143aee14e1d7f2e9b3bb7",
+          "labels": "长3份；宽2份\n周长 ? 米；宽 8 米\n门洞 0 米\n只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。"
+        }
+      },
+      "solutionSHA256": "9d272ae42cb801c112865a0ced17aa897302236dd487144e6dc4728b7c125b88",
+      "variant": "原方案已有19块板材，均可继续使用，角柱已备好。现在把门洞也封上，最少还要花多少元？ 🔊",
+      "solution": "按变式的新目标重新检查整体、可行条件与最优性。",
+      "review": "HISTORICAL GAP: mark closes gate but does not encode 19 reusable panels; archived solution generic. Independent perimeter 40 needs exactly at least 20 two-meter panels; buy only one at 15, given posts available. No current defect claim."
+    },
+    {
+      "case": "M72-I0051",
+      "task": "COMP-42B279CA",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "247e8c9a4fd2c6fe55b636676f27e65cf324913da54e59b517f9de13e79beb9b",
+          "labels": "?\n第1项\n?\n第2项\n…\n…\n22\n第5项\n36\n第6项\n6 项；从第3项起前两项相加"
+        },
+        "variantH1": {
+          "figureSHA256": "bb89ba756bcb302da122e75bf4bc2617ccaee275b4525b5bcfe064ea065d01a4",
+          "labels": "?\n第1项\n?\n第2项\n…\n…\n22\n第5项\n36\n第6项\n6 项；从第3项起前两项相加；第1项增加1"
+        },
+        "variantH2": {
+          "figureSHA256": "bb89ba756bcb302da122e75bf4bc2617ccaee275b4525b5bcfe064ea065d01a4",
+          "labels": "?\n第1项\n?\n第2项\n…\n…\n22\n第5项\n36\n第6项\n6 项；从第3项起前两项相加；第1项增加1"
+        }
+      },
+      "solutionSHA256": "4b917802a503a06e259cf20149a1b4cd4ae0ca783a45fac409abc639f12c0240",
+      "variant": "把求出的第一项增加1，第二项不变，递推规则不变。原题最后已知的那一项会增加多少？ 🔊",
+      "solution": "增量也满足相同递推，从1、0开始逐项相加；不必把原数列从头重算。",
+      "review": "Sequence figure adds only first-term increment. Differences 1,0,1,1,2,3, expected final increases by 3; old wording issue not reopened."
+    },
+    {
+      "case": "M72-I0111",
+      "task": "COMP-CD0CB1A0",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "13a49d913d437b70300f8d5ae89d6709dc78e1e0017aa2f0fdce3516d4cfd6bb",
+          "labels": "每棱 12 个\n六面涂色\n\n三个可见面均按每棱 12 个分格；背面及底面也涂色。不在图中标出所求类别的块数。\n\n棱上每边 12 个小块；角另分一类"
+        },
+        "variantH1": {
+          "figureSHA256": "134b55bea62f7ee5c85ed9c72ac3d3ccd4615c8c00611fa4b10f8ffe3d815a23",
+          "labels": "每棱 12 个\n只涂顶、底\n\n三个可见面均按每棱 12 个分格；侧面不涂色，底面涂色。不在图中标出所求类别的块数。\n\n只涂顶面和底面；找恰好一面涂色的小块"
+        },
+        "variantH2": {
+          "figureSHA256": "dd551b9ec5765b82b16a26df3fe48203c3315d09581c948f5f3066d01f01861a",
+          "labels": "每棱 12 个\n只涂顶、底\n\n三个可见面均按每棱 12 个分格；侧面不涂色，底面涂色。不在图中标出所求类别的块数。\n\n只涂顶面和底面；找恰好一面涂色的小块"
+        }
+      },
+      "solutionSHA256": "e8caaa34149cf75610b56f92a12070e2683143865cfa0030c51ee1f09ba94ada",
+      "variant": "改为只涂大正方体顶面和底面，再按原样切开。恰好一个面涂色的小块有多少个？ 🔊",
+      "solution": "顶底面互不相邻，没有小块同时接触这两个面；因此两个完整表层都符合，不能仍只数棱。",
+      "review": "Painting switches from all faces to only top/bottom; two disjoint full layers with 12² each give 288 exactly-one surface cubes."
+    },
+    {
+      "case": "M72-I0231",
+      "task": "COMP-AA342666",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "fc554a2c752cdb6d8b3e00af711bb7578945c63192ccc9f162487a50570de468",
+          "labels": "每棱 4 个\n六面涂色\n\n三个可见面均按每棱 4 个分格；背面及底面也涂色。不在图中标出所求类别的块数。\n\n棱上每边 4 个小块；角另分一类"
+        },
+        "variantH1": {
+          "figureSHA256": "4e6261c674d8464f0fdbce8823e9cd9f5e3ae97f2480ff7d953dcd93f7cefef9",
+          "labels": "每棱 4 个\n六面涂色\n\n三个可见面均按每棱 4 个分格；背面及底面也涂色。不在图中标出所求类别的块数。\n\n取样范围：至少一面涂色的小块"
+        },
+        "variantH2": {
+          "figureSHA256": "87428e82371fc5e1ebf3fc20f186de6253272cf92b8c98dfff8e6c060d7f0b41",
+          "labels": "每棱 4 个\n六面涂色\n\n三个可见面均按每棱 4 个分格；背面及底面也涂色。不在图中标出所求类别的块数。\n\n取样范围：至少一面涂色的小块"
+        }
+      },
+      "solutionSHA256": "bbe30c8798849178059586049b719120d84dafe8dbcf1d4c5ad456cff03f9ace",
+      "variant": "已知取到的小块至少一面涂色，恰好两面涂色的概率是多少？ 🔊",
+      "solution": "样本空间变成外层小块，先排除完全未涂色的小块；符合数量仍为棱上非角的小块。",
+      "review": "Caption restricts sampling to painted outside; 4³−2³=56 eligible, 12×2=24 edge non-corners, probability 3/7."
+    },
+    {
+      "case": "M72-I0291",
+      "task": "COMP-D8747F62",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "2ca27f85190f26f9030047f218c5354af202496745b9b20744d8e03e034bfccb",
+          "labels": "甲盒：48 颗\n取出1份\n乙盒：12 颗\n取出1份\n每条代表各自的整体；两条不是同一份大小"
+        },
+        "variantH1": {
+          "figureSHA256": "f530001442df056f9f0b4a7d0253fda5b389cd67b2362246ea64cc3988416fbc",
+          "labels": "甲盒：48 颗\n剩余3份\n乙盒：12 颗\n剩余2份\n每条代表各自的整体；两条不是同一份大小"
+        },
+        "variantH2": {
+          "figureSHA256": "f530001442df056f9f0b4a7d0253fda5b389cd67b2362246ea64cc3988416fbc",
+          "labels": "甲盒：48 颗\n剩余3份\n乙盒：12 颗\n剩余2份\n每条代表各自的整体；两条不是同一份大小"
+        }
+      },
+      "solutionSHA256": "623c024e62a07a145fe054297883b552d31999b577b13dfd891adb76914341db",
+      "variant": "两盒剩下的糖果一共多少颗？ 🔊",
+      "solution": "从总数 60 减去刚才取出的数量；或分别算两个盒子剩下的部分。",
+      "review": "Diagram flips from fractions removed to leftovers for two different wholes; 48×3/4+12×2/3=44."
+    },
+    {
+      "case": "M72-I0361",
+      "task": "COMP-2A4BA95B",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "9d66358628aff19aa5e6aa224a7ef03f624e47575c50c772bbedf2d006de6eda",
+          "labels": "原面积\n?\n→\n长放大\n6 倍\n→\n长缩为当前\n1/3\n→\n面积\n108\n长度倍率与面积倍率分别追踪"
+        },
+        "variantH1": {
+          "figureSHA256": "34d719d157c9bf6a08495dc3d1030c18fc28435b9fb513581b483df3e095cb2a",
+          "labels": "原面积\n?\n→\n长放大\n6 倍\n→\n面积\n?\n长度倍率与面积倍率分别追踪"
+        },
+        "variantH2": {
+          "figureSHA256": "34d719d157c9bf6a08495dc3d1030c18fc28435b9fb513581b483df3e095cb2a",
+          "labels": "原面积\n?\n→\n长放大\n6 倍\n→\n面积\n?\n长度倍率与面积倍率分别追踪"
+        }
+      },
+      "solutionSHA256": "aa7b30204f094d14510c639e191a0b5bb3ffd5c671acb196797a89696223d3bd",
+      "variant": "若只完成第一次放大，面积是多少？ 🔊",
+      "solution": "第一次的面积倍率是 36，原面积乘它。",
+      "review": "Variant removes second resizing stage. Prior area 108/(6×1/3)^2=27, after x6 all lengths area 27×36=972."
+    },
+    {
+      "case": "M72-I0481",
+      "task": "COMP-61869D89",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "ebbc260267bd8b83b883fcb34b339a712cf7952d041349afc76fa9781e0d8662",
+          "labels": "长 19\n11\n条宽 13\n9\n示意图，尺寸或角度以标注为准。"
+        },
+        "variantH1": {
+          "figureSHA256": "90beab48a3f3e5efda844620f8184e0e1af415c3b16e40c84c085f45d3709818",
+          "labels": "长 19\n11\n条宽 13\n9\n示意图，尺寸或角度以标注为准。"
+        },
+        "variantH2": {
+          "figureSHA256": "90beab48a3f3e5efda844620f8184e0e1af415c3b16e40c84c085f45d3709818",
+          "labels": "长 19\n11\n条宽 13\n9\n示意图，尺寸或角度以标注为准。"
+        }
+      },
+      "solutionSHA256": "70550b7209f7f39ec766cf315bcf052674d151f114d7d1330a441ccd9fefeb96",
+      "variant": "只在交叉处涂色，其面积是多少？ 🔊",
+      "solution": "交叉的两边长为 13 与 9，只需计算这块面积。",
+      "review": "Same crossing rectangle geometry; goal becomes just intersection in prompt, diagram labels widths 13,9, product 117; no geometry redraw or highlight claim."
+    },
+    {
+      "case": "M72-I0661",
+      "task": "COMP-230B0DCF",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "ba4f1ea44ec16f16953a9ecae93ceebc107f4673ee436f39bb00604fc7011a83",
+          "labels": "段1\n段2\n段3\n每段 22 厘米；搭接 2 厘米\n长条总长 ? 厘米\n展示板接成长条"
+        },
+        "variantH1": {
+          "figureSHA256": "47175f69e1e4cbb7fc34c97ab46004f4bcd112d9f7580fbf6200e0446772abce",
+          "labels": "段1\n段2\n段3\n每段 22 厘米\n每处重叠 2 厘米\n首尾闭合；每个连接处只计一次重叠"
+        },
+        "variantH2": {
+          "figureSHA256": "98f5d91149168462a563913231d1cc74925d3322cd75532936cbe6a6ab6db361",
+          "labels": "段1\n段2\n段3\n每段 22 厘米\n每处重叠 2 厘米\n首尾闭合；每个连接处只计一次重叠"
+        }
+      },
+      "solutionSHA256": "53c9d4b14bb1ee00a7907144ea9368c800797167b59123bc8f8cbde36545e8f5",
+      "variant": "换成同样长度的软塑料条，并改变连接方式：把 3 段同样的软塑料条接成闭环，每段长 22 厘米。每个连接处重叠 2 厘米，首尾也这样连接。闭环一周长多少厘米？ 🔊",
+      "solution": "各段长度合计 3 × 22 = 66 厘米。 首尾相接，共有 3 个连接处，重叠合计 3 × 2 = 6 厘米。 每处重复的长度扣一次：66 − 6 = 60 厘米。",
+      "review": "Closure adds third joint to the original three-piece chain; 66−6=60, separate original cohort identity from prior I0671."
+    },
+    {
+      "case": "M72-I0721",
+      "task": "COMP-DCE92297",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "05c967c0c263c41c888627b06f426b563d91643edd03b410461a311ffc92447e",
+          "labels": "每包 3 支\n每包 8 元\n单买 1 支\n\n单支 4 元\n\n需要 至少 14\n支画笔\n允许多买，包装完整"
+        },
+        "variantH1": {
+          "figureSHA256": "ae14bf6d873c07ec30311e0d9a0ccd0a9e3515650b5529bcf92990e9f28dd7d5",
+          "labels": "每包 3 支\n每包 8 元\n需要 恰好 14\n支画笔\n只能买整包，必须恰好"
+        },
+        "variantH2": {
+          "figureSHA256": "ae14bf6d873c07ec30311e0d9a0ccd0a9e3515650b5529bcf92990e9f28dd7d5",
+          "labels": "每包 3 支\n每包 8 元\n需要 恰好 14\n支画笔\n只能买整包，必须恰好"
+        }
+      },
+      "solutionSHA256": "417b729abaf5cf7abbd549d9b7eadd1e527998740744a5ecfab27f571dd53578",
+      "variant": "需求仍为 14 支画笔，现在只能买 3 支画笔装的整包，每包 8 元，不能单买，而且必须恰好。若做不到填写0；能做到填写最少费用。 🔊",
+      "solution": "整包只能组成 3 的整数倍，14 不是这样的倍数；费用再便宜也没有合法方案，填写0。",
+      "review": "Caption removes singles and returns exact amount; no nonnegative number of 3-packs gives 14; instructed response 0, not a price."
+    }
+  ],
+  "scope": "22 new original archived Chromium phase/figure/variant relations, including caption-only limitations and one genuine historical explanatory gap. Third shard now accounted 37 new scoped dispositions + one already adjudicated I0521; not all passed and no current browser/audio/whole contract claim.",
+  "counts": {
+    "D1Signed": 178,
+    "D1Total": 214,
+    "newlySigned": 0
+  }
+}
