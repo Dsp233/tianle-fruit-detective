@@ -1,0 +1,139 @@
+{
+  "formal": "17cfd9bc163ff04efc578b719b1400efd8e9eb25",
+  "status": "PRODUCT_GAP_EXACT_NEXT_READING_PANEL_KEYBOARD_CONTINUITY",
+  "contract": "Q16 explicit native keyboard-focus breadth; related C10, not full",
+  "scope": "Fresh normal Day75 R2-D075-CORE exact public, identity confirmed before and after per engine. From ordinary read-aloud-sentence button Tab reaches visible rdPanelNext. Enter advances material's scrolling reader to next panel, old article replaced and visible reading character count changes from 42 to 21, but both engines leave focus on BODY before key navigation. First next Tab WebKit jumps to rdHome and Chromium observed BODY, neither follows new text or panel navigation. Not saying Chromium jumped to home. Zero draft/accepted attempts and no speech requests; synthetic observer is no hearing proof. Distinct panel-navigation action, not retesting prior pinyin/char stay-in-place repairs. No release, no overall C10/Q16 signoff.",
+  "engines": [
+    {
+      "engine": "chromium",
+      "browser": "153.0.8010.0",
+      "trail": [
+        "rdSpeakSentence",
+        "rdPanelNext"
+      ],
+      "before": {
+        "active": [
+          "rdPanelNext",
+          null
+        ],
+        "role": null,
+        "focusVisible": true,
+        "panelHeader": null,
+        "panelLabel": null,
+        "panelTextKey": "1hs7s4d",
+        "readingChars": 42,
+        "panelChanged": false,
+        "heading": null,
+        "material": "R2-D075-CORE",
+        "day": 75,
+        "attempts": 0,
+        "drafts": 0,
+        "requests": []
+      },
+      "after": {
+        "active": [
+          "BODY",
+          null
+        ],
+        "role": null,
+        "focusVisible": false,
+        "panelHeader": null,
+        "panelLabel": null,
+        "panelTextKey": "1hs7s4d",
+        "readingChars": 21,
+        "panelChanged": true,
+        "heading": false,
+        "material": "R2-D075-CORE",
+        "day": 75,
+        "attempts": 0,
+        "drafts": 0,
+        "requests": []
+      },
+      "nextTab": {
+        "active": [
+          "BODY",
+          null
+        ],
+        "role": null,
+        "focusVisible": false,
+        "panelHeader": null,
+        "panelLabel": null,
+        "panelTextKey": "1hs7s4d",
+        "readingChars": 21,
+        "panelChanged": true,
+        "heading": false,
+        "material": "R2-D075-CORE",
+        "day": 75,
+        "attempts": 0,
+        "drafts": 0,
+        "requests": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser": "26.0",
+      "trail": [
+        "rdSpeakSentence",
+        "rdPanelNext"
+      ],
+      "before": {
+        "active": [
+          "rdPanelNext",
+          null
+        ],
+        "role": null,
+        "focusVisible": true,
+        "panelHeader": null,
+        "panelLabel": null,
+        "panelTextKey": "1hs7s4d",
+        "readingChars": 42,
+        "panelChanged": false,
+        "heading": null,
+        "material": "R2-D075-CORE",
+        "day": 75,
+        "attempts": 0,
+        "drafts": 0,
+        "requests": []
+      },
+      "after": {
+        "active": [
+          "BODY",
+          null
+        ],
+        "role": null,
+        "focusVisible": false,
+        "panelHeader": null,
+        "panelLabel": null,
+        "panelTextKey": "1hs7s4d",
+        "readingChars": 21,
+        "panelChanged": true,
+        "heading": false,
+        "material": "R2-D075-CORE",
+        "day": 75,
+        "attempts": 0,
+        "drafts": 0,
+        "requests": []
+      },
+      "nextTab": {
+        "active": [
+          "rdHome",
+          null
+        ],
+        "role": null,
+        "focusVisible": true,
+        "panelHeader": null,
+        "panelLabel": null,
+        "panelTextKey": "1hs7s4d",
+        "readingChars": 21,
+        "panelChanged": true,
+        "heading": false,
+        "material": "R2-D075-CORE",
+        "day": 75,
+        "attempts": 0,
+        "drafts": 0,
+        "requests": []
+      }
+    }
+  ],
+  "signedDelta": 0
+}
