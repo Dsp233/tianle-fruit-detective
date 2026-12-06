@@ -1,0 +1,88 @@
+{
+  "source": {
+    "run": 46150701685,
+    "artifact": 15265352066,
+    "zipCRC": "PASS",
+    "archiveSHA256": "4b68fa7c87c2477bcae1702549e7c44f9d57751f1a6a2f8b55a0a09895d7758e",
+    "member": "d1-visual-semantic-chromium-0.json",
+    "memberSHA256": "7b8c57984c4dbd507cd6dc6d93bc300ec5c091206bb9a589cddf6155613f1388",
+    "priorDistinctBatch": "2d3f2d934e36eda671a558115c6fe5e4a2b8c974"
+  },
+  "checks": [
+    {
+      "case": "M72-I0161",
+      "task": "COMP-24B6A101",
+      "result": "PASS_SCOPED_ARCHIVED_VARIANT_FIGURE_AND_SOLUTION_RELATION",
+      "phase": {
+        "mainH2": {
+          "figure": "12 列 × 4 行，对角去掉",
+          "svgSHA256": "ff616f2248a81488bd72b2f69df8842f2dbe6ebcd1d6b1611633a64c7c88329d"
+        },
+        "variantH1": {
+          "figure": "12 列 × 4 行，同一行两角去掉",
+          "svgSHA256": "c677f5a3e327c56ff55b4f1501ab4fc33ab6379584d7c8f30ce422711b9a312a"
+        },
+        "variantH2": {
+          "figure": "12 列 × 4 行，同一行两角去掉",
+          "svgSHA256": "c677f5a3e327c56ff55b4f1501ab4fc33ab6379584d7c8f30ce422711b9a312a"
+        }
+      },
+      "baseline": "Main crosses zero-based top-left (0,0) and bottom-right (11,3), two black cells; variant crosses (0,0) and (11,0), one black and one white. Parsed actual grid 12×4, 48 elements and both H1/H2 holes.",
+      "check": "Variant upper bound (48−2)/2=23; constructed horizontal witness: row 0 pairs 1–2 through 9–10, all three other rows pair 0–1 through 10–11. No value 23 is printed on SVG."
+    },
+    {
+      "case": "M72-I0471",
+      "task": "COMP-57CB3DB1",
+      "result": "PASS_SCOPED_ARCHIVED_VARIANT_FIGURE_AND_SOLUTION_RELATION",
+      "phase": {
+        "mainH2": {
+          "figure": "长 16\n8\n10\n2\n示意图，尺寸或角度以标注为准。",
+          "svgSHA256": "c15f06883b3ada665d618313813edff39c62fabc50ed0d9b3b342dea4e828432"
+        },
+        "variantH1": {
+          "figure": "外长 16；外宽 8\n内部洞 10 × 2\n洞在内部；面积与轮廓变化分开",
+          "svgSHA256": "abdaf72b0be2cd810ae56011d0a7c9b5849b2f546c8f792d788ca840f96f5971"
+        },
+        "variantH2": {
+          "figure": "外长 16；外宽 8\n内部洞 10 × 2\n洞在内部；面积与轮廓变化分开",
+          "svgSHA256": "b40e3801f881770cfd7374c80990929467da02308b363f2fa3ad6d43e34a3041"
+        }
+      },
+      "baseline": "Main visible filled outline is L-shaped and cut contacts top/right edges. Variant path uses evenodd fill and a disconnected strict interior hole, preserving 16×8 and labelled 10×2 cut; not an assertion that the abstract schematic is scaled.",
+      "check": "Area invariant 16×8−10×2=108 though perimeter changes. No 108 printed on hint SVG."
+    },
+    {
+      "case": "M72-I0531",
+      "task": "COMP-338C56D5",
+      "result": "PASS_SCOPED_ARCHIVED_VARIANT_FIGURE_AND_SOLUTION_RELATION",
+      "phase": {
+        "mainH2": {
+          "figure": "甲乙 3\n甲丙 3\n乙丙 7\n三组 3\n恰好两组：每个两组交集都包含中央三组交集",
+          "svgSHA256": "b76d086840e98b8a901f6f63425fad1d62e73f9d54d9475a6c48d22ba4cddee9"
+        },
+        "variantH1": {
+          "figure": "甲乙 3\n甲丙 3\n乙丙 7\n三组 3\n至少两组：中央三组区域也符合",
+          "svgSHA256": "386eeb4f43148ecf2f157d13d13777ac877fa86b0039bf9f6701229880d7fd52"
+        },
+        "variantH2": {
+          "figure": "甲乙 3\n甲丙 3\n乙丙 7\n三组 3\n至少两组：中央三组区域也符合",
+          "svgSHA256": "656fe96e8649bc6bae1c4a95cb65102b952366b2f9cdcc33a42e46438144011a"
+        }
+      },
+      "baseline": "Main and variant three-circle geometry and pairwise counts 3,3,7 with triple 3 unchanged. Each variant hint graphic caption declares the central triple counts for ≥2; geometry itself does not recolor or visually isolate the center.",
+      "check": "Exactly two: 3+3+7−3×3=4. At least two: 4+3=7. The 7 in both graphics is labelled as pairwise B∩C count and is not presented as the solved total."
+    }
+  ],
+  "scope": "Three further original cases; exact archived Chromium graph and corresponding variant solution only. No browser rerun, production change, live speech, every necessary variant assertion, whole-original 151 row coverage or complete VIC09. Prior chart/spinner not repeated.",
+  "contracts": [
+    "RC72-CASE-M72-H-VAR-04",
+    "V13-VIC-09"
+  ],
+  "counts": {
+    "signed": 178,
+    "total": 214,
+    "internalRemaining": 22,
+    "externalRemaining": 14,
+    "newSignatures": 0
+  }
+}
