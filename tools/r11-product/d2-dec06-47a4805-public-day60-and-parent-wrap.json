@@ -1,0 +1,633 @@
+{
+  "published": "47a48051706a5b2fa41490c8a6505e9813ed5349",
+  "sourceCandidate": "e6e02f45d0633fa282dccbb22e021faf108be8ed",
+  "gateObservedUtc": "2026-12-06T05:42:06.725Z",
+  "entrySHA256": "750ad1e798e68733119e459ab6bc12780b7f6555071de40e29d07f05122a00a9",
+  "configuredReadingPacketSHA256": "e746d0d1d40475b5dc1f7fa746d6819c67a36480a3391eb3342605474963fea6",
+  "scope": "Independent targeted new public #193 UI validation only; passed exact two assigned D2 changes. No old-diagnostic, L04.05, Day46 or prior feedback replay.",
+  "timeline": {
+    "previousPublicFail": "76eaad5296994023cb6561d984780bd637e9d5cb",
+    "previousCandidatePass": "ea7cf949b59c50af8adbb635bf1102e0cc38a39f",
+    "assertions": "In both engines Day60 exact R2-S60-1 at 844x390, actual touch first draft, Enter chooses second and retains rdPick and exact same data-index, Tab lands on matching in-question adjacent audio control but never invokes speech, Space on Undo removes only last and keeps Undo focused; no new voice events or submissions."
+  },
+  "dashboard": {
+    "previousPublicFail": "fcc77e923e370c83c6b6bbfe0c8ea413c3495df0",
+    "previousCandidatePass": "0ee1f5c72f663cf7b68260ce6871de419f9f4c7a",
+    "assertions": "Both actual browser engines at 390x844 and 844x390 show root width equals viewport, diagnostic paragraph still readable with original nine fields and acoustic warning; both native tables retain distinct headers and 12/3 rows, can locally wheel scroll in portrait, do not need local horizontal scrolling in landscape. No grading or learner account."
+  },
+  "boundary": "Two scoped acceptance assertions now PASS on production. Unrelated duplicate audio names, general sequence, complete Q16/QA-13/C10 and physical-device/acoustic behavior remain outside; no signoff-count increment.",
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "153.0.8010.0",
+      "before": [
+        "47a48051706a5b2fa41490c8a6505e9813ed5349",
+        "750ad1e798e68733119e459ab6bc12780b7f6555071de40e29d07f05122a00a9"
+      ],
+      "after": [
+        "47a48051706a5b2fa41490c8a6505e9813ed5349",
+        "750ad1e798e68733119e459ab6bc12780b7f6555071de40e29d07f05122a00a9"
+      ],
+      "timeline": {
+        "initial": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzmw-13iicyra-session-1",
+          "attempts": 0,
+          "draft": [],
+          "focus": {
+            "action": null,
+            "index": null,
+            "local": false
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            2,
+            0,
+            1
+          ]
+        },
+        "touch": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzmw-13iicyra-session-1",
+          "attempts": 0,
+          "draft": [
+            2
+          ],
+          "focus": {
+            "action": "rdPick",
+            "index": "2",
+            "local": true
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            2,
+            0,
+            1
+          ]
+        },
+        "enter": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzmw-13iicyra-session-1",
+          "attempts": 0,
+          "draft": [
+            2,
+            0
+          ],
+          "focus": {
+            "action": "rdPick",
+            "index": "0",
+            "local": true
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            2,
+            0,
+            1
+          ]
+        },
+        "tab": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzmw-13iicyra-session-1",
+          "attempts": 0,
+          "draft": [
+            2,
+            0
+          ],
+          "focus": {
+            "action": "rdSpeakOption",
+            "index": "0",
+            "local": true
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            2,
+            0,
+            1
+          ]
+        },
+        "spaceUndo": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzmw-13iicyra-session-1",
+          "attempts": 0,
+          "draft": [
+            2
+          ],
+          "focus": {
+            "action": "rdOrderUndo",
+            "index": null,
+            "local": true
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            2,
+            0,
+            1
+          ]
+        }
+      },
+      "parent": [
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "diagnostics": {
+            "diagnostic": {
+              "available": true,
+              "mandarinVoices": 0,
+              "confirmedLocalVoices": 0,
+              "remoteConsent": false,
+              "state": "stopped",
+              "boundary": "device-dependent",
+              "recording": false,
+              "recognition": false,
+              "audioQuality": "NOT_VERIFIED"
+            },
+            "note": "。声调、停顿和实机音质需要实际听音复核。",
+            "right": 363.4375,
+            "cw": 338,
+            "sw": 338,
+            "root": 390,
+            "attempts": 0
+          },
+          "tables": [
+            {
+              "metrics": {
+                "headers": [
+                  "周",
+                  "完成天数",
+                  "核心首答",
+                  "自愿挑战首答",
+                  "L0",
+                  "L1",
+                  "L2",
+                  "L3"
+                ],
+                "rows": 12,
+                "sw": 680,
+                "cw": 338
+              },
+              "ax": [
+                "- table:",
+                "  - rowgroup:",
+                "    - row \"周 完成天数 核心首答 自愿挑战首答 L0 L1 L2 L3\":",
+                "      - columnheader \"周\"",
+                "      - columnheader \"完成天数\"",
+                "      - columnheader \"核心首答\"",
+                "      - columnheader \"自愿挑战首答\"",
+                "      - columnheader \"L0\"",
+                "      - columnheader \"L1\"",
+                "      - columnheader \"L2\"",
+                "      - columnheader \"L3\"",
+                "  - rowgroup:",
+                "    - row \"1 0/7 暂无样本 暂无样本 暂无样本 暂无样本 暂无样本 暂无样本\":",
+                "      - cell \"1\""
+              ],
+              "nativeWheelHorizontal": 330
+            },
+            {
+              "metrics": {
+                "headers": [
+                  "任务",
+                  "未见无辅助首答",
+                  "有辅助首答"
+                ],
+                "rows": 3,
+                "sw": 680,
+                "cw": 338
+              },
+              "ax": [
+                "- table:",
+                "  - rowgroup:",
+                "    - row \"任务 未见无辅助首答 有辅助首答\":",
+                "      - columnheader \"任务\"",
+                "      - columnheader \"未见无辅助首答\"",
+                "      - columnheader \"有辅助首答\"",
+                "  - rowgroup:",
+                "    - row \"阅读理解 暂无样本 暂无样本\":",
+                "      - cell \"阅读理解\"",
+                "      - cell \"暂无样本\"",
+                "      - cell \"暂无样本\"",
+                "    - row \"数学读题 暂无样本 暂无样本\":",
+                "      - cell \"数学读题\"",
+                "      - cell \"暂无样本\""
+              ],
+              "nativeWheelHorizontal": 330
+            }
+          ]
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "diagnostics": {
+            "diagnostic": {
+              "available": true,
+              "mandarinVoices": 0,
+              "confirmedLocalVoices": 0,
+              "remoteConsent": false,
+              "state": "stopped",
+              "boundary": "device-dependent",
+              "recording": false,
+              "recognition": false,
+              "audioQuality": "NOT_VERIFIED"
+            },
+            "note": "。声调、停顿和实机音质需要实际听音复核。",
+            "right": 795.671875,
+            "cw": 752,
+            "sw": 752,
+            "root": 844,
+            "attempts": 0
+          },
+          "tables": [
+            {
+              "metrics": {
+                "headers": [
+                  "周",
+                  "完成天数",
+                  "核心首答",
+                  "自愿挑战首答",
+                  "L0",
+                  "L1",
+                  "L2",
+                  "L3"
+                ],
+                "rows": 12,
+                "sw": 752,
+                "cw": 752
+              },
+              "ax": [
+                "- table:",
+                "  - rowgroup:",
+                "    - row \"周 完成天数 核心首答 自愿挑战首答 L0 L1 L2 L3\":",
+                "      - columnheader \"周\"",
+                "      - columnheader \"完成天数\"",
+                "      - columnheader \"核心首答\"",
+                "      - columnheader \"自愿挑战首答\"",
+                "      - columnheader \"L0\"",
+                "      - columnheader \"L1\"",
+                "      - columnheader \"L2\"",
+                "      - columnheader \"L3\"",
+                "  - rowgroup:",
+                "    - row \"1 0/7 暂无样本 暂无样本 暂无样本 暂无样本 暂无样本 暂无样本\":",
+                "      - cell \"1\""
+              ],
+              "nativeWheelHorizontal": null
+            },
+            {
+              "metrics": {
+                "headers": [
+                  "任务",
+                  "未见无辅助首答",
+                  "有辅助首答"
+                ],
+                "rows": 3,
+                "sw": 752,
+                "cw": 752
+              },
+              "ax": [
+                "- table:",
+                "  - rowgroup:",
+                "    - row \"任务 未见无辅助首答 有辅助首答\":",
+                "      - columnheader \"任务\"",
+                "      - columnheader \"未见无辅助首答\"",
+                "      - columnheader \"有辅助首答\"",
+                "  - rowgroup:",
+                "    - row \"阅读理解 暂无样本 暂无样本\":",
+                "      - cell \"阅读理解\"",
+                "      - cell \"暂无样本\"",
+                "      - cell \"暂无样本\"",
+                "    - row \"数学读题 暂无样本 暂无样本\":",
+                "      - cell \"数学读题\"",
+                "      - cell \"暂无样本\""
+              ],
+              "nativeWheelHorizontal": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "before": [
+        "47a48051706a5b2fa41490c8a6505e9813ed5349",
+        "750ad1e798e68733119e459ab6bc12780b7f6555071de40e29d07f05122a00a9"
+      ],
+      "after": [
+        "47a48051706a5b2fa41490c8a6505e9813ed5349",
+        "750ad1e798e68733119e459ab6bc12780b7f6555071de40e29d07f05122a00a9"
+      ],
+      "timeline": {
+        "initial": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzn0-ilmvtmix-session-1",
+          "attempts": 0,
+          "draft": [],
+          "focus": {
+            "action": null,
+            "index": null,
+            "local": false
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            0,
+            1,
+            2
+          ]
+        },
+        "touch": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzn0-ilmvtmix-session-1",
+          "attempts": 0,
+          "draft": [
+            0
+          ],
+          "focus": {
+            "action": "rdPick",
+            "index": "0",
+            "local": true
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            0,
+            1,
+            2
+          ]
+        },
+        "enter": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzn0-ilmvtmix-session-1",
+          "attempts": 0,
+          "draft": [
+            0,
+            1
+          ],
+          "focus": {
+            "action": "rdPick",
+            "index": "1",
+            "local": true
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            0,
+            1,
+            2
+          ]
+        },
+        "tab": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzn0-ilmvtmix-session-1",
+          "attempts": 0,
+          "draft": [
+            0,
+            1
+          ],
+          "focus": {
+            "action": "rdSpeakOption",
+            "index": "1",
+            "local": true
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            0,
+            1,
+            2
+          ]
+        },
+        "spaceUndo": {
+          "day": 60,
+          "item": "R2-S60-1",
+          "session": "mxbezzn0-ilmvtmix-session-1",
+          "attempts": 0,
+          "draft": [
+            0
+          ],
+          "focus": {
+            "action": "rdOrderUndo",
+            "index": null,
+            "local": true
+          },
+          "speechAttached": true,
+          "invocations": 0,
+          "voice": 1,
+          "cards": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "parent": [
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "diagnostics": {
+            "diagnostic": {
+              "available": true,
+              "mandarinVoices": 0,
+              "confirmedLocalVoices": 0,
+              "remoteConsent": false,
+              "state": "stopped",
+              "boundary": "device-dependent",
+              "recording": false,
+              "recognition": false,
+              "audioQuality": "NOT_VERIFIED"
+            },
+            "note": "。声调、停顿和实机音质需要实际听音复核。",
+            "right": 361.2488098144531,
+            "cw": 338,
+            "sw": 338,
+            "root": 390,
+            "attempts": 0
+          },
+          "tables": [
+            {
+              "metrics": {
+                "headers": [
+                  "周",
+                  "完成天数",
+                  "核心首答",
+                  "自愿挑战首答",
+                  "L0",
+                  "L1",
+                  "L2",
+                  "L3"
+                ],
+                "rows": 12,
+                "sw": 680,
+                "cw": 338
+              },
+              "ax": [
+                "- table:",
+                "  - rowgroup:",
+                "    - row \"周 完成天数 核心首答 自愿挑战首答 L0 L1 L2 L3\":",
+                "      - columnheader \"周\"",
+                "      - columnheader \"完成天数\"",
+                "      - columnheader \"核心首答\"",
+                "      - columnheader \"自愿挑战首答\"",
+                "      - columnheader \"L0\"",
+                "      - columnheader \"L1\"",
+                "      - columnheader \"L2\"",
+                "      - columnheader \"L3\"",
+                "  - rowgroup:",
+                "    - row \"1 0/7 暂无样本 暂无样本 暂无样本 暂无样本 暂无样本 暂无样本\":",
+                "      - cell \"1\""
+              ],
+              "nativeWheelHorizontal": 17
+            },
+            {
+              "metrics": {
+                "headers": [
+                  "任务",
+                  "未见无辅助首答",
+                  "有辅助首答"
+                ],
+                "rows": 3,
+                "sw": 680,
+                "cw": 338
+              },
+              "ax": [
+                "- table:",
+                "  - rowgroup:",
+                "    - row \"任务 未见无辅助首答 有辅助首答\":",
+                "      - columnheader \"任务\"",
+                "      - columnheader \"未见无辅助首答\"",
+                "      - columnheader \"有辅助首答\"",
+                "  - rowgroup:",
+                "    - row \"阅读理解 暂无样本 暂无样本\":",
+                "      - cell \"阅读理解\"",
+                "      - cell \"暂无样本\"",
+                "      - cell \"暂无样本\"",
+                "    - row \"数学读题 暂无样本 暂无样本\":",
+                "      - cell \"数学读题\"",
+                "      - cell \"暂无样本\""
+              ],
+              "nativeWheelHorizontal": 19
+            }
+          ]
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "diagnostics": {
+            "diagnostic": {
+              "available": true,
+              "mandarinVoices": 0,
+              "confirmedLocalVoices": 0,
+              "remoteConsent": false,
+              "state": "stopped",
+              "boundary": "device-dependent",
+              "recording": false,
+              "recognition": false,
+              "audioQuality": "NOT_VERIFIED"
+            },
+            "note": "。声调、停顿和实机音质需要实际听音复核。",
+            "right": 797.9195556640625,
+            "cw": 752,
+            "sw": 752,
+            "root": 844,
+            "attempts": 0
+          },
+          "tables": [
+            {
+              "metrics": {
+                "headers": [
+                  "周",
+                  "完成天数",
+                  "核心首答",
+                  "自愿挑战首答",
+                  "L0",
+                  "L1",
+                  "L2",
+                  "L3"
+                ],
+                "rows": 12,
+                "sw": 752,
+                "cw": 752
+              },
+              "ax": [
+                "- table:",
+                "  - rowgroup:",
+                "    - row \"周 完成天数 核心首答 自愿挑战首答 L0 L1 L2 L3\":",
+                "      - columnheader \"周\"",
+                "      - columnheader \"完成天数\"",
+                "      - columnheader \"核心首答\"",
+                "      - columnheader \"自愿挑战首答\"",
+                "      - columnheader \"L0\"",
+                "      - columnheader \"L1\"",
+                "      - columnheader \"L2\"",
+                "      - columnheader \"L3\"",
+                "  - rowgroup:",
+                "    - row \"1 0/7 暂无样本 暂无样本 暂无样本 暂无样本 暂无样本 暂无样本\":",
+                "      - cell \"1\""
+              ],
+              "nativeWheelHorizontal": null
+            },
+            {
+              "metrics": {
+                "headers": [
+                  "任务",
+                  "未见无辅助首答",
+                  "有辅助首答"
+                ],
+                "rows": 3,
+                "sw": 752,
+                "cw": 752
+              },
+              "ax": [
+                "- table:",
+                "  - rowgroup:",
+                "    - row \"任务 未见无辅助首答 有辅助首答\":",
+                "      - columnheader \"任务\"",
+                "      - columnheader \"未见无辅助首答\"",
+                "      - columnheader \"有辅助首答\"",
+                "  - rowgroup:",
+                "    - row \"阅读理解 暂无样本 暂无样本\":",
+                "      - cell \"阅读理解\"",
+                "      - cell \"暂无样本\"",
+                "      - cell \"暂无样本\"",
+                "    - row \"数学读题 暂无样本 暂无样本\":",
+                "      - cell \"数学读题\"",
+                "      - cell \"暂无样本\""
+              ],
+              "nativeWheelHorizontal": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
