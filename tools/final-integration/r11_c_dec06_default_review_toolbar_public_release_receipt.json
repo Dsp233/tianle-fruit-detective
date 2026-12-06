@@ -1,0 +1,99 @@
+{
+  "releaseSHA": "2ff8f899b22ad10d93d1ed4f560045192c6a617f",
+  "candidateSHA": "dab3aadb38068bc74ff9ee641377b63a901f0f8d",
+  "artifactHTTP200SHA256": [
+    {
+      "path": "review-overlay.js",
+      "http": 200,
+      "sha256": "631e121a246ceb73df2b7ec6ba88da43ab4e808857a69c4ce15f4e60f31ae803",
+      "unchanged": false
+    },
+    {
+      "path": "review-overlay.css",
+      "http": 200,
+      "sha256": "47f979bbf7d1120321daed70ad398a3aa2373508da55f2a8b414830fd49260f3",
+      "unchanged": false
+    },
+    {
+      "path": "index.html",
+      "http": 200,
+      "sha256": "4cabc86a5cdcc716edd35cd8387da108197a6a764e1cc992abdddb9f8924fb74",
+      "unchanged": true
+    },
+    {
+      "path": "assets/loading-r1/f48b408b7f60fc6135218c637ba2ffeebd90731a6f63f2255f01f971f68cccfc.png",
+      "http": 200,
+      "sha256": "f48b408b7f60fc6135218c637ba2ffeebd90731a6f63f2255f01f971f68cccfc",
+      "unchanged": true
+    },
+    {
+      "path": "assets/loading-r1/3a02751eea7f18ebb45ea6b07009cc99916a5c1d48cf6e8383d359e790bbc75b.png",
+      "http": 200,
+      "sha256": "3a02751eea7f18ebb45ea6b07009cc99916a5c1d48cf6e8383d359e790bbc75b",
+      "unchanged": true
+    }
+  ],
+  "beforeAfterReceiptIdentity": true,
+  "originalGate": {
+    "runId": 47619206229,
+    "action": "release",
+    "base": "3c14bae5802766bc5438449903ad40c56d957d40",
+    "head": "6bf14eeb505de750eb79cc2382b105709e67710d",
+    "reference": "dab3aadb38068bc74ff9ee641377b63a901f0f8d",
+    "result": "PASS",
+    "target": "main",
+    "testMerge": "bf24e2a4a707b4de6ee3f36140c055020d6969c3",
+    "tree": "be79c8b5024e4efdd927940f5655c048f036148c"
+  },
+  "controlledPages": {
+    "runId": 47619253133,
+    "jobs": [
+      [
+        "preflight",
+        "completed",
+        "success",
+        145986561398
+      ],
+      [
+        "package",
+        "completed",
+        "success",
+        145986633319
+      ],
+      [
+        "deploy",
+        "completed",
+        "success",
+        145986834542
+      ],
+      [
+        "smoke",
+        "completed",
+        "success",
+        145986929764
+      ],
+      [
+        "emergency-rollback",
+        "completed",
+        "skipped",
+        145986960746
+      ]
+    ]
+  },
+  "historicalNonRequiredChecks": {
+    "47619206253": {
+      "result": "failure",
+      "step": "Verify exact proven Q0 candidate against all original W1 bytes",
+      "trace": "2026-12-06T06:42:11.9160741Z ValueError: Release bytes differ from the verified build: index.html"
+    },
+    "47619206237": {
+      "result": "failure",
+      "step": "Bind this one-time bootstrap to the existing production source",
+      "trace": "2026-12-06T06:42:22.9272895Z AssertionError: main baseline changed"
+    }
+  },
+  "policyPR": 198,
+  "productPR": 199,
+  "candidateIndependent": "d9df3e575b5e70168910024bb6ea010b056f3f27",
+  "scope": "Only two overlay assets; existing formal document flow when reviewer mode disabled, original floating toolbar when explicitly enabled. Published index and two 2025-02 original PNGs unchanged byte-for-byte. No archived identity or workflow edits. Candidate independent passed; separate formal behavior verification pending."
+}
