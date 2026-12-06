@@ -1,0 +1,120 @@
+{
+  "formal": "053a1f2aab82f3944faf6c27cd5ceaf47f0f6382",
+  "normalEntrySha256": "8f84013efa612cf0102140a0cacef769872e547c89d4ff88cbc64ca0160f5ea6",
+  "QAEntrySha256": "fc3bb5a07e18456e4a16854503ded2e826713f718a3407965405bfe5280221ab",
+  "stableBeforeAfter": true,
+  "scope": "Independent actual public QA in official address. Exact 0025/0046 original frozen selected wrong inputs only. Neither other candidate controls nor 0006/D2 rerun. Whole HINT-06/64/72 remains partial. Physical or human scope excluded.",
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "153.0.8010.0",
+      "results": [
+        {
+          "caseId": "misconceptions-0025",
+          "wrong": "3/5",
+          "recipe": {
+            "familyId": "routeProbability",
+            "configuration": "routeProbability",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "observation": {
+            "task": "COMP-7BA9FB3D",
+            "text": "题目问的是不经过 P。你刚才数的是经过 P，还是不经过 P 的路线？把所有路线分成这两类，再用题目所问的那一类来算。",
+            "ok": false,
+            "status": "needs_revision",
+            "attempts": 1,
+            "first": true,
+            "hinted": false,
+            "solutionSeen": false,
+            "solutionPanels": 0
+          },
+          "verifiedUtc": "2026-12-06T05:34:27.052941+00:00"
+        },
+        {
+          "caseId": "misconceptions-0046",
+          "wrong": "1",
+          "recipe": {
+            "familyId": "rotatingColors",
+            "configuration": "rotatingColors",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "observation": {
+            "task": "COMP-3C31976D",
+            "text": "把每种涂法和镜像放在一起，只转动、不翻面，看看能不能完全重合。只有能旋转重合的才算同一种，不要直接把种数减半。",
+            "ok": false,
+            "status": "needs_revision",
+            "attempts": 1,
+            "first": true,
+            "hinted": false,
+            "solutionSeen": false,
+            "solutionPanels": 0
+          },
+          "verifiedUtc": "2026-12-06T05:34:43.937866+00:00"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "results": [
+        {
+          "caseId": "misconceptions-0025",
+          "wrong": "3/5",
+          "recipe": {
+            "familyId": "routeProbability",
+            "configuration": "routeProbability",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "observation": {
+            "task": "COMP-7BA9FB3D",
+            "text": "题目问的是不经过 P。你刚才数的是经过 P，还是不经过 P 的路线？把所有路线分成这两类，再用题目所问的那一类来算。",
+            "ok": false,
+            "status": "needs_revision",
+            "attempts": 1,
+            "first": true,
+            "hinted": false,
+            "solutionSeen": false,
+            "solutionPanels": 0
+          },
+          "verifiedUtc": "2026-12-06T05:34:27.196550+00:00"
+        },
+        {
+          "caseId": "misconceptions-0046",
+          "wrong": "1",
+          "recipe": {
+            "familyId": "rotatingColors",
+            "configuration": "rotatingColors",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "observation": {
+            "task": "COMP-3C31976D",
+            "text": "把每种涂法和镜像放在一起，只转动、不翻面，看看能不能完全重合。只有能旋转重合的才算同一种，不要直接把种数减半。",
+            "ok": false,
+            "status": "needs_revision",
+            "attempts": 1,
+            "first": true,
+            "hinted": false,
+            "solutionSeen": false,
+            "solutionPanels": 0
+          },
+          "verifiedUtc": "2026-12-06T05:34:44.080376+00:00"
+        }
+      ]
+    }
+  ],
+  "releaseActions": {
+    "deployment": 47613499883,
+    "gate": 47613451461,
+    "pullRequest": 191
+  },
+  "priorCandidateEvidence": "f54bda372e14f8787019b5cd39800382add670c0; no candidate control replay",
+  "disposition": {
+    "cases": "0025/0046 PASS_EXACT_FORMAL_DIAGNOSTIC",
+    "originalMotherContract": "RC72-CASE-M72-H-HINT-06 PARTIAL_RETAINED. Other original configured wrong-input representability and complete 32-configuration diagnostics remain distinct; no full 64/72 claim.",
+    "signed": "178/214"
+  }
+}
