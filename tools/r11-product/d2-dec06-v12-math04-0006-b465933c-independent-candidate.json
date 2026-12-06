@@ -1,0 +1,266 @@
+{
+  "scope": "Isolated candidate only: 2 original frozen wrong values × 2 actual engines; no public release, no whole contract closure, no count promotion.",
+  "provenance": {
+    "candidate": "b465933c749c9ec9a5021c1541919035d48d6359",
+    "exactTreeArchiveSHA256": "b43d316d0070cd956db41dc5620096d3868bad785c8a32d6668b9c180416ee5d",
+    "indexSHA256": "867e223c9061c210fd251953886d5ac914a195458dcc491b4a96ae04a49f0a9a",
+    "verifiedIndexConfiguredScriptDataSHA256Count": 32,
+    "baselinePublicExactBehavior": "e22922ff8386d4c4a9a4684dd0496e0c44f31da3",
+    "originalDesign": "d3c6bdd63defafd5c5a98bebe5cdd1b746864ed9"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "version": "153.0.8010.0",
+      "before": "867e223c9061c210fd251953886d5ac914a195458dcc491b4a96ae04a49f0a9a",
+      "after": "867e223c9061c210fd251953886d5ac914a195458dcc491b4a96ae04a49f0a9a",
+      "result": [
+        {
+          "id": "integrated_misconceptions-0005",
+          "identity": {
+            "scheme": {
+              "engine": 3,
+              "familyId": "integratedRatioPlan",
+              "configurationId": "length-border",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "task": "COMP-I-integratedRatioPlan-length-border-1",
+            "prompt": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+            "promptExact": true,
+            "answer": "375",
+            "wrong": "400",
+            "signature": "{\"family\":\"integratedRatioPlan\",\"configuration\":\"length-border\",\"math\":{\"L\":12,\"W\":8,\"perimeter\":40,\"border\":1,\"area\":36,\"tiles\":144,\"packs\":15,\"price\":25}}"
+          },
+          "initial": {
+            "task": "COMP-I-integratedRatioPlan-length-border-1",
+            "prompt": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+            "session": "d2-frozen-qa-integrated_misconceptions-0005",
+            "currentItem": 0,
+            "attempts": 0,
+            "events": 0,
+            "exactMainAnswerOnScreen": 0,
+            "scopeAllowed": null
+          },
+          "after": {
+            "directedFeedback": "你得到的是 400。当前求的是边界长度还是覆盖面积？检查转角、重叠和被移除的部分。",
+            "feedbackStatus": "needs_revision",
+            "feedbackOk": false,
+            "attemptCount": 1,
+            "exactSolutionVisible": 0,
+            "attempt": {
+              "freeInput": "400",
+              "firstAttempt": true,
+              "correct": false,
+              "inputMode": "free",
+              "hinted": false,
+              "priorExposureUnknown": false,
+              "priorSolutionViewed": false,
+              "relatedMethodExposure": {
+                "affinityId": "method-v1:integratedRatioPlan",
+                "everExposed": false,
+                "lastAt": null,
+                "elapsedMs": null,
+                "recent": false,
+                "recentStatus": "none",
+                "windowMs": 86400000,
+                "timestampEstimated": false,
+                "unknownTimestampUpperBound": null,
+                "sources": []
+              },
+              "scopeId": "main"
+            }
+          },
+          "errors": [],
+          "disposition": "OBSERVED_WRONG_ANSWER_RESPONSE"
+        },
+        {
+          "id": "integrated_misconceptions-0006",
+          "identity": {
+            "scheme": {
+              "engine": 3,
+              "familyId": "integratedRatioPlan",
+              "configurationId": "length-border",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "task": "COMP-I-integratedRatioPlan-length-border-1",
+            "prompt": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+            "promptExact": true,
+            "answer": "375",
+            "wrong": "350",
+            "signature": "{\"family\":\"integratedRatioPlan\",\"configuration\":\"length-border\",\"math\":{\"L\":12,\"W\":8,\"perimeter\":40,\"border\":1,\"area\":36,\"tiles\":144,\"packs\":15,\"price\":25}}"
+          },
+          "initial": {
+            "task": "COMP-I-integratedRatioPlan-length-border-1",
+            "prompt": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+            "session": "d2-frozen-qa-integrated_misconceptions-0006",
+            "currentItem": 0,
+            "attempts": 0,
+            "events": 0,
+            "exactMainAnswerOnScreen": 0,
+            "scopeAllowed": null
+          },
+          "after": {
+            "directedFeedback": "只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？",
+            "feedbackStatus": "needs_revision",
+            "feedbackOk": false,
+            "attemptCount": 1,
+            "exactSolutionVisible": 0,
+            "attempt": {
+              "freeInput": "350",
+              "firstAttempt": true,
+              "correct": false,
+              "inputMode": "free",
+              "hinted": false,
+              "priorExposureUnknown": false,
+              "priorSolutionViewed": false,
+              "relatedMethodExposure": {
+                "affinityId": "method-v1:integratedRatioPlan",
+                "everExposed": false,
+                "lastAt": null,
+                "elapsedMs": null,
+                "recent": false,
+                "recentStatus": "none",
+                "windowMs": 86400000,
+                "timestampEstimated": false,
+                "unknownTimestampUpperBound": null,
+                "sources": []
+              },
+              "scopeId": "main"
+            }
+          },
+          "errors": [],
+          "disposition": "OBSERVED_WRONG_ANSWER_RESPONSE"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "before": "867e223c9061c210fd251953886d5ac914a195458dcc491b4a96ae04a49f0a9a",
+      "after": "867e223c9061c210fd251953886d5ac914a195458dcc491b4a96ae04a49f0a9a",
+      "result": [
+        {
+          "id": "integrated_misconceptions-0005",
+          "identity": {
+            "scheme": {
+              "engine": 3,
+              "familyId": "integratedRatioPlan",
+              "configurationId": "length-border",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "task": "COMP-I-integratedRatioPlan-length-border-1",
+            "prompt": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+            "promptExact": true,
+            "answer": "375",
+            "wrong": "400",
+            "signature": "{\"family\":\"integratedRatioPlan\",\"configuration\":\"length-border\",\"math\":{\"L\":12,\"W\":8,\"perimeter\":40,\"border\":1,\"area\":36,\"tiles\":144,\"packs\":15,\"price\":25}}"
+          },
+          "initial": {
+            "task": "COMP-I-integratedRatioPlan-length-border-1",
+            "prompt": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+            "session": "d2-frozen-qa-integrated_misconceptions-0005",
+            "currentItem": 0,
+            "attempts": 0,
+            "events": 0,
+            "exactMainAnswerOnScreen": 0,
+            "scopeAllowed": null
+          },
+          "after": {
+            "directedFeedback": "你得到的是 400。当前求的是边界长度还是覆盖面积？检查转角、重叠和被移除的部分。",
+            "feedbackStatus": "needs_revision",
+            "feedbackOk": false,
+            "attemptCount": 1,
+            "exactSolutionVisible": 0,
+            "attempt": {
+              "freeInput": "400",
+              "firstAttempt": true,
+              "correct": false,
+              "inputMode": "free",
+              "hinted": false,
+              "priorExposureUnknown": false,
+              "priorSolutionViewed": false,
+              "relatedMethodExposure": {
+                "affinityId": "method-v1:integratedRatioPlan",
+                "everExposed": false,
+                "lastAt": null,
+                "elapsedMs": null,
+                "recent": false,
+                "recentStatus": "none",
+                "windowMs": 86400000,
+                "timestampEstimated": false,
+                "unknownTimestampUpperBound": null,
+                "sources": []
+              },
+              "scopeId": "main"
+            }
+          },
+          "errors": [],
+          "disposition": "OBSERVED_WRONG_ANSWER_RESPONSE"
+        },
+        {
+          "id": "integrated_misconceptions-0006",
+          "identity": {
+            "scheme": {
+              "engine": 3,
+              "familyId": "integratedRatioPlan",
+              "configurationId": "length-border",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "task": "COMP-I-integratedRatioPlan-length-border-1",
+            "prompt": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+            "promptExact": true,
+            "answer": "375",
+            "wrong": "350",
+            "signature": "{\"family\":\"integratedRatioPlan\",\"configuration\":\"length-border\",\"math\":{\"L\":12,\"W\":8,\"perimeter\":40,\"border\":1,\"area\":36,\"tiles\":144,\"packs\":15,\"price\":25}}"
+          },
+          "initial": {
+            "task": "COMP-I-integratedRatioPlan-length-border-1",
+            "prompt": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+            "session": "d2-frozen-qa-integrated_misconceptions-0006",
+            "currentItem": 0,
+            "attempts": 0,
+            "events": 0,
+            "exactMainAnswerOnScreen": 0,
+            "scopeAllowed": null
+          },
+          "after": {
+            "directedFeedback": "只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？",
+            "feedbackStatus": "needs_revision",
+            "feedbackOk": false,
+            "attemptCount": 1,
+            "exactSolutionVisible": 0,
+            "attempt": {
+              "freeInput": "350",
+              "firstAttempt": true,
+              "correct": false,
+              "inputMode": "free",
+              "hinted": false,
+              "priorExposureUnknown": false,
+              "priorSolutionViewed": false,
+              "relatedMethodExposure": {
+                "affinityId": "method-v1:integratedRatioPlan",
+                "everExposed": false,
+                "lastAt": null,
+                "elapsedMs": null,
+                "recent": false,
+                "recentStatus": "none",
+                "windowMs": 86400000,
+                "timestampEstimated": false,
+                "unknownTimestampUpperBound": null,
+                "sources": []
+              },
+              "scopeId": "main"
+            }
+          },
+          "errors": [],
+          "disposition": "OBSERVED_WRONG_ANSWER_RESPONSE"
+        }
+      ]
+    }
+  ],
+  "evaluation": "350 exact frozen low carton count now asks whether current whole cartons cover all tiles and how to select minimum sufficient full cartons, without correct cost or any exposed solved content. 400 original lap/corner/overlap guidance is byte-identical to baseline in both engines. Only isolated synthetic fresh profile and published normal entry candidate replica; historical restoration not tested."
+}
