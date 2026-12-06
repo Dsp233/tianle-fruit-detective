@@ -1,0 +1,372 @@
+{
+  "source": {
+    "run": 46150701685,
+    "artifact": 15265352066,
+    "zipCRC": "PASS",
+    "archiveSHA256": "4b68fa7c87c2477bcae1702549e7c44f9d57751f1a6a2f8b55a0a09895d7758e",
+    "member": "d1-visual-semantic-chromium-0.json",
+    "memberSHA256": "7b8c57984c4dbd507cd6dc6d93bc300ec5c091206bb9a589cddf6155613f1388",
+    "priorDistinctBatch": "577d7ddccdeb129cf74bbaabde3ea9af9b3e0b32"
+  },
+  "checks": [
+    {
+      "case": "M72-I0201",
+      "task": "COMP-86E3F8AD",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "fd43b88e33db6b0ee88fc99e8cfe1565c20da03f1000616ba839677e041d99a5",
+          "labels": "甲店\n4 本\n→\n16 元/本\n→\n×75%\n→\n+5 配送\n乙店\n4 本\n→\n15 元/本\n→\n免配送\n比较同样本数的整单费用"
+        },
+        "variantH1": {
+          "figureSHA256": "57eb69732fcbce2e02899fa3e1c8987b8f43f741d51921f89f5d598f25792bd0",
+          "labels": "甲店\n? 本\n→\n16 元/本\n→\n×75%\n→\n+5 配送\n乙店\n? 本\n→\n15 元/本\n→\n免配送\n求甲总价不高于乙的最少整数本数"
+        },
+        "variantH2": {
+          "figureSHA256": "57eb69732fcbce2e02899fa3e1c8987b8f43f741d51921f89f5d598f25792bd0",
+          "labels": "甲店\n? 本\n→\n16 元/本\n→\n×75%\n→\n+5 配送\n乙店\n? 本\n→\n15 元/本\n→\n免配送\n求甲总价不高于乙的最少整数本数"
+        }
+      },
+      "solutionSHA256": "ff1c1c639475b63fff5570aeab892af4dcb384f0e5c04afd2335389e4ea664f2",
+      "solution": "每件价差与固定配送费共同决定临界数量。甲折后单价是原价的3/4，乙是原单价少1元；固定费除以每件差后向上取整数，再核对相邻件数。",
+      "review": "Graph switches fixed 4 copies to unknown integer, both price paths and one fixed shipping fee preserved. 12n+5≤15n gives n=2 with 1 failing; not disclosed in hint. Historical solution wording about one yuan refers to pre-discount 16→15, not the effective per-unit difference of 3.",
+      "adjudication": "PASS_SCOPED_ARCHIVED_VARIANT_FIGURE_RELATION"
+    },
+    {
+      "case": "M72-I0511",
+      "task": "COMP-F06C27FB",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "25de4c18fb0219cf0f072b895f46c62fa6dbec14bdb036dbc363753e6b2dc004",
+          "labels": "M\n?\n60\n80",
+          "geometry": [
+            [
+              "path",
+              {
+                "class": "competition-shape",
+                "d": "M106 110 V22 L172 110 Z"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-line",
+                "d": "M106 99 H117 V110"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-line",
+                "d": "M119.5 46 L125.5 42 M152.5 90 L158.5 86"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-grid-line",
+                "stroke-dasharray": "4 3",
+                "d": "M106 110 L139 66"
+              },
+              null
+            ],
+            [
+              "circle",
+              {
+                "class": "competition-dot",
+                "cx": "139",
+                "cy": "66",
+                "r": "3"
+              },
+              null
+            ],
+            [
+              "text",
+              {
+                "x": "154",
+                "y": "67",
+                "text-anchor": "middle"
+              },
+              "M"
+            ],
+            [
+              "text",
+              {
+                "x": "121",
+                "y": "94",
+                "text-anchor": "middle"
+              },
+              "?"
+            ],
+            [
+              "text",
+              {
+                "x": "139",
+                "y": "132",
+                "text-anchor": "middle"
+              },
+              "60"
+            ],
+            [
+              "text",
+              {
+                "x": "86",
+                "y": "69",
+                "text-anchor": "middle"
+              },
+              "80"
+            ]
+          ]
+        },
+        "variantH1": {
+          "figureSHA256": "33889687be919cebfad072b8d21e70544f4086112690e88d9f0468f76d13f8a1",
+          "labels": "M\n?\n60\n80",
+          "geometry": [
+            [
+              "path",
+              {
+                "class": "competition-shape",
+                "d": "M106 110 V22 L172 110 Z"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-line",
+                "d": "M106 99 H117 V110"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-line",
+                "d": "M102 44 H110 M102 88 H110"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-grid-line",
+                "stroke-dasharray": "4 3",
+                "d": "M106 110 L106 66"
+              },
+              null
+            ],
+            [
+              "circle",
+              {
+                "class": "competition-dot",
+                "cx": "106",
+                "cy": "66",
+                "r": "3"
+              },
+              null
+            ],
+            [
+              "text",
+              {
+                "x": "121",
+                "y": "67",
+                "text-anchor": "middle"
+              },
+              "M"
+            ],
+            [
+              "text",
+              {
+                "x": "121",
+                "y": "94",
+                "text-anchor": "middle"
+              },
+              "?"
+            ],
+            [
+              "text",
+              {
+                "x": "139",
+                "y": "132",
+                "text-anchor": "middle"
+              },
+              "60"
+            ],
+            [
+              "text",
+              {
+                "x": "86",
+                "y": "69",
+                "text-anchor": "middle"
+              },
+              "80"
+            ]
+          ]
+        },
+        "variantH2": {
+          "figureSHA256": "33889687be919cebfad072b8d21e70544f4086112690e88d9f0468f76d13f8a1",
+          "labels": "M\n?\n60\n80",
+          "geometry": [
+            [
+              "path",
+              {
+                "class": "competition-shape",
+                "d": "M106 110 V22 L172 110 Z"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-line",
+                "d": "M106 99 H117 V110"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-line",
+                "d": "M102 44 H110 M102 88 H110"
+              },
+              null
+            ],
+            [
+              "path",
+              {
+                "class": "competition-grid-line",
+                "stroke-dasharray": "4 3",
+                "d": "M106 110 L106 66"
+              },
+              null
+            ],
+            [
+              "circle",
+              {
+                "class": "competition-dot",
+                "cx": "106",
+                "cy": "66",
+                "r": "3"
+              },
+              null
+            ],
+            [
+              "text",
+              {
+                "x": "121",
+                "y": "67",
+                "text-anchor": "middle"
+              },
+              "M"
+            ],
+            [
+              "text",
+              {
+                "x": "121",
+                "y": "94",
+                "text-anchor": "middle"
+              },
+              "?"
+            ],
+            [
+              "text",
+              {
+                "x": "139",
+                "y": "132",
+                "text-anchor": "middle"
+              },
+              "60"
+            ],
+            [
+              "text",
+              {
+                "x": "86",
+                "y": "69",
+                "text-anchor": "middle"
+              },
+              "80"
+            ]
+          ]
+        }
+      },
+      "solutionSHA256": "b1d701ed95c0bc2d2b2dc9983d700c80b284356866a4e7de9b6d6c7257389aa7",
+      "solution": "这时沿边直接取一半，不能仍把斜边的一半作为答案。",
+      "review": "SVG M center moves from transverse hypotenuse midpoint (139,66) to vertical longer-edge midpoint (106,66), tick and target path update. Labels unchanged 60/80. Independent baseline 50; new distance 40 not stated in hint figure.",
+      "adjudication": "PASS_SCOPED_ARCHIVED_VARIANT_FIGURE_RELATION"
+    },
+    {
+      "case": "M72-I0751",
+      "task": "COMP-I-integratedWeightedPlan-score-training-1",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "73ac6b08f6a22149826436d032250ffbf005fefaaf79b55b6377b908b5a005e9",
+          "labels": "红队\n2 人数份\n每人\n× ?\n分\n蓝队\n3 人数份\n每人\n× 80\n分\n\n全体平均：72 分\n\n比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。"
+        },
+        "variantH1": {
+          "figureSHA256": "73ac6b08f6a22149826436d032250ffbf005fefaaf79b55b6377b908b5a005e9",
+          "labels": "红队\n2 人数份\n每人\n× ?\n分\n蓝队\n3 人数份\n每人\n× 80\n分\n\n全体平均：72 分\n\n比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。"
+        },
+        "variantH2": {
+          "figureSHA256": "73ac6b08f6a22149826436d032250ffbf005fefaaf79b55b6377b908b5a005e9",
+          "labels": "红队\n2 人数份\n每人\n× ?\n分\n蓝队\n3 人数份\n每人\n× 80\n分\n\n全体平均：72 分\n\n比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。"
+        }
+      },
+      "solutionSHA256": "dd968481f94b3ae1c42bb6abc54a6042deaa1316f8ec5cf70fd2b06f82c24614",
+      "solution": "按变式的新目标重新检查整体、可行条件与最优性。",
+      "review": "Historical partial with actual finding: H2 figure is only the original baseline weights, not a map of budget 64 or optimization goal; archived variant solution text is generic and shows no derivation. Independent benchmark red average 60, gain needed 90, at most 80 from ≤4 attendees, 5 individual attendees cost 60 and gain 100. Do not claim a current product defect without current exact recheck.",
+      "adjudication": "HISTORICAL_EXACT_PEDAGOGY_GAP_CURRENT_NOT_ASSERTED"
+    },
+    {
+      "case": "M72-I0101",
+      "task": "COMP-6CAE2E38",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "9e3b098d02dbcdbf034e32fb88b4f49aa634b23f7df570400b8986951163fde3",
+          "labels": "小面积\n9份\n大面积\n25份\n小图周长 36；对应长度比由你推导"
+        },
+        "variantH1": {
+          "figureSHA256": "1a41487a19804896540fb34f7a8240522d566fee63f45413571b618951ffd2ca",
+          "labels": "小图周长\n1份\n新图周长\n5份\n已知周长倍率 5，面积倍率待求"
+        },
+        "variantH2": {
+          "figureSHA256": "1a41487a19804896540fb34f7a8240522d566fee63f45413571b618951ffd2ca",
+          "labels": "小图周长\n1份\n新图周长\n5份\n已知周长倍率 5，面积倍率待求"
+        }
+      },
+      "solutionSHA256": "f1c41122cb6ec39c6504fa4f9c0d5887d92eaa771f25d5c4f9bbd577040ed68f",
+      "solution": "周长给出长度倍率，面积要用倍率的平方；这次不是从面积比开平方。",
+      "review": "Variant SVG labels contain new perimeter 5:1 and unknown area rather than the original 9:25 area relation. Independently area ratio =25 and not listed in the hint diagram.",
+      "adjudication": "PASS_SCOPED_ARCHIVED_VARIANT_FIGURE_RELATION"
+    },
+    {
+      "case": "M72-I0281",
+      "task": "COMP-C1682453",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "308615d53c9c465f9dbce1075745eaaa40594b4dcea60842254972c28b3c418b",
+          "labels": "21\n29\n37\n53\n61\n…\n只标题目给出的端点，中间项仍省略"
+        },
+        "variantH1": {
+          "figureSHA256": "494dd57f6c3ba9a5cf59fb406652cb30ac5edf141efea4bb3d81f62e054b5570",
+          "labels": "29\n37\n53\n61\n…\n只标题目给出的端点，中间项仍省略"
+        },
+        "variantH2": {
+          "figureSHA256": "92ac7d7dc496cb14bd8ad6085129d7379b4abe417a856d242fbd9bbd27635f90",
+          "labels": "29\n37\n53\n61\n…\n只标题目给出的端点，中间项仍省略"
+        }
+      },
+      "solutionSHA256": "2ee30106230a46decc4924ebe7de839ddb0fd3b67e9883959ae75c251f10c07d",
+      "solution": "去掉一个差 8，剩 4 段；新的起点是 29。",
+      "review": "Actual figure drops initial 21 and starts 29 without exposing total; 61−29=32, equivalent to four remaining differences of 8.",
+      "adjudication": "PASS_SCOPED_ARCHIVED_VARIANT_FIGURE_RELATION"
+    }
+  ],
+  "scope": "Five new exact archival Chromium rows and independently solved benchmark, of which one is a retained historical failure; neither current product defect nor main change, acoustic result or whole-contract pass.",
+  "counts": {
+    "D1Signed": 178,
+    "D1Total": 214,
+    "newlySigned": 0
+  }
+}
