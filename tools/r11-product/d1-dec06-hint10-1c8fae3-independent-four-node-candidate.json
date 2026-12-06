@@ -1,0 +1,289 @@
+{
+  "candidate": "1c8fae30c1a4175952f7752e865542eb2b734eb6",
+  "gitTree": "8bb905fdc127d024085a21a98cf5cf603a5e5bb9",
+  "expectedEntrySHA256": {
+    "index.html": "8d5be5a7b8dc0593d36b44f6da2bf6ccea3ed5a81fc34b5d1b0c99fa5885e881",
+    "qa/index.html": "d6fd174a2914f20844e70c31a795e99adcbe64075b9b578ae1921b0b61b599e3"
+  },
+  "formalUnmodified": "dea0cc429f7e55da3c4dd889affdc9598943eaa5",
+  "originalBaseline": "ca0a23dd3acaddd4dcb24234b5476f8c1911c691",
+  "scope": "Complete isolated candidate tree, normal entry boot without QA and separately QA-pinned exact original fixtures using visible real route/hint controls. No new grade, launch or release; no HINT-10 whole-contract claim.",
+  "engineResults": [
+    {
+      "engine": "chromium",
+      "version": "153.0.8010.0",
+      "normalEntryOpenedWithoutQA": true,
+      "rows": [
+        {
+          "routeCaseId": "routes-0100",
+          "nodeId": "same-length-factor",
+          "recipe": {
+            "familyId": "mapScale",
+            "configuration": "mapScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-409FB454",
+          "routeId": "family-quantities",
+          "prompt": "同一条路在甲地图长 4 厘米。乙地图上所有长度都是甲地图的 3 倍。这条路在乙地图长多少厘米？ 🔊",
+          "nodePrompt": "两地图表示同一实际长度，图上长度倍率是多少？",
+          "H1": "两地图表示同一实际长度，图上长度倍率是多少？ 想想题干中哪条条件能帮助你。",
+          "H2": "实际是同一条路，这一步只比两张图上的长度。把甲图上的长度当作基准，乙图上的长度当作比较量，再找题干中从甲图到乙图所用的倍率。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": false,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [],
+          "verifiedUtc": "2026-12-06T09:57:37.406777+00:00"
+        },
+        {
+          "routeCaseId": "routes-0100",
+          "nodeId": "target",
+          "recipe": {
+            "familyId": "mapScale",
+            "configuration": "mapScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-409FB454",
+          "routeId": "family-quantities",
+          "prompt": "同一条路在甲地图长 4 厘米。乙地图上所有长度都是甲地图的 3 倍。这条路在乙地图长多少厘米？ 🔊",
+          "nodePrompt": "目标地图上的长度是多少？",
+          "H1": "目标地图上的长度是多少？ 想想题干中哪条条件能帮助你。",
+          "H2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": true,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [
+            "same-length-factor"
+          ],
+          "verifiedUtc": "2026-12-06T09:57:40.019694+00:00"
+        },
+        {
+          "routeCaseId": "routes-0112",
+          "nodeId": "AB-extra",
+          "recipe": {
+            "familyId": "machineOrder",
+            "configuration": "machineOrder",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-7C20C20D",
+          "routeId": "input-cancellation",
+          "prompt": "甲把输入乘 6 再加 4，乙把输入乘 3 再加 8。输入 8，先甲后乙与先乙后甲的最终结果相差多少？ 🔊",
+          "nodePrompt": "先甲后乙时，原输入的共同倍数之外增加多少？",
+          "H1": "先甲后乙时，原输入的共同倍数之外增加多少？ 想想题干中哪条条件能帮助你。",
+          "H2": "先只跟踪甲最后加进去的那部分。它进入乙之后也要参加乙的乘法；随后再加上乙最后加进去的量。暂时不用算原输入那一部分。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": false,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [],
+          "verifiedUtc": "2026-12-06T09:57:42.128152+00:00"
+        },
+        {
+          "routeCaseId": "routes-0112",
+          "nodeId": "BA-extra",
+          "recipe": {
+            "familyId": "machineOrder",
+            "configuration": "machineOrder",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-7C20C20D",
+          "routeId": "input-cancellation",
+          "prompt": "甲把输入乘 6 再加 4，乙把输入乘 3 再加 8。输入 8，先甲后乙与先乙后甲的最终结果相差多少？ 🔊",
+          "nodePrompt": "先乙后甲时，原输入的共同倍数之外增加多少？",
+          "H1": "先乙后甲时，原输入的共同倍数之外增加多少？ 想想题干中哪条条件能帮助你。",
+          "H2": "先只跟踪乙最后加进去的那部分。它进入甲之后也要参加甲的乘法；随后再加上甲最后加进去的量。暂时不用算原输入那一部分。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": false,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [
+            "AB-extra"
+          ],
+          "verifiedUtc": "2026-12-06T09:57:44.864100+00:00"
+        },
+        {
+          "routeCaseId": "routes-0184",
+          "nodeId": "overlap-total",
+          "recipe": {
+            "familyId": "rule-join-piece",
+            "configuration": "joined-length:join-piece",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-CE97C493",
+          "routeId": "family-quantities",
+          "prompt": "3 块同样长的展示板首尾搭接成长条，相邻两块重叠 2 厘米，长条总长 62 厘米。每块板长多少厘米？ 🔊",
+          "nodePrompt": "这些连接处合计扣去多少长度？",
+          "H1": "这些连接处合计扣去多少长度？ 想想题干中哪条条件能帮助你。",
+          "H2": "从长条的一端数到另一端，相邻接缝每处只数一次。不要把展示板的块数当成接缝数；用接缝数乘每处重叠的长度。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": false,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [
+            "joins"
+          ],
+          "verifiedUtc": "2026-12-06T09:57:47.789555+00:00"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "normalEntryOpenedWithoutQA": true,
+      "rows": [
+        {
+          "routeCaseId": "routes-0100",
+          "nodeId": "same-length-factor",
+          "recipe": {
+            "familyId": "mapScale",
+            "configuration": "mapScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-409FB454",
+          "routeId": "family-quantities",
+          "prompt": "同一条路在甲地图长 4 厘米。乙地图上所有长度都是甲地图的 3 倍。这条路在乙地图长多少厘米？ 🔊",
+          "nodePrompt": "两地图表示同一实际长度，图上长度倍率是多少？",
+          "H1": "两地图表示同一实际长度，图上长度倍率是多少？ 想想题干中哪条条件能帮助你。",
+          "H2": "实际是同一条路，这一步只比两张图上的长度。把甲图上的长度当作基准，乙图上的长度当作比较量，再找题干中从甲图到乙图所用的倍率。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": false,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [],
+          "verifiedUtc": "2026-12-06T09:57:39.025054+00:00"
+        },
+        {
+          "routeCaseId": "routes-0100",
+          "nodeId": "target",
+          "recipe": {
+            "familyId": "mapScale",
+            "configuration": "mapScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-409FB454",
+          "routeId": "family-quantities",
+          "prompt": "同一条路在甲地图长 4 厘米。乙地图上所有长度都是甲地图的 3 倍。这条路在乙地图长多少厘米？ 🔊",
+          "nodePrompt": "目标地图上的长度是多少？",
+          "H1": "目标地图上的长度是多少？ 想想题干中哪条条件能帮助你。",
+          "H2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": true,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [
+            "same-length-factor"
+          ],
+          "verifiedUtc": "2026-12-06T09:57:42.531473+00:00"
+        },
+        {
+          "routeCaseId": "routes-0112",
+          "nodeId": "AB-extra",
+          "recipe": {
+            "familyId": "machineOrder",
+            "configuration": "machineOrder",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-7C20C20D",
+          "routeId": "input-cancellation",
+          "prompt": "甲把输入乘 6 再加 4，乙把输入乘 3 再加 8。输入 8，先甲后乙与先乙后甲的最终结果相差多少？ 🔊",
+          "nodePrompt": "先甲后乙时，原输入的共同倍数之外增加多少？",
+          "H1": "先甲后乙时，原输入的共同倍数之外增加多少？ 想想题干中哪条条件能帮助你。",
+          "H2": "先只跟踪甲最后加进去的那部分。它进入乙之后也要参加乙的乘法；随后再加上乙最后加进去的量。暂时不用算原输入那一部分。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": false,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [],
+          "verifiedUtc": "2026-12-06T09:57:45.562392+00:00"
+        },
+        {
+          "routeCaseId": "routes-0112",
+          "nodeId": "BA-extra",
+          "recipe": {
+            "familyId": "machineOrder",
+            "configuration": "machineOrder",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-7C20C20D",
+          "routeId": "input-cancellation",
+          "prompt": "甲把输入乘 6 再加 4，乙把输入乘 3 再加 8。输入 8，先甲后乙与先乙后甲的最终结果相差多少？ 🔊",
+          "nodePrompt": "先乙后甲时，原输入的共同倍数之外增加多少？",
+          "H1": "先乙后甲时，原输入的共同倍数之外增加多少？ 想想题干中哪条条件能帮助你。",
+          "H2": "先只跟踪乙最后加进去的那部分。它进入甲之后也要参加甲的乘法；随后再加上甲最后加进去的量。暂时不用算原输入那一部分。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": false,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [
+            "AB-extra"
+          ],
+          "verifiedUtc": "2026-12-06T09:57:48.793699+00:00"
+        },
+        {
+          "routeCaseId": "routes-0184",
+          "nodeId": "overlap-total",
+          "recipe": {
+            "familyId": "rule-join-piece",
+            "configuration": "joined-length:join-piece",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "taskId": "COMP-CE97C493",
+          "routeId": "family-quantities",
+          "prompt": "3 块同样长的展示板首尾搭接成长条，相邻两块重叠 2 厘米，长条总长 62 厘米。每块板长多少厘米？ 🔊",
+          "nodePrompt": "这些连接处合计扣去多少长度？",
+          "H1": "这些连接处合计扣去多少长度？ 想想题干中哪条条件能帮助你。",
+          "H2": "从长条的一端数到另一端，相邻接缝每处只数一次。不要把展示板的块数当成接缝数；用接缝数乘每处重叠的长度。",
+          "H2Baseline": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "control": false,
+          "noPrematureHints": true,
+          "actualFinalSubmissions": 0,
+          "actualVariationSubmissions": 0,
+          "systemExampleTransit": [
+            "joins"
+          ],
+          "verifiedUtc": "2026-12-06T09:57:51.700812+00:00"
+        }
+      ]
+    }
+  ],
+  "status": "PASS_8_EXACT_CANDIDATE_OBSERVATIONS_PLUS_2_UNAFFECTED_CONTROLS",
+  "independentMathRubric": [
+    {
+      "target": "routes-0100/same-length-factor",
+      "domain": "Keep the real road invariant; use the A drawing as reference and B as comparison. Next action compare B/A; observed cue gives direction, not 3 nor final 12cm."
+    },
+    {
+      "target": "routes-0112/AB-extra",
+      "domain": "For A followed by B, push only A's added offset through B's multiplication and then add B offset. Independently 4×3+8=20; observed cue does not state it."
+    },
+    {
+      "target": "routes-0112/BA-extra",
+      "domain": "Reverse A/B roles, multiply B's offset by A's multiplier before adding A's offset. Independently 8×6+4=52; offset difference 32 with the same input multiple, not revealed. Distinct role/order text from AB."
+    },
+    {
+      "target": "routes-0184/overlap-total",
+      "domain": "Number adjacent joins, not boards; count each once and multiply by overlap per joint. Independently 2×2=4 cm deduction, final per board 22 cm; observed cue provides neither value."
+    }
+  ],
+  "riskBoundary": "No browser build/version mismatch, actual static source identity confirmed. Candidate only, no main/public deployment or scope signature; full 204 original enabled-route semantic assessment remains partial. Old #178 and first three official fixed nodes not replayed."
+}
