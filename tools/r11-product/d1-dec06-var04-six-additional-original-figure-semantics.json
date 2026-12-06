@@ -1,0 +1,163 @@
+{
+  "source": {
+    "run": 46150701685,
+    "artifact": 15265352066,
+    "zipCRC": "PASS",
+    "archiveSHA256": "4b68fa7c87c2477bcae1702549e7c44f9d57751f1a6a2f8b55a0a09895d7758e",
+    "member": "d1-visual-semantic-chromium-0.json",
+    "memberSHA256": "7b8c57984c4dbd507cd6dc6d93bc300ec5c091206bb9a589cddf6155613f1388",
+    "priorDistinctBatch": "e9a19cdcde95fd2336c96a15e8dd06d5378fefc0"
+  },
+  "checks": [
+    {
+      "case": "M72-I0241",
+      "task": "COMP-D5A16F69",
+      "stages": {
+        "mainH2": {
+          "figureHash": "928d5e0dcb60ab6ae102037c6e702c67ca1b74a6a37c0909fa75a83eb7bae32d",
+          "svgSha256": "1d41e796bb763025a66ba06e82f43bdddc9436e35ac00e14d833c8c11add2354",
+          "text": "棋类组 3 份\n球类组 4 份\n交集 8\n全体 20\n两组交叠区域属于两组；圈外属于都没参加"
+        },
+        "variantH1": {
+          "figureHash": "c5ab318a2d89123b85ef28daec333c079f4efb8b529a452fcb801a988f91acf9",
+          "svgSha256": "623d3b5ca3ddac60e9aed8c302e06eb8c7ea85891dac6976c05a48922e4b5dfa",
+          "text": "棋类组 3 份\n球类组 4 份\n交集 8\n全体 20\n一个只在棋类组的人 → 也加入球类组\n变化前的份数关系；同一位棋类组成员又加入球类组，原比例不再适用"
+        },
+        "variantH2": {
+          "figureHash": "a85df199607a3ee1f812cb54d44210c8b8408eba781f710af321f70787ee0a30",
+          "svgSha256": "e4269a6dce2218b623abc9501f0e03d4bceec0880048c3aebd7243c5140b3a30",
+          "text": "棋类组 3 份\n球类组 4 份\n交集 8\n全体 20\n一个只在棋类组的人 → 也加入球类组\n变化前的份数关系；同一位棋类组成员又加入球类组，原比例不再适用"
+        }
+      },
+      "solutionSha256": "28ba938d4a27f8dd22e4415c8f58ab9717eaf717f8ba9ce12945cdc3764d286c",
+      "review": "Shows count/ratio only as baseline plus one person joining ball as well; 20+8=28 memberships, 12:16 before, 12:17 after with intersection 9 and unchanged union 20. Figure role is schematic transition, not newly labelled counts.",
+      "adjudication": "PASS_SCOPED"
+    },
+    {
+      "case": "M72-I0551",
+      "task": "COMP-15A6EF71",
+      "stages": {
+        "mainH2": {
+          "figureHash": "14bdab6121629f185e683b85ee9fe6bbc8826a98415a95ca9405bbc2e46a7c21",
+          "svgSha256": "6712cd6d282194cd0953b17d989fe39522283ae1b9069e72e03165a4574252b9",
+          "text": "人\n人\n人\n人\n人\n人\n人\n人\n乐明相邻；旋转合并，镜像不合并"
+        },
+        "variantH1": {
+          "figureHash": "84cee41c6017bfeaf88e305aa2cc2925a9aa4f84385fd8270df7bc9be88ecf48",
+          "svgSha256": "d34f7e7f201f02dec80bcf16d5058c8fd0db5e2d6d3edb3b5cd870770267737f",
+          "text": "人\n人\n人\n人\n人\n人\n人\n人\n取消相邻限制；旋转合并"
+        },
+        "variantH2": {
+          "figureHash": "70156f06f596a6fd568178a12046996e9212038abecf250551f6bbe6b2d5f2a0",
+          "svgSha256": "a404e39e7662bb6c3b23473f0ce39898ff50cd526560ebf655122c8d51d7a3bf",
+          "text": "人\n人\n人\n人\n人\n人\n人\n人\n取消相邻限制；旋转合并"
+        }
+      },
+      "solutionSha256": "c3a5a75ff9437f2729c4a93edf43ebf1479937cb73031aa2eb22e01f9acb38a5",
+      "review": "Both hint figures contain eight participant circles, variant explicitly drops adjacency, keeps rotation; problem inherits prior mirror-distinct rule. Fixing one seat leaves 7!=5040. Neither hint graphic states the result.",
+      "adjudication": "SCOPED_WITH_EXPLICIT_VISUAL_LIMIT"
+    },
+    {
+      "case": "M72-I0081",
+      "task": "COMP-B7741EA1",
+      "stages": {
+        "mainH2": {
+          "figureHash": "8d43c7f0384ceee012a9c642c27fb37a7684809bab79f6542c39b983df207631",
+          "svgSha256": "8112b886b3c577cc6ba09997fdd6b2ec1c61ec7edd131042e36370317fc80ecf",
+          "text": "长 ?，宽 ?\n长 ?，宽 ?\n同一周长 30\n周长 30，两边为正整数；比较面积"
+        },
+        "variantH1": {
+          "figureHash": "e90e9912b66a5e1df2a73a3aa7cddda9a7978152ca66d5562df83c0381e7f310",
+          "svgSha256": "324fb2d6ee67e132eaffb4572dae39ff43ad27580f7456d31791e14b339c48c5",
+          "text": "长 ?，宽 ?\n长 ?，宽 ?\n同一周长 30\n周长不变；两边至少3，比较合法的最小面积"
+        },
+        "variantH2": {
+          "figureHash": "d0449039b84a5fa9ee44e3f80818cef85f2bbc10c5b0bae4b9fadd690f431202",
+          "svgSha256": "8112b886b3c577cc6ba09997fdd6b2ec1c61ec7edd131042e36370317fc80ecf",
+          "text": "长 ?，宽 ?\n长 ?，宽 ?\n同一周长 30\n周长不变；两边至少3，比较合法的最小面积"
+        }
+      },
+      "solutionSha256": "e0f0ff99ea758b3c66422dbf6c9235b5914809c0312e21048963f8a1e08dc9a7",
+      "review": "Variant retains perimeter 30 and shows unknown edges; enclosing figure caption changes to both at least 3 and minimize. Legal unordered products 36,44,50,54,56; minimum 36. H2 enclosed SVG byte-equal to main, so the valid scope is caption/prompt semantics, not a visual minimum-dimension illustration.",
+      "adjudication": "SCOPED_WITH_EXPLICIT_VISUAL_LIMIT"
+    },
+    {
+      "case": "M72-I0691",
+      "task": "COMP-39824743",
+      "stages": {
+        "mainH2": {
+          "figureHash": "63dd5d69c7376516d8d6d0980319995ae92b97d6fcb8a49a4291a356dc2d2f9a",
+          "svgSha256": null,
+          "text": "甲\n1 人数份\n每人\n× ?\n分\n乙\n3 人数份\n每人\n× 16\n分\n\n全体平均：55/4 分\n\n用比例中的一组作代表；不是实际总人数"
+        },
+        "variantH1": {
+          "figureHash": "d39674e9685dd232ad9c8c6f6a6dc90514096f799f244fecf8e1816aa921e2cd",
+          "svgSha256": null,
+          "text": "甲\n1 人数份\n每人\n8\n分\n乙\n3 人数份\n每人\n× 16\n分\n\n全体平均：? 分\n\n用比例中的一组作代表；不是实际总人数"
+        },
+        "variantH2": {
+          "figureHash": "d39674e9685dd232ad9c8c6f6a6dc90514096f799f244fecf8e1816aa921e2cd",
+          "svgSha256": null,
+          "text": "甲\n1 人数份\n每人\n8\n分\n乙\n3 人数份\n每人\n× 16\n分\n\n全体平均：? 分\n\n用比例中的一组作代表；不是实际总人数"
+        }
+      },
+      "solutionSha256": "a47f690e694746e0cc36bd8b98c20e19f1af8d97ffa14a202304c40e7c2f1fb2",
+      "review": "Actual native HTML figure (not SVG) changes A per-person unknown→8 and total average 55/4→unknown, retaining B at 16 and weights 1:3. Compute (8+3×16)/4=14, supplied only in archived solution scene, not H1/H2 figure.",
+      "adjudication": "PASS_SCOPED"
+    },
+    {
+      "case": "M72-I0041",
+      "task": "COMP-8EB0A25B",
+      "stages": {
+        "mainH2": {
+          "figureHash": "e8eecb8d1c9becfc98668f30bc026740320bcdbd9bd0bf16805fa47c09bfacef",
+          "svgSha256": "fc69401b5fc4148b035c3a2470f3fd2d269933d791f49593ba76d4bdec430dc3",
+          "text": "2 克\n14 克\n左\n右\n相同盒子，同一副水平天平"
+        },
+        "variantH1": {
+          "figureHash": "70419d37959e12d0cd2e8d0a26ce27e01a4efcc2cd6d7556e12d54484d9a0b8e",
+          "svgSha256": "f6fdcccc9d0f1d4b5a8340a8d2fa8d836b2b35ce3ce2b39859d9a6e920670280",
+          "text": "2 克\n14 克\n左\n右\n右边少一个盒子，需要补砝码"
+        },
+        "variantH2": {
+          "figureHash": "abac6a4b087991ebc71fc8aee53d29009eb940a9eff83b143e364866b8947934",
+          "svgSha256": "723a0df21aefd8a99e695e0db8ba3560636cc637869449712093cc29b6353791",
+          "text": "2 克\n14 克\n左\n右\n右边少一个盒子，需要补砝码"
+        }
+      },
+      "solutionSha256": "b49415ce724c145720f2fbec1897799b30900280791402e9e8565b451027035e",
+      "review": "Actual rendered box counts change left/right 4/3→4/2, retaining labels 2 g/14 g. Equation 4x+2=3x+14 gives x=12, then replacing one box requires 12 g. The diagram retains a horizontal schematic beam, so no claim it physically displays the momentary imbalance.",
+      "adjudication": "SCOPED_WITH_EXPLICIT_VISUAL_LIMIT"
+    },
+    {
+      "case": "M72-I0221",
+      "task": "COMP-F955DDAA",
+      "stages": {
+        "mainH2": {
+          "figureHash": "754028bc0bc2657548154a44ad97c893b5888e4c169902205c241da37853b185",
+          "svgSha256": "0c773bec542fde4835811747284478417c382bf84ea7953b07520d45f19e5fd9",
+          "text": "A(3,3)\nB(6,7)\n比较直线与网格距离"
+        },
+        "variantH1": {
+          "figureHash": "4bcc545734773e01f2c196ec512aac55e35b6e27f60e11ab98a2ef2c473deb21",
+          "svgSha256": "24b37989f231775c4124c4ec2779ffeeb32b4eb28719993bbb8c8887269257f4",
+          "text": "A(3,3)\nB(6,7)\n只允许水平和竖直走"
+        },
+        "variantH2": {
+          "figureHash": "393cf44ef01c5fc01a490e9b93af6b7d861a663ce8ecc305ccb246944273a7e6",
+          "svgSha256": "132ae0720e2d7d5827567d8e167a84dfd3241a07dbba7f07b91911e1e90e7c8a",
+          "text": "A(3,3)\nB(6,7)\n只允许水平和竖直走"
+        }
+      },
+      "solutionSha256": "ea57b0413732314bd1ea9fa31d8cd75d38e2817888393f0ada223708e54dfac8",
+      "review": "Same labelled endpoints (3,3),(6,7); variant explicitly replaces diagonal L path with horizontal and vertical H/V legs. Independent distance sqrt(3²+4²)=5 versus 3+4=7; solution gives 7, no explicit total in H1/H2 figure.",
+      "adjudication": "PASS_SCOPED"
+    }
+  ],
+  "scope": "Six additional original figure/solution relations adjudicated from exact original archived Chromium artifact; no public rerun, learner attempt, current product signoff, no VIC-08 acoustic claim, no full 151-case or complete VIC09 claim.",
+  "counts": {
+    "D1Signed": 178,
+    "D1Total": 214,
+    "newlySigned": 0
+  }
+}
