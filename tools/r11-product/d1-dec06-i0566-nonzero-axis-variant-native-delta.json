@@ -1,0 +1,519 @@
+{
+  "record": "D1 exact visual condition-transfer follow-up for archived I0566",
+  "date": "2026-12-06",
+  "case": "M72-I0566",
+  "task": "COMP-FD79F757",
+  "formal": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+  "D1prior": "50eb2ab5fb23ba8065a842d5b9871e8188648111",
+  "publicEntry": "https://dsp233.github.io/tianle-fruit-detective/qa/index.html",
+  "originalLedger": {
+    "path": "muse/rc73/rc73-muse-acceptance-kit.zip!/ledgers/instance-environments.csv",
+    "sha256": "daca1ed1bf99fbb4f05745d8af590852296c55250a28b8dc9b825ea58acd6cf9",
+    "recipe": {
+      "familyId": "truncatedBars",
+      "configurationId": "truncatedBars",
+      "seed": 1,
+      "generatorRevision": 3
+    }
+  },
+  "priorReference": "Original D1 master MT-14/dec01D81ResidualReview: I0566 nonzero-axis observation in 151-case visual reread; targeted current original-case differential.",
+  "assertion": "H1/H2 chart and accessible equivalent should keep same nonzero scale and original bar roles when variant changes question from total population to difference; do not expose a solved difference.",
+  "method": "Run actual original published controlled QA entry in Chromium and WebKit. Existing frozen main response is used once in each isolated synthetic profile only to navigate to exact variation; no new mathematical credit. Inspect actual variant initial, H1, H2 click events, DOM figure and AX, and precise native state counters; do not submit variation or show solution. Identity verified before/after.",
+  "result": "PASS_AFFECTED_VISUAL_AND_STAGE_ASSERTION_ONLY",
+  "review": "Current variant asks how many more in group B. H1/H2 caption explicitly says same axis origin while the target becomes the gap. AX SVG identifies base 60 people, 5 people per division, group A 3 divisions and B 7, matching chart roles; H1 notes common nonzero baseline, H2 adds convert each bar to actual people then compare, without displaying the solved gap. No figure before Help in the variant pane, exactly one inherited-main transit submission, zero target submissions. This does not judge whether separate main givens are simultaneously visible in every layout.",
+  "rows": [
+    {
+      "case": "M72-I0566",
+      "request": {
+        "familyId": "truncatedBars",
+        "configuration": "truncatedBars",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "browser": "webkit",
+      "version": "26.0",
+      "phase": {
+        "initial": {
+          "ax": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 乙组比甲组多多少人？\n    - button \"朗读变式\": 🔊\n  - button \"提示\"\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+          "elements": [],
+          "state": {
+            "task": "COMP-FD79F757",
+            "scope": "variation:condition-transfer",
+            "state": {
+              "main": {
+                "r": "correct",
+                "help": {
+                  "open": false,
+                  "revealedHintIds": [],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {},
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "170",
+                  "selectedOptionId": "COMP-FD79F757:170",
+                  "revision": 1
+                }
+              },
+              "variation:condition-transfer": {
+                "r": "editing",
+                "help": {
+                  "open": false,
+                  "revealedHintIds": [],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {},
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "",
+                  "selectedOptionId": null,
+                  "revision": 0
+                }
+              }
+            },
+            "attempts": 1,
+            "extensions": 0
+          }
+        },
+        "H1": {
+          "ax": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 乙组比甲组多多少人？\n    - button \"朗读变式\": 🔊\n  - button \"查看已用提示\" [expanded]\n  - paragraph: 两柱都从同一个非零刻度开始，所求的是两组人数差。\n  - button \"朗读第1条提示\": 🔊 朗读提示 1\n  - figure \"求乙比甲多的人数，刻度起点仍相同\":\n    - img \"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\": 60 70 80 95 甲 乙\n    - text: 求乙比甲多的人数，刻度起点仍相同\n  - button \"停止朗读\"\n  - button \"收起提示\"\n  - button \"下一条提示\"\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+          "elements": [
+            {
+              "tag": "FIGURE",
+              "caption": null,
+              "text": "\n60\n70\n80\n95\n甲\n乙\n求乙比甲多的人数，刻度起点仍相同\n",
+              "labels": [
+                "纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格"
+              ],
+              "html": "<figure class=\"competition-geometry\"><svg class=\"competition-diagram\" viewBox=\"0 0 285 150\" role=\"img\" aria-label=\"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\"><path class=\"competition-line\" d=\"M54 22 V110 H240\"></path><path class=\"competition-grid-line\" d=\"M54 110 H240\"></path><text x=\"47\" y=\"114\" text-anchor=\"end\">60</text><path class=\"competition-grid-line\" d=\"M54 98.57142857142857 H240\"></path><path class=\"competition-grid-line\" d=\"M54 87.14285714285714 H240\"></path><text x=\"47\" y=\"91.14285714285714\" text-anchor=\"end\">70</text><path class=\"competition-grid-line\" d=\"M54 75.71428571428572 H240\"></path><path class=\"competition-grid-line\" d=\"M54 64.28571428571428 H240\"></path><text x=\"47\" y=\"68.28571428571428\" text-anchor=\"end\">80</text><path class=\"competition-grid-line\" d=\"M54 52.857142857142854 H240\"></path><path class=\"competition-grid-line\" d=\"M54 41.42857142857143 H240\"></path><path class=\"competition-grid-line\" d=\"M54 30 H240\"></path><text x=\"47\" y=\"34\" text-anchor=\"end\">95</text><rect class=\"competition-fill\" x=\"90\" y=\"75.71428571428572\" width=\"37\" height=\"34.285714285714285\"></rect><rect class=\"competition-fill\" x=\"173\" y=\"30\" width=\"37\" height=\"80\"></rect><text x=\"108\" y=\"132\" text-anchor=\"middle\">甲</text><text x=\"192\" y=\"132\" text-anchor=\"middle\">乙</text></svg><figcaption>求乙比甲多的人数，刻度起点仍相同</figcaption></figure>"
+            },
+            {
+              "tag": "svg",
+              "caption": "纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格",
+              "text": "60708095甲乙",
+              "labels": [],
+              "html": "<svg class=\"competition-diagram\" viewBox=\"0 0 285 150\" role=\"img\" aria-label=\"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\"><path class=\"competition-line\" d=\"M54 22 V110 H240\"></path><path class=\"competition-grid-line\" d=\"M54 110 H240\"></path><text x=\"47\" y=\"114\" text-anchor=\"end\">60</text><path class=\"competition-grid-line\" d=\"M54 98.57142857142857 H240\"></path><path class=\"competition-grid-line\" d=\"M54 87.14285714285714 H240\"></path><text x=\"47\" y=\"91.14285714285714\" text-anchor=\"end\">70</text><path class=\"competition-grid-line\" d=\"M54 75.71428571428572 H240\"></path><path class=\"competition-grid-line\" d=\"M54 64.28571428571428 H240\"></path><text x=\"47\" y=\"68.28571428571428\" text-anchor=\"end\">80</text><path class=\"competition-grid-line\" d=\"M54 52.857142857142854 H240\"></path><path class=\"competition-grid-line\" d=\"M54 41.42857142857143 H240\"></path><path class=\"competition-grid-line\" d=\"M54 30 H240\"></path><text x=\"47\" y=\"34\" text-anchor=\"end\">95</text><rect class=\"competition-fill\" x=\"90\" y=\"75.71428571428572\" width=\"37\" height=\"34.285714285714285\"></rect><rect class=\"competition-fill\" x=\"173\" y=\"30\" width=\"37\" height=\"80\"></rect><text x=\"108\" y=\"132\" text-anchor=\"middle\">甲</text><text x=\"192\" y=\"132\" text-anchor=\"middle\">乙</text></svg>"
+            }
+          ],
+          "state": {
+            "task": "COMP-FD79F757",
+            "scope": "variation:condition-transfer",
+            "state": {
+              "main": {
+                "r": "correct",
+                "help": {
+                  "open": false,
+                  "revealedHintIds": [],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {},
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "170",
+                  "selectedOptionId": "COMP-FD79F757:170",
+                  "revision": 1
+                }
+              },
+              "variation:condition-transfer": {
+                "r": "editing",
+                "help": {
+                  "open": true,
+                  "revealedHintIds": [
+                    "variation-h1"
+                  ],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {
+                    "variation-h1": 1796525117816
+                  },
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "",
+                  "selectedOptionId": null,
+                  "revision": 0
+                }
+              }
+            },
+            "attempts": 1,
+            "extensions": 0
+          }
+        },
+        "H2": {
+          "ax": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 乙组比甲组多多少人？\n    - button \"朗读变式\": 🔊\n  - button \"查看已用提示\" [expanded]\n  - paragraph: 两柱都从同一个非零刻度开始，所求的是两组人数差。\n  - button \"朗读第1条提示\": 🔊 朗读提示 1\n  - paragraph: 把每柱高度换成实际人数表达式，再相减，观察共同的起始人数在差中如何处理。\n  - button \"朗读第2条提示\": 🔊 朗读提示 2\n  - figure \"求乙比甲多的人数，刻度起点仍相同\":\n    - img \"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\": 60 70 80 95 甲 乙\n    - text: 求乙比甲多的人数，刻度起点仍相同\n  - button \"停止朗读\"\n  - button \"收起提示\"\n  - status: 提示已全部展开，可以回看和朗读。\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+          "elements": [
+            {
+              "tag": "FIGURE",
+              "caption": null,
+              "text": "\n60\n70\n80\n95\n甲\n乙\n求乙比甲多的人数，刻度起点仍相同\n",
+              "labels": [
+                "纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格"
+              ],
+              "html": "<figure class=\"competition-geometry\"><svg class=\"competition-diagram\" viewBox=\"0 0 285 150\" role=\"img\" aria-label=\"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\"><path class=\"competition-line\" d=\"M54 22 V110 H240\"></path><path class=\"competition-grid-line\" d=\"M54 110 H240\"></path><text x=\"47\" y=\"114\" text-anchor=\"end\">60</text><path class=\"competition-grid-line\" d=\"M54 98.57142857142857 H240\"></path><path class=\"competition-grid-line\" d=\"M54 87.14285714285714 H240\"></path><text x=\"47\" y=\"91.14285714285714\" text-anchor=\"end\">70</text><path class=\"competition-grid-line\" d=\"M54 75.71428571428572 H240\"></path><path class=\"competition-grid-line\" d=\"M54 64.28571428571428 H240\"></path><text x=\"47\" y=\"68.28571428571428\" text-anchor=\"end\">80</text><path class=\"competition-grid-line\" d=\"M54 52.857142857142854 H240\"></path><path class=\"competition-grid-line\" d=\"M54 41.42857142857143 H240\"></path><path class=\"competition-grid-line\" d=\"M54 30 H240\"></path><text x=\"47\" y=\"34\" text-anchor=\"end\">95</text><rect class=\"competition-fill\" x=\"90\" y=\"75.71428571428572\" width=\"37\" height=\"34.285714285714285\"></rect><rect class=\"competition-fill\" x=\"173\" y=\"30\" width=\"37\" height=\"80\"></rect><text x=\"108\" y=\"132\" text-anchor=\"middle\">甲</text><text x=\"192\" y=\"132\" text-anchor=\"middle\">乙</text></svg><figcaption>求乙比甲多的人数，刻度起点仍相同</figcaption></figure>"
+            },
+            {
+              "tag": "svg",
+              "caption": "纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格",
+              "text": "60708095甲乙",
+              "labels": [],
+              "html": "<svg class=\"competition-diagram\" viewBox=\"0 0 285 150\" role=\"img\" aria-label=\"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\"><path class=\"competition-line\" d=\"M54 22 V110 H240\"></path><path class=\"competition-grid-line\" d=\"M54 110 H240\"></path><text x=\"47\" y=\"114\" text-anchor=\"end\">60</text><path class=\"competition-grid-line\" d=\"M54 98.57142857142857 H240\"></path><path class=\"competition-grid-line\" d=\"M54 87.14285714285714 H240\"></path><text x=\"47\" y=\"91.14285714285714\" text-anchor=\"end\">70</text><path class=\"competition-grid-line\" d=\"M54 75.71428571428572 H240\"></path><path class=\"competition-grid-line\" d=\"M54 64.28571428571428 H240\"></path><text x=\"47\" y=\"68.28571428571428\" text-anchor=\"end\">80</text><path class=\"competition-grid-line\" d=\"M54 52.857142857142854 H240\"></path><path class=\"competition-grid-line\" d=\"M54 41.42857142857143 H240\"></path><path class=\"competition-grid-line\" d=\"M54 30 H240\"></path><text x=\"47\" y=\"34\" text-anchor=\"end\">95</text><rect class=\"competition-fill\" x=\"90\" y=\"75.71428571428572\" width=\"37\" height=\"34.285714285714285\"></rect><rect class=\"competition-fill\" x=\"173\" y=\"30\" width=\"37\" height=\"80\"></rect><text x=\"108\" y=\"132\" text-anchor=\"middle\">甲</text><text x=\"192\" y=\"132\" text-anchor=\"middle\">乙</text></svg>"
+            }
+          ],
+          "state": {
+            "task": "COMP-FD79F757",
+            "scope": "variation:condition-transfer",
+            "state": {
+              "main": {
+                "r": "correct",
+                "help": {
+                  "open": false,
+                  "revealedHintIds": [],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {},
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "170",
+                  "selectedOptionId": "COMP-FD79F757:170",
+                  "revision": 1
+                }
+              },
+              "variation:condition-transfer": {
+                "r": "editing",
+                "help": {
+                  "open": true,
+                  "revealedHintIds": [
+                    "variation-h1",
+                    "variation-h2"
+                  ],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {
+                    "variation-h1": 1796525117816,
+                    "variation-h2": 1796525118130
+                  },
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "",
+                  "selectedOptionId": null,
+                  "revision": 0
+                }
+              }
+            },
+            "attempts": 1,
+            "extensions": 0
+          }
+        }
+      },
+      "before": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+      "identity": {
+        "familyId": "truncatedBars",
+        "configuration": "truncatedBars",
+        "seed": 1,
+        "generatorRevision": 3,
+        "taskId": "COMP-FD79F757"
+      },
+      "navigationOnlyMain": {
+        "task": "COMP-FD79F757",
+        "scope": "main",
+        "state": {
+          "main": {
+            "r": "correct",
+            "help": {
+              "open": false,
+              "revealedHintIds": [],
+              "solutionSeen": false,
+              "firstSeenAtByHint": {},
+              "legacyExposure": "known"
+            },
+            "showsSolution": null,
+            "input": {
+              "raw": "170",
+              "selectedOptionId": "COMP-FD79F757:170",
+              "revision": 1
+            }
+          },
+          "variation:condition-transfer": {
+            "r": "editing",
+            "help": {
+              "open": false,
+              "revealedHintIds": [],
+              "solutionSeen": false,
+              "firstSeenAtByHint": {},
+              "legacyExposure": "known"
+            },
+            "showsSolution": null,
+            "input": {
+              "raw": "",
+              "selectedOptionId": null,
+              "revision": 0
+            }
+          }
+        },
+        "attempts": 1,
+        "extensions": 0
+      },
+      "after": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+      "status": "OBSERVED"
+    },
+    {
+      "case": "M72-I0566",
+      "request": {
+        "familyId": "truncatedBars",
+        "configuration": "truncatedBars",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "phase": {
+        "initial": {
+          "ax": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 乙组比甲组多多少人？\n    - button \"朗读变式\": 🔊\n  - button \"提示\"\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+          "elements": [],
+          "state": {
+            "task": "COMP-FD79F757",
+            "scope": "variation:condition-transfer",
+            "state": {
+              "main": {
+                "r": "correct",
+                "help": {
+                  "open": false,
+                  "revealedHintIds": [],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {},
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "170",
+                  "selectedOptionId": "COMP-FD79F757:170",
+                  "revision": 1
+                }
+              },
+              "variation:condition-transfer": {
+                "r": "editing",
+                "help": {
+                  "open": false,
+                  "revealedHintIds": [],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {},
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "",
+                  "selectedOptionId": null,
+                  "revision": 0
+                }
+              }
+            },
+            "attempts": 1,
+            "extensions": 0
+          }
+        },
+        "H1": {
+          "ax": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 乙组比甲组多多少人？\n    - button \"朗读变式\": 🔊\n  - button \"查看已用提示\" [expanded]\n  - paragraph: 两柱都从同一个非零刻度开始，所求的是两组人数差。\n  - button \"朗读第1条提示\": 🔊 朗读提示 1\n  - figure \"求乙比甲多的人数，刻度起点仍相同\":\n    - img \"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\": 60 70 80 95 甲 乙\n    - text: 求乙比甲多的人数，刻度起点仍相同\n  - button \"停止朗读\"\n  - button \"收起提示\"\n  - button \"下一条提示\"\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+          "elements": [
+            {
+              "tag": "FIGURE",
+              "caption": null,
+              "text": "60\n70\n80\n95\n甲\n乙\n求乙比甲多的人数，刻度起点仍相同",
+              "labels": [
+                "纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格"
+              ],
+              "html": "<figure class=\"competition-geometry\"><svg class=\"competition-diagram\" viewBox=\"0 0 285 150\" role=\"img\" aria-label=\"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\"><path class=\"competition-line\" d=\"M54 22 V110 H240\"></path><path class=\"competition-grid-line\" d=\"M54 110 H240\"></path><text x=\"47\" y=\"114\" text-anchor=\"end\">60</text><path class=\"competition-grid-line\" d=\"M54 98.57142857142857 H240\"></path><path class=\"competition-grid-line\" d=\"M54 87.14285714285714 H240\"></path><text x=\"47\" y=\"91.14285714285714\" text-anchor=\"end\">70</text><path class=\"competition-grid-line\" d=\"M54 75.71428571428572 H240\"></path><path class=\"competition-grid-line\" d=\"M54 64.28571428571428 H240\"></path><text x=\"47\" y=\"68.28571428571428\" text-anchor=\"end\">80</text><path class=\"competition-grid-line\" d=\"M54 52.857142857142854 H240\"></path><path class=\"competition-grid-line\" d=\"M54 41.42857142857143 H240\"></path><path class=\"competition-grid-line\" d=\"M54 30 H240\"></path><text x=\"47\" y=\"34\" text-anchor=\"end\">95</text><rect class=\"competition-fill\" x=\"90\" y=\"75.71428571428572\" width=\"37\" height=\"34.285714285714285\"></rect><rect class=\"competition-fill\" x=\"173\" y=\"30\" width=\"37\" height=\"80\"></rect><text x=\"108\" y=\"132\" text-anchor=\"middle\">甲</text><text x=\"192\" y=\"132\" text-anchor=\"middle\">乙</text></svg><figcaption>求乙比甲多的人数，刻度起点仍相同</figcaption></figure>"
+            },
+            {
+              "tag": "svg",
+              "caption": "纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格",
+              "text": "60708095甲乙",
+              "labels": [],
+              "html": "<svg class=\"competition-diagram\" viewBox=\"0 0 285 150\" role=\"img\" aria-label=\"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\"><path class=\"competition-line\" d=\"M54 22 V110 H240\"></path><path class=\"competition-grid-line\" d=\"M54 110 H240\"></path><text x=\"47\" y=\"114\" text-anchor=\"end\">60</text><path class=\"competition-grid-line\" d=\"M54 98.57142857142857 H240\"></path><path class=\"competition-grid-line\" d=\"M54 87.14285714285714 H240\"></path><text x=\"47\" y=\"91.14285714285714\" text-anchor=\"end\">70</text><path class=\"competition-grid-line\" d=\"M54 75.71428571428572 H240\"></path><path class=\"competition-grid-line\" d=\"M54 64.28571428571428 H240\"></path><text x=\"47\" y=\"68.28571428571428\" text-anchor=\"end\">80</text><path class=\"competition-grid-line\" d=\"M54 52.857142857142854 H240\"></path><path class=\"competition-grid-line\" d=\"M54 41.42857142857143 H240\"></path><path class=\"competition-grid-line\" d=\"M54 30 H240\"></path><text x=\"47\" y=\"34\" text-anchor=\"end\">95</text><rect class=\"competition-fill\" x=\"90\" y=\"75.71428571428572\" width=\"37\" height=\"34.285714285714285\"></rect><rect class=\"competition-fill\" x=\"173\" y=\"30\" width=\"37\" height=\"80\"></rect><text x=\"108\" y=\"132\" text-anchor=\"middle\">甲</text><text x=\"192\" y=\"132\" text-anchor=\"middle\">乙</text></svg>"
+            }
+          ],
+          "state": {
+            "task": "COMP-FD79F757",
+            "scope": "variation:condition-transfer",
+            "state": {
+              "main": {
+                "r": "correct",
+                "help": {
+                  "open": false,
+                  "revealedHintIds": [],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {},
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "170",
+                  "selectedOptionId": "COMP-FD79F757:170",
+                  "revision": 1
+                }
+              },
+              "variation:condition-transfer": {
+                "r": "editing",
+                "help": {
+                  "open": true,
+                  "revealedHintIds": [
+                    "variation-h1"
+                  ],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {
+                    "variation-h1": 1796525117404
+                  },
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "",
+                  "selectedOptionId": null,
+                  "revision": 0
+                }
+              }
+            },
+            "attempts": 1,
+            "extensions": 0
+          }
+        },
+        "H2": {
+          "ax": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 乙组比甲组多多少人？\n    - button \"朗读变式\": 🔊\n  - button \"查看已用提示\" [expanded]\n  - paragraph: 两柱都从同一个非零刻度开始，所求的是两组人数差。\n  - button \"朗读第1条提示\": 🔊 朗读提示 1\n  - paragraph: 把每柱高度换成实际人数表达式，再相减，观察共同的起始人数在差中如何处理。\n  - button \"朗读第2条提示\": 🔊 朗读提示 2\n  - figure \"求乙比甲多的人数，刻度起点仍相同\":\n    - img \"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\": 60 70 80 95 甲 乙\n    - text: 求乙比甲多的人数，刻度起点仍相同\n  - button \"停止朗读\"\n  - button \"收起提示\"\n  - status: 提示已全部展开，可以回看和朗读。\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+          "elements": [
+            {
+              "tag": "FIGURE",
+              "caption": null,
+              "text": "60\n70\n80\n95\n甲\n乙\n求乙比甲多的人数，刻度起点仍相同",
+              "labels": [
+                "纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格"
+              ],
+              "html": "<figure class=\"competition-geometry\"><svg class=\"competition-diagram\" viewBox=\"0 0 285 150\" role=\"img\" aria-label=\"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\"><path class=\"competition-line\" d=\"M54 22 V110 H240\"></path><path class=\"competition-grid-line\" d=\"M54 110 H240\"></path><text x=\"47\" y=\"114\" text-anchor=\"end\">60</text><path class=\"competition-grid-line\" d=\"M54 98.57142857142857 H240\"></path><path class=\"competition-grid-line\" d=\"M54 87.14285714285714 H240\"></path><text x=\"47\" y=\"91.14285714285714\" text-anchor=\"end\">70</text><path class=\"competition-grid-line\" d=\"M54 75.71428571428572 H240\"></path><path class=\"competition-grid-line\" d=\"M54 64.28571428571428 H240\"></path><text x=\"47\" y=\"68.28571428571428\" text-anchor=\"end\">80</text><path class=\"competition-grid-line\" d=\"M54 52.857142857142854 H240\"></path><path class=\"competition-grid-line\" d=\"M54 41.42857142857143 H240\"></path><path class=\"competition-grid-line\" d=\"M54 30 H240\"></path><text x=\"47\" y=\"34\" text-anchor=\"end\">95</text><rect class=\"competition-fill\" x=\"90\" y=\"75.71428571428572\" width=\"37\" height=\"34.285714285714285\"></rect><rect class=\"competition-fill\" x=\"173\" y=\"30\" width=\"37\" height=\"80\"></rect><text x=\"108\" y=\"132\" text-anchor=\"middle\">甲</text><text x=\"192\" y=\"132\" text-anchor=\"middle\">乙</text></svg><figcaption>求乙比甲多的人数，刻度起点仍相同</figcaption></figure>"
+            },
+            {
+              "tag": "svg",
+              "caption": "纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格",
+              "text": "60708095甲乙",
+              "labels": [],
+              "html": "<svg class=\"competition-diagram\" viewBox=\"0 0 285 150\" role=\"img\" aria-label=\"纵轴从 60 人起，每个小格 5 人，甲高 3 格，乙高 7 格\"><path class=\"competition-line\" d=\"M54 22 V110 H240\"></path><path class=\"competition-grid-line\" d=\"M54 110 H240\"></path><text x=\"47\" y=\"114\" text-anchor=\"end\">60</text><path class=\"competition-grid-line\" d=\"M54 98.57142857142857 H240\"></path><path class=\"competition-grid-line\" d=\"M54 87.14285714285714 H240\"></path><text x=\"47\" y=\"91.14285714285714\" text-anchor=\"end\">70</text><path class=\"competition-grid-line\" d=\"M54 75.71428571428572 H240\"></path><path class=\"competition-grid-line\" d=\"M54 64.28571428571428 H240\"></path><text x=\"47\" y=\"68.28571428571428\" text-anchor=\"end\">80</text><path class=\"competition-grid-line\" d=\"M54 52.857142857142854 H240\"></path><path class=\"competition-grid-line\" d=\"M54 41.42857142857143 H240\"></path><path class=\"competition-grid-line\" d=\"M54 30 H240\"></path><text x=\"47\" y=\"34\" text-anchor=\"end\">95</text><rect class=\"competition-fill\" x=\"90\" y=\"75.71428571428572\" width=\"37\" height=\"34.285714285714285\"></rect><rect class=\"competition-fill\" x=\"173\" y=\"30\" width=\"37\" height=\"80\"></rect><text x=\"108\" y=\"132\" text-anchor=\"middle\">甲</text><text x=\"192\" y=\"132\" text-anchor=\"middle\">乙</text></svg>"
+            }
+          ],
+          "state": {
+            "task": "COMP-FD79F757",
+            "scope": "variation:condition-transfer",
+            "state": {
+              "main": {
+                "r": "correct",
+                "help": {
+                  "open": false,
+                  "revealedHintIds": [],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {},
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "170",
+                  "selectedOptionId": "COMP-FD79F757:170",
+                  "revision": 1
+                }
+              },
+              "variation:condition-transfer": {
+                "r": "editing",
+                "help": {
+                  "open": true,
+                  "revealedHintIds": [
+                    "variation-h1",
+                    "variation-h2"
+                  ],
+                  "solutionSeen": false,
+                  "firstSeenAtByHint": {
+                    "variation-h1": 1796525117404,
+                    "variation-h2": 1796525117620
+                  },
+                  "legacyExposure": "known"
+                },
+                "showsSolution": null,
+                "input": {
+                  "raw": "",
+                  "selectedOptionId": null,
+                  "revision": 0
+                }
+              }
+            },
+            "attempts": 1,
+            "extensions": 0
+          }
+        }
+      },
+      "before": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+      "identity": {
+        "familyId": "truncatedBars",
+        "configuration": "truncatedBars",
+        "seed": 1,
+        "generatorRevision": 3,
+        "taskId": "COMP-FD79F757"
+      },
+      "navigationOnlyMain": {
+        "task": "COMP-FD79F757",
+        "scope": "main",
+        "state": {
+          "main": {
+            "r": "correct",
+            "help": {
+              "open": false,
+              "revealedHintIds": [],
+              "solutionSeen": false,
+              "firstSeenAtByHint": {},
+              "legacyExposure": "known"
+            },
+            "showsSolution": null,
+            "input": {
+              "raw": "170",
+              "selectedOptionId": "COMP-FD79F757:170",
+              "revision": 1
+            }
+          },
+          "variation:condition-transfer": {
+            "r": "editing",
+            "help": {
+              "open": false,
+              "revealedHintIds": [],
+              "solutionSeen": false,
+              "firstSeenAtByHint": {},
+              "legacyExposure": "known"
+            },
+            "showsSolution": null,
+            "input": {
+              "raw": "",
+              "selectedOptionId": null,
+              "revision": 0
+            }
+          }
+        },
+        "attempts": 1,
+        "extensions": 0
+      },
+      "after": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+      "status": "OBSERVED"
+    }
+  ],
+  "newlySigned": [],
+  "D1": {
+    "assigned": 214,
+    "signed": 178,
+    "internal": 22,
+    "external": 14
+  },
+  "associations": {
+    "M09": "PARTIAL_RETAINED",
+    "MT-14": "PARTIAL_RETAINED",
+    "RC72-CASE-M72-H-VIS-04": "PARTIAL_RETAINED",
+    "V13-VIC-01": "PARTIAL_RETAINED",
+    "V13-VIC-02": "PARTIAL_RETAINED"
+  },
+  "limits": "Single seed, exact variant and display/AX only. No 151-config breadth, learner-independent transfer, audible speech, physical input, production changes, public ledger updates, or issue changes."
+}
