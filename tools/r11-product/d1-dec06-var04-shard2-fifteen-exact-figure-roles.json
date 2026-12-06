@@ -1,0 +1,349 @@
+{
+  "source": {
+    "run": 46150701685,
+    "artifact": 15264938586,
+    "zipCRC": "PASS",
+    "archiveSHA256": "b208355d7ed74e2f7eb033fd483a280b28e0a102f2ebb66aa8ed7693af2ab410",
+    "member": "d1-visual-semantic-chromium-2.json",
+    "memberSHA256": "7fe11b394608f16f67c41c5ab86820bf2ac11a718c714426f391382f60f8a8a8",
+    "priorDistinctBatch": "7e687136815aa447146cf98847c993536d230b10"
+  },
+  "checks": [
+    {
+      "case": "M72-I0011",
+      "task": "COMP-71C8D483",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "8ba7871ca18004806fdd286c9dc53388d1becfdb65b937fc30d62dc6b3780760",
+          "labels": "原价\n200 元\n→\n上涨\n20%\n→\n下降\n20%\n→\n便宜多少\n? 元\n每个百分比的括号都指向它前面的价格"
+        },
+        "variantH1": {
+          "figureSHA256": "447e15bf12f6cdd8dee541bc08e961742d777d0cab8291479d990914a9569026",
+          "labels": "原价\n200 元\n→\n上涨\n20%\n→\n恢复原价\n? %\n→\n目标价格\n200 元\n每个百分比的括号都指向它前面的价格"
+        },
+        "variantH2": {
+          "figureSHA256": "447e15bf12f6cdd8dee541bc08e961742d777d0cab8291479d990914a9569026",
+          "labels": "原价\n200 元\n→\n上涨\n20%\n→\n恢复原价\n? %\n→\n目标价格\n200 元\n每个百分比的括号都指向它前面的价格"
+        }
+      },
+      "solutionSHA256": "9bad95372cddf3dbc5534de1d2783c6b0b18add869d7b819392388a57cd1909f",
+      "variant": "只涨价 20% 后，若想恢复原价，应按涨后价降百分之几？填写百分号前的数。 🔊",
+      "solution": "需减少的是原价的涨幅，但分母改为涨后的价格；可取原价100比较。",
+      "review": "After 20% increase 200→240; choose 240 as base, reduction percentage 40/240=16⅔. Figure marks 200 as target, not old sequential 20%."
+    },
+    {
+      "case": "M72-I0131",
+      "task": "COMP-4D7AA0BD",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "623a0706544b1ad38f42aaea7288a4f2155549eb9260342bbe6c1ac418c3e221",
+          "labels": "小乐\n1 人\n小明\n1 人\n其余人数\n? 人\n?\n共有15人；选3人，无职位，乐明不能同选"
+        },
+        "variantH1": {
+          "figureSHA256": "2d1f11d91f5741c09f86b10554d43a1c2ca5b75e6a11831596875dfd4d0aceb5",
+          "labels": "小乐\n1 人\n小明\n1 人\n其余人数\n? 人\n?\n共有15人；小乐小明固定入选，第三人从谁中选择？"
+        },
+        "variantH2": {
+          "figureSHA256": "2d1f11d91f5741c09f86b10554d43a1c2ca5b75e6a11831596875dfd4d0aceb5",
+          "labels": "小乐\n1 人\n小明\n1 人\n其余人数\n? 人\n?\n共有15人；小乐小明固定入选，第三人从谁中选择？"
+        }
+      },
+      "solutionSHA256": "3d12c27edc8c6e7b656613b8b130e95493554f795659d2ffdd9d133c0d9f0a95",
+      "variant": "仍不分职位，但改为必须同时选中小乐和小明，第三人有几种选择？ 🔊",
+      "solution": "两人已固定，只从剩余人中选第三人。原题的禁止条件变成必须条件。",
+      "review": "Caption flips prohibition to requiring both named heads, 15−2=13 candidates for remaining place."
+    },
+    {
+      "case": "M72-I0251",
+      "task": "COMP-78FB3602",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "f562b6ea4ee5f94d33468d6c6273b6027306d0e07427fbe0074b4efae0bad8b7",
+          "labels": "1\n1\n2\n2\n3\n3\n4\n4\n5\n5\n6\n6\n7\n7\n8\n8\n偶数彼此不能相邻"
+        },
+        "variantH1": {
+          "figureSHA256": "115417d58a23bdfff1fa0a296cc3910aa07550c32e930b112f19817c5cdab0f2",
+          "labels": "1\n1\n2\n2\n3\n3\n4\n4\n5\n5\n6\n6\n7\n7\n8\n8\n奇数彼此不能相邻"
+        },
+        "variantH2": {
+          "figureSHA256": "115417d58a23bdfff1fa0a296cc3910aa07550c32e930b112f19817c5cdab0f2",
+          "labels": "1\n1\n2\n2\n3\n3\n4\n4\n5\n5\n6\n6\n7\n7\n8\n8\n奇数彼此不能相邻"
+        }
+      },
+      "solutionSHA256": "44eb844284876aa182e9eaf83b7bb0dc7225d4ffb18841a405164b18dbab32b0",
+      "variant": "改为任意两个奇数都不能相邻，其余不变。有多少种排列？ 🔊",
+      "solution": "先排偶数再把奇数放入空位，核对空位数量是否足够。原题奇偶可交换角色，但两类数量未必相同。",
+      "review": "Generic 1–8 slots stay; constraint flips evens→odds, no visible restriction solution. Four even arranged, select 4 of 5 gaps for four odd: 4!·5·4!=2880."
+    },
+    {
+      "case": "M72-I0311",
+      "task": "COMP-1E7C3350",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "0e51d46f38b1c77d718c4a905ee7a261d4bcc1896fde254b9162f5a21040e950",
+          "labels": "?²\n146\n(?+1)²\n求左侧边界整数\n找相邻整数的平方夹住这个数；边界整数未知"
+        },
+        "variantH1": {
+          "figureSHA256": "f8996448f2a6fb92ad7408880bb28f45228ad9eaf40feeccb8e3710cf157514b",
+          "labels": "?²\n146\n(?+1)²\n求右侧边界整数\n找相邻整数的平方夹住这个数；边界整数未知"
+        },
+        "variantH2": {
+          "figureSHA256": "dee094df8c1f2dabc3c7113f00ff2c55b30e4fbc116418981db63f750de31b08",
+          "labels": "?²\n146\n(?+1)²\n求右侧边界整数\n找相邻整数的平方夹住这个数；边界整数未知"
+        }
+      },
+      "solutionSHA256": "23eb85a21f9a5de092d6d6aa4cb3593677507e2d70d2fd4bb7fbf3874e3441f0",
+      "variant": "不小于 √146 的最小整数是多少？ 🔊",
+      "solution": "这个数不是完全平方数，所以右边最近的整数是 13。",
+      "review": "Same bounding sqrt(146) anchor, flips left to right unknown; 12²<146<13², answer 13."
+    },
+    {
+      "case": "M72-I0441",
+      "task": "COMP-19BC84EF",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "da18a393c81142b0e9a54736814be2ad7b158330aadd50ab62e76628541f5657",
+          "labels": "1\n2\n3\n4\n5\n6\n从 2 开始，顺时针 31 步"
+        },
+        "variantH1": {
+          "figureSHA256": "e86fa522ce3f1765659c487792afb16fb9b218d3252a1d453bbae3b034d61191",
+          "labels": "1\n2\n3\n4\n5\n6\n从 2 开始，逆时针 31 步"
+        },
+        "variantH2": {
+          "figureSHA256": "f749f28c20f4cee936c6548cd1aeb27c13fc625132ff36b2fac42bbe7c39fa39",
+          "labels": "1\n2\n3\n4\n5\n6\n从 2 开始，逆时针 31 步"
+        }
+      },
+      "solutionSHA256": "6d30ede10f35065ce0a6148813e0dfe8e136ed9e85638bba58f6fd67a535b0e9",
+      "variant": "如果改成逆时针走同样多步，停在哪个号？ 🔊",
+      "solution": "余步数量相同，但方向相反，必须从同一个起点向后走。",
+      "review": "Numbered ring unchanged, clockwise flips to counterclockwise. 31≡1 mod 6, start 2 then back to 1."
+    },
+    {
+      "case": "M72-I0561",
+      "task": "COMP-A56E2216",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "9ce7c82af35838270066a0b1ff3c692bb44e3a2ac77171d0764bb9addf83dcf9",
+          "labels": "红/蓝/绿\n1\n红/蓝/绿\n2\n红/蓝/绿\n3\n红/蓝/绿\n4\n红/蓝/绿\n5\n红/蓝/绿\n6\n红/蓝/绿\n7\n三种颜色都必须出现"
+        },
+        "variantH1": {
+          "figureSHA256": "b77bccaea322329880a336e7f4ffb5d2f450dca2a5a3255aba8f1e19478b86b5",
+          "labels": "红/蓝/绿\n1\n红/蓝/绿\n2\n红/蓝/绿\n3\n红/蓝/绿\n4\n红/蓝/绿\n5\n红/蓝/绿\n6\n红/蓝/绿\n7\n三色中恰好出现两种"
+        },
+        "variantH2": {
+          "figureSHA256": "b77bccaea322329880a336e7f4ffb5d2f450dca2a5a3255aba8f1e19478b86b5",
+          "labels": "红/蓝/绿\n1\n红/蓝/绿\n2\n红/蓝/绿\n3\n红/蓝/绿\n4\n红/蓝/绿\n5\n红/蓝/绿\n6\n红/蓝/绿\n7\n三色中恰好出现两种"
+        }
+      },
+      "solutionSHA256": "7e8fe86979af8b7fe87a1e88ce1a4f81f4dac5d480b989c1ef529d891a566861",
+      "variant": "如果只要求恰好使用两种颜色，共有多少种？ 🔊",
+      "solution": "先选缺哪一种颜色3种，每种仅用另两色但两色都出现，所以减去两种纯色。",
+      "review": "Seven slots unchanged; target exactly two colors replaces all three. 3(2^7−2)=378."
+    },
+    {
+      "case": "M72-I0681",
+      "task": "COMP-CB74A12C",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "b4491cb15c6c315e8caa560ad499b996d60b6a6d494ab98b90a88e2fbb5a0fb8",
+          "labels": "4米\n其余间隔与标记由你建立\n总长 24 米；两端不放标记\n先画一个间隔；其余标记由你建立"
+        },
+        "variantH1": {
+          "figureSHA256": "f4b8b5ba63b17ac1188acea0266dca39a99aa41ada6d71112289310f2b314bdf",
+          "labels": "4米\n其余间隔与标记由你建立\n总长 24 米；两端放标记\n先画一个间隔；其余标记由你建立"
+        },
+        "variantH2": {
+          "figureSHA256": "aebbd82e4a9fc99f02075d7167a936f43dc40c8a17990865b9a39113046fa5bc",
+          "labels": "4米\n其余间隔与标记由你建立\n总长 24 米；两端放标记\n先画一个间隔；其余标记由你建立"
+        }
+      },
+      "solutionSHA256": "d3db1df2c4a74562e2350b70f280fba54fc38db98738b9b1605ac096ca03e0db",
+      "variant": "条件变化：一段笔直步道长 24 米，每隔 4 米放一个标记，两个端点也各放一个。共放多少个标记？ 🔊",
+      "solution": "间隔数 24 ÷ 4 = 6。 每段间隔的起点各放一个，再加上最后终点，共 6 + 1 = 7 个。",
+      "review": "24m, spacing 4, both endpoint labels switch from absent to included: 24/4+1=7."
+    },
+    {
+      "case": "M72-I0151",
+      "task": "COMP-D9281A42",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "3a10123a7e1e492e8cb412203f14ae06fd5a8bcfb42ed1baab7ad5a66c483bc6",
+          "labels": "行、列点数各 1 到 8，每格一个有序对\n目标：点数和 10\n行列各对应一枚骰子的实际点数"
+        },
+        "variantH1": {
+          "figureSHA256": "accaffaeb8b9fa07a69d9d7c0a4ecdc0b56dcdd3452e9118c7ad92e68d6d4b25",
+          "labels": "行、列点数各 1 到 8，每格一个有序对\n目标：点数和 10；灰色对角线不在样本中\n只保留两个点数不同的有序对"
+        },
+        "variantH2": {
+          "figureSHA256": "a54e21fa0e231921eda7a0e9fea93c00eab7d19c3f3ca03297180876447d43b0",
+          "labels": "行、列点数各 1 到 8，每格一个有序对\n目标：点数和 10；灰色对角线不在样本中\n只保留两个点数不同的有序对"
+        }
+      },
+      "solutionSHA256": "1d6580b9a90bd7645409158a10a76862e2c2fbd62aabdc265a94ae62af7eac87",
+      "variant": "已知两枚点数不同，点数和仍为 10 的概率是多少？ 🔊",
+      "solution": "新的样本空间去掉所有点数相同的结果；分子也要重新检查是否有原先符合但点数相同的结果。",
+      "review": "8×8 pair grid still ordered, diagonal visibly excluded by caption; six favorable pairs (2,8 through 8,2 except 5,5) out of 56 gives 3/28."
+    },
+    {
+      "case": "M72-I0211",
+      "task": "COMP-8B79DF58",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "8b0950b250ccd25c76027b3bb580a373c4f1205c87673d41ad55a636ae921fa7",
+          "labels": "1\n2\n6\n9\n?\n十位\n?\n个位\n\n允许重复\n\n十位与个位有序；数字和须被3整除"
+        },
+        "variantH1": {
+          "figureSHA256": "8e3a495bf27cb7582e2e2a46159c5793a7c704048456ed320b64429989f89a2a",
+          "labels": "1\n2\n6\n9\n?\n十位\n?\n个位\n\n不能重复同一张卡\n\n十位与个位有序；数字和须被3整除"
+        },
+        "variantH2": {
+          "figureSHA256": "8e3a495bf27cb7582e2e2a46159c5793a7c704048456ed320b64429989f89a2a",
+          "labels": "1\n2\n6\n9\n?\n十位\n?\n个位\n\n不能重复同一张卡\n\n十位与个位有序；数字和须被3整除"
+        }
+      },
+      "solutionSHA256": "1639e05ee3cde1b302952252b3e5891d16552868925bc0673b04f5fd753ac94d",
+      "variant": "如果改成不能重复，有多少个符合的两位数？ 🔊",
+      "solution": "重新检查同一个数字能否用两次，符合的是 12、21、69、96。",
+      "review": "Original 1/2/6/9 cards and ordered slots unchanged; repeated card now prohibited; 12,21,69,96 give 4."
+    },
+    {
+      "case": "M72-I0461",
+      "task": "COMP-5D7C117F",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "5e33fc2a3911985e9204f8e594ca6324825c85916352ef182e0375d65086359d",
+          "labels": "18 等份；较短方向 5 段\n沿较短方向相隔 5 段"
+        },
+        "variantH1": {
+          "figureSHA256": "538f8cbc8c3e1fa23f4c8beb0e46ef58ee5086404fe2251c7afe64cd9bd34b22",
+          "labels": "18 等份；另一个方向 13 段\n沿另一个方向围出的角"
+        },
+        "variantH2": {
+          "figureSHA256": "e0ef0b939d7aefa46c108d1eea201e35220c6852c917b15c374ce901a32bdfe7",
+          "labels": "18 等份；另一个方向 13 段\n沿另一个方向围出的角"
+        }
+      },
+      "solutionSHA256": "0faf8e6d1c64532266ae0bbd7f8136c01aaf6b41d9efecfd8a369fc8b8379409",
+      "variant": "沿另一个方向围出的角是多少度？ 🔊",
+      "solution": "两个方向围出的角合成360°，用整圈减去刚才的角。",
+      "review": "Same 18-segment circle, alternate direction highlights 13 not 5, so 13×20=260°."
+    },
+    {
+      "case": "M72-I0701",
+      "task": "COMP-BEA96194",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "b54451019db24da4d0b5a49c832090c81e670e498c1c05c0dc066c5b44c9027d",
+          "labels": "长 3 份\n宽 1 份\n一周 ? 米\n宽 8 米\n长与宽同一份；两条长、两条宽组成一周"
+        },
+        "variantH1": {
+          "figureSHA256": "407b0ffccdf9f6d8686bfbb4f37e0c70e5d2e4346fe32fde344c7806476b670b",
+          "labels": "长 3 份\n宽 1 份\n一周 128 米\n长 ? 米\n长与宽同一份；两条长、两条宽组成一周"
+        },
+        "variantH2": {
+          "figureSHA256": "d524caf36937e8fc5311729aa545593a49e98216b8c2569c96cced7de2c2668e",
+          "labels": "长 3 份\n宽 1 份\n一周 128 米\n长 ? 米\n长与宽同一份；两条长、两条宽组成一周"
+        }
+      },
+      "solutionSHA256": "d07ac5282d5e4296ab113affdcf95fb04147f0b1242bb6919bdefa0adafe5bec",
+      "variant": "条件变化：长方形围栏的宽与长之比是 1:3，一周长 128 米。长是多少米？ 🔊",
+      "solution": "半周长 128 ÷ 2 = 64 米，等于一条长加一条宽。 这对应 1+3=4 份，一份 64 ÷ 4 = 16 米。 长对应 3 份，长为 3 × 16 = 48 米。",
+      "review": "Ratio blocks unchanged, perimeter 128 now given and length unknown. (128/2)×3/4=48."
+    },
+    {
+      "case": "M72-I0171",
+      "task": "COMP-B23A1596",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "433d7be4cfda4f93c0cd0ad75234a336d38fee21cefe347789173682bb98ea5a",
+          "labels": "红队\n1 人数份\n每人\n3\n分\n蓝队\n3 人数份\n每人\n8\n分\n\n全体平均：? 分\n\n按比例取一组代表；每人分数见积分标记"
+        },
+        "variantH1": {
+          "figureSHA256": "7a756790e19c9b99d59a84c776f2563b15f0b25dd6c84ae4c044667fa06de179",
+          "labels": "红队\n3 人数份\n每人\n3\n分\n蓝队\n1 人数份\n每人\n8\n分\n\n全体平均：? 分\n\n按比例取一组代表；每人分数见积分标记"
+        },
+        "variantH2": {
+          "figureSHA256": "7a756790e19c9b99d59a84c776f2563b15f0b25dd6c84ae4c044667fa06de179",
+          "labels": "红队\n3 人数份\n每人\n3\n分\n蓝队\n1 人数份\n每人\n8\n分\n\n全体平均：? 分\n\n按比例取一组代表；每人分数见积分标记"
+        }
+      },
+      "solutionSHA256": "e506c932c96d6216a257d7a6d4e4588805bb9ad50543e886b954cba82bd9a41b",
+      "variant": "把两队的人数比改为 3:1，每人得分保持不变。新的平均分是多少？ 🔊",
+      "solution": "改变的是人数权重。红 3 份得 9 分，蓝 1 份得 8 分，共 4 份。新平均 (9+8)÷4=17/4 分。",
+      "review": "Weight counts swap 1:3→3:1 while scores remain 3 and 8. (3×3+8)/4=17/4."
+    },
+    {
+      "case": "M72-I0421",
+      "task": "COMP-BD34E5D0",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "597ad486c2e469aa226d2a2467b1fe5341ba05a9d10c789dc05c5a921a2d334b",
+          "labels": "1\n25\n区间内检查恰好3个因数"
+        },
+        "variantH1": {
+          "figureSHA256": "e190db0a93ae2c763c6c148579b30e64f69102fdfc0b9aa0279f6964cab348e0",
+          "labels": "1\n25\n恰好3个因数：找最大合法数"
+        },
+        "variantH2": {
+          "figureSHA256": "6613b04f142fb24fd296e3c52654f1acb71817e5edd54a6dabbd69cb092f0c4c",
+          "labels": "1\n25\n恰好3个因数：找最大合法数"
+        }
+      },
+      "solutionSHA256": "f4e38f7628763250ffc5eea036e124f18eebbb6306cfc57a87de289f3ea948a4",
+      "variant": "这些符合的数中最大的一个是多少？ 🔊",
+      "solution": "从刚才的质数平方列表取最大值；不是取不超过上限的任意平方。",
+      "review": "1–25 fixed; caption flips count to maximum. Valid squares 4,9,25; maximum 25."
+    },
+    {
+      "case": "M72-I0541",
+      "task": "COMP-FFA2E320",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "650ad84f386fc546500bb51a6dfbab749da4a2b250844b4a9ff95bd7ec7ba769",
+          "labels": "○/●\n1\n○/●\n2\n○/●\n3\n○/●\n4\n○/●\n5\n每盏亮或灭；亮灯不能相邻"
+        },
+        "variantH1": {
+          "figureSHA256": "63fb23db6ee2eeacddb441d5d6319ab58231cdfff651a88646315243edc2ca3f",
+          "labels": "●\n1\n○/●\n2\n○/●\n3\n○/●\n4\n○/●\n5\n第一盏必须亮；亮灯不能相邻"
+        },
+        "variantH2": {
+          "figureSHA256": "63fb23db6ee2eeacddb441d5d6319ab58231cdfff651a88646315243edc2ca3f",
+          "labels": "●\n1\n○/●\n2\n○/●\n3\n○/●\n4\n○/●\n5\n第一盏必须亮；亮灯不能相邻"
+        }
+      },
+      "solutionSHA256": "347f78fb54ad14522169961fef62cc4d4cc2c56b9327cd60618c918b4a59b9c5",
+      "variant": "如果第一盏必须亮，其他条件相同，有多少种？ 🔊",
+      "solution": "第一盏亮会迫使第二盏灭，再对后面剩余位置延伸；不能简单除以2。",
+      "review": "First bulb now fixed ON, position 2 forced off. Last 3 have five independent-set patterns, no number shown in figure."
+    },
+    {
+      "case": "M72-I0601",
+      "task": "COMP-91BD085C",
+      "phases": {
+        "mainH2": {
+          "figureSHA256": "586edba23523ef08e4f897af149257117e4d3e624f5249631a291798e70a5a9a",
+          "labels": "上0\n右1\n下2\n左3\n顺时针 3×90°\n上0、右1、下2、左3；按条件顺序追踪"
+        },
+        "variantH1": {
+          "figureSHA256": "8bf32a3ca16e849e92d3b12de5237cf3ee5d9d6a3e84d7fb9d28c79daff56487",
+          "labels": "上0\n右1\n下2\n左3\n逆时针 3×90°\n上0、右1、下2、左3；按条件顺序追踪"
+        },
+        "variantH2": {
+          "figureSHA256": "fd624e2e4bda86f338ada3141bd6c1b661caa3b35179a520bf50ab927b6df9bb",
+          "labels": "上0\n右1\n下2\n左3\n逆时针 3×90°\n上0、右1、下2、左3；按条件顺序追踪"
+        }
+      },
+      "solutionSHA256": "649507c7ef906ec8c732314644cda52ce17215f7134c13bb7e08dc73892be0e3",
+      "variant": "改为逆时针旋转同样次数，填哪个数字？ 🔊",
+      "solution": "从相同起点逆向转 3 次，最后 下，填 2。方向相反时不能沿用原来的结果。",
+      "review": "Same four direction labels/three quarter-turns; switches to counterclockwise. From right, leftward turns go up, left, down→2."
+    }
+  ],
+  "scope": "Fifteen new exact original archived Chromium variant figure role comparisons with independent answers; no current web, audio, learners or whole 151-case/combined VIC credit.",
+  "counts": {
+    "D1Signed": 178,
+    "D1Total": 214,
+    "newlySigned": 0
+  }
+}
