@@ -1,0 +1,225 @@
+{
+  "candidate": "d685eb7f75204d3ee0a40b82a0ac4145be8ce847",
+  "parentReceipt": "c0818c719402e286c90d0c48ee32adc671c192a2",
+  "purpose": "Single disposable Chromium diagnostic only, not a second acceptance denominator. After native Enter, occurs only focusout from original SPAN to nothing; no candidate HTMLElement focus call/focusin on new unique id target. Manual focus probe succeeds but is strictly not product acceptance. Pure CSS story context is present, .rd-panel-text absent. No grading state touched.",
+  "trace": {
+    "before": {
+      "actual": "rdChar",
+      "matches": 1,
+      "trace": [
+        [
+          "focusin",
+          [
+            "BUTTON",
+            "reading",
+            "dojo-path reading"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusout",
+          [
+            "BUTTON",
+            "reading",
+            "dojo-path reading"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusin",
+          [
+            "BUTTON",
+            "rdPlan",
+            "rd-button"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusout",
+          [
+            "BUTTON",
+            "rdPlan",
+            "rd-button"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusin",
+          [
+            "BUTTON",
+            "rdStart",
+            "rd-button"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusout",
+          [
+            "BUTTON",
+            "rdStart",
+            "rd-button"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusin",
+          [
+            "BUTTON",
+            "rdPinyin",
+            "rd-button"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusout",
+          [
+            "BUTTON",
+            "rdPinyin",
+            "rd-button"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusin",
+          [
+            "BUTTON",
+            "rdPause",
+            "rd-button"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          "focusout",
+          [
+            "BUTTON",
+            "rdPause",
+            "rd-button"
+          ],
+          [
+            "SPAN",
+            "rdChar",
+            "rd-char"
+          ]
+        ],
+        [
+          "focusin",
+          [
+            "SPAN",
+            "rdChar",
+            "rd-char"
+          ],
+          [
+            "BUTTON",
+            "rdPause",
+            "rd-button"
+          ]
+        ]
+      ],
+      "n": [
+        {
+          "html": "<span class=\"rd-char\" data-rd-key=\"1chlsr2\" data-rd-index=\"0\" role=\"button\" tabindex=\"0\" data-action=\"rdChar\" data-key=\"1chlsr2\" data-index=\"0\" aria-label=\"另，查看拼音和听读\"><span class=\"rd-pinyin\" aria-hidden=\"true\"></span><span class=\"rd-base\">另</span></span>",
+          "ancestor": [
+            [
+              "span",
+              "rd-word"
+            ],
+            [
+              "div",
+              "rd-story-text"
+            ],
+            [
+              "article",
+              "rd-panel"
+            ]
+          ],
+          "story": true,
+          "panel": false,
+          "app": true,
+          "focusVisible": true,
+          "tabIndex": 0
+        }
+      ]
+    },
+    "after": {
+      "actual": "BODY",
+      "matches": 1,
+      "trace": [
+        [
+          "focusout",
+          [
+            "SPAN",
+            "rdChar",
+            "rd-char"
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ]
+      ],
+      "n": [
+        {
+          "html": "<span class=\"rd-char\" data-rd-key=\"1chlsr2\" data-rd-index=\"0\" role=\"button\" tabindex=\"0\" data-action=\"rdChar\" data-key=\"1chlsr2\" data-index=\"0\" aria-label=\"另，查看拼音和听读\"><span class=\"rd-pinyin\" aria-hidden=\"false\">lìng</span><span class=\"rd-base\">另</span></span>",
+          "ancestor": [
+            [
+              "span",
+              "rd-word"
+            ],
+            [
+              "div",
+              "rd-story-text"
+            ],
+            [
+              "article",
+              "rd-panel"
+            ]
+          ],
+          "story": true,
+          "panel": false,
+          "app": true,
+          "focusVisible": false,
+          "tabIndex": 0
+        }
+      ]
+    },
+    "manualProofFocus": true
+  },
+  "signedDelta": 0
+}
