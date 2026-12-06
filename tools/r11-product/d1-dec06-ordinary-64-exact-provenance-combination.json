@@ -1,0 +1,66 @@
+{
+  "scope": "D1 only original 64 ordinary case IDs; original 8 integrated IDs not read or adjudicated by this test. No new browser executions or original wrong answer replay.",
+  "zipEvidence": [
+    {
+      "archiveSha256": "ad5134ecf7fdfdd3f0b148d4583e2e9c8ec4989be471d9b84111a94eac39ddac",
+      "originalCaseMember": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv",
+      "memberSha256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+      "registryMember": "RC72_Muse_Test_Engineering_V1.0/cases/execution-registry.csv",
+      "registrySha256": "9762f9a258a07157578b59624ec87668d0425f5c7f61b62e196f156e61de2450",
+      "matchedUnique": 64,
+      "zipCRC": "PASS"
+    },
+    {
+      "archiveSha256": "9b347156db537734db62fb062880f60b30f97ae1eab60fd0d9599e09e1965f92",
+      "originalCaseMember": "ledgers/misconceptions-64.csv",
+      "memberSha256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+      "registryMember": "cases/execution-registry.csv",
+      "registrySha256": "6f04818bff37cca22da66e481c3d555beea9b9b1df28e30d4c823244c65e14d4",
+      "matchedUnique": 64,
+      "zipCRC": "PASS"
+    }
+  ],
+  "counts": {
+    "COMBINED_ACTUAL": 18,
+    "SAME_CONFIGURATION_ACTUAL_MECHANISM_EQUIVALENT": 9,
+    "NATIVE_GUIDANCE_ONLY_PRECISE_GAP": 14,
+    "DIRECT_ACTUAL": 9,
+    "HISTORICAL_ACTUAL_MECHANISM_EQUIVALENT": 12,
+    "PARTIAL_ACTUAL": 2
+  },
+  "retainedNativeWrongSubmitted": 29,
+  "originalCaseByteIdentity": 64,
+  "cases": [
+    {
+      "id": "misconceptions-0025",
+      "preciseDiagnostic": "从经过 P 的 12/20 到题目所问不经过的 8/20，必须明确目标方向与补集。旧原生提示计数未做到，不把正确数学推演冒充原生反馈。",
+      "independentMath": {
+        "paths": 20,
+        "throughP": 12,
+        "notThroughP": 8,
+        "inheritedWrong": "3/5",
+        "target": "2/5"
+      },
+      "recoveredBehaviorState": "PARTIAL_ACTUAL_UNCHANGED"
+    },
+    {
+      "id": "misconceptions-0046",
+      "preciseDiagnostic": "五位两蓝的两类（相邻、隔一位）各自镜像都能旋转回本类；不能把两类再除二。旧原生提示只说旋转等价，未指向该镜像对照。",
+      "independentMath": {
+        "patterns": 10,
+        "rotationClasses": [
+          "BBRRR",
+          "BRBRR"
+        ],
+        "distinctReflectionMerge": 0,
+        "inheritedWrong": "1",
+        "target": 2
+      },
+      "recoveredBehaviorState": "PARTIAL_ACTUAL_UNCHANGED"
+    }
+  ],
+  "newlySigned": [],
+  "scopeCandidateNonImpact": "Both C candidates affect demo/reading focus or three other H2 nodes; no evidence they close the two original partial diagnostics, old unavailable literal wrong paths or whole HINT-06. If V12-MATH-04 is decided, these 64 ordinary identities are traceable input only; behavior and the 8 integrated IDs remain separate.",
+  "formal": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+  "reusedEvidence": "tools/r11-product/d-r11-d1-final-delta-receipt-20261128.json#nov30MisconceptionSemanticAdjudication; no existing valid behavior repeated, 21 traceable contextual/mechanism rows not assumed actual literal submissions."
+}
