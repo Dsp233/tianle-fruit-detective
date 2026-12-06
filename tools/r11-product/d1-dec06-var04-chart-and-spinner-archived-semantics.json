@@ -1,0 +1,77 @@
+{
+  "source": {
+    "run": 46150701685,
+    "artifact": 15265352066,
+    "zipCRC": "PASS",
+    "archiveSHA256": "4b68fa7c87c2477bcae1702549e7c44f9d57751f1a6a2f8b55a0a09895d7758e",
+    "member": "d1-visual-semantic-chromium-0.json",
+    "memberSHA256": "7b8c57984c4dbd507cd6dc6d93bc300ec5c091206bb9a589cddf6155613f1388",
+    "rows": 38,
+    "formal": "fcef9785308363379b028129871c92700e1f93d4",
+    "baselineReceipt": "601416ff27baaa2d980b3d79778c33c8f2c391ed"
+  },
+  "checks": [
+    {
+      "case": "M72-I0141",
+      "task": "COMP-DB1CDB74",
+      "variant": "chartScale",
+      "result": "PASS_SCOPED_ARCHIVED_VARIANT_GRAPH_ROLES",
+      "mainH2": {
+        "heights": [
+          3,
+          3,
+          5
+        ],
+        "axisTicks": "0–5",
+        "svgSHA256": "3f0fa6e2ff8e60a63d9cec5d03e1d8394bf5acbfd483fdbb5650823b79d313d4"
+      },
+      "variantH1H2": {
+        "heights": [
+          4,
+          4,
+          6
+        ],
+        "axisTicks": "0–6",
+        "svgSHA256": "444301dac5aaa3038fe7816beb2d71c30ee0f1d73a44fa2c4dbd6afa25041a62"
+      },
+      "independentMath": "Use axis-labelled grid units, not pixel height: +1 per bar, 3 bars; original 9 people/3 units; increase 9 people. Physical chart rescales from 5 to 6 axis intervals but quantity per grid unit unchanged. Variant chart omits main 9-person bar annotation; its prompt retains the baseline 9/3 anchor, not an answer annotation.",
+      "solutionSHA256": "9e1a192713a1a22f9579da80b670589494c94ec596c52913fd442e581271d905"
+    },
+    {
+      "case": "M72-I0591",
+      "task": "COMP-428C1059",
+      "variant": "spinnerLabels",
+      "result": "PASS_SCOPED_ARCHIVED_CONDITIONAL_SAMPLE_GRAPH_ROLES",
+      "sectorCountsAllStages": {
+        "A": 2,
+        "B": 4,
+        "C": 7
+      },
+      "mainH2": {
+        "cFill": "#c6dfb5",
+        "svgSHA256": "f0a962f2e67aa0af716c5a8599feca866aa502e4c850d80c9f07f5db83043081"
+      },
+      "variantH1H2": {
+        "C": "grey #e8e8e8, retained context, excluded by accessible label",
+        "svgSHA256": [
+          "c33ec373dc746efd117ca450a39901455135be1269139e06cd15b10f042efdd1",
+          "61bb3ef94ec204e04b6887dcd898c81ab53fad29d606e977406fabda28fb6a71"
+        ]
+      },
+      "independentMath": "Before: A or B is 6/13. Condition excludes all seven C sectors, leaving six admissible A/B sectors and two favorable A sectors, so 1/3. Visible sector labels stay in place; C is greyed and the accessible description limits comparison to A/B, preserving the distinction between geometry and conditional domain.",
+      "solutionSHA256": "00908308bbe3efd008dfeb49b82b6681f65c5b6d0d22db743ffe6f5d9baee147"
+    }
+  ],
+  "scope": "Benchmarked two previously unadjudicated original case-specific graph/variant-solution relations directly against exact archived Chromium phase DOM and each authored prompt; initial/opening variation had no SVG in either row. No current public behavior, speech audio, current product defect, new learner attempts, all-151 semantic coverage, alternate independent methods, or complete VIC01–08 inferred. Preserve prior versions/counts; not a full contract closure.",
+  "contracts": [
+    "RC72-CASE-M72-H-VAR-04",
+    "V13-VIC-09"
+  ],
+  "counts": {
+    "signed": 178,
+    "total": 214,
+    "internalRemaining": 22,
+    "externalRemaining": 14,
+    "newSignatures": 0
+  }
+}
