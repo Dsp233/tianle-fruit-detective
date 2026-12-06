@@ -1,0 +1,71 @@
+{
+  "status": "WP23_RC69_RETENTION_001_NARROW_RELEASED_SOURCE_BEHAVIOR_PASS",
+  "originalContract": {
+    "id": "RC69-RETENTION-001 / WP23 / R14",
+    "frozenSource": "rc69-unified-upgrade-plan.md (libfile_74dd8380afdc81919e8da68dee7473ed), section 6.1 and 9.2; original R1.1 workbook execution-delta row C/R14 calls out old 300 truncation, existing restore coverage is otherwise inherited.",
+    "assertion": "Original variation events over 300 must not be silently cut at restoration; distinguish real event array from rebuildable summaries."
+  },
+  "methods": "Pinned formal index math scripts and verified per-packet SHA and length with existing packet loader. Evaluated unmodified current generator, exact predicate/filter/normalization functions, pinyin-irrelevant math identities and actual compiled low-level ProgressStore in Node on a disposable synthetic memory adapter. Ran historical snapshot same input through original old limit loader as discriminating negative control. Each current output raw row deep-equals independently constructed input including chronological index, identity, submission key and help snapshot through restore and store commit/readback. Two sentinel aid events persisted; summary intentionally one per variation, raw kept all 307.",
+  "actual": {
+    "synthetic": true,
+    "recipe": {
+      "topicIds": [
+        "A02"
+      ],
+      "seed": 17,
+      "format": "constraints"
+    },
+    "taskId": "COMP-C722D15F",
+    "restored": 307,
+    "roundTripped": 307,
+    "originalTruncatedLoader": {
+      "rows": 300,
+      "firstOrder": 8,
+      "lastOrder": 307
+    },
+    "releasedLoader": {
+      "firstOrder": 1,
+      "lastOrder": 307,
+      "firstFlag": true,
+      "lastCorrect": true,
+      "aidEvents": [
+        {
+          "type": "hint_revealed",
+          "signature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A02\\\"],\\\"family\\\":\\\"constraints\\\",\\\"math\\\":{\\\"options\\\":[8,12,14,16,20],\\\"target\\\":20,\\\"clues\\\":[{\\\"topicId\\\":\\\"A02\\\",\\\"model\\\":{\\\"kind\\\":\\\"bill\\\",\\\"text\\\":\\\"每袋 3 枚徽章，买 n 袋后再送 2 枚。徽章总数\\\",\\\"diagram\\\":{\\\"kind\\\":\\\"bags\\\",\\\"labels\\\":[\\\"3 枚/袋\\\",\\\"n 袋\\\",\\\"另送 2 枚\\\"]}},\\\"allowed\\\":[\\\"62\\\"]}]}}\",\"variation\":\"如果取消条件 1，还有几张可能的号码卡？\"}",
+          "at": 1796500000001,
+          "id": "retained-early-aid"
+        },
+        {
+          "type": "hint_revealed",
+          "signature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A02\\\"],\\\"family\\\":\\\"constraints\\\",\\\"math\\\":{\\\"options\\\":[8,12,14,16,20],\\\"target\\\":20,\\\"clues\\\":[{\\\"topicId\\\":\\\"A02\\\",\\\"model\\\":{\\\"kind\\\":\\\"bill\\\",\\\"text\\\":\\\"每袋 3 枚徽章，买 n 袋后再送 2 枚。徽章总数\\\",\\\"diagram\\\":{\\\"kind\\\":\\\"bags\\\",\\\"labels\\\":[\\\"3 枚/袋\\\",\\\"n 袋\\\",\\\"另送 2 枚\\\"]}},\\\"allowed\\\":[\\\"62\\\"]}]}}\",\"variation\":\"如果取消条件 1，还有几张可能的号码卡？\"}",
+          "at": 1796500000002,
+          "id": "retained-tail-aid"
+        }
+      ],
+      "summaryEntries": 1
+    },
+    "identity": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A02\\\"],\\\"family\\\":\\\"constraints\\\",\\\"math\\\":{\\\"options\\\":[8,12,14,16,20],\\\"target\\\":20,\\\"clues\\\":[{\\\"topicId\\\":\\\"A02\\\",\\\"model\\\":{\\\"kind\\\":\\\"bill\\\",\\\"text\\\":\\\"每袋 3 枚徽章，买 n 袋后再送 2 枚。徽章总数\\\",\\\"diagram\\\":{\\\"kind\\\":\\\"bags\\\",\\\"labels\\\":[\\\"3 枚/袋\\\",\\\"n 袋\\\",\\\"另送 2 枚\\\"]}},\\\"allowed\\\":[\\\"62\\\"]}]}}\",\"variation\":\"如果取消条件 1，还有几张可能的号码卡？\"}",
+    "formal": "3b230f7f263ca648cdaa59c2f0dfd1b358173d5c",
+    "oldRetainedComparisonSource": {
+      "path": "muse/qa-browser-ui.js",
+      "sha256": "69a18f252d323e099bdcf3b64a3392f787e6119a0ff813c27ab90c7beb99e25b",
+      "sliceLimit": 300
+    },
+    "sourcePacketIDs": {
+      "0": "4117adf65ef023e4388ed9650d52dc40d34c1f466d2b6548afdff69c7f04ce8c",
+      "6": "819005906c0a251113a3acf6db2be912fb8cc8539a0200026d48952147347aa9",
+      "7": "2615a222e028bf693e8c7213ed7e55ac0c3fafe33b17925161141915ffa49cc4",
+      "10": "7d5596ea4107ad02dc604983c61459cc44321e17590ef31e527854c62b30e79c"
+    },
+    "actualDirectFunctionBytes": {
+      "const COMPETITION_VERSION=": "e4ec2230d79d3944ba731b7520aff3f8d7284e1d718ed25925d64827a3d750a7",
+      "const ProblemState=": "0a97b06af6d57df11004efa3125b9bf6804c5a822bdf39a75f02e66b4cf5db60",
+      "const EvidenceRules=": "0d3143aa5523ad79534cd2b7f91dae18c9b3d2b374e9180d5fb3a6b781124ea5",
+      "function competitionExtensionSnapshot(": "b0eb8620036cb6271ebba56754cea9974f94eb53e35f98dfa8cb9ea810e41c23",
+      "function competitionRestoreRecords(": "754c4b6d9064492f901e6275506c369047f536f5940eb30df2860f732a67b3d1",
+      "function competitionVariationSignature(": "4989d9ab30c8f13a1cfb86207895435d4cacdeb834410ffdf6e643267da4e4cb"
+    },
+    "testAdapter": "Original compiled ProgressStore on an isolated in-memory Storage adapter, no browser/localStorage or real learner archive touched."
+  },
+  "boundary": "No actual legacy learner archives read. Cannot recover past records already discarded by old loader. This proves precise over-300 variant record restoration/storage, not high-volume native browser journeys, cross-tab storage failures, rare legacy identity normalization or the entire WP23/R14 contract. No policy/gate/runtime modification or whole contract count increment."
+}
