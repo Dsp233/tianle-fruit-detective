@@ -1577,7 +1577,11 @@
           "detail": "alternative routes",
           "scope": "当前正式版本双引擎实际切换解法"
         }
-      ]
+      ],
+      "dec06NodeAdjudication": {
+        "status": "PARTIAL_RETAINED",
+        "evidenceRef": "dec06Hint10ThreeUntouchedH2Adjudication"
+      }
     },
     {
       "contractId": "FIX2-STATE-02",
@@ -11898,6 +11902,11 @@
         "status": "PRODUCT_DEFECT_BLOCKED",
         "evidenceRef": "dec03RouteNodeResidual",
         "fullOriginalContractPass": false
+      },
+      "dec06NodeAdjudication": {
+        "status": "PARTIAL_RETAINED",
+        "evidenceRef": "dec06Hint10ThreeUntouchedH2Adjudication",
+        "blocker": "Three confirmed new distinct context-specific H2 gaps; not the four closed #178 node repairs."
       }
     },
     {
@@ -14040,13 +14049,21 @@
     },
     {
       "id": 178,
-      "state": "OPEN",
+      "state": "CLOSED",
       "owner": "C/D1",
       "affected": [
         "RC72-CASE-M72-H-HINT-10"
       ],
       "run": 47010482015,
-      "scope": "Actual main reasoning-route per-node hint and demonstration only; no final answer replay. Chromium/WebKit 204/204 enabled routes, 974 nodes and 1957 hint stages per engine, all actual hint text visible and system demonstrations only. Last WebKit shard initially cancelled before browser execution; rerun job 143939996959 recovered artifact 15674579055, CRC/SHA exact, no repeat of other shards. The 859 generic H2 occurrences are risk candidates, not all adjudicated failures. Three exact dual-engine examples show missing actionable relation increment (#178). #167 remains closed. HINT-10 blocked on independent post-repair verification."
+      "scope": "Four original H2 target nodes in three route cases independently passed on current public release in Chromium/WebKit; current three observations are distinct and do not reopen this issue.",
+      "historicalDiscoveryScope": "Actual main reasoning-route per-node hint and demonstration only; no final answer replay. Chromium/WebKit 204/204 enabled routes, 974 nodes and 1957 hint stages per engine, all actual hint text visible and system demonstrations only. Last WebKit shard initially cancelled before browser execution; rerun job 143939996959 recovered artifact 15674579055, CRC/SHA exact, no repeat of other shards. The 859 generic H2 occurrences are risk candidates, not all adjudicated failures. Three exact dual-engine examples show missing actionable relation increment (#178). #167 remains closed. HINT-10 blocked on independent post-repair verification.",
+      "closedAt": "2026-12-06T01:23:44Z",
+      "independentRetest": {
+        "formal": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+        "evidenceCommit": "b6a630566b266175c033b353f005daf245c6f7e1",
+        "evidencePath": "tools/r11-product/d1-dec06-public-178-179-retest.json",
+        "status": "PASS_AFFECTED_ASSERTIONS_ONLY"
+      }
     }
   ],
   "normalNavigationDelta": {
@@ -25741,5 +25758,71 @@
     "newSubmissions": 0,
     "scope": "Both engines normal resume passed ninth slot directly advances tenth slot. Actual old attempt identity differs only by parameter within same family. New editing item available, variant blocked by missing C01 knowledge. No new learner answer, no T2/T3, no four-profile or same wrong-to-scaffold chain, no contract promotion.",
     "newlySigned": []
+  },
+  "dec06Hint10ThreeUntouchedH2Adjudication": {
+    "status": "PARTIAL_RETAINED",
+    "formal": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+    "evidenceCommit": "e3f772a4a44f21b360a2263c9a18baaa25b96975",
+    "evidencePath": "tools/r11-product/d1-dec06-hint10-three-untouched-h2-adjudication.json",
+    "evidenceGitBlob": "14fbc3961ad8d068ecd4cb06a068c04dc1a65d94",
+    "originalArchiveSourceRun": 47010482015,
+    "originalShardsPassedCRCAndSHA": 24,
+    "originalRoutesPerEngine": {
+      "chromium": 204,
+      "webkit": 204
+    },
+    "dualEngineGroups": [
+      {
+        "engine": "chromium",
+        "version": "153.0.8010.0",
+        "observedNodeCount": 3,
+        "finalSubmissions": 0
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "observedNodeCount": 3,
+        "finalSubmissions": 0
+      }
+    ],
+    "currentDistinctUnfixedNodes": [
+      {
+        "case": "routes-0012",
+        "task": "COMP-8EB0A25B",
+        "route": "family-quantities",
+        "node": "extra-boxes",
+        "missingActionableIncrement": "H2 identifies neither the two box counts to compare nor the cancellation/subtraction relation; it does not distinguish box counts from the given mass."
+      },
+      {
+        "case": "routes-0072",
+        "task": "COMP-D23D937A",
+        "route": "three-regions",
+        "node": "shared-width",
+        "missingActionableIncrement": "H2 does not identify the side length and horizontal displacement as the paired conditions or say to use their difference; it does not distinguish horizontal from vertical displacement."
+      },
+      {
+        "case": "routes-0124",
+        "task": "COMP-9C0E09B1",
+        "route": "family-quantities",
+        "node": "rectangle-area",
+        "missingActionableIncrement": "H2 does not identify length and perpendicular width as the pair, multiplication as their relationship, or that this node concerns the whole rectangle, not dividing by two yet."
+      }
+    ],
+    "closedIssue178": {
+      "issue": 178,
+      "status": "CLOSED",
+      "closedAt": "2026-12-06T01:23:44Z",
+      "evidenceCommit": "b6a630566b266175c033b353f005daf245c6f7e1",
+      "fixedScope": "Four original H2 target nodes in three route cases independently passed on current public release in Chromium/WebKit; current three observations are distinct and do not reopen this issue."
+    },
+    "scope": "Orig 204 routes per engine must be checked per node for figure/text and meaningful increments. 859 generic H2 occurrences per engine are historical risk references, not an individually adjudicated defect count. Three additional distinct exact cases currently fail the actionable H2 increment in both engines. No final answer submitted, no real learner or whole-contract claim. Remaining result is partial; no new issues created.",
+    "newlySigned": [],
+    "signedDelta": 0,
+    "countsAfter": {
+      "signed": 178,
+      "assigned": 214,
+      "internal": 22,
+      "external": 14
+    }
   }
 }
