@@ -1,0 +1,97 @@
+{
+  "status": "PASS_INDEPENDENT_SCOPED_CANDIDATE_NOT_PUBLIC",
+  "candidate": "57cd2075b4e3c206786cf5278bb69d16548708cd",
+  "currentBaseline": "cbcd0ed8af75386dc7434345af6c34487431ea96",
+  "candidateIndexSHA256": "e3321564668b27574dc62deff21e50e3ec2a8bd9c71a12bc0ef92b70c7b5d2d6",
+  "candidateReadingDataSHA256": "24b47525b2717594c3290a6aa2bb9a703869c084d996447475a1a323143e4502",
+  "priorIndependentReview": "14a4079d06f4df5090e2b0187467cf4ebc55ee61",
+  "oldToCurrentIdentity": "fe4b1c85d418ead64447ebb55889ef84dedbf96b",
+  "static": {
+    "indexedQuestionIds": 1203,
+    "materialObjects": 433,
+    "changedQuestionFields": {
+      "R2-S21-3": [
+        "prompt"
+      ],
+      "R2-S72-2": [
+        "prompt"
+      ],
+      "R2-S72-X": [
+        "prompt"
+      ]
+    },
+    "changedOtherMaterialFields": 0,
+    "pinyin": {
+      "prior3231RetainedWithoutChange": true,
+      "newPromptsOnly": 3,
+      "newHanAnnotated": [
+        37,
+        35,
+        39
+      ]
+    },
+    "unchanged": [
+      "indexed ID set",
+      "passages",
+      "choices",
+      "keys",
+      "hints and explanations",
+      "sourceQuestion"
+    ],
+    "caveat": "Static Pinyin coverage checks alignment and presence only, not actual acoustics."
+  },
+  "semantics": [
+    {
+      "id": "R2-S72-2",
+      "decision": "3→5 is unique. Passage gives 1,2,3,3,4,6; each stall needs its matching number. 4→5 leaves 4 missing and duplicate 3; 6→3 leaves 5 and 6 missing. No blank allowed.",
+      "originalKeyRetained": 1
+    },
+    {
+      "id": "R2-S72-X",
+      "decision": "2 is unique: numbers 3 and 5 absent; extra 2 and 4 can be changed to them, at least two. One cannot supply both; three is not minimal. No blank allowed.",
+      "originalKeyRetained": 0
+    },
+    {
+      "id": "R2-S21-3",
+      "decision": "Check timestamps/sources, then separate verified from unconfirmed, then broadcast and correct with future confirmed information. Any of other five permutations breaks one of these precedence relations; the revised prompt explicitly includes after-broadcast arrangements.",
+      "originalKeyRetained": [
+        1,
+        0,
+        2
+      ]
+    }
+  ],
+  "native": {
+    "engines": [
+      "Chromium 153.0.801.0",
+      "WebKit 26.0"
+    ],
+    "ordinaryRoutes": 6,
+    "allOptionsAndStemVisible": true,
+    "optionalByNormalButtonAfterCore": true,
+    "profile": "disposable localhost contexts; synthetic prerequisites only; no real learner records",
+    "responseByteIdentity": true
+  },
+  "compatibility": {
+    "originalRootSHA256": "e17576fd87f7dee298fa5da234fd3fe8789db3b4878e25a9ac4472019d2ed11e",
+    "sequence": "ordinary old Day72 core one native attempt then native next-item draft; upgrade same anonymous localhost browser without injecting/replacing state",
+    "bothEngines": {
+      "keptOneOriginalAttempt": true,
+      "oldEventsExactPrefix": true,
+      "backupByteIdentical": true,
+      "affectedSessionAndDraftExactArchive": true,
+      "affectedSessionNotActive": true,
+      "oneUpgradePerProfile": true
+    },
+    "verifiedPreservedOldEvents": {
+      "chromium": 6,
+      "webkit": 7
+    },
+    "from": "144090d5fdbf401a68bb8ad1584bf364e6815f28d08b0ff597d82019998043c1",
+    "to": "5d9e20827ac6d33a8cd2fa9f53b9ddfeba0e928d8f49d0a7aacf765595355c20",
+    "limits": "Representative affected Day72 only; no new claims for all history or unaffected suspended sessions."
+  },
+  "blinding": "Prior independent review supplied rationale; replacement scoped adjudication was not newly blinded because original keys were disclosed during handoff. Judgments derive from independent passage and alternatives.",
+  "signedDelta": 0,
+  "limits": "No deployment, public test or whole RD-10 promotion. Prior untouched denominator retained and lesser findings still adjudicated to exact original category."
+}
