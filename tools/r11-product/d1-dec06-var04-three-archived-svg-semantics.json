@@ -1,0 +1,112 @@
+{
+  "run": 46150701685,
+  "observedFormal": "fcef9785308363379b028129871c92700e1f93d4",
+  "frozenTransferLedgerSha256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+  "originalUniqueRows": 151,
+  "archive": [
+    {
+      "artifact": 15265352066,
+      "zipSha256": "4b68fa7c87c2477bcae1702549e7c44f9d57751f1a6a2f8b55a0a09895d7758e",
+      "member": "d1-visual-semantic-chromium-0.json",
+      "memberSha256": "7b8c57984c4dbd507cd6dc6d93bc300ec5c091206bb9a589cddf6155613f1388",
+      "rows": 38,
+      "CRC": "PASS"
+    },
+    {
+      "artifact": 15265711510,
+      "zipSha256": "16f0b47799f5147754cb3478d4bbd84d1074e4530bb0495e91bf671ff3711fe3",
+      "member": "d1-visual-semantic-chromium-1.json",
+      "memberSha256": "daa6f75d83516b3eaca15f8039ae3cff7b933dc93e98919f0cad701049e794ce",
+      "rows": 38,
+      "CRC": "PASS"
+    },
+    {
+      "artifact": 15264938586,
+      "zipSha256": "b208355d7ed74e2f7eb033fd483a280b28e0a102f2ebb66aa8ed7693af2ab410",
+      "member": "d1-visual-semantic-chromium-2.json",
+      "memberSha256": "7fe11b394608f16f67c41c5ab86820bf2ac11a718c714426f391382f60f8a8a8",
+      "rows": 38,
+      "CRC": "PASS"
+    },
+    {
+      "artifact": 15265761495,
+      "zipSha256": "75b30e4248d6c0df7a48b8c942835f7d39281e5a3868f555091bb94e16cb4451",
+      "member": "d1-visual-semantic-chromium-3.json",
+      "memberSha256": "ec987a26702f61f138c102e6cf9a5c845e51ecbf0d1f1a38c71be547515a1fc4",
+      "rows": 37,
+      "CRC": "PASS"
+    }
+  ],
+  "results": [
+    {
+      "case": "M72-I0121",
+      "originalTransfer": "transfer-0025",
+      "artifact": 15265352066,
+      "task": "COMP-0C71AABB",
+      "recipe": {
+        "familyId": "gridDetour",
+        "configuration": "gridDetour",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "h2MainSvgSha256": "f986c9d5b22912d3e8d3128a2d0e20711117d3c4566ad9a05a67535384cafd44",
+      "h1VariantSvgSha256": "34f700b8d048defa14dc063f477c00e70a69bdd50024ce490004961633186414",
+      "h2VariantSvgSha256": "34f700b8d048defa14dc063f477c00e70a69bdd50024ce490004961633186414",
+      "noSvgInitiallyOrAtFreshVariant": true,
+      "observed": "Original P at grid (2,2). Same 3×3 lattice in variant, P and its circle absent; only highlighted vertical A→next vertex, exactly one upward step. Present in H1 and H2.",
+      "independentMath": "Remaining moves after compulsory up: 3R+2U, choose(5,2)=10; baseline bypasses P: choose(6,3)−choose(4,2)choose(2,1)=8.",
+      "assertion": "PASS_REMOVED_BLOCKER_AND_EXACT_FIRST_UP_STROKE"
+    },
+    {
+      "case": "M72-I0236",
+      "originalTransfer": "transfer-0048",
+      "artifact": 15265761495,
+      "task": "COMP-D23D937A",
+      "recipe": {
+        "familyId": "overlapProbability",
+        "configuration": "overlapProbability",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "h2MainSvgSha256": "0dd17e4fc86732239246ed7e2bfbcf366c670d4354797067309521a445982c48",
+      "h1VariantSvgSha256": "3d7c7241e98c9e64f62b7658a03f2734ed4b4daa147855798ec5878e09a86c3a",
+      "h2VariantSvgSha256": "3d7c7241e98c9e64f62b7658a03f2734ed4b4daa147855798ec5878e09a86c3a",
+      "noSvgInitiallyOrAtFreshVariant": true,
+      "observed": "Overlap 1×4 and displacements 5 right, 2 up unchanged. New dashed sample boundary overlays first square exactly, not union or second square. SVG accessible label names first paper.",
+      "independentMath": "4/68=1/17 in union; 4/36=1/9 in first square; no final ratio added as a graphic label.",
+      "assertion": "PASS_SAMPLING_DOMAIN_ONLY_CHANGES_AND_OVERLAP_PRESERVED"
+    },
+    {
+      "case": "M72-I0626",
+      "originalTransfer": "transfer-0126",
+      "artifact": 15265761495,
+      "task": "COMP-42F8DB57",
+      "recipe": {
+        "familyId": "rectanglePointAreas",
+        "configuration": "rectanglePointAreas",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "h2MainSvgSha256": "750c41d0fb471aa95e2aaba90f9db0815a088c1b3420fa1b129d4a8e266b422b",
+      "h1VariantSvgSha256": "7a0f9cd1d66da5aa37df398d1842c0b57716d302048b859404430aaeefd20866",
+      "h2VariantSvgSha256": "7a0f9cd1d66da5aa37df398d1842c0b57716d302048b859404430aaeefd20866",
+      "noSvgInitiallyOrAtFreshVariant": true,
+      "observed": "Left label 6→7 at left region; right label 12→? at right region, top 15 unchanged. Bottom is also marked unknown, right target disambiguated by actual prompt, not separately highlighted. P drawing coordinates do not move; explicit caption makes graphic schematic, masses/areas by labels only.",
+      "independentMath": "Left+right stays 18; new right is 11; neither 11 nor completed solution displayed in either hint SVG.",
+      "assertion": "PASS_CHANGED_VALUES_AND_RIGHT_TARGET_NOT_DISCLOSED; NO_CLAIM_THAT_POSITION_ANIMATES_OR_RIGHT_IS_UNIQUE_GRAPHICAL_MARKER"
+    }
+  ],
+  "scope": "Three exact semantic assertions on saved, real Chromium main/variant H1/H2 output from the original run; no current browser rerun, learner submission, artificial evidence, font/physical claim, or complete 151-case statement. Geometry/captions checked against variant, not merely SVG presence. M72-I0626 is label-only; no motion/target highlighting claim. Current formal unchanged fc1c5e5. Counts unchanged.",
+  "originalContracts": [
+    "RC72-CASE-M72-H-VAR-04",
+    "RC72-CASE-M72-H-VIS-04",
+    "V13-VIC-01",
+    "V13-VIC-02",
+    "V13-VIC-09"
+  ],
+  "counts": {
+    "D1Signed": 178,
+    "D1Total": 214,
+    "newlySigned": 0
+  }
+}
