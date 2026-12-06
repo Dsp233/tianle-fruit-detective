@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 159,
-  "remaining": 35,
+  "incrementalScopeSignoff": 160,
+  "remaining": 34,
   "delta": [
     {
       "id": "R14",
@@ -13746,93 +13746,6 @@
         "status": "BLOCKED_REAL_UAT",
         "reason": "Original requires actual child/adult/physical iPad or audible listening; no synthetic substitution."
       }
-    },
-    {
-      "id": "V12-READ-02",
-      "index": 367,
-      "route": "reading-profile-support",
-      "priorDecision": {
-        "status": "PARTIAL_RETAINED",
-        "reason": "W1独立复验60道，不能直接以编辑审读336题冒充120道盲审；此前独立阅读实际作答回执保留，需按唯一题ID计算余下。",
-        "originalScopeRetained": true
-      },
-      "profile": null,
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "历史60道独立复验及诊断独立证据",
-        "missing": "原课程120道唯一盲审分母未闭合",
-        "evidence": [
-          {
-            "artifacts": [
-              15339423555,
-              14980315562
-            ],
-            "scope": "Current packet original text and exact historical W1 reviewed material. Current packet SHA256 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e."
-          }
-        ]
-      },
-      "nov30TargetedClosure": {
-        "status": "PARTIAL_RETAINED",
-        "missing": "60 additional semantic answers verified; 120 strict blind denominator not closed because historical key summaries visible, and full original distractor/evidence-sentence scope not independently verified.",
-        "evidence": [
-          {
-            "run": 46349844908,
-            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
-            "artifacts": [
-              {
-                "id": 15346290213,
-                "sha256": "27a18be24b71073d42cce5afaa3e1919e46fd77e93f304a01ee00f95778ab4f6"
-              }
-            ],
-            "scope": "60 distinct new course IDs, frozen derivations commit 86ea5602497af1d775469a586451cc7e3f4e0f12 before current key comparison. 60/60 match, 58 direct + sequence/strip equivalent. Historical W1 summaries visible to reviewer; strictBlind=false. Exclude grid answer leak R2-S68-1, replace R2-S76-1. No learner credit."
-          }
-        ]
-      },
-      "dec01Continuation": {
-        "status": "PARTIAL_RETAINED",
-        "evidence": [
-          {
-            "status": "HANDOFF_REQUIRED_INDEPENDENT_CONTEXT",
-            "qualified": 60,
-            "denominator": 120,
-            "remaining": 60,
-            "file": "D2_course_blind_review_60.json",
-            "sha256": "3c2c8143107b7710bcef01cb50a6a78469851a8ac4abf911331ce5abc8c4cfdc",
-            "scope": "Prepared answer-free 60 unique items. No isolated reviewer available in this execution context; provide package only to fresh independent reviewer, freeze each ID/answer/evidence/rejected distractors/ambiguities before key comparison. No ordinary correctness replay or new blind credit."
-          }
-        ],
-        "originalMissingRetained": true
-      },
-      "dec05Correction": {
-        "status": "PARTIAL_RETAINED",
-        "qualified119": true,
-        "historical": 60,
-        "currentUnambiguous": 59,
-        "ambiguity": "R2-S46-X",
-        "issue": 185,
-        "sourceRef": "tools/r11-product/d2-dec05-reading-semantic-receipt.json",
-        "replacementFreeze": "ee28c13ce272eef8b481be526a0bdbffec22f756",
-        "replacementRun": 47516502463,
-        "scope": "Earlier 60-item semantic review overlaps the present masked packet: do not add as extra unique items. Exclude the already documented literal guard conflict from qualified denominator. Retain old attempted signoff and superseding correction for traceability."
-      },
-      "dec05ReplacementChecked": {
-        "status": "PARTIAL_RETAINED",
-        "ref": "614cabc754184a7fc4f748fe15074449d0a109ab",
-        "replacement": "R2-S43-1",
-        "match": true,
-        "semanticNonAmbiguousUnique": 120,
-        "strictBlindQualifiedRetained": 60,
-        "missing": "Original handoff requires fresh separately isolated reviewer; current 60 same-context answer-masked evidence not independently certified; previous 60 qualified retained. R2-S46-X ambiguity separately #185."
-      },
-      "dec06PublicScopedRetest": {
-        "status": "PARTIAL_RETAINED_SPECIFIC_DEFECT_RESOLVED",
-        "issue": 185,
-        "receipt": {
-          "commit": "21ab3908dc7b63ae77ed722206ac1b16354c3c56",
-          "path": "tools/r11-product/d-r11-d2-dec06-public-180-185-retest.json"
-        },
-        "remaining": "Exact R2-S46-X ambiguity removed and verified. RD-10 prior exposure/strict anchor and distractor breadth, V12-READ-02 separate blind reviewer still remain."
-      }
     }
   ],
   "limits": "Scope evidence only, not whole original contract PASS; #148 completed closed; remaining original internal assertions not reclassified as external. No product/global ledger modification.",
@@ -25907,5 +25820,112 @@
       }
     },
     "scope": "Exact original condition/pixel completeness. 191 unchanged known review refs + 2 corrected and independent public dual-engine source-label cases, 193/193. Five actual public entry manifests matched frozen candidate; 284 original figure payloads and 648 other child records unchanged. Native full learner path, AX disclosure/fallback stages not inferred."
+  },
+  "dec06V12Read02IndependentBlindClosure": {
+    "formal": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+    "newlySigned": [
+      "V12-READ-02"
+    ],
+    "countsAfter": {
+      "signed": 160,
+      "internal": 21,
+      "external": 13
+    },
+    "evidence": {
+      "preflight": "c18d75a7a07ae5d035a293514302b758c7bc3cd9",
+      "freshReviewerAnswerOnlyFreeze": "e6a9cb6703dde51b106b7f3559011038e354adf7",
+      "postFreezeMatchReceipt": "5b739b352463669f1755a5e62b06065dbe3bc783",
+      "priorDistinctQualified": 60,
+      "newDistinctQualified": 60,
+      "distinctQualifiedTotal": 120
+    },
+    "priorContext": {
+      "id": "V12-READ-02",
+      "index": 367,
+      "route": "reading-profile-support",
+      "priorDecision": {
+        "status": "PARTIAL_RETAINED",
+        "reason": "W1独立复验60道，不能直接以编辑审读336题冒充120道盲审；此前独立阅读实际作答回执保留，需按唯一题ID计算余下。",
+        "originalScopeRetained": true
+      },
+      "profile": null,
+      "nov30ClosureDecision": {
+        "status": "PARTIAL_RETAINED",
+        "covered": "历史60道独立复验及诊断独立证据",
+        "missing": "原课程120道唯一盲审分母未闭合",
+        "evidence": [
+          {
+            "artifacts": [
+              15339423555,
+              14980315562
+            ],
+            "scope": "Current packet original text and exact historical W1 reviewed material. Current packet SHA256 071fdab76d836f9f38249a426a384d85b53e99e8f8e6975ca8b15bb166f1407e."
+          }
+        ]
+      },
+      "nov30TargetedClosure": {
+        "status": "PARTIAL_RETAINED",
+        "missing": "60 additional semantic answers verified; 120 strict blind denominator not closed because historical key summaries visible, and full original distractor/evidence-sentence scope not independently verified.",
+        "evidence": [
+          {
+            "run": 46349844908,
+            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
+            "artifacts": [
+              {
+                "id": 15346290213,
+                "sha256": "27a18be24b71073d42cce5afaa3e1919e46fd77e93f304a01ee00f95778ab4f6"
+              }
+            ],
+            "scope": "60 distinct new course IDs, frozen derivations commit 86ea5602497af1d775469a586451cc7e3f4e0f12 before current key comparison. 60/60 match, 58 direct + sequence/strip equivalent. Historical W1 summaries visible to reviewer; strictBlind=false. Exclude grid answer leak R2-S68-1, replace R2-S76-1. No learner credit."
+          }
+        ]
+      },
+      "dec01Continuation": {
+        "status": "PARTIAL_RETAINED",
+        "evidence": [
+          {
+            "status": "HANDOFF_REQUIRED_INDEPENDENT_CONTEXT",
+            "qualified": 60,
+            "denominator": 120,
+            "remaining": 60,
+            "file": "D2_course_blind_review_60.json",
+            "sha256": "3c2c8143107b7710bcef01cb50a6a78469851a8ac4abf911331ce5abc8c4cfdc",
+            "scope": "Prepared answer-free 60 unique items. No isolated reviewer available in this execution context; provide package only to fresh independent reviewer, freeze each ID/answer/evidence/rejected distractors/ambiguities before key comparison. No ordinary correctness replay or new blind credit."
+          }
+        ],
+        "originalMissingRetained": true
+      },
+      "dec05Correction": {
+        "status": "PARTIAL_RETAINED",
+        "qualified119": true,
+        "historical": 60,
+        "currentUnambiguous": 59,
+        "ambiguity": "R2-S46-X",
+        "issue": 185,
+        "sourceRef": "tools/r11-product/d2-dec05-reading-semantic-receipt.json",
+        "replacementFreeze": "ee28c13ce272eef8b481be526a0bdbffec22f756",
+        "replacementRun": 47516502463,
+        "scope": "Earlier 60-item semantic review overlaps the present masked packet: do not add as extra unique items. Exclude the already documented literal guard conflict from qualified denominator. Retain old attempted signoff and superseding correction for traceability."
+      },
+      "dec05ReplacementChecked": {
+        "status": "PARTIAL_RETAINED",
+        "ref": "614cabc754184a7fc4f748fe15074449d0a109ab",
+        "replacement": "R2-S43-1",
+        "match": true,
+        "semanticNonAmbiguousUnique": 120,
+        "strictBlindQualifiedRetained": 60,
+        "missing": "Original handoff requires fresh separately isolated reviewer; current 60 same-context answer-masked evidence not independently certified; previous 60 qualified retained. R2-S46-X ambiguity separately #185."
+      },
+      "dec06PublicScopedRetest": {
+        "status": "PARTIAL_RETAINED_SPECIFIC_DEFECT_RESOLVED",
+        "issue": 185,
+        "receipt": {
+          "commit": "21ab3908dc7b63ae77ed722206ac1b16354c3c56",
+          "path": "tools/r11-product/d-r11-d2-dec06-public-180-185-retest.json"
+        },
+        "remaining": "Exact R2-S46-X ambiguity removed and verified. RD-10 prior exposure/strict anchor and distractor breadth, V12-READ-02 separate blind reviewer still remain."
+      }
+    },
+    "scope": "Exact original 120-row blinded reading review closed: 60 previously qualified and 60 distinct newly reviewed by a separate fresh isolated reviewer. Answers, passage quotations, and distractor analysis matched after answer-only freeze. Earlier same-context masked evidence is not counted; RD-10 larger scope and external acceptance unchanged."
   }
 }
