@@ -1,0 +1,64 @@
+{
+  "contract": "RD-19",
+  "status": "PASS_CANDIDATE_SOURCE_ART_ONLY_PENDING_RELEASE_AND_ACTIVE_PATH",
+  "dateUtc": "2026-12-06T15:59:00.384Z",
+  "formal": "22a6d2e443dd09d42fe0a7a728d8634460e1d54c",
+  "candidateArchive": {
+    "libraryId": "libfile_af4657a618888191862686c6a9273121",
+    "sha256": "329dc48e174eddadc328b0fce17419469a2cf4169005087fa960ae130fa0f94e",
+    "members": 9,
+    "zipIntegrity": "PASS"
+  },
+  "materialIds": [
+    "R2-D049-CORE",
+    "R2-D049-EXTRA"
+  ],
+  "panel": 2,
+  "formalArtSHA256": "1c79a99762cbf398b68ef70354289503252c2b1d6ba45392940eb238cc4b1065",
+  "candidateArtSHA256": "e878de35d9d99fc3fcbd244872b562d199097ae386dafa492f797839250982da",
+  "independentActualQA": {
+    "review": "Compared original and candidate panel renders, then decoded candidate bytes from actual candidate archive, checked embedded panel copy against the WebP and raw pixel diff against the exact original. C generation script was not used.",
+    "expectedExamplesPreserved": [
+      "blue square accepted",
+      "blue circle rejected",
+      "red square rejected"
+    ],
+    "observedBadOrRuleOutput": [
+      "blue square",
+      "blue circle (erroneously sent)",
+      "red square (erroneously sent)"
+    ],
+    "distinction": "The original fixed check/X/X sample marks remain on the tabletop; all three actual pass cards now visibly appear together in the output crate to the right of the conveyor. The sign still says ‘蓝色或者方形就送出’ as the deliberately flawed trial rule.",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "cuts": [
+      0,
+      512,
+      1024,
+      1536
+    ],
+    "changedPixels": 30548,
+    "exactChangeBoundingBoxExclusive": [
+      782,
+      715,
+      1024,
+      842
+    ],
+    "changedOutsideDeclaredPatch": 0,
+    "panelsOneAndThreeExact": true,
+    "baseArtMapGitBlob": "e8c83bd1d12b68d5a5708f170373adf18a1658be",
+    "changedMapKeys": [
+      "49"
+    ],
+    "changedMapFields": [
+      "path",
+      "sourceFile",
+      "sourceSha256"
+    ]
+  },
+  "beforeReceipt": "c9c6a8cc1d28e0b656938dd5922c6f6832a00c57",
+  "next": "C must integrate into existing build; formal paired Core/Extra WebKit/Chromium product confirmation and existing release gates remain separate. Other RD-19 scope and no signoff delta unchanged.",
+  "signedDelta": 0
+}
