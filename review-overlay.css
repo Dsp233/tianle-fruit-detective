@@ -31,3 +31,7 @@
 .review-selection-handle[data-edge="sw"]{left:-14px;bottom:-14px;cursor:nesw-resize}
 .review-selection-handle[data-edge="se"]{right:-14px;bottom:-14px;cursor:nwse-resize}
 .review-selection-actions{position:fixed;z-index:42;right:12px;bottom:92px;display:flex;background:#fff;gap:6px;padding:6px;border:1px solid #dce2e8;border-radius:12px;box-shadow:0 4px 14px #1a355323;pointer-events:auto}
+
+/* Only the public formal toolbar is in-flow until reviewing is explicitly enabled. */
+.review-surface.is-formal{position:static}
+.review-surface.is-formal:not(.is-review) .review-toolbar{position:static;inset:auto;width:max-content;max-width:calc(100% - 16px);margin:8px auto;flex-wrap:wrap}
