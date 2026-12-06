@@ -3,8 +3,8 @@
   "product": "167981868986a3ee8c63de294565c6055daa9b5e",
   "source": "tools/r11-product/d-r11-remaining-adjudicated-routes-20261127.json",
   "assigned": 194,
-  "incrementalScopeSignoff": 156,
-  "remaining": 38,
+  "incrementalScopeSignoff": 157,
+  "remaining": 37,
   "delta": [
     {
       "id": "R14",
@@ -13418,110 +13418,6 @@
       }
     },
     {
-      "id": "FIX2-FAMILY-04",
-      "index": 571,
-      "route": "parent-history-scope",
-      "priorDecision": {
-        "status": "NEEDS_EXACT_ASSOCIATION"
-      },
-      "profile": null,
-      "nov30ClosureDecision": {
-        "status": "PARTIAL_RETAINED",
-        "covered": "已保存竞赛记录未改变",
-        "missing": "家长视图中异常格式与正常三来源隔离",
-        "evidence": [
-          {
-            "runs": [
-              46347497961,
-              46347935215
-            ],
-            "artifacts": [
-              15344936500,
-              15344233497,
-              15345330736,
-              15344712820
-            ],
-            "scope": "Actual competition wrong retained; legacy sample not visible; RTM unlock timeout; parent progress control absent."
-          }
-        ]
-      },
-      "nov30TargetedClosure": {
-        "status": "PARTIAL_RETAINED",
-        "missing": "Three-source regular projection proved; support-only and malformed input boundary not tested in same parent route.",
-        "evidence": [
-          {
-            "run": 46350257865,
-            "formal": "167981868986a3ee8c63de294565c6055daa9b5e",
-            "artifacts": [
-              {
-                "id": 15345927287,
-                "sha256": "2338ab4002bd041a77adec9c8a8a2a06e03b72341819832332fdb98fd4d620da"
-              },
-              {
-                "id": 15345992423,
-                "sha256": "a61290ac9ebf0f1be12ec8176191bc6c56e72b5f2bfd7c1e496a62fa5d6fea18"
-              }
-            ],
-            "scope": "Both engines ZIP CRC/SHA verified; retained actual wrong COMP-E3BFBF87 and RTM-2023-01-DECISION, native legacy counterBuild T-A01-01-1 one dot then check wrong. Parent displays one submission per source, each wrong, exact RTM review IDs (chromium rtm-1796010671216-0qhqhjjo; webkit rtm-1796010727231-gcmfs3bj); incomplete RTM group not credited independent; legacy guided transfer not independent; parent read leaves sources exact; old competition and RTM stores exact before/after. No common queue for all sources claimed."
-          }
-        ]
-      },
-      "dec01ActualContinuation": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "Both engines C17 restored original support-only wrong+correct probe events and native parent route; current independent and support queue empty after correction; prior events exact. Cannot distinguish exclusion of still-active wrong support-only attempt or malformed input boundary; keep residual.",
-        "evidence": [
-          {
-            "run": 46568905876,
-            "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-            "artifacts": [
-              {
-                "id": 15448814120,
-                "sha256": "cd5bc6bd0a2ebd29c8b0e049841e02746bf732b22966bea7152606824acda509",
-                "scope": "Chromium C17 parent projection"
-              },
-              {
-                "id": 15449422709,
-                "sha256": "202470c1993ed42f6bc24fab49aeb2cbd1b8ce0863d8ec57bf3d4d52f9750276",
-                "scope": "WebKit C17 parent projection"
-              }
-            ],
-            "verifiedCRC": 2,
-            "verifiedSHA256": 2
-          }
-        ],
-        "originalMissingRetained": true
-      },
-      "dec01NativeResidualBatch": {
-        "status": "PARTIAL_RETAINED",
-        "scope": "Unresolved support queue source boundary now demonstrated; malformed-format three-source isolation not covered.",
-        "evidence": {
-          "run": 46575608163,
-          "formal": "2cd04c699904ed252a774f4f2cb2dc211f6da4c3",
-          "artifacts": [
-            {
-              "id": 15452358741,
-              "name": "r11-d2-dec01-remaining-support-chromium",
-              "sha256": "9ee1ed1ff37a385d6fdb4a4661447346e98810af6b0d3aa27b356d11aed7fe7e"
-            },
-            {
-              "id": 15451444335,
-              "name": "r11-d2-dec01-remaining-support-webkit",
-              "sha256": "59f46a93137410cd05584c2d8c95184adc12781c85aba197c55b72d5692a38d9"
-            }
-          ],
-          "verifiedCRC": 2,
-          "verifiedSHA256": 2
-        },
-        "originalMissingRetained": true
-      },
-      "dec04FamilyMalformed": {
-        "status": "PRODUCT_DEFECT_BLOCKED",
-        "evidenceRef": "dec04FamilyMalformed",
-        "issue": 181,
-        "scope": "Three exact synthetic malformed fixture forks per engine, public release identity matched QA normal source; no actual user corruption or public route overclaim. Preserve original contract, independent C fix and D retest."
-      }
-    },
-    {
       "id": "FIX2-P1-04",
       "index": 583,
       "route": "holdout-supply-identity",
@@ -25846,5 +25742,30 @@
     "newlySigned": [
       "RD-05"
     ]
+  },
+  "dec06Family04PublicClosure": {
+    "formal": "5910a8e694d8ba649ef6833ee1da9d569dfbca79",
+    "registrationAndDeployment": {
+      "prs": [
+        186,
+        187
+      ],
+      "run": 47591472358
+    },
+    "newlySigned": [
+      "FIX2-FAMILY-04"
+    ],
+    "countsAfter": {
+      "signed": 157,
+      "internal": 24,
+      "external": 13
+    },
+    "evidence": {
+      "commit": "5066bb0fff57d81f2fdc5a6e8d9c9ddcd9000c88",
+      "path": "tools/r11-product/d-r11-d2-dec06-public-181-retest.json",
+      "priorSupportOnlyRun": 46575608163,
+      "issue": 181
+    },
+    "scope": "The D independent public QA normal two-engine retest completes the only remaining original malformed-format parent queue assertion. One valid record from each source and the existing support-only boundary preserved; malformed legacy, competition and RTM isolated with explanatory per-source notices, original storage and export retained, no dangerous link or crash. No new UAT or broad parent path certification."
   }
 }
