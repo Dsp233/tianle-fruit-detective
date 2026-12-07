@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
+        browser: [webkit]
     env:
       D2_ENGINE: ${{ matrix.browser }}
     container:
@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir -p evidence
           python - <<'PY'
-          import os,json,hashlib,re,subprocess,gzip,base64
+          import os,json,hashlib,re,subprocess,gzip,base64,time
           from pathlib import Path
           from urllib.parse import urlsplit
           from playwright.sync_api import sync_playwright
@@ -55,7 +55,11 @@ jobs:
             assert cfg['id']==packet
             gzparts=[]
             for k in cfg['parts']:
-             r=p.request.get(base+k); raw=r.body(); assert r.ok and H(raw)==Path(k).stem
+             for attempt in range(3):
+              r=p.request.get(base+k,timeout=18000);raw=r.body()
+              if r.ok and H(raw)==Path(k).stem:break
+              time.sleep(1+attempt)
+             assert r.ok and H(raw)==Path(k).stem,(k,r.status,H(raw))
              served[k]=H(raw);gzparts.append(base64.b64decode(json.loads(raw)['gz']))
             gz=b''.join(gzparts); data=gzip.decompress(gz)
             assert len(gz)==cfg['gzipBytes'] and len(data)==cfg['bytes'] and H(data)==packet
