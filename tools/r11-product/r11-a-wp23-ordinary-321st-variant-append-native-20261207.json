@@ -1,0 +1,55 @@
+{
+  "scope": "RC69-RETENTION-001 new normal variant append after 320 archived synthetic extension events",
+  "releaseBefore": {
+    "mode": "release",
+    "sourceSha": "0cf93eeaef3c2f4e9e41ccd52351e3a5c808c53a"
+  },
+  "fixtureSHA256": "304163d3ab56328922db1a754a7b274c6661fb04ad7b06ebcb33d269d8fa09a6",
+  "baselineOldRowSHA256": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+  "engine": "143.0.7499.0",
+  "entrySHA256": "3a87a53e68e77c6c475c579c216906005a81d5e824b9e07aa44761f3b49ee1aa",
+  "fixtureOnlyDeclarations": [
+    "A01",
+    "A02",
+    "original source"
+  ],
+  "afterFreshOriginalStart": {
+    "view": "competition",
+    "session": "1796609464152-7yw3d0",
+    "target": "COMP-ED8A0EC6",
+    "main": "交换数字"
+  },
+  "targetVariantPrompt": "现在改为两个数字相差 4，交换前后两个数的和仍与原题相同。满足条件的较小两位数是多少？ 🔊",
+  "feedback": "这次还没答对。条件已经改变。把得到的数放回每个数位，检查顺序、是否允许重复和全部数位条件。",
+  "appended": {
+    "taskId": "COMP-ED8A0EC6",
+    "recipe": {
+      "engine": 3,
+      "familyId": "reverseDigits",
+      "seed": 3,
+      "generatorRevision": 3
+    },
+    "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A01\\\"],\\\"family\\\":\\\"reverseDigits\\\",\\\"math\\\":{\\\"a\\\":6,\\\"b\\\":2}}\",\"variation\":\"condition-transfer\"}",
+    "input": "999999",
+    "correct": false,
+    "order": 3,
+    "variationMode": "comparison",
+    "firstAttempt": true
+  },
+  "keptPriorDigestAfterUIAppend": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+  "persistedAfterReloadRows": 321,
+  "result": "PASS old 320 row-equal plus new ordinary submitted row survives write, refresh and native export; no real learner",
+  "exportSHA256": "cb03cfaa255fb7a8cb19ed61b37c0e7c1a90f6603cfe0d406d37aeafbc8d274d",
+  "exportRows": 321,
+  "oldEventDigestAfterRefresh": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+  "exportedAppendedRowSHA256": "99711a6b4bfed3be7e40fb1b264f7a087da151c6969e07b2ff1f31de0546ed7b",
+  "releaseAfter": {
+    "mode": "release",
+    "sourceSha": "0cf93eeaef3c2f4e9e41ccd52351e3a5c808c53a"
+  },
+  "boundary": "A/C exact original variant write assertion only, prior archived resume remained in original scope hold; used a legitimate fresh original-only practice route. Chromium native append proven; no WebKit rerun, rollback, canonical record recovery or aggregate count claim.",
+  "artifacts": {
+    "libraryId": "libfile_4ab0bf7d06cc81918750e2eefee91db1",
+    "zipSHA256": "33966e71db1afc103011e60af8b78c1bdc68c6d5444cfe32438e615c6fe2a1f1"
+  }
+}
