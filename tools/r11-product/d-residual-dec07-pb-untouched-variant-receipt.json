@@ -111,7 +111,110 @@
   },
   "webkit": {
     "job": 146536488854,
-    "status": "PENDING_VERIFICATION"
+    "artifact": 16045629648,
+    "artifactDigest": "sha256:29b8a54845905d93f829e781133ccad586e87e5d3dd1ddbd9a8bd0de1f8e3960",
+    "result": {
+      "formal": "9a788b622a19f008baa1e8a2c984670fd738725e",
+      "engine": "webkit",
+      "status": "PASS_EXACT_SAVED_VARIANT_FIRST_INDEPENDENT_ONLY",
+      "sourceArtifact": 15914106123,
+      "archiveSHA256": "778e581c2e6bcb173cff7be61f5065adc2b34d49fa34e8a369e21d48dd260897",
+      "beforeExposure": {
+        "attempted": false,
+        "hinted": false,
+        "solutionViewed": false,
+        "first": null,
+        "cleanFirst": false,
+        "uncertain": false,
+        "relatedMethod": {
+          "affinityId": "method-v1:ratioEqualize",
+          "everExposed": false,
+          "lastAt": null,
+          "elapsedMs": null,
+          "recent": false,
+          "recentStatus": "none",
+          "windowMs": 86400000,
+          "timestampEstimated": false,
+          "unknownTimestampUpperBound": null,
+          "sources": []
+        },
+        "relatedMainSolutionViewed": false,
+        "relatedSolutionAt": null
+      },
+      "mainPrompt": "盒中红球与蓝球数量之比是 1:3。只加入 6 个红球后，两种球一样多。原来有多少个蓝球？",
+      "variantPrompt": "改为只取走 6 个蓝球，不加红球。此时两种球合计多少个？",
+      "event": {
+        "evidenceVersion": 6,
+        "scopeId": "variation:condition-transfer",
+        "goalId": "ratioEqualize:variation:remaining-total",
+        "workId": "1796097631753-ysrtxr:COMP-996B9B11",
+        "submissionKey": "[\"1796097631753-ysrtxr:COMP-996B9B11\",\"variation:condition-transfer\",1,\"6\",0]",
+        "inputRevision": 1,
+        "relatedMethodExposure": {
+          "affinityId": "method-v1:ratioEqualize",
+          "everExposed": false,
+          "lastAt": null,
+          "elapsedMs": null,
+          "recent": false,
+          "recentStatus": "none",
+          "windowMs": 86400000,
+          "timestampEstimated": false,
+          "unknownTimestampUpperBound": null,
+          "sources": []
+        },
+        "variationMode": "independent",
+        "relatedMainSolutionViewed": false,
+        "relatedSolutionAt": null,
+        "independent": true,
+        "taskId": "COMP-996B9B11",
+        "recipe": {
+          "engine": 3,
+          "familyId": "ratioEqualize",
+          "seed": 145,
+          "generatorRevision": 3
+        },
+        "signature": "{\"engine\":1,\"topicIds\":[\"R01\"],\"family\":\"ratioEqualize\",\"math\":{\"a\":1,\"b\":3,\"unit\":3}}",
+        "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R01\\\"],\\\"family\\\":\\\"ratioEqualize\\\",\\\"math\\\":{\\\"a\\\":1,\\\"b\\\":3,\\\"unit\\\":3}}\",\"variation\":\"condition-transfer\"}",
+        "firstAttempt": true,
+        "priorExposureUnknown": false,
+        "hinted": false,
+        "helpSnapshot": {
+          "open": false,
+          "revealedHintIds": [],
+          "solutionSeen": false,
+          "firstSeenAtByHint": {},
+          "legacyExposure": "known"
+        },
+        "priorSolutionViewed": false,
+        "at": 1796636429149,
+        "order": 17,
+        "input": "6",
+        "correct": true
+      },
+      "identityBefore": {
+        "index.html": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+        "amc8/index.html": "0eba6665aaea99ef251fcead29947326967d2d3c1cf34eaf95e9f6f95476dbd2",
+        "source/index.html": "0eba6665aaea99ef251fcead29947326967d2d3c1cf34eaf95e9f6f95476dbd2",
+        "qa/index.html": "d769f3edfdc665b115f91c67251e32be4c33b3bd0bbc260275277bbeb7fbc0d1",
+        "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+      },
+      "identityAfter": {
+        "index.html": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+        "amc8/index.html": "0eba6665aaea99ef251fcead29947326967d2d3c1cf34eaf95e9f6f95476dbd2",
+        "source/index.html": "0eba6665aaea99ef251fcead29947326967d2d3c1cf34eaf95e9f6f95476dbd2",
+        "qa/index.html": "d769f3edfdc665b115f91c67251e32be4c33b3bd0bbc260275277bbeb7fbc0d1",
+        "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+      },
+      "oldExact": {
+        "legacy": true,
+        "rtm": true,
+        "reading": true,
+        "competition": true,
+        "extensions": true
+      },
+      "declarationExact": true,
+      "errors": []
+    }
   },
   "decision": "Real new same-profile P-B first independent variation, no prior hint/solution or related method exposure in ratioEqualize; same ratio-equivalence model, changed operation and goal. Earlier wrong/H1/H2/repair belonged to numberAppend. No T3 or full original four-profile chain inferred. P-A equivalent constraints/target-only change not replayed. Automated authored response not human process proof.",
   "affected": [
@@ -125,5 +228,6 @@
     "formal product",
     "D1 and D2 master ledgers",
     "other DOT work"
-  ]
+  ],
+  "status": "PASS_BOTH_ENGINES_EXACT_PB_UNTOUCHED_VARIATION_ONLY"
 }
