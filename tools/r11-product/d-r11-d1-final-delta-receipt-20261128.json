@@ -26254,22 +26254,196 @@
         "index": 547,
         "previousDependency": "HUMAN_OBSERVATION_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE",
         "automationAcceptance": "冻结题面及独立求解器；模拟学习者在正常界面标出已知和未知，核对题干、记录及可用工具；继承已完成建模路径。",
         "removedOriginalOnlyRequirement": "真实儿童是否理解、停顿及误读观察解除。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "originalOnlyStatus": "WAIVED_NOT_PASS",
+        "actualReceipt": {
+          "date": "2026-12-07",
+          "assertion": "Given/unknown explicitly self-authored in actual visible normal answer notes before grading; exact original conditions and unknown distinguished and verified against visible prompt. Both chosen scope-allowed tools and notes persisted through actual Math→Reading→Math. No automatic proof claim.",
+          "source": "Fresh isolated Chromium regular public source-original selection, no seeded data; t+u=11 and 9(t-u)=9, independently froze oracle answer 65 before opening or taking UI tools. No hidden product answer accessed. Actual native original first task; background hardware/child observation not covered.",
+          "actual": {
+            "releaseBefore": {
+              "mode": "release",
+              "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+            },
+            "releaseAfter": {
+              "mode": "release",
+              "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+            },
+            "entry": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+            "engine": "chromium",
+            "version": "143.0.7499.0",
+            "visibleTask": "第 1 / 10 题 · 进阶\n\n交换数字\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n一个两位数的十位数字比个位数字大，两个数字的和是 11。把两个数字交换后，数比原来小 9。原来的数是多少？ 🔊\n提示\n63\n划掉\n68\n划掉\n64\n划掉\n65\n划掉\n66\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n对照解法，比较条件变化\n先独立想，再做变式",
+            "rawGradeFeedback": [
+              "答对了，可以比较解法或继续",
+              "答对了。可以比较解题路线，再试条件变化。"
+            ],
+            "visitActualReading": [
+              "home",
+              "rdHome",
+              "rdParent",
+              "rdPlan",
+              "rdRemediate",
+              "rdReview",
+              "rdStart"
+            ],
+            "facts": {
+              "notes": "已知：十位t大于个位u，t+u=11；原数减交换后的数是9。未知：原来的两位数。用十与一交换和两位数组成；9(t−u)=9，所以t−u=1，得t=6、u=5；65−56=9。",
+              "toolSkillIds": [
+                "A01.02",
+                "A01.03"
+              ],
+              "taskId": "COMP-E3BFBF87",
+              "recipe": {
+                "engine": 3,
+                "familyId": "reverseDigits",
+                "seed": 1,
+                "generatorRevision": 3
+              },
+              "correct": true,
+              "firstCorrect": true,
+              "firstAttempt": true,
+              "hinted": false,
+              "priorSolutionViewed": false,
+              "priorExposureUnknown": false,
+              "processVerification": "insufficient",
+              "strategyIndependent": true,
+              "declarationSnapshot": {
+                "profileVersion": 1,
+                "knowledgeStatus": "user-declared",
+                "topicIds": [
+                  "A01",
+                  "A02"
+                ],
+                "excludedSkillIds": [],
+                "declaredSkillIds": [
+                  "A01.01",
+                  "A01.02",
+                  "A01.03",
+                  "A01.04",
+                  "A01.05",
+                  "A02.01",
+                  "A02.02",
+                  "A02.03",
+                  "A02.04",
+                  "A02.05",
+                  "A02.06"
+                ],
+                "sourceIds": [
+                  "original"
+                ],
+                "examIds": [],
+                "maxCalculationLoad": null,
+                "maxReadingLoad": null
+              }
+            },
+            "actualHistorySameAcrossModules": true
+          },
+          "sourceFullSHA256": "fb8288129bcacb2287ad98f288901217f1cf344be248522787a2268e9a4c262b",
+          "oracleSHA256": "c2300a698cfefb8dd8d9319cea5d7a16b5b6a98d74a70165aa87fb9d5a53b481",
+          "otherScopedOnly": "Actual visible -3/2 draft before crossing math into reading was non-grading only; returning resumed next cursor. Confirmed exact submitted math+notes+tools history persist; negative fractional draft recovery not shown, and OS IME untested."
+        }
       },
       {
         "contractId": "V13-HUM-05",
         "index": 548,
         "previousDependency": "HUMAN_OBSERVATION_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE",
         "automationAcceptance": "模拟学习者在允许知识范围内自主从实际界面选择工具并完成任务，独立核对选择的合法性与记录；不读取产品内置答案作答。",
         "removedOriginalOnlyRequirement": "真实儿童自然选择策略及口述观察解除。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "originalOnlyStatus": "WAIVED_NOT_PASS",
+        "actualReceipt": {
+          "date": "2026-12-07",
+          "assertion": "Actual normal source-original learner chose A01.02/A01.03 among declared tools, no preselected tools, solved and submitted the independently derived correct 65. Record preserves chosen tools and first independent, unhinted status; product marks processVerification insufficient, which is not disguised as process verification PASS.",
+          "source": "Fresh isolated Chromium regular public source-original selection, no seeded data; t+u=11 and 9(t-u)=9, independently froze oracle answer 65 before opening or taking UI tools. No hidden product answer accessed. Actual native original first task; background hardware/child observation not covered.",
+          "actual": {
+            "releaseBefore": {
+              "mode": "release",
+              "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+            },
+            "releaseAfter": {
+              "mode": "release",
+              "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+            },
+            "entry": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+            "engine": "chromium",
+            "version": "143.0.7499.0",
+            "visibleTask": "第 1 / 10 题 · 进阶\n\n交换数字\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n一个两位数的十位数字比个位数字大，两个数字的和是 11。把两个数字交换后，数比原来小 9。原来的数是多少？ 🔊\n提示\n63\n划掉\n68\n划掉\n64\n划掉\n65\n划掉\n66\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n对照解法，比较条件变化\n先独立想，再做变式",
+            "rawGradeFeedback": [
+              "答对了，可以比较解法或继续",
+              "答对了。可以比较解题路线，再试条件变化。"
+            ],
+            "visitActualReading": [
+              "home",
+              "rdHome",
+              "rdParent",
+              "rdPlan",
+              "rdRemediate",
+              "rdReview",
+              "rdStart"
+            ],
+            "facts": {
+              "notes": "已知：十位t大于个位u，t+u=11；原数减交换后的数是9。未知：原来的两位数。用十与一交换和两位数组成；9(t−u)=9，所以t−u=1，得t=6、u=5；65−56=9。",
+              "toolSkillIds": [
+                "A01.02",
+                "A01.03"
+              ],
+              "taskId": "COMP-E3BFBF87",
+              "recipe": {
+                "engine": 3,
+                "familyId": "reverseDigits",
+                "seed": 1,
+                "generatorRevision": 3
+              },
+              "correct": true,
+              "firstCorrect": true,
+              "firstAttempt": true,
+              "hinted": false,
+              "priorSolutionViewed": false,
+              "priorExposureUnknown": false,
+              "processVerification": "insufficient",
+              "strategyIndependent": true,
+              "declarationSnapshot": {
+                "profileVersion": 1,
+                "knowledgeStatus": "user-declared",
+                "topicIds": [
+                  "A01",
+                  "A02"
+                ],
+                "excludedSkillIds": [],
+                "declaredSkillIds": [
+                  "A01.01",
+                  "A01.02",
+                  "A01.03",
+                  "A01.04",
+                  "A01.05",
+                  "A02.01",
+                  "A02.02",
+                  "A02.03",
+                  "A02.04",
+                  "A02.05",
+                  "A02.06"
+                ],
+                "sourceIds": [
+                  "original"
+                ],
+                "examIds": [],
+                "maxCalculationLoad": null,
+                "maxReadingLoad": null
+              }
+            },
+            "actualHistorySameAcrossModules": true
+          },
+          "sourceFullSHA256": "fb8288129bcacb2287ad98f288901217f1cf344be248522787a2268e9a4c262b",
+          "oracleSHA256": "c2300a698cfefb8dd8d9319cea5d7a16b5b6a98d74a70165aa87fb9d5a53b481",
+          "otherScopedOnly": "Actual visible -3/2 draft before crossing math into reading was non-grading only; returning resumed next cursor. Confirmed exact submitted math+notes+tools history persist; negative fractional draft recovery not shown, and OS IME untested."
+        }
       },
       {
         "contractId": "V13-HUM-06",
@@ -26360,7 +26534,7 @@
     ],
     "signedDelta": 0,
     "scopeWaivedRows": 1,
-    "automationPendingRows": 7,
-    "revisedSoftwarePassedRows": 5
+    "automationPendingRows": 5,
+    "revisedSoftwarePassedRows": 7
   }
 }
