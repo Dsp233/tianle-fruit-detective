@@ -1,0 +1,594 @@
+{
+  "status": "PASS_EXECUTION_SCOPE",
+  "contract": "FIX2-LOAD-05",
+  "index": 564,
+  "formal": "09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6",
+  "original": {
+    "source": "tools/r11-product/d-r11-original-contract-source-20261127.json",
+    "workbook": "Exact original workbook Muse604, 原画像84, V3渠道96; Library file libfile_c066b1ad98648191941a31fc470f5558; preserved original rows not generated IDs",
+    "exactFrozenRow": [
+      "564",
+      "FIX2-LOAD-05",
+      "FIX2-V1.4",
+      "数据包与并发约束｜无无限加载、脚本膨胀、重复加载；性能预算以观测为准",
+      "检查部署实际响应大小/同时资源数/内存峰值",
+      "无无限加载、脚本膨胀、重复加载；性能预算以观测为准",
+      "HAR+请求计数+设备内存记录",
+      "PARTIAL_PENDING_MIRROR",
+      "FIX6收据自述数学入口解码约10.49MB；旧设备内存未测；本地资源与堆测量待镜像重跑",
+      "性能预算无实测值；不得写通过",
+      "D：按断言和渠道映射；独立性/证据不足保留待验"
+    ]
+  },
+  "historicalRetained": [
+    {
+      "run": 47528743543,
+      "scope": "previous actual uninterrupted two channels, HAR and observed host PSS; no old test rerun for contract attribution"
+    },
+    {
+      "run": 46576260953,
+      "scope": "20 archived native split timings retained separately without demanding or claiming 20 uninterrupted answers"
+    }
+  ],
+  "scriptAudit": {
+    "aggregate": [
+      {
+        "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+        "entryBytes": 18955,
+        "entrySHA256": "9e943731324999552eefd8fe480c8168af2c1d773fd8ebff2f04a55174acb3ba",
+        "scriptTagCount": 6,
+        "script": {
+          "packets": 15,
+          "raw": 2695486,
+          "gzip": 862585
+        },
+        "separateData": {
+          "packets": 17,
+          "raw": 13255074,
+          "gzip": 1841175
+        }
+      },
+      {
+        "formal": "09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6",
+        "entryBytes": 19011,
+        "entrySHA256": "ab0ff580eeb9f59d53abb9febc46a1493070bc9a45c098174379c0178e06c533",
+        "scriptTagCount": 6,
+        "script": {
+          "packets": 15,
+          "raw": 2708482,
+          "gzip": 867358
+        },
+        "separateData": {
+          "packets": 17,
+          "raw": 13257039,
+          "gzip": 1845407
+        }
+      }
+    ],
+    "rawScriptDeltaPercent": 0.4821,
+    "unchangedScriptPackets": 9,
+    "diff": [
+      {
+        "module": "math",
+        "old": "2ac485b5ebfc1369f93a12b50f558d55a460b3f25495907bf1218448a692a6c6",
+        "new": "faf6894c41216f435abb03aa0518b193e5bef8cb5de1345e6408b68a5b3915ce",
+        "bytesBefore": 217472,
+        "bytesAfter": 217829,
+        "addedLines": 5,
+        "removedLines": 3,
+        "samples": [
+          "const groups=demoGroups(task),complete=demoCursor===groups.length,explanation=demoCursor?demoReason(task,groups[demoCursor-1],demoCursor-1,groups.length):'这是另一道例子。一起观察对象怎么改变。';",
+          "const boardTask=typeof task.context==='string'&&task.context.trim()?task:{...task,context:SKILL_DATA.skills.find(s=>s.id===task.skillId)?.title||'操作示范'};",
+          "const board=taskBoard(boardTask).replace(/<button(?![^>]*data-action=['\"](?:workSpeakChoice|speakSurface|speakControl))/g,'<button disabled');",
+          "const practice=practiceFor(task.skillId);"
+        ]
+      },
+      {
+        "module": "math",
+        "old": "0906c5c292b404b34e2733d0ce8be2ce83171edc1a4da0b1666e02407f00a7cf",
+        "new": "2615a222e028bf693e8c7213ed7e55ac0c3fafe33b17925161141915ffa49cc4",
+        "bytesBefore": 158581,
+        "bytesAfter": 160143,
+        "addedLines": 15,
+        "removedLines": 2,
+        "samples": [
+          "const candidates=v?c.extension.misconceptions:c.misconceptions,explicit=candidates?.find(x=>P.equal(input,x.value));",
+          "const p=c.math, exactPackItem=!v&&task.id==='COMP-I-integratedRatioPlan-length-border-1'&&family==='integratedRatioPlan'&&",
+          "const wholePackCheck=exactPackItem&&p.tiles%10!==0&&P.equal(input,Math.floor(p.tiles/10)*p.price)",
+          "const frozenMain=!v&&c.recipe.seed===1&&c.recipe.generatorRevision===3;",
+          "const complementCheck=frozenMain&&family==='routeProbability'&&task.id==='COMP-7BA9FB3D'&&",
+          "const mirrorCheck=frozenMain&&family==='rotatingColors'&&task.id==='COMP-3C31976D'&&",
+          "const text=explicit?.feedback||wholePackCheck||complementCheck||mirrorCheck||targeted[family]?.(c,v)||S.feedback(v?{...c,misconceptions:c.extension.misconceptions}:c,input,v);"
+        ]
+      },
+      {
+        "module": "math",
+        "old": "7c93cbfccd7a6a8a6b7322272c8d131021cee146e81f22bcee692548a890dfe1",
+        "new": "7d5596ea4107ad02dc604983c61459cc44321e17590ef31e527854c62b30e79c",
+        "bytesBefore": 190797,
+        "bytesAfter": 193570,
+        "addedLines": 18,
+        "removedLines": 2,
+        "samples": [
+          "const confirmedH2={",
+          "if(confirmedH2)for(const r of base.routes)for(const n of r.nodes){",
+          "const next=confirmedH2[r.id]?.[n.id];",
+          "return base;",
+          "function competitionRestoreRecords(old){",
+          "for(const [index,a] of (Array.isArray(old?.attempts)?old.attempts:[]).entries()){"
+        ]
+      },
+      {
+        "module": "math",
+        "old": "b1275af06ebc206e25c44b9f2c2b7da236da8ad2098a3530e5f1386ebbdc6f4c",
+        "new": "9a4edbe945c652aac8f26de4de69237c91a66cab88b2e0196c8134895703ece1",
+        "bytesBefore": 62306,
+        "bytesAfter": 63432,
+        "addedLines": 12,
+        "removedLines": 1,
+        "samples": [
+          "if(!src)return '<p role=\"alert\">题目图片暂不可用，请返回后重试；原答案和草稿会保留。</p>';"
+        ]
+      },
+      {
+        "module": "math",
+        "old": "5dc9cd1543250123b686e64252f30abf150185c5a650e37c3439f26e740e1857",
+        "new": "aaa325bd6eeed96b977b9d708a3f3955b56e8c9f152ca2db247f1f35e64b5078",
+        "bytesBefore": 166293,
+        "bytesAfter": 169813,
+        "addedLines": 59,
+        "removedLines": 10,
+        "samples": [
+          "function mathParentLegacyEligible(a){",
+          "return a&&typeof a.taskInstanceId==='string'&&a.taskInstanceId.length>0&&",
+          "(a.skillIds==null||Array.isArray(a.skillIds)&&a.skillIds.every(x=>typeof x==='string'));",
+          "function mathParentRtmProjection(raw){",
+          "const inspected=TransferEvidenceStore.inspect(raw);",
+          "return {...inspected,excludedAttempts:0,excludedUnassigned:0};",
+          "const invalid=new Set(),groups=new Map(),byOrdinal=new Map();let unassigned=0;",
+          "for(const [id,e] of Object.entries(raw.eventsById)){",
+          "try{const parsed=JSON.parse(e.taskEvidenceKey);keyOk=!!parsed&&typeof parsed==='object'&&!Array.isArray(parsed)&&!!parsed.task&&typeof parsed.presentedPrompt==='string'}catch(_){}",
+          "for(const [aid,records] of groups)if(!invalid.has(aid))for(const [,e] of records){",
+          "const first=byOrdinal.get(e.recordOrdinal);",
+          "if(!invalid.size&&!unassigned)return {...inspected,excludedAttempts:0,excludedUnassigned:0};",
+          "const clean=Object.fromEntries([...groups].filter(([aid])=>!invalid.has(aid)).flatMap(([,records])=>records));",
+          "return {...TransferEvidenceStore.inspect({...raw,eventsById:clean}),excludedAttempts:invalid.size,",
+          "function mathParentRecordNotice(source,count,unit='条'){"
+        ]
+      },
+      {
+        "module": "reading",
+        "old": "f47a57375ed2ee328345f3ba4f1ecf423e58b30e5fe44c564e5dece7a803ba51",
+        "new": "f8a940757888ae701195214e1e62258ee72473f328731103946667f4fe2ebbd8",
+        "bytesBefore": 368116,
+        "bytesAfter": 371774,
+        "addedLines": 69,
+        "removedLines": 11,
+        "samples": [
+          "function ensure(){if(engine)return engine;",
+          "document.addEventListener?.('click',event=>{",
+          "const button=event.target?.closest?.('button[data-action=\"rdPanelPrev\"],button[data-action=\"rdPanelNext\"]');",
+          "window.addEventListener?.('pagehide',()=>{engine.pause();speech.stop();});",
+          "document.addEventListener?.('keydown',e=>{",
+          "const node=e.target?.closest?.('[data-action=\"rdChar\"]');",
+          "const restore=host.view==='reading'&&ui.screen==='course'&&node===document.activeElement&&node.matches('.rd-story-text .rd-char[role=\"button\"][data-action=\"rdChar\"]');",
+          "const before=restore?engine.current():null;",
+          "const key=node.dataset.key,index=node.dataset.index,character=node.querySelector('.rd-base,rb')?.textContent;",
+          "const after=engine.current();",
+          "const same=[...document.querySelectorAll('.rd-story-text .rd-char[role=\"button\"][data-action=\"rdChar\"]')].filter(el=>el.dataset.key===key&&el.dataset.index===index&&el.querySelector('.rd-base,rb')?.textContent===character);",
+          "function storyArt(material, panel, index) {",
+          "const diagnosisReady=!s.diagnostic||m.questions.every(item=>engine.attempts(item.id).some(a=>a.sessionId===s.id));const blindNew=s.diagnostic&&engine.data.courseScope&&m.courseId===engine.data.courseScope.activeCourseId&&!diagnosisReady;",
+          "function begin(ids,opts={}){speech.stop();engine.start(ids,opts);syncCoursePhase();ui.screen='course';host.view='reading';host.render();}",
+          "function renderAfterDraft(action,d,exact=false){"
+        ]
+      }
+    ],
+    "judgment": "No script bloat: zero new JS packets and unchanged launcher script count; raw script +12,996 B (+0.482%), compressed +4,773 B, mapped to six existing bounded product repairs (feedback/scaffolds, figure fallback, projection, accessibility). Data measured separately; no new numeric performance gate."
+  },
+  "actualNative": {
+    "run": 47736683760,
+    "jobs": [
+      {
+        "id": 146358243670,
+        "engine": "FIX2-LOAD-05 deployed chromium",
+        "result": "success"
+      },
+      {
+        "id": 146358243956,
+        "engine": "FIX2-LOAD-05 deployed webkit",
+        "result": "success"
+      }
+    ],
+    "measurements": [
+      {
+        "formal": "09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6",
+        "engine": "chromium",
+        "status": "CURRENT_EXACT_DEPLOYED_ALL_ROUTES_BOUNDED_AND_NO_DUP_PAYLOAD_TRANSFER",
+        "errors": [],
+        "scope": "FIX2-LOAD-05 exact deployed native runner; separate from R19/physical iPad. Live deployed entry and three transitions in one uninterrupted browser/context/page. Measured descendant RSS sum (shared pages double counted), PSS when readable, request counts/size and concurrency; not hardware device memory or whole 20-answer uninterrupted run. No learner event credit.",
+        "identityBefore": {
+          "publicRootSHA256": "ab0ff580eeb9f59d53abb9febc46a1493070bc9a45c098174379c0178e06c533",
+          "formal": "09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6"
+        },
+        "browserVersion": "143.0.7499.4",
+        "runnerMemoryIdentity": {
+          "platform": "Linux",
+          "machine": "x86_64",
+          "total": "MemTotal:       16078388 kB"
+        },
+        "cgroupMemoryMax": "max",
+        "peakConcurrent": 8,
+        "pendingFinal": [],
+        "identityAfter": {
+          "publicRootSHA256": "ab0ff580eeb9f59d53abb9febc46a1493070bc9a45c098174379c0178e06c533",
+          "formal": "09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6"
+        },
+        "methodStatus": {
+          "GET:200": 75
+        },
+        "encodedBodyBytesByEventSizes": 3151962,
+        "loadedResources": 75,
+        "repeatedPayloadActualTransfers": {},
+        "warmPayloadNetworkEvents": [],
+        "resourceTimingUniquePayloads": 42,
+        "sampleCount": 184,
+        "peakDescendantRSSKiB": 831796,
+        "peakCompletePSSKiB": 551260,
+        "routeObservations": [
+          {
+            "phase": "cold-math",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 2.458843139999999,
+            "newRequests": 62,
+            "pendingAtCapture": 0,
+            "heap": {
+              "used": 37300000,
+              "total": 116000000
+            }
+          },
+          {
+            "phase": "reading",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.5710079410000617,
+            "newRequests": 11,
+            "pendingAtCapture": 0,
+            "heap": {
+              "used": 37300000,
+              "total": 116000000
+            }
+          },
+          {
+            "phase": "return-math",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.20613411599993015,
+            "newRequests": 0,
+            "pendingAtCapture": 0,
+            "heap": {
+              "used": 37300000,
+              "total": 116000000
+            }
+          },
+          {
+            "phase": "return-reading",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.03654459799997767,
+            "newRequests": 1,
+            "pendingAtCapture": 0,
+            "heap": {
+              "used": 37300000,
+              "total": 116000000
+            }
+          },
+          {
+            "phase": "second-return-math",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.20240804200000184,
+            "newRequests": 0,
+            "pendingAtCapture": 0,
+            "heap": {
+              "used": 37300000,
+              "total": 116000000
+            }
+          },
+          {
+            "phase": "second-return-reading",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.042320543000073485,
+            "newRequests": 1,
+            "pendingAtCapture": 0,
+            "heap": {
+              "used": 37300000,
+              "total": 116000000
+            }
+          }
+        ]
+      },
+      {
+        "formal": "09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6",
+        "engine": "webkit",
+        "status": "CURRENT_EXACT_DEPLOYED_ALL_ROUTES_BOUNDED_AND_NO_DUP_PAYLOAD_TRANSFER",
+        "errors": [],
+        "scope": "FIX2-LOAD-05 exact deployed native runner; separate from R19/physical iPad. Live deployed entry and three transitions in one uninterrupted browser/context/page. Measured descendant RSS sum (shared pages double counted), PSS when readable, request counts/size and concurrency; not hardware device memory or whole 20-answer uninterrupted run. No learner event credit.",
+        "identityBefore": {
+          "publicRootSHA256": "ab0ff580eeb9f59d53abb9febc46a1493070bc9a45c098174379c0178e06c533",
+          "formal": "09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6"
+        },
+        "browserVersion": "26.0",
+        "runnerMemoryIdentity": {
+          "platform": "Linux",
+          "machine": "x86_64",
+          "total": "MemTotal:       16367500 kB"
+        },
+        "cgroupMemoryMax": "max",
+        "peakConcurrent": 8,
+        "pendingFinal": [],
+        "identityAfter": {
+          "publicRootSHA256": "ab0ff580eeb9f59d53abb9febc46a1493070bc9a45c098174379c0178e06c533",
+          "formal": "09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6"
+        },
+        "methodStatus": {
+          "GET:200": 73
+        },
+        "encodedBodyBytesByEventSizes": 5844118,
+        "loadedResources": 73,
+        "repeatedPayloadActualTransfers": {},
+        "warmPayloadNetworkEvents": [],
+        "resourceTimingUniquePayloads": 42,
+        "sampleCount": 174,
+        "peakDescendantRSSKiB": 1096944,
+        "peakCompletePSSKiB": 933568,
+        "routeObservations": [
+          {
+            "phase": "cold-math",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 2.550285873000007,
+            "newRequests": 62,
+            "pendingAtCapture": 0,
+            "heap": null
+          },
+          {
+            "phase": "reading",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.5442141960000413,
+            "newRequests": 11,
+            "pendingAtCapture": 0,
+            "heap": null
+          },
+          {
+            "phase": "return-math",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.3243055010000262,
+            "newRequests": 0,
+            "pendingAtCapture": 0,
+            "heap": null
+          },
+          {
+            "phase": "return-reading",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.09666768599998932,
+            "newRequests": 0,
+            "pendingAtCapture": 0,
+            "heap": null
+          },
+          {
+            "phase": "second-return-math",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.2921503090000215,
+            "newRequests": 0,
+            "pendingAtCapture": 0,
+            "heap": null
+          },
+          {
+            "phase": "second-return-reading",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/index.html#math",
+            "readySeconds": 0.0936599890000025,
+            "newRequests": 0,
+            "pendingAtCapture": 0,
+            "heap": null
+          }
+        ]
+      }
+    ],
+    "auditedZipRaw": [
+      {
+        "engine": "chromium",
+        "verifiedArchiveSHA256": "602cb9b3a345da30ca6d91121450df33ee700d25b11f19f6f31759b56b9f4278",
+        "members": {
+          "load-residual.json": "2782c634d327d616ca417fa665d221c887c903503e17f2534684d3f05cf90721",
+          "network.har": "037b1881b5553707c85efab1731cace1ba8ccfe782b273bc106d9001519e1c33",
+          "cold-math.png": "91d62a54273b1831a59fde2ac846f8eba71ac2aebfac16a89d69fd0352d5e5c4",
+          "memory-samples.json": "ca9347fd39ea1075d8ab59d4eb59aafe26a61b942902c2277d2f21b374afaefb",
+          "reading.png": "94fe7ae07288a0d12ed28240cbd13bf5745e51c09bb5ee6604233dedab7b635f",
+          "return-math.png": "75287987cfc61e0efdb78f1a8742733dac8419f648e33d542095669fce3aca51",
+          "return-reading.png": "94fe7ae07288a0d12ed28240cbd13bf5745e51c09bb5ee6604233dedab7b635f",
+          "second-return-math.png": "75287987cfc61e0efdb78f1a8742733dac8419f648e33d542095669fce3aca51",
+          "second-return-reading.png": "94fe7ae07288a0d12ed28240cbd13bf5745e51c09bb5ee6604233dedab7b635f"
+        },
+        "harEntries": 75,
+        "harDuplicatePayloadRequests": {},
+        "harStatusHistogram": {
+          "200": 75
+        },
+        "harMeasuredBodyBytes": 3154329,
+        "harTransferValuesPresent": 75,
+        "measuredActualRouteTitles": [
+          [
+            "cold-math",
+            "今天想练什么选好学过的知识就可以开始挑战想换知识范围请家长确认我是家长确认调整选题设置这是本机防误操作离开选题页后会重新锁定先点选下面的主题先选择孩子确实已掌握的知识开始做题定期回访双周新题还需天月度复练还需天双周新题最多题月度复练按当前已掌握范围安排新题不足会如实说明"
+          ],
+          [
+            "reading",
+            "天乐的阅读探险队今天的中文阅读冒险先读故事再读数学需要帮助时可以点一下阅读首页回到数学第天第周故事与推理空展柜和一张收据故事阅读与数学读题分钟左右开始今天的冒险蓝衣天乐橙衣小禾小机器人团团十二周地图到期复习补一小步家长看板练习过不等于完全掌握下一次可以换一段没见过的文字"
+          ],
+          [
+            "return-math",
+            "今天想练什么选好学过的知识就可以开始挑战想换知识范围请家长确认我是家长确认调整选题设置这是本机防误操作离开选题页后会重新锁定先点选下面的主题先选择孩子确实已掌握的知识开始做题定期回访双周新题还需天月度复练还需天双周新题最多题月度复练按当前已掌握范围安排新题不足会如实说明"
+          ],
+          [
+            "return-reading",
+            "天乐的阅读探险队今天的中文阅读冒险先读故事再读数学需要帮助时可以点一下阅读首页回到数学第天第周故事与推理空展柜和一张收据故事阅读与数学读题分钟左右开始今天的冒险蓝衣天乐橙衣小禾小机器人团团十二周地图到期复习补一小步家长看板练习过不等于完全掌握下一次可以换一段没见过的文字"
+          ],
+          [
+            "second-return-math",
+            "今天想练什么选好学过的知识就可以开始挑战想换知识范围请家长确认我是家长确认调整选题设置这是本机防误操作离开选题页后会重新锁定先点选下面的主题先选择孩子确实已掌握的知识开始做题定期回访双周新题还需天月度复练还需天双周新题最多题月度复练按当前已掌握范围安排新题不足会如实说明"
+          ],
+          [
+            "second-return-reading",
+            "天乐的阅读探险队今天的中文阅读冒险先读故事再读数学需要帮助时可以点一下阅读首页回到数学第天第周故事与推理空展柜和一张收据故事阅读与数学读题分钟左右开始今天的冒险蓝衣天乐橙衣小禾小机器人团团十二周地图到期复习补一小步家长看板练习过不等于完全掌握下一次可以换一段没见过的文字"
+          ]
+        ],
+        "peakPSSKiB": 551260
+      },
+      {
+        "engine": "webkit",
+        "verifiedArchiveSHA256": "6724ffb2ba10e6b1601dabe524ba9ef22ed3f1b31733956a40711b7b65987c4d",
+        "members": {
+          "cold-math.png": "2ad4fe69a4297fb11ac31a3888bf379e4c92a77c40e2c60371f3272a04999d1d",
+          "load-residual.json": "f365f95ad667004cd3af5bcb5d0a31af2142f7853946abd41b53af02383ac996",
+          "memory-samples.json": "202555052ddc20df5db8a1e9cd410eed47943f9eb53a3b98220625542e62663f",
+          "network.har": "d4fdf0dc61818ebd600cbf355cde7bf7be52c756dc29dbd08505774b19ddaa85",
+          "reading.png": "a420bd0bcef75cb7393d69c6a8940c5cb2e20016619a6126a1e6250845151c5c",
+          "return-math.png": "4f52ba5f6394894f4440967bb0b0a908a27348c4bf7bdeb6cc6cb8e8d1a91e58",
+          "return-reading.png": "a420bd0bcef75cb7393d69c6a8940c5cb2e20016619a6126a1e6250845151c5c",
+          "second-return-math.png": "4f52ba5f6394894f4440967bb0b0a908a27348c4bf7bdeb6cc6cb8e8d1a91e58",
+          "second-return-reading.png": "a420bd0bcef75cb7393d69c6a8940c5cb2e20016619a6126a1e6250845151c5c"
+        },
+        "harEntries": 73,
+        "harDuplicatePayloadRequests": {},
+        "harStatusHistogram": {
+          "200": 73
+        },
+        "harMeasuredBodyBytes": 5844118,
+        "harTransferValuesPresent": 73,
+        "measuredActualRouteTitles": [
+          [
+            "cold-math",
+            "今天想练什么选好学过的知识就可以开始挑战想换知识范围请家长确认我是家长确认调整选题设置这是本机防误操作离开选题页后会重新锁定先点选下面的主题先选择孩子确实已掌握的知识开始做题定期回访双周新题还需天月度复练还需天双周新题最多题月度复练按当前已掌握范围安排新题不足会如实说明"
+          ],
+          [
+            "reading",
+            "天乐的阅读探险队今天的中文阅读冒险先读故事再读数学需要帮助时可以点一下阅读首页回到数学第天第周故事与推理空展柜和一张收据故事阅读与数学读题分钟左右开始今天的冒险蓝衣天乐橙衣小禾小机器人团团十二周地图到期复习补一小步家长看板练习过不等于完全掌握下一次可以换一段没见过的文字"
+          ],
+          [
+            "return-math",
+            "今天想练什么选好学过的知识就可以开始挑战想换知识范围请家长确认我是家长确认调整选题设置这是本机防误操作离开选题页后会重新锁定先点选下面的主题先选择孩子确实已掌握的知识开始做题定期回访双周新题还需天月度复练还需天双周新题最多题月度复练按当前已掌握范围安排新题不足会如实说明"
+          ],
+          [
+            "return-reading",
+            "天乐的阅读探险队今天的中文阅读冒险先读故事再读数学需要帮助时可以点一下阅读首页回到数学第天第周故事与推理空展柜和一张收据故事阅读与数学读题分钟左右开始今天的冒险蓝衣天乐橙衣小禾小机器人团团十二周地图到期复习补一小步家长看板练习过不等于完全掌握下一次可以换一段没见过的文字"
+          ],
+          [
+            "second-return-math",
+            "今天想练什么选好学过的知识就可以开始挑战想换知识范围请家长确认我是家长确认调整选题设置这是本机防误操作离开选题页后会重新锁定先点选下面的主题先选择孩子确实已掌握的知识开始做题定期回访双周新题还需天月度复练还需天双周新题最多题月度复练按当前已掌握范围安排新题不足会如实说明"
+          ],
+          [
+            "second-return-reading",
+            "天乐的阅读探险队今天的中文阅读冒险先读故事再读数学需要帮助时可以点一下阅读首页回到数学第天第周故事与推理空展柜和一张收据故事阅读与数学读题分钟左右开始今天的冒险蓝衣天乐橙衣小禾小机器人团团十二周地图到期复习补一小步家长看板练习过不等于完全掌握下一次可以换一段没见过的文字"
+          ]
+        ],
+        "peakPSSKiB": 933568
+      }
+    ],
+    "warmOriginTraffic": [
+      {
+        "engine": "chromium",
+        "warmRequests": [
+          {
+            "phase": "return-reading",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/assets/reading-art/59cba5f7633b732965b75578bdfb9cc55fe41bdad940c88d425b90f2ebd37544.webp",
+            "sizes": {
+              "requestBodySize": 0,
+              "requestHeadersSize": 452,
+              "responseBodySize": -667,
+              "responseHeadersSize": 667
+            },
+            "status": 200
+          },
+          {
+            "phase": "second-return-reading",
+            "url": "https://dsp233.github.io/tianle-fruit-detective/assets/reading-art/59cba5f7633b732965b75578bdfb9cc55fe41bdad940c88d425b90f2ebd37544.webp",
+            "sizes": {
+              "requestBodySize": 0,
+              "requestHeadersSize": 452,
+              "responseBodySize": -667,
+              "responseHeadersSize": 667
+            },
+            "status": 200
+          }
+        ],
+        "duplicateTiming": {
+          "https://dsp233.github.io/tianle-fruit-detective/assets/reading-art/59cba5f7633b732965b75578bdfb9cc55fe41bdad940c88d425b90f2ebd37544.webp": [
+            {
+              "transfer": 225606,
+              "decoded": 225306,
+              "encoded": 225306
+            },
+            {
+              "transfer": 0,
+              "decoded": 225306,
+              "encoded": 225306
+            },
+            {
+              "transfer": 0,
+              "decoded": 225306,
+              "encoded": 225306
+            }
+          ]
+        }
+      },
+      {
+        "engine": "webkit",
+        "warmRequests": [],
+        "duplicateTiming": {}
+      }
+    ],
+    "artifactIds": [
+      {
+        "id": 16024750479,
+        "name": "d2-fix2-load05-exact-public-chromium",
+        "digest": "sha256:602cb9b3a345da30ca6d91121450df33ee700d25b11f19f6f31759b56b9f4278"
+      },
+      {
+        "id": 16024525818,
+        "name": "d2-fix2-load05-exact-public-webkit",
+        "digest": "sha256:6724ffb2ba10e6b1601dabe524ba9ef22ed3f1b31733956a40711b7b65987c4d"
+      }
+    ]
+  },
+  "originalAssertions": [
+    {
+      "clause": "无无限加载",
+      "result": "PASS",
+      "evidence": "Both real engines independently traverse six actual views (cold math then alternating reading/math and repeated revisits), all settled with zero pending, failures, and page errors; actual math or reading headings from archived raw artifact and 6 screenshots each."
+    },
+    {
+      "clause": "无脚本膨胀",
+      "result": "PASS",
+      "evidence": "Actual exact decoded JS packet sizes, counts, IDs and functional diff above; no scripts added and +0.482% explained replacement, not unexplained growth or duplicated bundle."
+    },
+    {
+      "clause": "无重复加载",
+      "result": "PASS",
+      "evidence": "No duplicate script/data HAR requests on warm revisits; one Chromium image yielded two repeated requests served from cache (both zero transfer); neither engine retransferred any repeated resource bytes."
+    },
+    {
+      "clause": "性能预算以观测为准 / HAR+请求计数+设备内存记录",
+      "result": "PASS",
+      "evidence": "Actual scoped HAR resource entries 75/73; all 200 statuses, observed network request concurrency max 8 on both, body totals per HAR 3,154,329/5,844,118 B (browser accounting differs), and 100 ms measured runner process family PSS peak 551,260/933,568 KiB on Linux x86_64 with measured host memory capacity. HAR archive verified ZIP SHA+CRC and memory sample peak reconciled; no synthesized device observation or invented thresholds."
+    }
+  ],
+  "boundary": "Original FIX2 row does not require a physical iPad or uninterrupted 20 answer session; its original note calls for measured mirror resources/heap. Device observations here are actual Linux runner browser process RSS/PSS; not iPad, full OS benchmark, or proof of unbounded long-duration behavior. R19 and FIX2-DEVICE-01 remain untouched. Shared pages may double-count RSS; quoted process-family PSS is sampled and includes driver. No product or shared ledger change.",
+  "signedDelta": 1,
+  "localD2CountsBefore": {
+    "signed": 162,
+    "internal": 19,
+    "external": 13,
+    "assigned": 194
+  },
+  "localD2CountsAfter": {
+    "signed": 163,
+    "internal": 18,
+    "external": 13,
+    "assigned": 194
+  }
+}
