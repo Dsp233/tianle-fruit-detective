@@ -1,0 +1,94 @@
+name: R1.1 D2 exact Day51 and Day58 reserve formal public retest
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day5158-reserve-formal-public.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: Day51 and Day58 reserve public ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Verify four exact reserve story and unsubmitted option locations in actual native browser
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import os,json,hashlib,re,subprocess,gzip,base64
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='a99256547c83c4d3878cd810ec6a769cfaab8b8b'
+          candidate='a99256547c83c4d3878cd810ec6a769cfaab8b8b'
+          ce='7d72b0238949466f22cefced47dbd022b6c6c3543a4ff69142027e02d2c0f5fd'
+          packet='61e318cd85b2f1995a91a677561c3a012a51163551d25fd1a3cb03de92fe49a3'
+          H=lambda r:hashlib.sha256(r).hexdigest()
+          engine=os.environ['D2_ENGINE']
+          with sync_playwright() as w:
+           b=getattr(w,engine).launch()
+           result={'engine':engine,'version':b.version,'formal':formal,'cases':[]}
+           for day in [51,58]:
+            ctx=b.new_context(viewport={'width':1024,'height':768}); p=ctx.new_page(); p.set_default_timeout(40000)
+            errors=[]; p.on('pageerror',lambda e:errors.append(str(e))); served={}
+            def guard():
+             u=p.request.get(base+'amc8-g1-release.json').json();assert u['sourceSha']==formal,u;return u
+            def compare(q,term,expect):
+             x=q.evaluate("""(e,n)=>{const a=[...e.querySelectorAll('.rd-char')].filter(r=>r.getBoundingClientRect().width>0).map(r=>{const py=r.querySelector('.rd-pinyin');return [r.querySelector('.rd-base')?.textContent||'',py?.textContent??'',py?.getAttribute('aria-hidden'),py?.getBoundingClientRect().height>0]}).filter(r=>r[0]);const t=a.map(q=>q[0]).join('');const i=t.indexOf(n);return i<0?null:a.slice(i,i+n.length)}""",term)
+             assert x==[[c,v,'false',True] for c,v in zip(term,expect)],x
+             return x
+            before=guard()
+            response=p.goto(base,wait_until='domcontentloaded');assert response.ok and H(response.body())==ce
+            cfg=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',response.body()).group(1))['reading']['data'][0]
+            assert cfg['id']==packet
+            gzparts=[]
+            for k in cfg['parts']:
+             r=p.request.get(base+k); raw=r.body(); assert r.ok and H(raw)==Path(k).stem
+             served[k]=H(raw);gzparts.append(base64.b64decode(json.loads(raw)['gz']))
+            gz=b''.join(gzparts); data=gzip.decompress(gz)
+            assert len(gz)==cfg['gzipBytes'] and len(data)==cfg['bytes'] and H(data)==packet
+            p.locator('[data-home-hub] [data-action=reading]').click()
+            if day==58:
+             p.locator('[data-action=rdParent]:visible').click()
+             p.get_by_role('button',name='我是家长，确认调整设置',exact=True).click()
+             for k in ['加减法','时间']:
+              q=p.locator('[data-action=rdKnown][data-value="'+k+'"]')
+              if q.get_attribute('aria-pressed')=='false':q.click()
+              assert q.get_attribute('aria-pressed')=='true'
+             p.locator('[data-action=rdHome]:visible').click()
+            p.locator('[data-action=rdPlan]:visible').click()
+            p.get_by_role('button',name=f'第{day}天独立补练',exact=True).click()
+            if day==51:
+             first=compare(p.locator('main'),'名字',['míng','zi'])
+             p.locator('[data-action=rdReadDone]:visible').click()
+             second=compare(p.locator('[data-action=rdPick][data-index="1"]:visible'),'名字',['míng','zi'])
+            else:
+             first=compare(p.locator('main'),'收拾',['shōu','shi'])
+             p.locator('[data-action=rdPanelNext]:visible').click()
+             second=compare(p.locator('main'),'收拾',['shōu','shi'])
+            after=guard()
+            assert not errors and set(served)==set(cfg['parts'])
+            result['cases'].append({'day':day,'first':first,'second':second,'before':before,'after':after,'responseHashes':served,'errors':errors,'answerSubmitCount':0})
+            ctx.close()
+           b.close()
+           result.update(status='FOUR_EXACT_RELEASED_NATIVE_CONTEXTS_PASS_ONLY',signedDelta=0,mode='official HTTPS with no interception; prior exact baseline and candidate evidence inherited')
+           Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+           print('D2_COMBINED_FORMAL='+json.dumps(result,ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day5158-reserve-formal-public-${{ matrix.browser }}
+          path: evidence/
