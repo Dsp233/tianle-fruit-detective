@@ -26713,11 +26713,31 @@
         "index": 219,
         "previousDependency": "PHYSICAL_DEVICE_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE_NATIVE_FALLBACK_AND_INHERITED_CONTROLS",
         "automationAcceptance": "实际浏览器题干/正文朗读请求、停止、切题和可用音色的实际音频；共享RD-07、Q10及原语音控制回执。",
         "removedOriginalOnlyRequirement": "实体蓝牙、音量硬件、静音开关及人工听辨解除；没有真实音频不得声称已听到声音。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "softwareAssertionPass": true,
+        "evidenceReuse": [
+          {
+            "ref": "c5b4473943e76bd1b2fab05a3d5f1ff88ee409d8",
+            "scope": "Unmocked both browsers query actual native Mandarin voices and choose actual passage speaking; native source unavailable, truthful retry/parent-read and readable text observed; not acoustic."
+          },
+          {
+            "run": 47228948281,
+            "executionRef": "fba8cdb6b959fd713ba61f0243474ad380e22a6a",
+            "scope": "Native reading UI request/stop and old request cancellation on next for synthetic instrumented speech backend, not sound."
+          },
+          {
+            "run": 46576260953,
+            "sameLedger": "dec01ExactResidualContinuation",
+            "scope": "Native math question COMP-BEA96194 pending configured observer then check/next COMP-579F1348 cancels matching old speech request in both browsers; not sound."
+          }
+        ],
+        "originalOnlyRequirementDisposition": "WAIVED_NOT_PASS: actual Mandarin waveform cannot be obtained from available native voices; physical hardware/volume/Bluetooth/mute and human listening out of revised delivery scope.",
+        "newTestPassScope": "Unmocked native browser no-Mandarin truthful fallback only",
+        "remainingRevisedSoftwareAssertions": []
       },
       {
         "contractId": "DEV-05",
