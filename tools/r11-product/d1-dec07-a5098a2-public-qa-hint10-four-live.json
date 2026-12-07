@@ -1,0 +1,135 @@
+{
+  "formal": "a5098a215c7e56845b52343823c070b9617d62f6",
+  "scope": "Public official documented QA fixture and native Chromium 143. Exact archived seed, revision, task id, prompt, route and node matched. Visible controls triggered H1/H2 at correct levels; system demonstrations only transit; no final submissions. No normal learner entry, WebKit or full-contract acceptance.",
+  "historical": "a48ab6ca74e3f52f7585fad12c30d9c5be67d3a0",
+  "method": "Live entry hashes before and after exactly matched SHA-pinned GitHub entry content and release metadata. Verified only actual visible strings.",
+  "live": [
+    [
+      "IDENTITY",
+      {
+        "before": {
+          "index.html": "9c00251d56d9966bb350e16fa51557dcf1bb5adcd1983d7246f30e21712fbd8e",
+          "qa/index.html": "e263044193fd8c60d74ae8166be9dce5c53e62a0ee16e9e81ee38c063995abcf"
+        },
+        "engine": "143.0.7499.0"
+      }
+    ],
+    [
+      "ERROR",
+      {
+        "case": "routes-0001",
+        "message": "TimeoutError('Page.goto: Timeout 10000ms exceeded.\\nCall log:\\n  - navigating to \"https://dsp233.github.io/tianle-fruit-detective/qa/index.html\", waiting until \"domcontentloaded\"\\n')"
+      }
+    ],
+    [
+      "CASE",
+      {
+        "case": "routes-0025",
+        "task": "COMP-912DA62A",
+        "recipe": {
+          "familyId": "circleRoute",
+          "configuration": "circleRoute",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "prompt": "圆形跑道长 36 米，被标记点分成 12 段等长的弧。从 A 顺时针经过 1 段弧到 B。沿跑道从 A 到 B 的较短路线长多少米？ 🔊",
+        "node": "other-arc",
+        "visible": [
+          "另一方向的补弧有几个小段？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "nodePrompt": "另一方向的补弧有几个小段？",
+        "systemTransit": [],
+        "attemptCount": 0
+      }
+    ],
+    [
+      "CASE",
+      {
+        "case": "routes-0061",
+        "task": "COMP-045F44A7",
+        "recipe": {
+          "familyId": "natural-angleRatio",
+          "configuration": "natural-angleRatio",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "prompt": "三角形的三个内角之比为 1:2:3。最大的角是多少度？ 🔊",
+        "node": "one-angle-part",
+        "visible": [
+          "一份多少度？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "nodePrompt": "一份多少度？",
+        "systemTransit": [
+          "parts"
+        ],
+        "attemptCount": 0
+      }
+    ],
+    [
+      "CASE",
+      {
+        "case": "routes-0137",
+        "task": "COMP-FB91602C",
+        "recipe": {
+          "familyId": "circleRingRatio",
+          "configuration": "circleRingRatio",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "prompt": "两个同心圆半径分别 6 与 11。圆环面积占大圆面积的几分之几？ 🔊",
+        "node": "inner-squared",
+        "visible": [
+          "小圆面积中的半径平方是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "nodePrompt": "小圆面积中的半径平方是多少？",
+        "systemTransit": [],
+        "attemptCount": 0
+      }
+    ],
+    [
+      "CASE",
+      {
+        "case": "routes-0173",
+        "task": "COMP-E61E5826",
+        "recipe": {
+          "familyId": "worstCaseColors",
+          "configuration": "worstCaseColors",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "prompt": "袋里有红球 2 个、蓝球 5 个、绿球 7 个。看不到颜色，取出后不放回。至少取多少个，才能保证其中有 3 个同色球？ 🔊",
+        "node": "maximum-failure",
+        "visible": [
+          "仍可能失败的最多抽取总数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "nodePrompt": "仍可能失败的最多抽取总数是多少？",
+        "systemTransit": [
+          "avoid-0",
+          "avoid-1",
+          "avoid-2"
+        ],
+        "attemptCount": 0
+      }
+    ],
+    [
+      "IDENTITY",
+      {
+        "after": {
+          "index.html": "9c00251d56d9966bb350e16fa51557dcf1bb5adcd1983d7246f30e21712fbd8e",
+          "qa/index.html": "e263044193fd8c60d74ae8166be9dce5c53e62a0ee16e9e81ee38c063995abcf"
+        }
+      }
+    ]
+  ],
+  "result": "Four cases currently retain generic H2 in this exact supported QA scope and lack a task-specific next step. One navigation timeout is not a product verdict; follow-up limited to that case.",
+  "newFullSignoffs": [],
+  "d1Signed": "178/214"
+}
