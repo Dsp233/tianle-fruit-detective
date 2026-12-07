@@ -1,0 +1,175 @@
+{
+  "scope": "Q16 and QA-13 same exact Day3 ordinary core R2-D003-CORE / R2-S03-1 after original deployed read-done fix #255, distinct select-only stage",
+  "status": "ACTUAL_PRODUCT_FOCUS_DEFECT",
+  "formal": "4039c2d049edc054740a1ccc4ea6094d79b9e6f2",
+  "initialScopeAlreadyClosed": "f5d1866c4f5690c3e64d7d8a22bcef2fe320497c",
+  "finding": "Actual native keyboard activates normal first visible rdPick index2 and selects it, but rebuilt same root loses focus to BODY and actual next Tab jumps global reading home in both engines. No grade submitted or feedback observed; following stages not executed because this is first actual blocker.",
+  "actual": {
+    "chromium": {
+      "formalBefore": {
+        "mode": "release",
+        "sourceSha": "4039c2d049edc054740a1ccc4ea6094d79b9e6f2"
+      },
+      "engine": "chromium",
+      "submitted": 0,
+      "feedbackSeen": false,
+      "officialNoOverlay": true,
+      "stopStage": "CHOICE_FOCUS_REBUILT",
+      "errors": [],
+      "version": "143.0.7499.0",
+      "entrySHA256": "c9d8603fd95502ae21df84cb0faad8039bf1d59bcf04d7b4d45a75fcedea75d7",
+      "initialNormalFocus": {
+        "tag": "H2",
+        "action": "",
+        "index": "",
+        "label": "nǎ",
+        "focusVisible": true
+      },
+      "actualPassage": "温室里负责记录的同伴说，他们把一本旧簿子装进蓝袋，交给了运输机器人。小禾还不能确定，那是不是编号 47 的观察簿。小组请他们去轨道打印台查看运输单。桌上还留着两张小苗记录卡。两盆苗使用同种种子、同样的盆和土，每次浇水也一样；甲盆放在亮处，乙盆放在较暗处。一段时间后，甲从 4 厘米长到 7 厘米，乙从 5 厘米长到 7 厘米。“它们现在一样高，所以长得一样多。”团团说。小禾指着最开始记下的高度：“等一下，还要看这里。”",
+      "visibleOptions": [
+        "甲盆多长了 1 厘米。",
+        "两盆长得一样多。",
+        "乙盆多长了 1 厘米。"
+      ],
+      "initialQuizPath": [
+        {
+          "tag": "BUTTON",
+          "action": "rdSpeakQuestion",
+          "index": "",
+          "label": "tīng",
+          "focusVisible": true
+        },
+        {
+          "tag": "BUTTON",
+          "action": "rdExplore",
+          "index": "",
+          "label": "dǎ",
+          "focusVisible": true
+        },
+        {
+          "tag": "BUTTON",
+          "action": "rdPick",
+          "index": "2",
+          "label": "jiǎ",
+          "focusVisible": true
+        }
+      ],
+      "choiceBefore": {
+        "focus": {
+          "tag": "BUTTON",
+          "action": "rdPick",
+          "index": "2",
+          "label": "jiǎ",
+          "focusVisible": true
+        },
+        "pressed": "false",
+        "label": "甲盆多长了 1 厘米。"
+      },
+      "choiceAfter": {
+        "focus": {
+          "tag": "BODY",
+          "action": "",
+          "index": "",
+          "label": "🐼",
+          "focusVisible": false
+        },
+        "pressed": "true",
+        "actualNextTab": {
+          "tag": "BUTTON",
+          "action": "rdHome",
+          "index": "",
+          "label": "yuè",
+          "focusVisible": true
+        }
+      },
+      "formalAfter": {
+        "mode": "release",
+        "sourceSha": "4039c2d049edc054740a1ccc4ea6094d79b9e6f2"
+      },
+      "exactStable": true
+    },
+    "webkit": {
+      "formalBefore": {
+        "mode": "release",
+        "sourceSha": "4039c2d049edc054740a1ccc4ea6094d79b9e6f2"
+      },
+      "engine": "webkit",
+      "submitted": 0,
+      "feedbackSeen": false,
+      "officialNoOverlay": true,
+      "stopStage": "CHOICE_FOCUS_REBUILT",
+      "errors": [],
+      "version": "26.5",
+      "entrySHA256": "c9d8603fd95502ae21df84cb0faad8039bf1d59bcf04d7b4d45a75fcedea75d7",
+      "initialNormalFocus": {
+        "tag": "H2",
+        "action": "",
+        "index": "",
+        "label": "nǎ",
+        "focusVisible": true
+      },
+      "actualPassage": "温室里负责记录的同伴说，他们把一本旧簿子装进蓝袋，交给了运输机器人。小禾还不能确定，那是不是编号 47 的观察簿。小组请他们去轨道打印台查看运输单。桌上还留着两张小苗记录卡。两盆苗使用同种种子、同样的盆和土，每次浇水也一样；甲盆放在亮处，乙盆放在较暗处。一段时间后，甲从 4 厘米长到 7 厘米，乙从 5 厘米长到 7 厘米。“它们现在一样高，所以长得一样多。”团团说。小禾指着最开始记下的高度：“等一下，还要看这里。”",
+      "visibleOptions": [
+        "甲盆多长了 1 厘米。",
+        "乙盆多长了 1 厘米。",
+        "两盆长得一样多。"
+      ],
+      "initialQuizPath": [
+        {
+          "tag": "BUTTON",
+          "action": "rdSpeakQuestion",
+          "index": "",
+          "label": "tīng",
+          "focusVisible": true
+        },
+        {
+          "tag": "BUTTON",
+          "action": "rdExplore",
+          "index": "",
+          "label": "dǎ",
+          "focusVisible": true
+        },
+        {
+          "tag": "BUTTON",
+          "action": "rdPick",
+          "index": "2",
+          "label": "jiǎ",
+          "focusVisible": true
+        }
+      ],
+      "choiceBefore": {
+        "focus": {
+          "tag": "BUTTON",
+          "action": "rdPick",
+          "index": "2",
+          "label": "jiǎ",
+          "focusVisible": true
+        },
+        "pressed": "false",
+        "label": "甲盆多长了 1 厘米。"
+      },
+      "choiceAfter": {
+        "focus": {
+          "tag": "BODY",
+          "action": "",
+          "index": "",
+          "label": "🐼",
+          "focusVisible": false
+        },
+        "pressed": "true",
+        "actualNextTab": {
+          "tag": "BUTTON",
+          "action": "rdHome",
+          "index": "",
+          "label": "yuè",
+          "focusVisible": true
+        }
+      },
+      "formalAfter": {
+        "mode": "release",
+        "sourceSha": "4039c2d049edc054740a1ccc4ea6094d79b9e6f2"
+      },
+      "exactStable": true
+    }
+  }
+}
