@@ -1,0 +1,109 @@
+{
+  "status": "PASS_INDEPENDENT_CANDIDATE_TARGETED_ONLY",
+  "candidate": "21dadfb0b4e79c7ed9b3ea0206ea741e997c6299",
+  "baselineDefect": "d38b81ad92f7271fd941c60982f13a745b3a1550",
+  "scope": "Frozen candidate byte overlay only (not public) on 83a03c07 stable, both native engines (844×390) at ordinary Day1 first question, isolated fresh profiles. Actual keyboard Enter and Space focus .rd-pause rdResume with visible focus; keyboard can return immediately to same original three options and no new aid, answer reveal or attempt. Actual pointer click does not transfer focus into pause card and still resumes same quiz. No broader Q16, QA-13 or C10 signoff. Requires separate formal public retest.",
+  "observations": [
+    {
+      "engine": "chromium",
+      "version": "143.0.7499.0",
+      "marker": {
+        "mode": "release",
+        "sourceSha": "83a03c077ac616d82869f7fde3eea40218fa2f21"
+      },
+      "entry": "fb7e384e9d3d59a550f5167d00ef366aba5dbfbc64da003202272b91b11a8021",
+      "overlayHashByPath": {
+        "index.html": "fb7e384e9d3d59a550f5167d00ef366aba5dbfbc64da003202272b91b11a8021",
+        "assets/final-integration/7053ab915b0091bc3727e9b06739d1bc53a3d5a9bcf46ebbcff83c716088ae97.json": "7053ab915b0091bc3727e9b06739d1bc53a3d5a9bcf46ebbcff83c716088ae97",
+        "assets/final-integration/66bef08d4add5388c6269fa7657b350520c47add612dd7e48be0c872077621e1.json": "66bef08d4add5388c6269fa7657b350520c47add612dd7e48be0c872077621e1"
+      },
+      "actionCases": [
+        {
+          "activation": "Enter",
+          "afterPause": {
+            "tag": "BUTTON",
+            "action": "rdResume",
+            "inPause": true,
+            "focusVisible": true,
+            "text": "jì\n继\nxù\n续\nyuè\n阅\ndú\n读"
+          },
+          "resumedOriginalQuizNoNewAttemptsAidOrReveal": true
+        },
+        {
+          "activation": "Space",
+          "afterPause": {
+            "tag": "BUTTON",
+            "action": "rdResume",
+            "inPause": true,
+            "focusVisible": true,
+            "text": "jì\n继\nxù\n续\nyuè\n阅\ndú\n读"
+          },
+          "resumedOriginalQuizNoNewAttemptsAidOrReveal": true
+        },
+        {
+          "activation": "pointer",
+          "afterPause": {
+            "tag": "BODY",
+            "action": null,
+            "inPause": false,
+            "focusVisible": false,
+            "text": "🐼\n天乐的功夫学堂\n阅读训练\n停止朗读\n数学侦探\n学习指引\n\ntiān\n天\nlè\n乐\nde\n的\nyuè\n阅\ndú\n读\ntàn\n探\nxiǎn\n险\ndu"
+          },
+          "resumedOriginalQuizNoNewAttemptsAidOrReveal": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "marker": {
+        "mode": "release",
+        "sourceSha": "83a03c077ac616d82869f7fde3eea40218fa2f21"
+      },
+      "entry": "fb7e384e9d3d59a550f5167d00ef366aba5dbfbc64da003202272b91b11a8021",
+      "overlayHashByPath": {
+        "index.html": "fb7e384e9d3d59a550f5167d00ef366aba5dbfbc64da003202272b91b11a8021",
+        "assets/final-integration/7053ab915b0091bc3727e9b06739d1bc53a3d5a9bcf46ebbcff83c716088ae97.json": "7053ab915b0091bc3727e9b06739d1bc53a3d5a9bcf46ebbcff83c716088ae97",
+        "assets/final-integration/66bef08d4add5388c6269fa7657b350520c47add612dd7e48be0c872077621e1.json": "66bef08d4add5388c6269fa7657b350520c47add612dd7e48be0c872077621e1"
+      },
+      "actionCases": [
+        {
+          "activation": "Enter",
+          "afterPause": {
+            "tag": "BUTTON",
+            "action": "rdResume",
+            "inPause": true,
+            "focusVisible": true,
+            "text": "jì\n继\nxù\n续\nyuè\n阅\ndú\n读"
+          },
+          "resumedOriginalQuizNoNewAttemptsAidOrReveal": true
+        },
+        {
+          "activation": "Space",
+          "afterPause": {
+            "tag": "BUTTON",
+            "action": "rdResume",
+            "inPause": true,
+            "focusVisible": true,
+            "text": "jì\n继\nxù\n续\nyuè\n阅\ndú\n读"
+          },
+          "resumedOriginalQuizNoNewAttemptsAidOrReveal": true
+        },
+        {
+          "activation": "pointer",
+          "afterPause": {
+            "tag": "BODY",
+            "action": null,
+            "inPause": false,
+            "focusVisible": false,
+            "text": "🐼\n天乐的功夫学堂\n阅读训练\n停止朗读\n数学侦探\n学习指引\n\ntiān\n天\nlè\n乐\nde\n的\nyuè\n阅\ndú\n读\ntàn\n探\nxiǎn\n险\ndu"
+          },
+          "resumedOriginalQuizNoNewAttemptsAidOrReveal": true
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "signedDelta": 0
+}
