@@ -1,0 +1,374 @@
+{
+  "contracts": [
+    "QA-13",
+    "Q16"
+  ],
+  "scope": "Exact Day3 R2-S03-1 ordinary submit-to-feedback focus only, not formal delivery, not rdNext or whole contracts.",
+  "candidate": "016d9769587d7c90f1de9213b31edcd52d9478f6",
+  "composition": "76a8a106185e009e10c7bd0cba2b9a3fb0fe61fb",
+  "formalPredecessor": "e64c9058e65e23d59e9eaeac16264040cfdb6c60",
+  "verifiedOriginalDefect": "9fb854dfe0fa8cc0cac471f4006ae90039ec4b44",
+  "result": "Native Chromium and WebKit both: one ordinary synthetic profile submit each (separate per variant); Enter + independently correct arithmetic placed focus on same existing feedback status then native Tab to reveal control without activating it; Space + independently wrong arithmetic focused same feedback status then Tab to retry; pointer kept BODY. Correct/wrong feedback and original first-answer marked retained. No subsequent stages exercised.",
+  "independentComposedBytes": {
+    "index.html": {
+      "sha256": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+      "exactBytes": 19011
+    },
+    "amc8/index.html": {
+      "sha256": "5390b442f2fe391ba999df32607aa2af47b5338959329d68016d4212d737b348",
+      "exactBytes": 18882
+    },
+    "source/index.html": {
+      "sha256": "5390b442f2fe391ba999df32607aa2af47b5338959329d68016d4212d737b348",
+      "exactBytes": 18882
+    },
+    "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": {
+      "sha256": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8",
+      "exactBytes": 45433
+    },
+    "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": {
+      "sha256": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+      "exactBytes": 113345
+    }
+  },
+  "browserObservations": [
+    {
+      "before": {
+        "mode": "release",
+        "sourceSha": "e64c9058e65e23d59e9eaeac16264040cfdb6c60"
+      },
+      "after": {
+        "mode": "release",
+        "sourceSha": "e64c9058e65e23d59e9eaeac16264040cfdb6c60"
+      },
+      "engine": "chromium",
+      "version": "143.0.7499.0",
+      "observations": [
+        {
+          "mode": "Enter",
+          "entry": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+          "attestedAssets": {
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "overlayHits": {
+            "index.html": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "draftTabPath": [
+            "rdSpeakQuestion",
+            "rdExplore",
+            "rdPick",
+            "rdSpeakOption",
+            "rdPick"
+          ],
+          "submitTabPath": [
+            "rdSpeakOption",
+            "rdPick",
+            "rdSpeakOption",
+            "rdSubmit"
+          ],
+          "oracle": {
+            "growthA": 3,
+            "growthB": 2,
+            "chosenText": "甲盆多长了 1 厘米。",
+            "shouldBeCorrect": true,
+            "storedIndex": "2"
+          },
+          "submitActivations": 1,
+          "visibleFeedback": "答对了，说说你的依据。第一次的回答已经保留。看讲解功夫加练：换个条件，想一想如果甲最后是 8 厘米，乙最后是 9 厘米，两盆最开始仍是 4 和 5 厘米。乙更高，就一定长得更多吗？先自己说出理由。这一小步不计分，也不改变原来的答题记录。想好了，核对理由不一定。甲和乙都长了 4 厘米。乙最后更高，并不表示它长得更多。下一步",
+          "nativeFeedbackAX": "- status:\n  - strong: dá 答 duì 对 le 了 ， shuō 说 shuō 说 nǐ 你 de 的 yī 依 jù 据 。\n  - paragraph: 第一次的回答已经保留。\n  - button \"kàn 看 jiǎng 讲 jiě 解\"\n  - group: gōng 功 fu 夫 jiā 加 liàn 练 ： huàn 换 ge 个 tiáo 条 jiàn 件 ， xiǎng 想 yī 一 xiǎng 想\n  - button \"xià 下 yī 一 bù 步\"",
+          "immediateFeedbackFocus": {
+            "tag": "DIV",
+            "act": "",
+            "id": "",
+            "qui": true,
+            "focusVisible": true,
+            "visible": true,
+            "classes": "rd-feedback rd-good",
+            "text": "dá\n答\nduì\n对\nle\n了\n，\nshuō\n说\nshuō\n说\nnǐ\n你\nde\n的\nyī\n依\njù\n据\n。\n\n第一次的回答已经保留。\n\nkàn\n看\njiǎng\n讲\njiě\n解\ngōng\n功\nfu\n夫\n"
+          },
+          "actualNextFocusInsideFeedback": {
+            "tag": "BUTTON",
+            "act": "rdReveal",
+            "id": "",
+            "qui": true,
+            "focusVisible": true,
+            "visible": true,
+            "classes": "rd-button",
+            "text": "kàn\n看\njiǎng\n讲\njiě\n解"
+          }
+        },
+        {
+          "mode": "Space",
+          "entry": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+          "attestedAssets": {
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "overlayHits": {
+            "index.html": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "draftTabPath": [
+            "rdSpeakQuestion",
+            "rdExplore",
+            "rdPick",
+            "rdSpeakOption",
+            "rdPick"
+          ],
+          "submitTabPath": [
+            "rdSpeakOption",
+            "rdPick",
+            "rdSpeakOption",
+            "rdSubmit"
+          ],
+          "oracle": {
+            "growthA": 3,
+            "growthB": 2,
+            "chosenText": "乙盆多长了 1 厘米。",
+            "shouldBeCorrect": false,
+            "storedIndex": "0"
+          },
+          "submitActivations": 1,
+          "visibleFeedback": "这次还没答对，再读一次文字。再核对你选的“乙盆多长了 1 厘米。”。留意文字中的动作或数量关系，再核对所选关系。第一次的回答已经保留。再读或听原文，再试一次看讲解下一步",
+          "nativeFeedbackAX": "- status:\n  - strong: zhè 这 cì 次 hái 还 méi 没 dá 答 duì 对 ， zài 再 dú 读 yī 一 cì 次 wén 文 zì 字 。\n  - paragraph: zài 再 hé 核 duì 对 nǐ 你 xuǎn 选 de 的 “ yǐ 乙 pén 盆 duō 多 zhǎng 长 le 了 1 lí 厘 mǐ 米 。 ”。 liú 留 yì 意 wén 文 zì 字 zhōng 中 de 的 dòng 动 zuò 作 huò 或 shù 数 liàng 量 guān 关 xì 系 ， zài 再 hé 核 duì 对 suǒ 所 xuǎn 选 guān 关 xì 系 。\n  - paragraph: 第一次的回答已经保留。\n  - button \"zài 再 dú 读 huò 或 tīng 听 yuán 原 wén 文 ， zài 再 shì 试 yī 一 cì 次\"\n  - button \"kàn 看 jiǎng 讲 jiě 解\"\n  - button \"xià 下 yī 一 bù 步\"",
+          "immediateFeedbackFocus": {
+            "tag": "DIV",
+            "act": "",
+            "id": "",
+            "qui": true,
+            "focusVisible": true,
+            "visible": true,
+            "classes": "rd-feedback rd-try",
+            "text": "zhè\n这\ncì\n次\nhái\n还\nméi\n没\ndá\n答\nduì\n对\n，\nzài\n再\ndú\n读\nyī\n一\ncì\n次\nwén\n文\nzì\n字\n。\n\nzài\n再\nhé\n核\nduì\n对\nnǐ\n你\nxuǎn\n选\n"
+          },
+          "actualNextFocusInsideFeedback": {
+            "tag": "BUTTON",
+            "act": "rdRetry",
+            "id": "",
+            "qui": true,
+            "focusVisible": true,
+            "visible": true,
+            "classes": "rd-button",
+            "text": "zài\n再\ndú\n读\nhuò\n或\ntīng\n听\nyuán\n原\nwén\n文\n，\nzài\n再\nshì\n试\nyī\n一\ncì\n次"
+          }
+        },
+        {
+          "mode": "Pointer",
+          "entry": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+          "attestedAssets": {
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "overlayHits": {
+            "index.html": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "draftTabPath": [
+            "rdSpeakQuestion",
+            "rdExplore",
+            "rdPick"
+          ],
+          "submitTabPath": [],
+          "oracle": {
+            "growthA": 3,
+            "growthB": 2,
+            "chosenText": "甲盆多长了 1 厘米。",
+            "shouldBeCorrect": true,
+            "storedIndex": "2"
+          },
+          "submitActivations": 1,
+          "visibleFeedback": "答对了，说说你的依据。第一次的回答已经保留。看讲解功夫加练：换个条件，想一想如果甲最后是 8 厘米，乙最后是 9 厘米，两盆最开始仍是 4 和 5 厘米。乙更高，就一定长得更多吗？先自己说出理由。这一小步不计分，也不改变原来的答题记录。想好了，核对理由不一定。甲和乙都长了 4 厘米。乙最后更高，并不表示它长得更多。下一步",
+          "nativeFeedbackAX": "- status:\n  - strong: dá 答 duì 对 le 了 ， shuō 说 shuō 说 nǐ 你 de 的 yī 依 jù 据 。\n  - paragraph: 第一次的回答已经保留。\n  - button \"kàn 看 jiǎng 讲 jiě 解\"\n  - group: gōng 功 fu 夫 jiā 加 liàn 练 ： huàn 换 ge 个 tiáo 条 jiàn 件 ， xiǎng 想 yī 一 xiǎng 想\n  - button \"xià 下 yī 一 bù 步\"",
+          "immediateFeedbackFocus": {
+            "tag": "BODY",
+            "act": "",
+            "id": "",
+            "qui": false,
+            "focusVisible": false,
+            "visible": true,
+            "classes": "",
+            "text": "🐼\n天乐的功夫学堂\n阅读训练\n停止朗读\n数学侦探\n学习指引\n\ntiān\n天\nlè\n乐\nde\n的\nyuè\n阅\ndú\n读\ntàn\n探\nxiǎn\n险\nduì\n队\n\nwēn\n温\nshì\n室\nlǐ\n里\nde\n"
+          },
+          "actualNextFocusInsideFeedback": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "before": {
+        "mode": "release",
+        "sourceSha": "e64c9058e65e23d59e9eaeac16264040cfdb6c60"
+      },
+      "after": {
+        "mode": "release",
+        "sourceSha": "e64c9058e65e23d59e9eaeac16264040cfdb6c60"
+      },
+      "engine": "webkit",
+      "version": "26.5",
+      "observations": [
+        {
+          "mode": "Enter",
+          "entry": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+          "attestedAssets": {
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "overlayHits": {
+            "index.html": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "draftTabPath": [
+            "rdSpeakQuestion",
+            "rdExplore",
+            "rdPick",
+            "rdSpeakOption",
+            "rdPick",
+            "rdSpeakOption",
+            "rdPick"
+          ],
+          "submitTabPath": [
+            "rdSpeakOption",
+            "rdSubmit"
+          ],
+          "oracle": {
+            "growthA": 3,
+            "growthB": 2,
+            "chosenText": "甲盆多长了 1 厘米。",
+            "shouldBeCorrect": true,
+            "storedIndex": "2"
+          },
+          "submitActivations": 1,
+          "visibleFeedback": "答对了，说说你的依据。第一次的回答已经保留。看讲解功夫加练：换个条件，想一想如果甲最后是 8 厘米，乙最后是 9 厘米，两盆最开始仍是 4 和 5 厘米。乙更高，就一定长得更多吗？先自己说出理由。这一小步不计分，也不改变原来的答题记录。想好了，核对理由不一定。甲和乙都长了 4 厘米。乙最后更高，并不表示它长得更多。下一步",
+          "nativeFeedbackAX": "- status:\n  - strong: dá 答 duì 对 le 了 ， shuō 说 shuō 说 nǐ 你 de 的 yī 依 jù 据 。\n  - paragraph: 第一次的回答已经保留。\n  - button \"kàn 看 jiǎng 讲 jiě 解\"\n  - group:\n    - text: gōng 功 fu 夫 jiā 加 liàn 练 ： huàn 换 ge 个 tiáo 条 jiàn 件 ， xiǎng 想 yī 一 xiǎng 想\n    - group: xiǎng 想 hǎo 好 le 了 ， hé 核 duì 对 lǐ 理 yóu 由\n  - button \"xià 下 yī 一 bù 步\"",
+          "immediateFeedbackFocus": {
+            "tag": "DIV",
+            "act": "",
+            "id": "",
+            "qui": true,
+            "focusVisible": true,
+            "visible": true,
+            "classes": "rd-feedback rd-good",
+            "text": "dá\n答\nduì\n对\nle\n了\n，shuō\n说\nshuō\n说\nnǐ\n你\nde\n的\nyī\n依\njù\n据\n。\n\n第一次的回答已经保留。\n\nkàn\n看\njiǎng\n讲\njiě\n解\ngōng\n功\nfu\n夫\nj"
+          },
+          "actualNextFocusInsideFeedback": {
+            "tag": "BUTTON",
+            "act": "rdReveal",
+            "id": "",
+            "qui": true,
+            "focusVisible": true,
+            "visible": true,
+            "classes": "rd-button",
+            "text": "kàn\n看\njiǎng\n讲\njiě\n解"
+          }
+        },
+        {
+          "mode": "Space",
+          "entry": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+          "attestedAssets": {
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "overlayHits": {
+            "index.html": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "draftTabPath": [
+            "rdSpeakQuestion",
+            "rdExplore",
+            "rdPick",
+            "rdSpeakOption",
+            "rdPick"
+          ],
+          "submitTabPath": [
+            "rdSpeakOption",
+            "rdPick",
+            "rdSpeakOption",
+            "rdSubmit"
+          ],
+          "oracle": {
+            "growthA": 3,
+            "growthB": 2,
+            "chosenText": "乙盆多长了 1 厘米。",
+            "shouldBeCorrect": false,
+            "storedIndex": "0"
+          },
+          "submitActivations": 1,
+          "visibleFeedback": "这次还没答对，再读一次文字。再核对你选的“乙盆多长了 1 厘米。”。留意文字中的动作或数量关系，再核对所选关系。第一次的回答已经保留。再读或听原文，再试一次看讲解下一步",
+          "nativeFeedbackAX": "- status:\n  - strong: zhè 这 cì 次 hái 还 méi 没 dá 答 duì 对 ， zài 再 dú 读 yī 一 cì 次 wén 文 zì 字 。\n  - paragraph: zài 再 hé 核 duì 对 nǐ 你 xuǎn 选 de 的 “ yǐ 乙 pén 盆 duō 多 zhǎng 长 le 了 1 lí 厘 mǐ 米 。 ”。 liú 留 yì 意 wén 文 zì 字 zhōng 中 de 的 dòng 动 zuò 作 huò 或 shù 数 liàng 量 guān 关 xì 系 ， zài 再 hé 核 duì 对 suǒ 所 xuǎn 选 guān 关 xì 系 。\n  - paragraph: 第一次的回答已经保留。\n  - button \"zài 再 dú 读 huò 或 tīng 听 yuán 原 wén 文 ， zài 再 shì 试 yī 一 cì 次\"\n  - button \"kàn 看 jiǎng 讲 jiě 解\"\n  - button \"xià 下 yī 一 bù 步\"",
+          "immediateFeedbackFocus": {
+            "tag": "DIV",
+            "act": "",
+            "id": "",
+            "qui": true,
+            "focusVisible": true,
+            "visible": true,
+            "classes": "rd-feedback rd-try",
+            "text": "zhè\n这\ncì\n次\nhái\n还\nméi\n没\ndá\n答\nduì\n对\n，zài\n再\ndú\n读\nyī\n一\ncì\n次\nwén\n文\nzì\n字\n。\n\nzài\n再\nhé\n核\nduì\n对\nnǐ\n你\nxuǎn\n选\nd"
+          },
+          "actualNextFocusInsideFeedback": {
+            "tag": "BUTTON",
+            "act": "rdRetry",
+            "id": "",
+            "qui": true,
+            "focusVisible": true,
+            "visible": true,
+            "classes": "rd-button",
+            "text": "zài\n再\ndú\n读\nhuò\n或\ntīng\n听\nyuán\n原\nwén\n文\n，zài\n再\nshì\n试\nyī\n一\ncì\n次"
+          }
+        },
+        {
+          "mode": "Pointer",
+          "entry": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+          "attestedAssets": {
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "overlayHits": {
+            "index.html": "2209b39a7422244efd98f1da74a28d87c33d295af44261ba7553f383c4ffb0f7",
+            "assets/final-integration/dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba.json": "dc11a118a4747387bd20d52798dcade3945a6e08be4f28838ee6966f143aa5ba",
+            "assets/final-integration/c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8.json": "c104ee008a3a90634facc66c00d79f6458d1593a1f2573d9c421976faa1ed5c8"
+          },
+          "draftTabPath": [
+            "rdSpeakQuestion",
+            "rdExplore",
+            "rdPick",
+            "rdSpeakOption",
+            "rdPick",
+            "rdSpeakOption",
+            "rdPick"
+          ],
+          "submitTabPath": [],
+          "oracle": {
+            "growthA": 3,
+            "growthB": 2,
+            "chosenText": "甲盆多长了 1 厘米。",
+            "shouldBeCorrect": true,
+            "storedIndex": "2"
+          },
+          "submitActivations": 1,
+          "visibleFeedback": "答对了，说说你的依据。第一次的回答已经保留。看讲解功夫加练：换个条件，想一想如果甲最后是 8 厘米，乙最后是 9 厘米，两盆最开始仍是 4 和 5 厘米。乙更高，就一定长得更多吗？先自己说出理由。这一小步不计分，也不改变原来的答题记录。想好了，核对理由不一定。甲和乙都长了 4 厘米。乙最后更高，并不表示它长得更多。下一步",
+          "nativeFeedbackAX": "- status:\n  - strong: dá 答 duì 对 le 了 ， shuō 说 shuō 说 nǐ 你 de 的 yī 依 jù 据 。\n  - paragraph: 第一次的回答已经保留。\n  - button \"kàn 看 jiǎng 讲 jiě 解\"\n  - group:\n    - text: gōng 功 fu 夫 jiā 加 liàn 练 ： huàn 换 ge 个 tiáo 条 jiàn 件 ， xiǎng 想 yī 一 xiǎng 想\n    - group: xiǎng 想 hǎo 好 le 了 ， hé 核 duì 对 lǐ 理 yóu 由\n  - button \"xià 下 yī 一 bù 步\"",
+          "immediateFeedbackFocus": {
+            "tag": "BODY",
+            "act": "",
+            "id": "",
+            "qui": false,
+            "focusVisible": false,
+            "visible": true,
+            "classes": "",
+            "text": "🐼\n天乐的功夫学堂\n阅读训练\n停止朗读\n数学侦探\n学习指引\n\ntiān\n天\nlè\n乐\nde\n的\nyuè\n阅\ndú\n读\ntàn\n探\nxiǎn\n险\nduì\n队\n\nwēn\n温\nshì\n室\nlǐ\n里\nde\n"
+          },
+          "actualNextFocusInsideFeedback": null
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
