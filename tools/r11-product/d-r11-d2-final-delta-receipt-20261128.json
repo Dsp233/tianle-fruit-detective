@@ -26718,11 +26718,38 @@
         "index": 351,
         "previousDependency": "PHYSICAL_DEVICE_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE_NATIVE",
         "automationAcceptance": "继承原CI门槛、网络并发、HAR、浏览器内存、三视口及触控记录；若原连续20答软件压力断言仍缺，仅补实际连续行为及资源记录。",
         "removedOriginalOnlyRequirement": "目标实体平板实际内存及硬件性能要求解除；保留测试运行设备身份和真实测量数值。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "softwareAssertionPass": true,
+        "originalSpecification": {
+          "artifact": 12631263617,
+          "memberSHA256": "8cc6a608f14754d4c2fe353a9fd2d5272a698648b27670e7c26e467eabb4904a",
+          "scope": "C29 lines351–375 for viewport and operation; C35 lines463–487 requires 20 cold/warm/input-to-next-frame latency samples each, not 20 continuously graded answers. CI origin original budget 6409c4f2, measured local method separate from official real WAN."
+        },
+        "evidence": [
+          {
+            "ref": "474229f35579059f7d66788468acdd4dd671b2e3",
+            "scope": "C35 native local exact frozen harness 20/20/20 P95 1428.7/67.3/9.2 ms vs 5000/300/100 ms; no hidden answer grading credit."
+          },
+          {
+            "ref": "82492c4083b65f1c2276479555e8b8167c59d7f5",
+            "scope": "C29 six exact native combinations, expected viewports and 200% enlarged text, unforced UI action/input/submit/hint/return, measured no horizontal blocking."
+          },
+          {
+            "run": 47736683760,
+            "ref": "7d1d4db54fd9dfafd76a87c830c9b637f7f9de45",
+            "scope": "Existing exact official native network/HAR/concurrency/Linus RSS evidence reused, as separate WAN control."
+          },
+          {
+            "ref": "45189f1d8ecc8d80681ab49a71fdfb067941daba",
+            "scope": "Recent actual official Chrome/WebKit cold launches and switches support real WAN timing but not localhost CI comparison; native runner process RSS retained."
+          }
+        ],
+        "originalOnlyRequirementDisposition": "WAIVED_NOT_PASS actual device iPad performance and hardware memory, not represented by Linux observed.",
+        "remainingRevisedSoftwareAssertions": []
       },
       {
         "contractId": "V12-UI-03",
