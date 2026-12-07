@@ -26162,11 +26162,42 @@
         "index": 549,
         "previousDependency": "HUMAN_OBSERVATION_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE",
         "automationAcceptance": "正常浏览器实际错答、逐层求助、纠正及帮助暴露记录；继承既有有效链。",
         "removedOriginalOnlyRequirement": "真实儿童卡住后首次求助心理与理解观察解除。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": false,
+        "softwarePassByVerifiedEvidenceJoin": true,
+        "originalOnlyStatus": "WAIVED_NOT_PASS",
+        "actualReceipt": {
+          "date": "2026-12-07",
+          "contractId": "V13-HUM-06",
+          "index": 549,
+          "disposition": "PASS_REVISED_SOFTWARE_SCOPE",
+          "fullOriginalContractPass": false,
+          "newTestPass": false,
+          "softwarePassByVerifiedEvidenceJoin": true,
+          "originalOnlyStatus": "WAIVED_NOT_PASS",
+          "assertions": "Original P-A seed37 and P-B seed131 independently configured normal browser retained profiles in Chromium and WebKit: four genuine wrong submissions (52/32), both visible H1/H2 clicks and then four independently derived corrected submissions (51/31). Exact history/profile identities and SHA/CRC verified. Matching actual variant evidence retains expected method exposure (relatedMethodRecent=4/4, independent=0/4); help use is not mislabeled as independent transfer. Feedback differentiation remains separately unclosed, not a criterion of this revised software row.",
+          "evidence": [
+            {
+              "run": 47469135498,
+              "path": "tools/r11-product/d1-dec05-ab-intervention-receipt.json",
+              "executionRef": "5f91e66fa374dd04709ba36f3f7c8a2d1b3f1a3a",
+              "artifacts": [
+                15910493794,
+                15910756805,
+                15910124170,
+                15910458977
+              ]
+            },
+            {
+              "ref": "5c983f40dba38cf5fb9e5c89e5ea8ad098325300",
+              "path": "tools/r11-product/d1-dec05-ab-variant-receipt.json",
+              "scope": "Exact same P-A and P-B task identities, variant exposure resulting from prior help; 4/4 persisted exposure and no independent credit."
+            }
+          ]
+        }
       },
       {
         "contractId": "V13-HUM-09",
@@ -26193,6 +26224,7 @@
     ],
     "signedDelta": 0,
     "scopeWaivedRows": 1,
-    "automationPendingRows": 12
+    "automationPendingRows": 11,
+    "revisedSoftwarePassedRows": 1
   }
 }
