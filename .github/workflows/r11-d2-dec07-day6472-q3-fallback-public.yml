@@ -82,17 +82,19 @@ jobs:
             text='文中的“归还”是指什么？' if day==64 else '“有力”在“谁说得有力”里最接近什么？'
             assert clean(q3)==text,clean(q3)
             options=p.locator('[data-action=rdPick]:visible').all()
+            answers={clean(op):op for op in options}
             if day==64:
-             a,b=options[:2]
+             a=answers['把借来的东西交回物主'];b=answers['把东西带去别的地方']
              assert clean(a)=='把借来的东西交回物主' and clean(b)=='把东西带去别的地方'
              first=compare(a,'东西',['dōng','xī']);second=compare(b,'东西',['dōng','xī']);third=compare(b,'地方',['dì','fāng'])
              sentinel=compare(q3,'归还',['guī','huán'])
             else:
-             b=options[1];assert clean(b)=='胳膊特别有力量'
+             assert '胳膊特别有力量' in answers,list(answers);b=answers['胳膊特别有力量']
              first=compare(b,'胳膊',['gē','bó']);second=third=sentinel=None
             after=guard()
             assert not errors and set(served)==set(cfg['parts'])
             result['cases'].append({'day':day,'first':first,'second':second,'before':before,'after':after,'responseHashes':served,'errors':errors,'navigationAnswerSubmitCount':2,'targetAnswerSubmitCount':0,'third':third,'sentinel':sentinel})
+            print('D2_ONE_CASE='+json.dumps(result['cases'][-1],ensure_ascii=False),flush=True)
             Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
             ctx.close()
            browser.close()
