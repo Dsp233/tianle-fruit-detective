@@ -1,0 +1,105 @@
+name: R1.1 D2 exact Day72 candidate WebKit receipt
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day72-webkit-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  day72-webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - name: Check out exact isolated C candidate, no writes
+        uses: actions/checkout@v4
+        with:
+          ref: db2e7c36f22a259c956fc42f61989ad21ff60d9d
+          path: frozen-candidate
+          persist-credentials: false
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Ordinary Core and Extra targeted first-pronunciation checks
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import json,hashlib,re,subprocess,time,traceback
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='a5098a215c7e56845b52343823c070b9617d62f6'
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          root=Path('frozen-candidate')
+          assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD']).decode().strip()=='db2e7c36f22a259c956fc42f61989ad21ff60d9d'
+          entry=(root/'index.html').read_bytes()
+          assert sha(entry)=='5780e4a442c33562af1624255689cca84b0a2d75f5f253f3581ddbf8ba3f5523'
+          descriptor=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',entry).group(1))
+          artifacts=Path('evidence')
+          receipt=artifacts/'receipt.json'
+          desc=descriptor['reading']['data'][0]
+          assert desc['id']=='5a8e6d340a55d4539547c93f3f68df04ad08df6be324edec20b67efeeb595fa3'
+          paths={'index.html',*desc['parts']}
+          for path in desc['parts']: assert sha((root/path).read_bytes())==Path(path).stem
+          def without_pinyin(e):
+           return e.evaluate("""a=>{const c=a.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(b=>b.remove());return c.textContent.trim()}""")
+          def from_hanzi(heading, key):
+           return heading.evaluate("""(e,k)=>{const clone=e.cloneNode(true);clone.querySelectorAll('.rd-pinyin').forEach(el=>el.remove());const raw=clone.textContent,off=raw.indexOf(k);const all=[...e.querySelectorAll('.rd-char')];return {raw,off,pairs:all.filter(q=>+q.dataset.rdIndex>=off&&+q.dataset.rdIndex<off+k.length).map(q=>{const p=q.querySelector('.rd-pinyin');return [q.querySelector('.rd-base').textContent,p.textContent,p.getAttribute('aria-hidden'),p.getBoundingClientRect().height>0]})}}""",key)
+          expect_core='不用空白卡。哪种改法只动一张已有的卡，就能让六个摊位各领到一张自己的编号卡？'
+          expect_extra='若已有的六张卡变成 1、2、2、4、4、6，且不用空白卡，至少要改写几张，才能让六个摊位各领一张自己的编号卡？'
+          with sync_playwright() as w:
+           b=w.webkit.launch()
+           def identity():
+            p=b.new_page(ignore_https_errors=True)
+            res=p.goto(base+'amc8-g1-release.json?d2='+str(time.time_ns()),wait_until='domcontentloaded')
+            val=res.json();p.close();assert val['sourceSha']==formal and val['mode']=='release',val;return val
+           out={'engine':'webkit','version':b.version,'before':identity(),'formalBaseline':formal,'candidateGit':'db2e7c36f22a259c956fc42f61989ad21ff60d9d','signedDelta':0,'cases':[]}
+           receipt.write_text(json.dumps(out,ensure_ascii=False,indent=2))
+           for candidate_mode in (False,True):
+            for extra in (False,True):
+             seen={}; ctx=b.new_context(ignore_https_errors=True,viewport={'width':1024,'height':768})
+             p=ctx.new_page();p.set_default_timeout(20000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+             def route(rt):
+              rel=urlsplit(rt.request.url).path.split('/tianle-fruit-detective/',1)[1] or 'index.html'
+              if candidate_mode and rel in paths:
+               data=(root/rel).read_bytes();seen[rel]=sha(data);rt.fulfill(status=200,body=data,content_type='text/html' if rel.endswith('.html') else 'application/json')
+              else:rt.continue_()
+             p.route(base+'**',route)
+             response=p.goto(base,wait_until='domcontentloaded')
+             entry=sha(response.body())
+             assert entry==('5780e4a442c33562af1624255689cca84b0a2d75f5f253f3581ddbf8ba3f5523' if candidate_mode else '9c00251d56d9966bb350e16fa51557dcf1bb5adcd1983d7246f30e21712fbd8e')
+             p.locator('[data-home-hub] [data-action=reading]').click()
+             p.wait_for_function("window.__AMC8_ReadingRuntime&&window.__AMC8_ReadingRuntime.engine().status().status==='ready'",timeout=50000)
+             p.locator('button[data-action=rdPlan]:visible').click()
+             p.get_by_role('button',name='第72天自愿挑战' if extra else '第72天课程',exact=True).click()
+             p.locator('button[data-action=rdReadDone]').click()
+             heading=p.locator('.rd-question h2')
+             if not extra:
+              assert without_pinyin(heading)=='这六张卡现在能发给几个不同编号的摊位？'
+              opts=p.locator('[data-action=rdPick]'); optnames=[without_pinyin(o) for o in opts.all()]
+              opts.nth(optnames.index('5 个')).click()
+              p.locator('[data-action=rdSubmit]').click();p.locator('[data-action=rdNext]').click()
+             target=from_hanzi(heading,'空白卡')
+             assert target['raw']==(expect_extra if extra else expect_core)
+             assert target['off']==(25 if extra else 2)
+             assert target['pairs']==[['空','kòng' if candidate_mode else 'kōng','false',True],['白','bái','false',True],['卡','kǎ','false',True]],target
+             if candidate_mode:assert entry==seen['index.html'] and len(seen)==8,seen
+             assert not errs,errs
+             out['cases'].append({'candidate':candidate_mode,'extra':extra,'entry':entry,'target':target,'overlayResponses':seen,'pageErrors':errs})
+             receipt.write_text(json.dumps(out,ensure_ascii=False,indent=2))
+             p.screenshot(path=str(artifacts/(('candidate' if candidate_mode else 'baseline')+'-'+('extra' if extra else 'core')+'.png')))
+             print(json.dumps(out['cases'][-1],ensure_ascii=False),flush=True)
+             ctx.close()
+           out['after']=identity()
+           out['disposition']='PASS_TWO_EXACT_CANDIDATE_RENDER_ASSERTIONS_NO_PUBLIC_CHANGE'
+           receipt.write_text(json.dumps(out,ensure_ascii=False,indent=2))
+           print(json.dumps(out,ensure_ascii=False),flush=True)
+           b.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day72-webkit-candidate
+          path: evidence/
