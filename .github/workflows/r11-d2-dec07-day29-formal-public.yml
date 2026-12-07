@@ -1,0 +1,94 @@
+name: R1.1 D2 exact Day29 official public two-engine receipt
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day29-formal-public.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    name: Public Day29 ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Public reserve panel two and feedback with raw shipping-byte checks
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import json,hashlib,re,subprocess,time,os,gzip,base64
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='106cf4ace8239676a8b3f32bef517dbb7646d1bf'
+          entry_expected='74477171b1bb2c19f3c0e217c07aa738bcfc47bb7b193da6d2b9c77c38361a74'
+          reading_expected='70acb96881ba664e63d4f4b3210e64bc4ef71aebab3846299137415bd82b88bd'
+          engine=os.environ['D2_ENGINE']
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          def clean(q):return q.evaluate("""e=>{const c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(n=>n.remove());return c.textContent.trim()}""")
+          def phrase(w,needle):
+           x=w.locator('main').evaluate("""(e,t)=>{const zz=Array.from(e.querySelectorAll('.rd-char')).filter(n=>n.getBoundingClientRect().width>0).map(n=>{const p=n.querySelector('.rd-pinyin');return [n.querySelector('.rd-base')?.textContent||'',p?.textContent||'',p?.getAttribute('aria-hidden'),p?.getBoundingClientRect().height>0]}).filter(v=>v[0]);const i=zz.map(r=>r[0]).join('').indexOf(t);return i<0?null:zz.slice(i,i+t.length)}""",needle)
+           assert x and ''.join(z[0] for z in x)==needle and all(z[2]=='false' and z[3] for z in x),x
+           return x
+          with sync_playwright() as pw:
+           b=getattr(pw,engine).launch()
+           out={'engine':engine,'version':b.version,'formal':formal,'reading':reading_expected,'status':'RUNNING','cases':[]}
+           if True:
+            c=b.new_context(viewport={'width':1024,'height':768});w=c.new_page();w.set_default_timeout(35000)
+            x={'errors':[],'responses':{}};w.on('pageerror',lambda error:x['errors'].append(str(error)))
+            def marker():
+             r=w.request.get(base+'amc8-g1-release.json?d2='+str(time.time_ns()))
+             assert r.ok and r.json()=={'mode':'release','sourceSha':formal},r.text()
+             return r.json()['sourceSha']
+            x['before']=marker()
+            resp=w.goto(base,wait_until='domcontentloaded')
+            assert resp and resp.ok and sha(resp.body())==entry_expected
+            desc=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',resp.body()).group(1))['reading']['data'][0]
+            assert desc['id']==reading_expected
+            w.locator('[data-home-hub] [data-action=reading]').click()
+            w.wait_for_function("window.__AMC8_ReadingRuntime&&window.__AMC8_ReadingRuntime.engine().status().status==='ready'",timeout=55000)
+            w.locator('[data-action=rdPlan]:visible').click()
+            w.get_by_role('button',name='第29天独立补练',exact=True).click()
+            assert clean(w.locator('main h1'))=='给小桥留出口'
+            w.locator('[data-action=rdPanelNext]:visible').click()
+            x['storyPanel2']=phrase(w,'推倒整座桥')
+            assert [i[1] for i in x['storyPanel2']]==['tuī','dǎo','zhěng','zuò','qiáo']
+            w.locator('[data-action=rdReadDone]:visible').click()
+            assert clean(w.locator('.rd-question h2'))=='他们修改了桥的哪个部分？'
+            opts=w.locator('[data-action=rdPick]:visible')
+            opts.nth([clean(i) for i in opts.all()].index('两端的围栏')).click()
+            w.locator('[data-action=rdSubmit]:visible').click()
+            w.locator('[data-action=rdReveal]:visible').click()
+            x['correctFeedback']=phrase(w,'没有重搭整座桥')
+            assert [i[1] for i in x['correctFeedback']]==['méi','yǒu','chóng','dā','zhěng','zuò','qiáo']
+            x['after']=marker()
+            parts=[]
+            for key in desc['parts']:
+             got=w.request.get(base+key); assert got.ok and sha(got.body())==Path(key).stem
+             x['responses'][key]=sha(got.body()); parts.append(base64.b64decode(json.loads(got.body())['gz']))
+            raw=gzip.decompress(b''.join(parts)); assert len(raw)==desc['bytes'] and sha(raw)==reading_expected
+            x['verifiedPacketBytes']=sha(raw)
+            assert not x['errors'],x['errors']
+            out['cases'].append(x);Path('evidence/receipt.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+            c.close()
+           b.close()
+           out['status']='TWO_SCOPE_NATIVE_OFFICIAL_PASS_ONLY'
+           out['signedDelta']=0
+           Path('evidence/receipt.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+           print(json.dumps(out,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day29-public-${{ matrix.browser }}
+          path: evidence/
