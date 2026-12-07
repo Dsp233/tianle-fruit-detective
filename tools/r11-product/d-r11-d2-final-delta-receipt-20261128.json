@@ -26680,11 +26680,38 @@
         "index": 99,
         "previousDependency": "PHYSICAL_DEVICE_AUDIO_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE_INHERITED",
         "automationAcceptance": "继承先读后听、暂停、重播控制回执；若真实中文音色可用，录制同一语境读音并核对声调、节奏与暂停/重播时间轴。",
         "removedOriginalOnlyRequirement": "指定真实设备及儿童听辨要求解除；不可采集真实声音时，仅解除声学子范围，不得标为声音PASS。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": false,
+        "softwareAssertionPass": true,
+        "evidenceReuse": [
+          {
+            "run": 46274212952,
+            "sameLedger": "latestReadingPersonaBatch",
+            "scope": "Actual same isolated R-A persona read the contextual 长闪 cháng then requested/stopped voice on native UI; does not establish what actual audio sounded like."
+          },
+          {
+            "ref": "fba8cdb6b959fd713ba61f0243474ad380e22a6a",
+            "run": 47228948281,
+            "artifacts": [
+              15786130708,
+              15784602738
+            ],
+            "scope": "Exact archived R-A, confirmed by harness documented `already completed R-A item`, step restored-r-a and exact session mx4556a2-baq9dbw7-session-1; native question speech request, course pause while pending, actual hold, same-question resume, explicit same source request again, stop and next cancel. Instrumented speaking lifecycle, no real audio or regrading."
+          },
+          {
+            "ref": "c5b4473943e76bd1b2fab05a3d5f1ff88ee409d8",
+            "scope": "Current unmocked genuine native local Mandarin absence; explicit readable fallback in both. Not claimed audible."
+          },
+          {
+            "ref": "426f2f85ca85b9209fb667a5a04053df8b0ae319",
+            "scope": "Current speech runtime relevant module/handlers byte-identical to prior acceptance."
+          }
+        ],
+        "originalOnlyRequirementDisposition": "WAIVED_NOT_PASS actual device and acoustic rendering, tone, rhythm/listener observation.",
+        "remainingRevisedSoftwareAssertions": []
       },
       {
         "contractId": "R19",
