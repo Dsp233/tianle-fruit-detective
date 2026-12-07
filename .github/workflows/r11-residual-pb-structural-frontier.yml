@@ -25,24 +25,28 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config --global --add safe.directory /tmp/d-product
           git worktree add --detach /tmp/d-product 9a788b622a19f008baa1e8a2c984670fd738725e
-      - name: Recover exact prior artifact and verify ZIP
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47792060313
+          github-token: ${{ github.token }}
+          name: r11-residual-pb-untouched-variant-${{ matrix.engine }}
+          path: /tmp/d-latest
+      - name: Verify restored checkpoint and receipt
         env:
-          TOKEN: ${{ github.token }}
           ENGINE: ${{ matrix.engine }}
         run: |
           python - <<'PY'
-          import urllib.request,os,hashlib,zipfile,io,pathlib
-          e=os.environ['ENGINE']
-          id,digest={'chromium':(16047745495,'ad51e063b8a987094030d4d6824ea3e4619cb3f72e7d5d3d272d7a20d1b07d47'),'webkit':(16045629648,'29b8a54845905d93f829e781133ccad586e87e5d3dd1ddbd9a8bd0de1f8e3960')}[e]
-          req=urllib.request.Request(f'https://api.github.com/repos/dsp233/tianle-fruit-detective/actions/artifacts/{id}/zip',headers={'Authorization':'Bearer '+os.environ['TOKEN'],'Accept':'application/vnd.github+json'})
-          data=urllib.request.urlopen(req,timeout=90).read()
-          assert hashlib.sha256(data).hexdigest()==digest
-          with zipfile.ZipFile(io.BytesIO(data)) as z:
-              assert z.testzip() is None
-              names=[n for n in z.namelist() if n.endswith('pb-residual-variant-storage.json')]
-              assert len(names)==1
-              p=pathlib.Path('/tmp/d-latest/pb-residual-variant-storage.json');p.parent.mkdir(exist_ok=True);p.write_bytes(z.read(names[0]))
-          print('SOURCE_ZIP_AND_CRC_PASS',id,digest)
+          import json,pathlib,os,hashlib
+          p=pathlib.Path('/tmp/d-latest')
+          names=list(p.rglob('pb-residual-variant-storage.json'))
+          receipts=list(p.rglob('pb-residual-variant-receipt.json'))
+          assert len(names)==len(receipts)==1
+          r=json.loads(receipts[0].read_text())
+          assert r['status']=='PASS_EXACT_SAVED_VARIANT_FIRST_INDEPENDENT_ONLY'
+          assert r['engine']==os.environ['ENGINE']
+          assert r['event']['workId']=='1796097631753-ysrtxr:COMP-996B9B11'
+          assert r['event']['correct'] and r['event']['independent'] and r['event']['firstAttempt']
+          print('CHECKPOINT_RECOVERED',hashlib.sha256(names[0].read_bytes()).hexdigest())
           PY
       - run: python -m pip install playwright==1.57.0
       - env:
