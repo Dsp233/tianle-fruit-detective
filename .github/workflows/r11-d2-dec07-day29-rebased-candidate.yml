@@ -1,0 +1,114 @@
+name: R1.1 D2 exact Day29 rebased candidate two-engine receipt
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day29-rebased-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: Day29 rebased candidate ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - name: Check out exact frozen candidate for read-only overlay
+        uses: actions/checkout@v4
+        with:
+          ref: 4442ec616471cc13fe4b18a56906d97e452e36f7
+          path: frozen-d29-candidate
+          persist-credentials: false
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Exact first story panel and feedback assertions in ordinary reserve route
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import json,hashlib,re,subprocess,time,os,gzip,base64
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='fa58b9a867aa4bc7b154f50c12ab21c035d5fb01'
+          base_entry='5780e4a442c33562af1624255689cca84b0a2d75f5f253f3581ddbf8ba3f5523'
+          candidate_git='4442ec616471cc13fe4b18a56906d97e452e36f7'
+          candidate_entry='74477171b1bb2c19f3c0e217c07aa738bcfc47bb7b193da6d2b9c77c38361a74'
+          candidate_reading='70acb96881ba664e63d4f4b3210e64bc4ef71aebab3846299137415bd82b88bd'
+          engine=os.environ['D2_ENGINE']
+          z=Path('frozen-d29-candidate')
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          assert subprocess.check_output(['git','-C',str(z),'rev-parse','HEAD']).decode().strip()==candidate_git
+          index=(z/'index.html').read_bytes()
+          assert sha(index)==candidate_entry
+          desc=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',index).group(1))['reading']['data'][0]
+          assert desc['id']==candidate_reading
+          available={'index.html',*desc['parts']}
+          parts=[]
+          for key in desc['parts']:
+           h=(z/key).read_bytes(); assert sha(h)==Path(key).stem; parts.append(base64.b64decode(json.loads(h)['gz']))
+          assert sha(gzip.decompress(b''.join(parts)))==candidate_reading
+          def clean(q):return q.evaluate("""e=>{const c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(n=>n.remove());return c.textContent.trim()}""")
+          def phrase(w,needle):
+           x=w.locator('main').evaluate("""(e,t)=>{const zz=Array.from(e.querySelectorAll('.rd-char')).filter(n=>n.getBoundingClientRect().width>0).map(n=>{const p=n.querySelector('.rd-pinyin');return [n.querySelector('.rd-base')?.textContent||'',p?.textContent||'',p?.getAttribute('aria-hidden'),p?.getBoundingClientRect().height>0]}).filter(v=>v[0]);const i=zz.map(r=>r[0]).join('').indexOf(t);return i<0?null:zz.slice(i,i+t.length)}""",needle)
+           assert x and ''.join(z[0] for z in x)==needle and all(z[2]=='false' and z[3] for z in x),x
+           return x
+          with sync_playwright() as pw:
+           b=getattr(pw,engine).launch()
+           out={'engine':engine,'version':b.version,'formal':formal,'candidate':candidate_git,'status':'RUNNING','cases':[]}
+           for patched in (False,True):
+            c=b.new_context(viewport={'width':1024,'height':768});w=c.new_page();w.set_default_timeout(35000)
+            x={'patched':patched,'errors':[],'responses':{}};w.on('pageerror',lambda error:x['errors'].append(str(error)))
+            def marker():
+             r=w.request.get(base+'amc8-g1-release.json?d2='+str(time.time_ns()))
+             assert r.ok and r.json()=={'mode':'release','sourceSha':formal},r.text()
+             return r.json()['sourceSha']
+            x['before']=marker()
+            if patched:
+             def overlay(r):
+              key=urlsplit(r.request.url).path.split('/tianle-fruit-detective/',1)[1] or 'index.html'
+              if key not in available:r.continue_();return
+              h=(z/key).read_bytes();x['responses'][key]=sha(h)
+              r.fulfill(status=200,body=h,content_type='text/html' if key=='index.html' else 'application/json')
+             w.route(base+'**',overlay)
+            resp=w.goto(base,wait_until='domcontentloaded')
+            assert resp and resp.ok and sha(resp.body())==(candidate_entry if patched else base_entry)
+            w.locator('[data-home-hub] [data-action=reading]').click()
+            w.wait_for_function("window.__AMC8_ReadingRuntime&&window.__AMC8_ReadingRuntime.engine().status().status==='ready'",timeout=55000)
+            w.locator('[data-action=rdPlan]:visible').click()
+            w.get_by_role('button',name='第29天独立补练',exact=True).click()
+            assert clean(w.locator('main h1'))=='给小桥留出口'
+            w.locator('[data-action=rdPanelNext]:visible').click()
+            x['storyPanel2']=phrase(w,'推倒整座桥')
+            assert [i[1] for i in x['storyPanel2']]==['tuī','dǎo' if patched else 'dào','zhěng','zuò','qiáo']
+            w.locator('[data-action=rdReadDone]:visible').click()
+            assert clean(w.locator('.rd-question h2'))=='他们修改了桥的哪个部分？'
+            opts=w.locator('[data-action=rdPick]:visible')
+            opts.nth([clean(i) for i in opts.all()].index('两端的围栏')).click()
+            w.locator('[data-action=rdSubmit]:visible').click()
+            w.locator('[data-action=rdReveal]:visible').click()
+            x['correctFeedback']=phrase(w,'没有重搭整座桥')
+            assert [i[1] for i in x['correctFeedback']]==['méi','yǒu','chóng' if patched else 'zhòng','dā','zhěng','zuò','qiáo']
+            x['after']=marker()
+            if patched:assert set(x['responses'])==available,x['responses']
+            assert not x['errors'],x['errors']
+            out['cases'].append(x);Path('evidence/receipt.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+            c.close()
+           b.close()
+           out['status']='TWO_SCOPE_NATIVE_CANDIDATE_PASS_ONLY'
+           out['signedDelta']=0
+           Path('evidence/receipt.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+           print(json.dumps(out,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day29-rebased-candidate-${{ matrix.browser }}
+          path: evidence/
