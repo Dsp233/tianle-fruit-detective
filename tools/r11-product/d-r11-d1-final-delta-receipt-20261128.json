@@ -26272,11 +26272,84 @@
         "index": 403,
         "previousDependency": "PHYSICAL_DEVICE_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE",
         "automationAcceptance": "浏览器实际可控的可见性/生命周期、中断、停止及恢复；对不可控制的音频路线用既有软件状态证据，不伪造系统硬件事件。",
         "removedOriginalOnlyRequirement": "实体蓝牙、硬件静音开关、iPad系统后台音频要求解除。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "originalOnlyStatus": "WAIVED_NOT_PASS",
+        "actualReceipt": {
+          "date": "2026-12-07",
+          "releaseBefore": "9a788b622a19f008baa1e8a2c984670fd738725e",
+          "releaseAfter": "9a788b622a19f008baa1e8a2c984670fd738725e",
+          "entrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+          "engine": "Chromium",
+          "version": "143.0.7499.0",
+          "viewport": [
+            1024,
+            768
+          ],
+          "actualBrowserLifecycle": {
+            "trustedEvents": [
+              {
+                "type": "pagehide",
+                "trusted": true,
+                "visibility": "visible",
+                "persisted": false
+              },
+              {
+                "type": "visibilitychange",
+                "trusted": true,
+                "visibility": "hidden",
+                "persisted": null
+              }
+            ],
+            "visibleReturned": "visible",
+            "nativeNavigationType": "reload",
+            "postReloadStatus": 200,
+            "postReloadEntrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+            "sameReaderPanelRestored": true,
+            "confirmedBySec": 5,
+            "panel": "Day 1 story/1st of 3 panels, 空展柜和一张收据",
+            "checks": [
+              {
+                "sec": 5,
+                "visibleReadingFirst": true,
+                "visibility": "visible"
+              },
+              {
+                "sec": 10,
+                "visibleReadingFirst": true,
+                "visibility": "visible"
+              },
+              {
+                "sec": 15,
+                "visibleReadingFirst": true,
+                "visibility": "visible"
+              },
+              {
+                "sec": 20,
+                "visibleReadingFirst": true,
+                "visibility": "visible"
+              }
+            ],
+            "failedRequests": [],
+            "badResponses": [],
+            "pageExceptions": []
+          },
+          "fullDiagnosticSHA256": "8ddceff632e3a58dec939df9ad71c6e249693a836b12adc4a686d019844b6c36",
+          "inherited": [
+            {
+              "commit": "c23292b560eace5d7dd349511c39dbb50d5d2562",
+              "assertion": "Dual-engine actual native reload after visible math drafting recovered exact same task and draft; this supplements reading check without replay."
+            },
+            {
+              "commit": "557656c014892ae8d0625725451b2b10621db9c9",
+              "assertion": "Inherited actual native instrumented software speech pause/cancel/resume/stop/next, independent of acoustic availability; C release code/handler equality 426f2f85ca85b9209fb667a5a04053df8b0ae319; genuine default-runtime no Mandarin fallback c5b4473943e76bd1b2fab05a3d5f1ff88ee409d8."
+            }
+          ],
+          "notClaimed": "Actual OS background, Bluetooth, mute hardware or acoustic resume not asserted. Headless CDP freeze returned no trusted freeze/resume and is not used as evidence. Prior rdPlan selector timeout tested wrong post-reload page; direct panel observation supersedes it as it actually resumed."
+        }
       },
       {
         "contractId": "V13-HUM-04",
@@ -26563,7 +26636,7 @@
     ],
     "signedDelta": 0,
     "scopeWaivedRows": 1,
-    "automationPendingRows": 4,
-    "revisedSoftwarePassedRows": 8
+    "automationPendingRows": 3,
+    "revisedSoftwarePassedRows": 9
   }
 }
