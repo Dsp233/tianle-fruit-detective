@@ -1,0 +1,111 @@
+{
+  "packet": "61e318cd85b2f1995a91a677561c3a012a51163551d25fd1a3cb03de92fe49a3",
+  "countKeys": 3244,
+  "cases": [
+    {
+      "day": 64,
+      "question": "R2-D064-SUP-Q3",
+      "option": 0,
+      "literal": "把借来的东西交回物主",
+      "length": 10,
+      "baselineArraySHA256": "fcd8d203a8f67461e5d8a6aa97b7bc971c3601e1537afe2704666c7f7617dcd3",
+      "fallback": [
+        "bǎ",
+        "jiè",
+        "lái",
+        "de",
+        "dōng",
+        "xī",
+        "jiāo",
+        "huí",
+        "wù",
+        "zhǔ"
+      ],
+      "exact": [
+        {
+          "word": "东西",
+          "offset": 5,
+          "before": "xī",
+          "after": "xi"
+        }
+      ]
+    },
+    {
+      "day": 64,
+      "question": "R2-D064-SUP-Q3",
+      "option": 1,
+      "literal": "把东西带去别的地方",
+      "length": 9,
+      "baselineArraySHA256": "5816debeed13433dc863224fa32535a48a121591a02cdc1fa69b5c9920d1bc38",
+      "fallback": [
+        "bǎ",
+        "dōng",
+        "xī",
+        "dài",
+        "qù",
+        "bié",
+        "de",
+        "dì",
+        "fāng"
+      ],
+      "exact": [
+        {
+          "word": "东西",
+          "offset": 2,
+          "before": "xī",
+          "after": "xi"
+        },
+        {
+          "word": "地方",
+          "offset": 8,
+          "before": "fāng",
+          "after": "fang"
+        }
+      ]
+    },
+    {
+      "day": 72,
+      "question": "R2-D072-SUP-Q3",
+      "option": 1,
+      "literal": "胳膊特别有力量",
+      "length": 7,
+      "baselineArraySHA256": "dc1c75f0fb9c21ee279ee66acc8c920706d509f544036be2c418859f45db1b8b",
+      "fallback": [
+        "gē",
+        "bó",
+        "tè",
+        "bié",
+        "yǒu",
+        "lì",
+        "liàng"
+      ],
+      "exact": [
+        {
+          "word": "胳膊",
+          "offset": 1,
+          "before": "bó",
+          "after": "bo"
+        }
+      ]
+    }
+  ],
+  "status": "EXACT_CURRENT_SOURCE_SCOPE_ONLY_PENDING_FULL_NATIVE_COMBINED_RECEIPT",
+  "formal": "a99256547c83c4d3878cd810ec6a769cfaab8b8b",
+  "runtime": "f8a940757888ae701195214e1e62258ee72473f328731103946667f4fe2ebbd8",
+  "standards": {
+    "东西": [
+      "GF0015-2010 row378",
+      "GF0025-2021 row86"
+    ],
+    "地方": [
+      "GF0015-2010 row345",
+      "GF0025-2021 row71"
+    ],
+    "胳膊": [
+      "GF0015-2010 row952",
+      "普通话水平测试必读轻声词语表"
+    ]
+  },
+  "notes": "东西 in both cases means an object, not east and west. 地方 means place, not 地方 as the local/central government contrast. Previously registered keys and other contextual uses untouched. Initial run hit harness locator collision; next run Day64 evidence preserved but Day72 option list must match literal independent of chosen order. No historic closures rerun and no whole C03 signature.",
+  "signedDelta": 0
+}
