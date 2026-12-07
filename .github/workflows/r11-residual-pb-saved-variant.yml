@@ -1,0 +1,111 @@
+name: R1.1 residual saved P-B untouched variation
+on:
+  push:
+    branches: [codex/r11-residual-archive-resume-20261207]
+    paths: ['.github/workflows/r11-residual-pb-saved-variant.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  residual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/d-product 9a788b622a19f008baa1e8a2c984670fd738725e
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47475109218
+          github-token: ${{ github.token }}
+          name: r11-d2-dec05-ab-next-structural-varb-${{ matrix.engine }}
+          path: /tmp/d-latest
+      - run: |
+          python3 -m pip install --user playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          D_PRODUCT: /tmp/d-product
+          D_ENGINE: ${{ matrix.engine }}
+          D_CASE: varb
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib,traceback,re
+          P=Path('tools/r11-product')
+          s=(P/'d-r11-d2-dec01-continuation-20261201.py').read_text()
+          exec(s[:s.index('\ndef main():')].replace('2cd04c699904ed252a774f4f2cb2dc211f6da4c3','9a788b622a19f008baa1e8a2c984670fd738725e'))
+          x={'formal':FORMAL,'engine':ENGINE,'contractCandidates':['M13','MT-16','R25','FIX2-STATE-06'],'status':'NOT_STARTED','sourceRun':47475109218,'steps':[],'errors':[],'limits':'Exact original P-B saved fork. Distinct earlier numberAppend wrong/hint/repair and ratioEqualize main; no same-work T3 or full contract credit. Authored answer is UI stimulus, not human evidence.'}
+          def save():
+           (OUT/'pb-residual-variant-receipt.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
+          def exposure(kind):
+           return p.evaluate("kind=>CompetitionIdentity.exposure(saved.competition,playerTask(),kind)",kind)
+          def mark(label):
+           f=full()
+           row={'label':label,'id':f['id'],'session':f['session'],'cursor':f['cursor'],'activeScope':f['work']['activeScopeId'],'work':f['work'],'newAttempts':f['attempts'][n:],'newExtensions':f['extensions'][e:],'oldExact':old_exact(base,rd),'ui':cap(label)}
+           x['steps'].append(row);save();assert all(row['oldExact'].values());return row
+          try:
+           with sync_playwright() as pw:
+            b=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-shm-usage']} if ENGINE=='chromium' else {}))
+            archive=next(Path('/tmp/d-latest').rglob('ab-fresh-main-storage.json'))
+            expected={'chromium':'faa7d720664f5c07192f88652a69e6b7f7459f493a30289ee40b9599f1572885','webkit':'778e581c2e6bcb173cff7be61f5065adc2b34d49fa34e8a369e21d48dd260897'}[ENGINE]
+            x['sourceArtifact']={'chromium':15913641363,'webkit':15914106123}[ENGINE]
+            x['archiveSHA256']=hashlib.sha256(archive.read_bytes()).hexdigest();assert x['archiveSHA256']==expected
+            original=json.loads(archive.read_text())
+            ctx=b.new_context(viewport={'width':1024,'height':768},has_touch=True,storage_state=original)
+            p=ctx.new_page();p.on('pageerror',lambda e:x['errors'].append(str(e)));x['identityBefore']=ident2();ready_profile(p)
+            base=raw(KEY);rd=events(RKEY);ss=base['topicPractice']['session'];n=len(base['competition']['attempts']);e=len(base['competition']['extensions'])
+            sid='1796097631753-ysrtxr';cur=7;tid='COMP-996B9B11'
+            assert ss['id']==sid and ss['cursor']==cur and ss['items'][cur]['taskId']==tid and ss['items'][cur]['passed']
+            x['priorAttemptsTail']=base['competition']['attempts'][-4:];x['priorExtensionsTail']=base['competition']['extensions'][-2:]
+            assert x['priorAttemptsTail'][-1]['taskId']==tid and x['priorAttemptsTail'][-1]['correct']
+            math_home(p);q=loc(p,'topicResume');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
+            x['resume']={'id':full()['id'],'cursor':full()['cursor']}
+            if full()['id']!=tid:
+             v0=full();assert v0['cursor']==cur+1 and v0['work']['scopes']['main']['answerState']=='editing'
+             w0=v0['work']['scopes']['main'];assert not w0['attemptIds'] and not w0['input'].get('raw') and not w0['input'].get('selectedOptionId') and not w0['help']['revealedHintIds'] and not w0['help']['solutionSeen']
+             x['autoAdvanced']=current();save()
+             x['navigationDialogs']=[]
+             def confirm_empty(d):
+              x['navigationDialogs'].append({'type':d.type,'message':d.message})
+              if d.type=='confirm' and '本题有未提交或尚未确认保存的内容' in d.message:d.accept()
+              else:d.dismiss()
+             p.on('dialog',confirm_empty);q=loc(p,'topicPrevious');assert q.count() and q.first.is_enabled();q.first.click();ready(p);p.remove_listener('dialog',confirm_empty)
+            assert full()['id']==tid and full()['cursor']==cur
+            if not p.locator('#app [data-competition-input=extension]:visible').count():
+             q=loc(p,'competitionIndependentVariation');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
+            f=full();scope=f['work']['activeScopeId'];assert scope.startswith('variation:'),scope
+            v=f['work']['scopes'][scope];assert v['answerState']=='editing' and not v['attemptIds'] and not v['help']['revealedHintIds'] and not v['help']['solutionSeen']
+            x['beforeExposure']=exposure('extension');mark('before')
+            ex=x['beforeExposure']
+            assert not ex['attempted'] and not ex['hinted'] and not ex['solutionViewed'] and not ex['uncertain'] and not ex['relatedMethod']['recent'] and not ex['relatedMainSolutionViewed'],ex
+            x['mainPrompt']=current()['prompt'];x['variantPrompt']=p.evaluate("()=>playerTask().competition.extension.prompt")
+            assert re.search(r'只取走\s*6\s*个蓝球',x['variantPrompt']) and '不加红球' in x['variantPrompt'] and '合计' in x['variantPrompt'],x['variantPrompt']
+            x['derived']='原红:蓝=1:3，加6红后相等，2份=6，红3蓝9；新条件取走6蓝，红3蓝3，总数6。改变加法为减法及目标量；同一比例平衡关系，不宣称跨域T3。'
+            q=p.locator('#app [data-competition-input=extension]:visible');assert q.count()==1;q.fill('6');click('competitionExtensionCheck')
+            p.wait_for_function("()=>competitionState().scopes[competitionState().activeScopeId]?.answerState==='correct'",timeout=10000)
+            a=raw(KEY)['competition']['extensions'];assert len(a)==e+1 and a[-1]['correct'] and a[-1]['firstAttempt'];x['event']=a[-1]
+            assert a[-1].get('independent') is True and not a[-1].get('hinted'),a[-1]
+            assert len(raw(KEY)['competition']['attempts'])==n
+            mark('after');ctx.storage_state(path=str(OUT/'pb-residual-variant-storage.json'))
+            x['identityAfter']=ident2();assert x['identityBefore']==x['identityAfter']
+            x['oldExact']=old_exact(base,rd);assert all(x['oldExact'].values())
+            x['declarationExact']=raw(KEY)['topicPractice']['session']['declaredSkillIds']==ss['declaredSkillIds'];assert x['declarationExact']
+            assert not x['errors'],x['errors']
+            x['status']='PASS_EXACT_SAVED_VARIANT_FIRST_INDEPENDENT_ONLY';save();ctx.close();b.close()
+          except Exception:
+           x['errors'].append(traceback.format_exc());x['status']='HOLD_OR_FAIL';save()
+           raise
+          finally:
+           save();print('PB_RESIDUAL '+json.dumps({k:x.get(k) for k in ('formal','engine','status','sourceArtifact','archiveSHA256','beforeExposure','mainPrompt','variantPrompt','event','identityBefore','identityAfter','oldExact','declarationExact','errors')},ensure_ascii=False),flush=True);srv.shutdown()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-residual-pb-untouched-variant-${{ matrix.engine }}
+          path: r11-probe-output/
