@@ -38,10 +38,10 @@ jobs:
           H=lambda r:hashlib.sha256(r).hexdigest()
           engine=os.environ['D2_ENGINE']
           with sync_playwright() as w:
-           b=getattr(w,engine).launch()
-           result={'engine':engine,'version':b.version,'formal':formal,'cases':[]}
+           browser=getattr(w,engine).launch()
+           result={'engine':engine,'version':browser.version,'formal':formal,'cases':[]}
            for day in [64,72]:
-            ctx=b.new_context(viewport={'width':1024,'height':768}); p=ctx.new_page(); p.set_default_timeout(40000)
+            ctx=browser.new_context(viewport={'width':1024,'height':768}); p=ctx.new_page(); p.set_default_timeout(40000)
             errors=[]; p.on('pageerror',lambda e:errors.append(str(e))); served={}
             def guard():
              u=p.request.get(base+'amc8-g1-release.json').json();assert u['sourceSha']==formal,u;return u
@@ -93,8 +93,9 @@ jobs:
             after=guard()
             assert not errors and set(served)==set(cfg['parts'])
             result['cases'].append({'day':day,'first':first,'second':second,'before':before,'after':after,'responseHashes':served,'errors':errors,'navigationAnswerSubmitCount':2,'targetAnswerSubmitCount':0,'third':third,'sentinel':sentinel})
+            Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
             ctx.close()
-           b.close()
+           browser.close()
            result.update(status='FOUR_NEW_EXACT_UNREGISTERED_VISIBLE_TONES_PROBED',signedDelta=0,mode='official HTTPS and independent isolated current Q3 only; no repeat of previous scopes')
            Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
            print('D2_6472_PUBLIC='+json.dumps(result,ensure_ascii=False),flush=True)
