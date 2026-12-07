@@ -1,0 +1,54 @@
+{
+  "id": "QA-13",
+  "row": 211,
+  "status": "PENDING_REAL_FORMAL_RESIDUAL",
+  "original": "响应式与无障碍；测试页面缩放、焦点顺序、按钮、语义和对比度",
+  "originalRecord": {
+    "commit": "0ddb57aebaefd78549788d0aa4a8d87f55e879c8",
+    "file": "tools/r11-product/d-r11-original-contract-source-20261127.json",
+    "resume": "tools/r11-product/d-r11-d2-final-delta-receipt-20261128.json"
+  },
+  "criteria": {
+    "scaleResponsive": {
+      "runs": [
+        46342701091,
+        46343174810
+      ],
+      "artifacts": [
+        15342737487,
+        15342244135,
+        15342678616,
+        15342559876
+      ],
+      "accepted": "52 existing actual view/geometry contexts, 1379 observations; page scale evidence covered in prior original ledger. Do not infer OS text scaling or physical pinch."
+    },
+    "focusOrder": {
+      "run": 46575608163,
+      "observed": "800 actual Tab observations across 20 dual engine actual views; ordinary focus loss/scroll occlusion exact regressions closed independently",
+      "newExact": "410f51c3a7c2441a58cd1cec7bce410bd3e4c195",
+      "historicalToolbar": "22462402a9a0b36d07678eb7bb27eb2bf6fb4bea"
+    },
+    "buttons": {
+      "run": 46575608163,
+      "observed": "220 math and 580 reading control observations; paired actual touch evidence for 10 reading taps, ten math taps",
+      "touchRun": 46576260953
+    },
+    "semantics": {
+      "mathTable": "2958134f07e3e5bc50198398171f5ed0296c192f",
+      "readingParentPublic": "39bd62a4b986f11eb20bf6c054f5264924fef96f",
+      "exactOrderSpeaker": "07e7bd4af0353d902f7e760ef4b98c65eda3125c",
+      "exactDay36Ordinary": "1e791c70e266c42afdee1c7257276b0419f35fc3",
+      "lastOrdinaryClassCandidate": "fea8162f3111c015f57f970d7de11f325b19ef77",
+      "composed": "bc8e00daf784df9fda4a5c8f94f3499110dac399",
+      "lastOrdinaryClassPublic": "pending"
+    },
+    "contrast": {
+      "run": 46575608163,
+      "earlierMetrics": "Simple foreground/background sampled minima 8.29:1 math, 6.23:1 reading; no blanket composite claim",
+      "enabledSubmitPinyin": "21ab3908dc7b63ae77ed722206ac1b16354c3c56",
+      "newPauseGlyphsExact": "72d4ef74ea55c086c44d1c6705db22bf8c2fa57a"
+    }
+  },
+  "boundary": "This exact original row has no universal all-control/WCAG/physical-device/acoustic denominator. Do not sign separate Q16, C03, or use release candidate as formal PASS. No score addition here.",
+  "signoffDelta": 0
+}
