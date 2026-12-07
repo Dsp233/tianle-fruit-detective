@@ -26063,11 +26063,93 @@
         "index": 220,
         "previousDependency": "PHYSICAL_DEVICE_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE",
         "automationAcceptance": "通过真实可见输入控件验证负数、分数、单位、焦点、输入事件及跨模块保留；原合成输入已验证部分继承。",
         "removedOriginalOnlyRequirement": "实际系统软键盘、手写识别及实体输入法不可等效证明的部分解除。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "originalOnlyStatus": "WAIVED_NOT_PASS",
+        "actualReceipt": {
+          "date": "2026-12-07",
+          "assertion": "Public ordinary fresh 1024x768 Chromium actual visible math note control accepted negative fractional value and unit exactly as raw learner draft; focused via normal touch, actual keyboard generated trusted beforeinput/input/change/focus/blur; explicit retain-draft route, left through visible app confirmation, crossed Math→Reading→Math, opened same original task and recovered exact raw value. No fake math scoring or hidden UI.",
+          "actual": {
+            "engine": "chromium",
+            "version": "143.0.7499.0",
+            "releaseBefore": {
+              "mode": "release",
+              "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+            },
+            "releaseAfter": {
+              "mode": "release",
+              "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+            },
+            "ordinaryEntrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+            "inputEvents": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "data": null,
+                "value": ""
+              },
+              {
+                "type": "beforeinput",
+                "trusted": true,
+                "data": "-3/2 厘米",
+                "value": ""
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "data": "-3/2 厘米",
+                "value": "-3/2 厘米"
+              },
+              {
+                "type": "change",
+                "trusted": true,
+                "data": null,
+                "value": "-3/2 厘米"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "data": null,
+                "value": "-3/2 厘米"
+              }
+            ],
+            "expected": "-3/2 厘米",
+            "restored": "-3/2 厘米",
+            "fullSHA": "1a77a36622a9be1ae494d562089a2cb73b037005ef5e592532c6b058e672f89b",
+            "actions": [
+              "[data-action=\"topicParentUnlock\"]",
+              "[data-action=\"topicSelect\"][data-code=\"A01\"]",
+              "[data-action=\"topicSelect\"][data-code=\"A02\"]",
+              "[data-action=\"sourceToggle\"][data-code=\"original\"]",
+              "[data-action=\"sourceToggle\"][data-code=\"AMC8\"]",
+              "[data-action=\"topicStart\"]",
+              "[data-action=\"topicSkip\"]",
+              "[data-action=\"topicExit\"]",
+              "[data-action=\"reading\"]",
+              "[data-action=\"home\"]",
+              "[data-action=\"topicResume\"]",
+              "[data-action=\"topicPrevious\"]"
+            ]
+          },
+          "inherited": [
+            {
+              "commit": "c23292b560eace5d7dd349511c39dbb50d5d2562",
+              "assertion": "Dual Chromium/WebKit visible Math notes trusted input with separately labeled software composition observer and actual native reload recovery; no actual physical IME."
+            },
+            {
+              "run": 46260495713,
+              "artifactIds": [
+                15309737372,
+                15309767608
+              ],
+              "assertion": "Inherited actual known positive precise fraction 50/3 supported (old fullwidth slash refusal remains historical; no revised claim regarding every input grammar)."
+            }
+          ],
+          "notClaimed": "Testing original numerical answer grammar or accepting `-3/2 厘米` as a correct answer was not part of this probe. OS keyboard/handwriting and physical iPad input not claimed."
+        }
       },
       {
         "contractId": "RC79-C30",
@@ -26636,7 +26718,7 @@
     ],
     "signedDelta": 0,
     "scopeWaivedRows": 1,
-    "automationPendingRows": 3,
-    "revisedSoftwarePassedRows": 9
+    "automationPendingRows": 2,
+    "revisedSoftwarePassedRows": 10
   }
 }
