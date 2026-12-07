@@ -1,0 +1,105 @@
+name: R1.1 D2 exact Day72 public pronunciation retest
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day72-formal-public.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    name: Public Day72 ${{ matrix.browser }}
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Verify two exact actual public routes and raw shipping byte identity
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import json,re,os,time,hashlib,gzip,base64
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          BASE='https://dsp233.github.io/tianle-fruit-detective/'
+          FORMAL='fa58b9a867aa4bc7b154f50c12ab21c035d5fb01'
+          ENTRY='5780e4a442c33562af1624255689cca84b0a2d75f5f253f3581ddbf8ba3f5523'
+          DATA='5a8e6d340a55d4539547c93f3f68df04ad08df6be324edec20b67efeeb595fa3'
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          name=os.environ['D2_ENGINE']
+          out=Path('evidence')
+          def clean(locator):
+           return locator.evaluate("""e=>{const c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(n=>n.remove());return c.textContent.trim()}""")
+          def guard(page):
+           r=page.request.get(BASE+'amc8-g1-release.json?d2='+str(time.time_ns()))
+           assert r.ok and r.json()=={'mode':'release','sourceSha':FORMAL},r.text()
+           return r.json()['sourceSha']
+          with sync_playwright() as p:
+           b=getattr(p,name).launch()
+           x={'status':'RUNNING','formal':FORMAL,'expectedReading':DATA,'engine':name,'version':b.version,'scopes':[]}
+           for extra in (False,True):
+            c=b.new_context(viewport={'width':1024,'height':768}); w=c.new_page();w.set_default_timeout(30000)
+            q={'material':'R2-D072-EXTRA' if extra else 'R2-D072-CORE','errors':[]}
+            w.on('pageerror',lambda e:q['errors'].append(str(e)))
+            q['before']=guard(w)
+            response=w.goto(BASE,wait_until='domcontentloaded')
+            assert response and response.ok
+            entry=response.body()
+            q['entry']=sha(entry)
+            assert q['entry']==ENTRY
+            meta=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',entry).group(1))['reading']['data'][0]
+            assert meta['id']==DATA
+            w.locator('[data-home-hub] [data-action=reading]').click()
+            w.wait_for_function("window.__AMC8_ReadingRuntime&&window.__AMC8_ReadingRuntime.engine().status().status==='ready'",timeout=55000)
+            w.locator('button[data-action=rdPlan]:visible').click()
+            w.get_by_role('button',name='第72天自愿挑战' if extra else '第72天课程',exact=True).click()
+            w.locator('[data-action=rdReadDone]:visible').click()
+            h=w.locator('.rd-question h2')
+            if not extra:
+             assert clean(h)=='这六张卡现在能发给几个不同编号的摊位？'
+             opts=w.locator('[data-action=rdPick]')
+             opts.nth([clean(k) for k in opts.all()].index('5 个')).click()
+             w.locator('[data-action=rdSubmit]').click()
+             w.locator('[data-action=rdNext]').click()
+            expected='若已有的六张卡变成 1、2、2、4、4、6，且不用空白卡，至少要改写几张，才能让六个摊位各领一张自己的编号卡？' if extra else '不用空白卡。哪种改法只动一张已有的卡，就能让六个摊位各领到一张自己的编号卡？'
+            offset=25 if extra else 2
+            assert clean(h)==expected
+            v=h.evaluate("""(e,i)=>[...e.querySelectorAll('.rd-char')].filter(q=>+q.dataset.rdIndex>=i&&+q.dataset.rdIndex<i+3).map(q=>{const p=q.querySelector('.rd-pinyin');return [q.querySelector('.rd-base').textContent,p.textContent,p.getAttribute('aria-hidden'),p.getBoundingClientRect().height>0]})""",offset)
+            assert v==[['空','kòng','false',True],['白','bái','false',True],['卡','kǎ','false',True]],v
+            q['visibleExact']={'text':expected,'offset':offset,'pairs':v}
+            if not extra:
+             q['immutablePacketEnvelopeSHA256']={}
+             parts=[]
+             for src in meta['parts']:
+              rr=w.request.get(BASE+src);assert rr.ok
+              body=rr.body();s=sha(body);assert s==Path(src).stem
+              q['immutablePacketEnvelopeSHA256'][src]=s
+              parts.append(base64.b64decode(json.loads(body)['gz']))
+             gz=b''.join(parts); data=gzip.decompress(gz)
+             assert len(gz)==meta['gzipBytes'] and len(data)==meta['bytes'] and sha(data)==DATA
+             q['readingPacketBytesSHA256']=sha(data)
+            q['after']=guard(w)
+            assert not q['errors'],q
+            x['scopes'].append(q)
+            (out/'receipt.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
+            h.screenshot(path=str(out/(q['material']+'.png')))
+            c.close()
+           b.close()
+           x['status']='PUBLIC_TWO_EXACT_TARGETS_PASS_ONLY'
+           x['submittedTargetAnswers']=0
+           (out/'receipt.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
+           print(json.dumps(x,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day72-public-${{ matrix.browser }}
+          path: evidence/
