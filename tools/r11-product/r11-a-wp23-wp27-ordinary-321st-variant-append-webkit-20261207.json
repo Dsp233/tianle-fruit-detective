@@ -1,0 +1,68 @@
+{
+  "scope": "RC69-RETENTION-001 new normal variant append after 320 archived synthetic extension events",
+  "releaseBefore": {
+    "mode": "release",
+    "sourceSha": "a3dc949082b4931cb34ea55c412fa25a122830f1"
+  },
+  "fixtureSHA256": "304163d3ab56328922db1a754a7b274c6661fb04ad7b06ebcb33d269d8fa09a6",
+  "baselineOldRowSHA256": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+  "mathIdentity": {
+    "chromiumPriorRelease": "0cf93eeaef3c2f4e9e41ccd52351e3a5c808c53a",
+    "webkitCurrentRelease": "a3dc949082b4931cb34ea55c412fa25a122830f1",
+    "chromiumPriorEntrySHA256": "3a87a53e68e77c6c475c579c216906005a81d5e824b9e07aa44761f3b49ee1aa",
+    "webkitLiveEntrySHA256": "1ecc13a2c87b75ee82a99897bed1cf6e8573008249c1d639d0849029765adaa6",
+    "exactSameMathManifest": true,
+    "mathManifestSHA256": "00d1f77abf3c243def18fd3039e02acaf08542912b3bc845ceb2ceb45ebee0eb",
+    "sharedMathStore": "tianle_amc8_question_design_v1",
+    "entryDescriptorDelta": [
+      "reading"
+    ]
+  },
+  "inheritedChromiumAppend": "a5c37960ea00810023e0c8018fcb957860ff1bbe",
+  "engine": "26.5",
+  "entrySHA256": "1ecc13a2c87b75ee82a99897bed1cf6e8573008249c1d639d0849029765adaa6",
+  "fixtureOnlyDeclarations": [
+    "A01",
+    "A02",
+    "original source"
+  ],
+  "afterFreshOriginalStart": {
+    "view": "competition",
+    "session": "1796610260692-syrdmt",
+    "target": "COMP-ED8A0EC6",
+    "main": "交换数字"
+  },
+  "targetVariantPrompt": "现在改为两个数字相差 4，交换前后两个数的和仍与原题相同。满足条件的较小两位数是多少？ 🔊",
+  "feedback": "这次还没答对。条件已经改变。把得到的数放回每个数位，检查顺序、是否允许重复和全部数位条件。",
+  "appended": {
+    "taskId": "COMP-ED8A0EC6",
+    "recipe": {
+      "engine": 3,
+      "familyId": "reverseDigits",
+      "seed": 3,
+      "generatorRevision": 3
+    },
+    "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A01\\\"],\\\"family\\\":\\\"reverseDigits\\\",\\\"math\\\":{\\\"a\\\":6,\\\"b\\\":2}}\",\"variation\":\"condition-transfer\"}",
+    "input": "999999",
+    "correct": false,
+    "order": 3,
+    "variationMode": "comparison",
+    "firstAttempt": true
+  },
+  "keptPriorDigestAfterUIAppend": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+  "persistedAfterReloadRows": 321,
+  "result": "PASS old 320 row-equal plus new ordinary submitted row survives write, refresh and native export; no real learner",
+  "exportSHA256": "5bc9ba70996147f156d25ec9c42489e941293caf1a77771e3ca11ebb371c1a25",
+  "exportRows": 321,
+  "oldEventDigestAfterRefresh": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+  "exportedAppendedRowSHA256": "378b050dcc043873e8b00d55caa4d7eb53623574aee2b14e1c38a4baa7502fb5",
+  "releaseAfter": {
+    "mode": "release",
+    "sourceSha": "a3dc949082b4931cb34ea55c412fa25a122830f1"
+  },
+  "boundary": "Exact WP23/WP27 WebKit normal append delta with prior Chromium inherited and identical math module/input. The actual appended event is retained whole across same-session refresh and native export; semantically matched across engines, separate run timestamps/session IDs expected. No broader rollback, real iPad, or full aggregate signature.",
+  "artifacts": {
+    "libraryId": "libfile_6cfabab479948191be3cb067caa7ee3c",
+    "zipSHA256": "e67f0f702ed3e321c10023ee0da75cb0809e9d64f9737505626db267d5fe10ae"
+  }
+}
