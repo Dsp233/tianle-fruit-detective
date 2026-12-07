@@ -1,0 +1,416 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-10",
+  "sourceRun": 47010482015,
+  "rule": "D1 tests whether the visible second hint contributes a usable task-specific next step without supplying its answer. An identical generic prompt can be pedagogically insufficient even if H2 transmission/level movement succeeded.",
+  "archives": [
+    {
+      "id": 15675105686,
+      "archiveSha": "sha256:0c91de0bfcaf9f80d7776224caf759bdc397e14f8314175cb52c891bf6ab8617",
+      "member": "d1-route-node-residual.json",
+      "memberSha": "ee85b1f43b30b548e4e8749337d7939e06e15658087a1db62e5167976d90f8bb",
+      "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+      "engine": "webkit",
+      "originalRouteLedgerSha256": "a9dc1bedd2c6c1a11f619d19ab0795d71bca18fac0c2c92ad498ecb92d7f0596",
+      "rows": [
+        {
+          "case": "routes-0001",
+          "family": "reverseDigits",
+          "configuration": "reverseDigits",
+          "route": "family-quantities",
+          "task": "COMP-E3BFBF87",
+          "node": "smaller-digit",
+          "prompt": "结合数字和与数字差，较小的个位数字是多少？",
+          "visibleHints": [
+            "结合数字和与数字差，较小的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "digit-gap",
+              "交换后的位值差由每份9产生，十位与个位数字相差多少？"
+            ],
+            [
+              "smaller-digit",
+              "结合数字和与数字差，较小的个位数字是多少？"
+            ],
+            [
+              "larger-digit",
+              "较大的十位数字是多少？"
+            ],
+            [
+              "target",
+              "按原来的位值合成两位数。"
+            ]
+          ]
+        },
+        {
+          "case": "routes-0025",
+          "family": "circleRoute",
+          "configuration": "circleRoute",
+          "route": "family-quantities",
+          "task": "COMP-912DA62A",
+          "node": "other-arc",
+          "prompt": "另一方向的补弧有几个小段？",
+          "visibleHints": [
+            "另一方向的补弧有几个小段？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "other-arc",
+              "另一方向的补弧有几个小段？"
+            ],
+            [
+              "target",
+              "比较两条弧，较短路程是多少？"
+            ]
+          ]
+        },
+        {
+          "case": "routes-0061",
+          "family": "natural-angleRatio",
+          "configuration": "natural-angleRatio",
+          "route": "family-quantities",
+          "task": "COMP-045F44A7",
+          "node": "one-angle-part",
+          "prompt": "一份多少度？",
+          "visibleHints": [
+            "一份多少度？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "parts",
+              "三角形内角比例共几份？"
+            ],
+            [
+              "one-angle-part",
+              "一份多少度？"
+            ],
+            [
+              "target",
+              "最大的内角是多少？"
+            ]
+          ]
+        },
+        {
+          "case": "routes-0137",
+          "family": "circleRingRatio",
+          "configuration": "circleRingRatio",
+          "route": "family-quantities",
+          "task": "COMP-FB91602C",
+          "node": "inner-squared",
+          "prompt": "小圆面积中的半径平方是多少？",
+          "visibleHints": [
+            "小圆面积中的半径平方是多少？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "inner-squared",
+              "小圆面积中的半径平方是多少？"
+            ],
+            [
+              "outer-squared",
+              "大圆面积中的半径平方是多少？"
+            ],
+            [
+              "target",
+              "扣掉小圆后，圆环占大圆面积几分之几？"
+            ]
+          ]
+        },
+        {
+          "case": "routes-0173",
+          "family": "worstCaseColors",
+          "configuration": "worstCaseColors",
+          "route": "family-quantities",
+          "task": "COMP-E61E5826",
+          "node": "maximum-failure",
+          "prompt": "仍可能失败的最多抽取总数是多少？",
+          "visibleHints": [
+            "仍可能失败的最多抽取总数是多少？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "avoid-0",
+              "第 1 种颜色最多取几个，仍没达到目标同色数量？"
+            ],
+            [
+              "avoid-1",
+              "第 2 种颜色最多取几个，仍没达到目标同色数量？"
+            ],
+            [
+              "avoid-2",
+              "第 3 种颜色最多取几个，仍没达到目标同色数量？"
+            ],
+            [
+              "maximum-failure",
+              "仍可能失败的最多抽取总数是多少？"
+            ],
+            [
+              "target",
+              "再多取一个才能保证，最少取多少？"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15673972921,
+      "archiveSha": "sha256:2964327b0d58d9ba37bd8ebc9cf38645631dac1106ed0c9604105055e9faf26b",
+      "member": "d1-route-node-residual.json",
+      "memberSha": "81bff1e30ea196d87c07508b397a86d63f736eaff2a46036ef79401a1be83fcd",
+      "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+      "engine": "chromium",
+      "originalRouteLedgerSha256": "a9dc1bedd2c6c1a11f619d19ab0795d71bca18fac0c2c92ad498ecb92d7f0596",
+      "rows": [
+        {
+          "case": "routes-0001",
+          "family": "reverseDigits",
+          "configuration": "reverseDigits",
+          "route": "family-quantities",
+          "task": "COMP-E3BFBF87",
+          "node": "smaller-digit",
+          "prompt": "结合数字和与数字差，较小的个位数字是多少？",
+          "visibleHints": [
+            "结合数字和与数字差，较小的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "digit-gap",
+              "交换后的位值差由每份9产生，十位与个位数字相差多少？"
+            ],
+            [
+              "smaller-digit",
+              "结合数字和与数字差，较小的个位数字是多少？"
+            ],
+            [
+              "larger-digit",
+              "较大的十位数字是多少？"
+            ],
+            [
+              "target",
+              "按原来的位值合成两位数。"
+            ]
+          ]
+        },
+        {
+          "case": "routes-0025",
+          "family": "circleRoute",
+          "configuration": "circleRoute",
+          "route": "family-quantities",
+          "task": "COMP-912DA62A",
+          "node": "other-arc",
+          "prompt": "另一方向的补弧有几个小段？",
+          "visibleHints": [
+            "另一方向的补弧有几个小段？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "other-arc",
+              "另一方向的补弧有几个小段？"
+            ],
+            [
+              "target",
+              "比较两条弧，较短路程是多少？"
+            ]
+          ]
+        },
+        {
+          "case": "routes-0061",
+          "family": "natural-angleRatio",
+          "configuration": "natural-angleRatio",
+          "route": "family-quantities",
+          "task": "COMP-045F44A7",
+          "node": "one-angle-part",
+          "prompt": "一份多少度？",
+          "visibleHints": [
+            "一份多少度？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "parts",
+              "三角形内角比例共几份？"
+            ],
+            [
+              "one-angle-part",
+              "一份多少度？"
+            ],
+            [
+              "target",
+              "最大的内角是多少？"
+            ]
+          ]
+        },
+        {
+          "case": "routes-0137",
+          "family": "circleRingRatio",
+          "configuration": "circleRingRatio",
+          "route": "family-quantities",
+          "task": "COMP-FB91602C",
+          "node": "inner-squared",
+          "prompt": "小圆面积中的半径平方是多少？",
+          "visibleHints": [
+            "小圆面积中的半径平方是多少？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "inner-squared",
+              "小圆面积中的半径平方是多少？"
+            ],
+            [
+              "outer-squared",
+              "大圆面积中的半径平方是多少？"
+            ],
+            [
+              "target",
+              "扣掉小圆后，圆环占大圆面积几分之几？"
+            ]
+          ]
+        },
+        {
+          "case": "routes-0173",
+          "family": "worstCaseColors",
+          "configuration": "worstCaseColors",
+          "route": "family-quantities",
+          "task": "COMP-E61E5826",
+          "node": "maximum-failure",
+          "prompt": "仍可能失败的最多抽取总数是多少？",
+          "visibleHints": [
+            "仍可能失败的最多抽取总数是多少？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "hintLevels": [
+            1,
+            2
+          ],
+          "attemptsBeforeAfter": [
+            0,
+            0,
+            0
+          ],
+          "scenarioNodePrompts": [
+            [
+              "avoid-0",
+              "第 1 种颜色最多取几个，仍没达到目标同色数量？"
+            ],
+            [
+              "avoid-1",
+              "第 2 种颜色最多取几个，仍没达到目标同色数量？"
+            ],
+            [
+              "avoid-2",
+              "第 3 种颜色最多取几个，仍没达到目标同色数量？"
+            ],
+            [
+              "maximum-failure",
+              "仍可能失败的最多抽取总数是多少？"
+            ],
+            [
+              "target",
+              "再多取一个才能保证，最少取多少？"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "verdict": "For five distinct original nodes, 10/10 archived actual dual-engine H2 displays matched the generic text; levels advanced from 1 to 2, no submissions. All five lack a useful task-specific increment in original observed version. Not new current public defects.",
+  "missingByNode": {
+    "smaller-digit": "Connect the smaller value to the common base: subtract the gap from the sum and split what remains evenly.",
+    "other-arc": "Complete one full circle: subtract known arc segments from the count around the whole circle.",
+    "one-angle-part": "Use the entire interior-angle sum of a triangle, then divide by the total ratio parts, rather than comparing only one angle.",
+    "inner-squared": "Square the smaller circle's radius to obtain the factor in its area; do not compare bare radii or mix up the two circles.",
+    "maximum-failure": "Sum the three previously bounded per-color counts to form the last still-failing total; adding one is reserved for the later guarantee step."
+  },
+  "newFullSignoffs": [],
+  "d1Signed": "178/214",
+  "boundaries": "Original archive only; five different route cases from prior targeted 0012,0072,0124,0100,0112,0184 and no prior raw run replay. Current status requires same-case targetable route, not inference from archive."
+}
