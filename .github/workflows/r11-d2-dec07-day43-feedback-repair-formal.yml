@@ -1,0 +1,99 @@
+name: R1.1 D2 exact Day43 Q1 feedback reserve formal public retest
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day43-feedback-repair-formal.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: Day43 Q1 feedback reserve public ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Verify exact Day43 ordinary revealed choice feedback and correct contextual control in actual native browser
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import os,json,hashlib,re,subprocess,gzip,base64,time
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6'
+          candidate='09bfdf8e6f72dfd4b1ad189afdb63aa7b375ead6'
+          ce='ab0ff580eeb9f59d53abb9febc46a1493070bc9a45c098174379c0178e06c533'
+          packet='e7838837f5ff6ceb938c09191edff26a826e0baa21b2d2f4037c552e0f3adc1c'
+          H=lambda r:hashlib.sha256(r).hexdigest()
+          engine=os.environ['D2_ENGINE']
+          with sync_playwright() as w:
+           browser=getattr(w,engine).launch()
+           result={'engine':engine,'version':browser.version,'formal':formal,'cases':[]}
+           for day in [43]:
+            ctx=browser.new_context(viewport={'width':1024,'height':768}); p=ctx.new_page(); p.set_default_timeout(40000)
+            errors=[]; p.on('pageerror',lambda e:errors.append(str(e))); served={}
+            def guard():
+             u=p.request.get(base+'amc8-g1-release.json').json();assert u['sourceSha']==formal,u;return u
+            def compare(q,term,expect):
+             x=q.evaluate("""(e,n)=>{const a=[...e.querySelectorAll('.rd-char')].filter(r=>r.getBoundingClientRect().width>0).map(r=>{const py=r.querySelector('.rd-pinyin');return [r.querySelector('.rd-base')?.textContent||'',py?.textContent??'',py?.getAttribute('aria-hidden'),py?.getBoundingClientRect().height>0]}).filter(r=>r[0]);const t=a.map(q=>q[0]).join('');const i=t.indexOf(n);return i<0?null:a.slice(i,i+n.length)}""",term)
+             assert x==[[c,v,'false',True] for c,v in zip(term,expect)],x
+             return x
+            before=guard()
+            response=p.goto(base,wait_until='domcontentloaded');assert response.ok and H(response.body())==ce
+            cfg=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',response.body()).group(1))['reading']['data'][0]
+            assert cfg['id']==packet
+            gzparts=[]
+            for k in cfg['parts']:
+             for attempt in range(3):
+              r=p.request.get(base+k,timeout=18000);raw=r.body()
+              if r.ok and H(raw)==Path(k).stem:break
+              time.sleep(1+attempt)
+             assert r.ok and H(raw)==Path(k).stem,(k,r.status,H(raw))
+             served[k]=H(raw);gzparts.append(base64.b64decode(json.loads(raw)['gz']))
+            gz=b''.join(gzparts); data=gzip.decompress(gz)
+            assert len(gz)==cfg['gzipBytes'] and len(data)==cfg['bytes'] and H(data)==packet
+            p.locator('[data-home-hub] [data-action=reading]').click()
+            p.locator('[data-action=rdPlan]:visible').click()
+            p.get_by_role('button',name=f'第{day}天独立补练',exact=True).click()
+            def clean(el):
+             return el.evaluate("""e=>{const c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(x=>x.remove());return c.textContent.trim()}""")
+            p.locator('[data-action=rdReadDone]:visible').click()
+            q=p.locator('.rd-question h2')
+            assert clean(q)=='备用工具放在哪里？'
+            options={clean(x):x for x in p.locator('[data-action=rdPick]:visible').all()}
+            negative=compare(options['常用工具上面没有盒子'],'盒子',['hé','zi'])
+            options['带盖的小盒里'].click()
+            p.locator('[data-action=rdSubmit]:visible').click()
+            p.locator('[data-action=rdReveal]:visible').click()
+            feedback=p.locator('main');assert '故事明确把备用工具存放在带盖的小盒中。' in clean(feedback)
+            first=compare(feedback,'故事',['gù','shi'])
+            sentinel=compare(feedback,'备用',['bèi','yòng'])
+            geometry=feedback.evaluate("""e=>{const a=[...e.querySelectorAll('.rd-char .rd-pinyin')].map(x=>x.getBoundingClientRect()).filter(r=>r.width&&r.height);return {visibleCount:a.length,left:Math.min(...a.map(x=>x.left)),right:Math.max(...a.map(x=>x.right)),viewportWidth:innerWidth}}""")
+            assert geometry['visibleCount']>0 and geometry['left']>=0 and geometry['right']<=geometry['viewportWidth'],geometry
+            after=guard()
+            assert not errors and set(served)==set(cfg['parts'])
+            result['cases'].append({'day':day,'first':first,'before':before,'after':after,'responseHashes':served,'errors':errors,'disposableCorrectSubmitCount':1,'negativeControl':negative,'geometry':geometry,'sentinel':sentinel})
+            print('D2_ONE_CASE='+json.dumps(result['cases'][-1],ensure_ascii=False),flush=True)
+            Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+            ctx.close()
+           browser.close()
+           result.update(status='EXACT_DAY43_OFFICIAL_LIVE_REPAIR_PASS_ONLY',signedDelta=0,mode='official HTTPS, ordinary post-answer teaching feedback, isolated fresh test profile only')
+           Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+           print('D2_43_FORMAL='+json.dumps(result,ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day43-feedback-repair-formal-${{ matrix.browser }}
+          path: evidence/
