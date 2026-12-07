@@ -21,7 +21,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git worktree add --detach /tmp/d-product 9a788b622a19f008baa1e8a2c984670fd738725e
+      - run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory /tmp/d-product
+          git worktree add --detach /tmp/d-product 9a788b622a19f008baa1e8a2c984670fd738725e
       - name: Recover exact prior artifact and verify ZIP
         env:
           TOKEN: ${{ github.token }}
