@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-07",
+  "status": "ACTUAL_FORMAL_KEYBOARD_FOCUS_DEFECT",
+  "formal": "83a03c077ac616d82869f7fde3eea40218fa2f21",
+  "contracts": [
+    "Q16",
+    "QA-13",
+    "C10"
+  ],
+  "route": "Visible normal homepage > 阅读训练 > 今日计划 > Day1 ordinary core > 我读完了 > first question; keyboard Enter activates focused 休息一下. Fresh isolated browser contexts, 844×390. No route overlays, unrelated interaction, answer or speech stimulus.",
+  "expected": "Keyboard pause must place meaningful focus inside the paused lesson on a resume control or functional rest region, rather than lose position to navigation.",
+  "actual": "Both browsers show enabled resume controls, but focus falls to BODY, and next actual Tab moves to rdHome. The missing focus handling is separate from previously closed Day1 option speaker name, Day84 toggle, Day83 glyph and Day75 panel navigation/contrast.",
+  "signedDelta": 0,
+  "observations": [
+    {
+      "engine": "chromium",
+      "version": "143.0.7499.0",
+      "marker": {
+        "mode": "release",
+        "sourceSha": "83a03c077ac616d82869f7fde3eea40218fa2f21"
+      },
+      "entry": "3483476e780204ee51d55bb4dc5774bac6fbabbfe2306d878e326e6bdf3f3830",
+      "beforeAction": {
+        "tag": "BUTTON",
+        "action": "rdPause",
+        "text": "xiū\n休\nxī\n息\nyī\n一\nxià\n下"
+      },
+      "beforeButtons": [
+        {
+          "action": "rdPause",
+          "text": "xiū\n休\nxī\n息\nyī\n一\nxià\n下",
+          "disabled": false
+        }
+      ],
+      "onPause": {
+        "tag": "BODY",
+        "action": null,
+        "text": "🐼\n天乐的功夫学堂\n阅读训练\n停止朗读\n数学侦探\n学习指引\n\ntiān\n天\nlè\n乐\nde\n的\nyuè\n阅\ndú\n读\ntàn\n探\nxiǎn\n险\nduì\n队\n\nkōng\n"
+      },
+      "pauseButtons": [
+        {
+          "action": "rdResume",
+          "text": "jì\n继\nxù\n续",
+          "disabled": false
+        },
+        {
+          "action": "rdResume",
+          "text": "jì\n继\nxù\n续\nyuè\n阅\ndú\n读",
+          "disabled": false
+        }
+      ],
+      "pausedText": "🐼\n天乐的功夫学堂\n阅读训练\n停止朗读\n数学侦探\n学习指引\n\ntiān\n天\nlè\n乐\nde\n的\nyuè\n阅\ndú\n读\ntàn\n探\nxiǎn\n险\nduì\n队\n\nkōng\n空\nzhǎn\n展\nguì\n柜\nhé\n和\nyī\n一\nzhāng\n张\nshōu\n收\njù\n据\n\nxiān\n先\nkàn\n看\nmàn\n漫\nhuà\n画\nhé\n和\nwén\n文\nzì\n字\n，\nzài\n再\ncóng\n从\nwén\n文\nzì\n字\nlǐ\n里\nzhǎo\n找\nyī\n依\njù\n据\n。\n\nyuè\n阅\ndú\n读\nshǒu\n首\nyè\n页\nhuí\n回\ndào\n到\nshù\n数\nxué\n学\ndì\n第\n 1/1 \npiān\n篇\n · \ndì\n第\n 1/3 \ntí\n题\njì\n继\nxù\n续\nxiū\n休\nxī\n息\nyī\n一\nxià\n下\nba\n吧\njì\n继\nxù\n续\nyuè\n阅\ndú\n读\n每一次思考，都是探索的一步。练习记录保存在当前浏览器。\n版本信息",
+      "nativeTabAfterPause": {
+        "tag": "BUTTON",
+        "action": "rdHome",
+        "text": "yuè\n阅\ndú\n读\nshǒu\n首\nyè\n页"
+      },
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "marker": {
+        "mode": "release",
+        "sourceSha": "83a03c077ac616d82869f7fde3eea40218fa2f21"
+      },
+      "entry": "3483476e780204ee51d55bb4dc5774bac6fbabbfe2306d878e326e6bdf3f3830",
+      "beforeAction": {
+        "tag": "BUTTON",
+        "action": "rdPause",
+        "text": "xiū\n休\nxī\n息\nyī\n一\nxià\n下"
+      },
+      "beforeButtons": [
+        {
+          "action": "rdPause",
+          "text": "xiū\n休\nxī\n息\nyī\n一\nxià\n下",
+          "disabled": false
+        }
+      ],
+      "onPause": {
+        "tag": "BODY",
+        "action": null,
+        "text": "🐼\n天乐的功夫学堂\n阅读训练\n停止朗读\n数学侦探\n学习指引\n\ntiān\n天\nlè\n乐\nde\n的\nyuè\n阅\ndú\n读\ntàn\n探\nxiǎn\n险\nduì\n队\n\nkōng\n"
+      },
+      "pauseButtons": [
+        {
+          "action": "rdResume",
+          "text": "jì\n继\nxù\n续",
+          "disabled": false
+        },
+        {
+          "action": "rdResume",
+          "text": "jì\n继\nxù\n续\nyuè\n阅\ndú\n读",
+          "disabled": false
+        }
+      ],
+      "pausedText": "🐼\n天乐的功夫学堂\n阅读训练\n停止朗读\n数学侦探\n学习指引\n\ntiān\n天\nlè\n乐\nde\n的\nyuè\n阅\ndú\n读\ntàn\n探\nxiǎn\n险\nduì\n队\n\nkōng\n空\nzhǎn\n展\nguì\n柜\nhé\n和\nyī\n一\nzhāng\n张\nshōu\n收\njù\n据\n\nxiān\n先\nkàn\n看\nmàn\n漫\nhuà\n画\nhé\n和\nwén\n文\nzì\n字\n，zài\n再\ncóng\n从\nwén\n文\nzì\n字\nlǐ\n里\nzhǎo\n找\nyī\n依\njù\n据\n。\n\nyuè\n阅\ndú\n读\nshǒu\n首\nyè\n页\nhuí\n回\ndào\n到\nshù\n数\nxué\n学\ndì\n第\n 1/1 piān\n篇\n · dì\n第\n 1/3 tí\n题\njì\n继\nxù\n续\nxiū\n休\nxī\n息\nyī\n一\nxià\n下\nba\n吧\njì\n继\nxù\n续\nyuè\n阅\ndú\n读\n每一次思考，都是探索的一步。练习记录保存在当前浏览器。\n版本信息",
+      "nativeTabAfterPause": {
+        "tag": "BUTTON",
+        "action": "rdHome",
+        "text": "yuè\n阅\ndú\n读\nshǒu\n首\nyè\n页"
+      },
+      "errors": []
+    }
+  ]
+}
