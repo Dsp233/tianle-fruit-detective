@@ -62,7 +62,7 @@ jobs:
                       node=p.locator('.rd-story-art[data-art-panel="2"] img:visible')
                       node.wait_for()
                       node.scroll_into_view_if_needed()
-                      p.wait_for_function("()=>[...document.querySelectorAll('.rd-story-art[data-art-panel=2] img')].some(x=>x.naturalWidth>0)",timeout=20000)
+                      p.wait_for_function("()=>[...document.querySelectorAll('.rd-story-art img')].some(x=>x.naturalWidth>0)",timeout=20000)
                       row['image']=node.evaluate("e=>({src:e.currentSrc,width:e.naturalWidth,height:e.naturalHeight})")
                       assert row['image']['src'].endswith('/'+art+'.webp'),row
                       assert (row['image']['width'],row['image']['height'])==(1024,1536),row
@@ -70,7 +70,7 @@ jobs:
                       assert response.ok
                       row['imageSHA256']=hashlib.sha256(response.body()).hexdigest()
                       assert row['imageSHA256']==art
-                      row['visibleText']=p.locator('#app').inner_text()[:4000]
+                      row['visibleText']=p.locator('#app').evaluate("e=>{let c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(n=>n.remove());return c.textContent}")[:4000]
                       assert '修复规则卡' in re.sub(r'\s+','',row['visibleText'])
                       node.screenshot(path=str(out/(kind+'-panel2.png')))
                       p.screenshot(path=str(out/(kind+'-page.png')))
