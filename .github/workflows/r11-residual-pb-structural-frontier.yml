@@ -1,0 +1,158 @@
+name: R1.1 residual exact P-B structural frontier
+on:
+  push:
+    branches: [codex/r11-residual-archive-resume-20261207]
+    paths: ['.github/workflows/r11-residual-pb-structural-frontier.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  residual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/d-product 9a788b622a19f008baa1e8a2c984670fd738725e
+      - name: Recover exact prior artifact and verify ZIP
+        env:
+          TOKEN: ${{ github.token }}
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          python - <<'PY'
+          import urllib.request,os,hashlib,zipfile,io,pathlib
+          e=os.environ['ENGINE']
+          id,digest={'chromium':(16047745495,'ad51e063b8a987094030d4d6824ea3e4619cb3f72e7d5d3d272d7a20d1b07d47'),'webkit':(16045629648,'29b8a54845905d93f829e781133ccad586e87e5d3dd1ddbd9a8bd0de1f8e3960')}[e]
+          req=urllib.request.Request(f'https://api.github.com/repos/dsp233/tianle-fruit-detective/actions/artifacts/{id}/zip',headers={'Authorization':'Bearer '+os.environ['TOKEN'],'Accept':'application/vnd.github+json'})
+          data=urllib.request.urlopen(req,timeout=90).read()
+          assert hashlib.sha256(data).hexdigest()==digest
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              assert z.testzip() is None
+              names=[n for n in z.namelist() if n.endswith('pb-residual-variant-storage.json')]
+              assert len(names)==1
+              p=pathlib.Path('/tmp/d-latest/pb-residual-variant-storage.json');p.parent.mkdir(exist_ok=True);p.write_bytes(z.read(names[0]))
+          print('SOURCE_ZIP_AND_CRC_PASS',id,digest)
+          PY
+      - run: python -m pip install playwright==1.57.0
+      - env:
+          D_PRODUCT: /tmp/d-product
+          D_ENGINE: ${{ matrix.engine }}
+          D_CASE: varb
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib,traceback,re
+          P=Path('tools/r11-product')
+          s=(P/'d-r11-d2-dec01-continuation-20261201.py').read_text()
+          exec(s[:s.index('\ndef main():')].replace('2cd04c699904ed252a774f4f2cb2dc211f6da4c3','9a788b622a19f008baa1e8a2c984670fd738725e'))
+          x={'formal':FORMAL,'engine':ENGINE,'sourceRun':47792060313,'status':'NOT_STARTED','steps':[],'errors':[],'limits':'Original continuous P-B only; no replay. At most two untouched ordinary slots to reach actual challenge eligibility, plus one actual offered higher task. T3 requires a genuine relation/structure change; a different family or level alone is not sufficient.'}
+          def save():
+           (OUT/'pb-structural-frontier.json').write_text(json.dumps(x,ensure_ascii=False,indent=2))
+          def exp():
+           return p.evaluate("()=>CompetitionIdentity.exposure(saved.competition,playerTask(),'main')")
+          def offer():
+           return p.evaluate("()=>({offer:topicChallengeOffer(),visible:[...document.querySelectorAll('[data-action=topicChallenge]:not([disabled])')].filter(e=>e.getClientRects().length).map(e=>e.innerText)})")
+          def meta():
+           return p.evaluate("()=>{let t=playerTask(),s=topicSession(),f=COMPETITION_REVIEWED.find(f=>f.id===s?.items?.[s.cursor]?.recipe?.familyId);return {level:f?.level,structure:t?.competition?.structureKey,signature:t?.competition?.signature,recipe:s?.items?.[s.cursor]?.recipe,profile:SourceCatalog.profile(s),total:s?.total,items:s?.items?.map(r=>({taskId:r.taskId,recipe:r.recipe,passed:!!r.passed,skipped:!!r.skipped,autoExcluded:!!r.autoExcluded}))}}")
+          def checkpoint(label):
+           ctx.storage_state(path=str(OUT/(label+'-storage.json')));ctx.storage_state(path=str(OUT/'pb-frontier-latest-storage.json'));save()
+          def mark(label):
+           row={'label':label,'current':current(),'meta':meta(),'offer':offer(),'oldExact':old_exact(base,rd),'ui':cap(label)}
+           x['steps'].append(row);save();assert all(row['oldExact'].values());return row
+          oldsolve=solve
+          def solve(q):
+           t=q['prompt']
+           m=re.fullmatch(r'一个长方形的长变成原来的\s*(\d+)/(\d+)，面积保持不变。原来的宽是\s*(\d+)，新的宽是多少？',t)
+           if m:
+            a,b,w=map(int,m.groups());return str(F(w*b,a)),f'面积保持不变，新宽={w}×{b}/{a}'
+           return oldsolve(q)
+          try:
+           with sync_playwright() as pw:
+            b=getattr(pw,ENGINE).launch(headless=True,**({'args':['--no-sandbox','--disable-dev-shm-usage']} if ENGINE=='chromium' else {}))
+            archive=next(Path('/tmp/d-latest').rglob('pb-residual-variant-storage.json'))
+            x['sourceArtifact']={'chromium':16047745495,'webkit':16045629648}[ENGINE]
+            x['archiveSHA256']=hashlib.sha256(archive.read_bytes()).hexdigest()
+            ctx=b.new_context(viewport={'width':1024,'height':768},has_touch=True,storage_state=json.loads(archive.read_text()))
+            p=ctx.new_page();p.on('pageerror',lambda e:x['errors'].append(str(e)));x['identityBefore']=ident2();ready_profile(p)
+            base=raw(KEY);rd=events(RKEY);ss=base['topicPractice']['session'];n=len(base['competition']['attempts']);e=len(base['competition']['extensions'])
+            sid='1796097631753-ysrtxr';tid='COMP-996B9B11'
+            assert ss['id']==sid and ss['cursor']==7 and ss['items'][7]['taskId']==tid and ss['items'][7]['passed']
+            ev=base['competition']['extensions'][-1]
+            assert ev['workId']==sid+':'+tid and ev['input']=='6' and ev['correct'] and ev['independent'] and ev['firstAttempt']
+            x['priorVariant']=ev
+            prior=[a for a in base['competition']['attempts'] if a.get('taskId')=='COMP-4D67A2EE']
+            assert len(prior)>=2 and prior[-2]['correct']==False and prior[-1]['correct']==True and prior[-2]['workId']==prior[-1]['workId']
+            x['priorIntervention']=prior
+            x['sourceDeclaredSkills']=ss['declaredSkillIds'];x['sourceSessionId']=sid
+            math_home(p);q=loc(p,'topicResume');assert q.count() and q.first.is_enabled();q.first.click();ready(p)
+            if full()['id']==tid:
+             assert loc(p,'next').count() and loc(p,'next').first.is_enabled()
+             click('next')
+            assert full()['session']==sid and full()['cursor']==8
+            checkpoint('first-new-slot');x['newRows']=[];higher=False;ordinary=0
+            for _ in range(3):
+             if p.evaluate("()=>view==='topicSummary'"):
+              x['stop']='ORIGINAL_GROUP_COMPLETE_NO_NEW_CHALLENGE';break
+             t=current();m=meta();ex=exp()
+             row={'task':t,'meta':m,'beforeExposure':ex,'offerBefore':offer(),'higherFromActualOffer':higher};x['newRows'].append(row);save()
+             assert t['answerState']=='editing' and t['eligibility']['eligible'] and m['profile']['declaredSkillIds']==ss['declaredSkillIds'] and m['profile']['sourceIds']==ss['sourceIds']
+             assert any(not v['unverifiedKnowledge'] and set(v['requiredSkills'])<=set(ss['declaredSkillIds']) for v in t['routes'])
+             if ex['attempted'] or ex['hinted'] or ex['solutionViewed'] or ex['uncertain'] or ex['relatedMethod']['recent']:
+              x['stop']='EXPOSURE_OR_ELIGIBILITY_BOUNDARY';break
+             if ordinary>=2 and not higher:
+              x['stop']='BOUND_TWO_ORIGINAL_SLOTS';break
+             try:
+              val,why=solve(t)
+              if t['options']:assert F(val) in [F(norm(v)) for v in t['options']]
+             except (AssertionError,ValueError,IndexError,ZeroDivisionError) as exc:
+              x['stop']='EXACT_PROMPT_NEEDS_DERIVATION';row['derivationError']=str(exc);break
+             row['derivation']=why;row['answer']=val;mark('before-'+str(len(x['newRows'])));checkpoint('before-'+str(len(x['newRows'])))
+             count=len(raw(KEY)['competition']['attempts']);fill_main(val);click('check')
+             p.wait_for_function("()=>topicCurrent()?.passed===true",timeout=15000)
+             events1=raw(KEY)['competition']['attempts'];assert len(events1)==count+1 and events1[-1]['correct'] and events1[-1]['firstAttempt'] and events1[-1]['strategyIndependent']
+             row['event']=events1[-1];row['offerAfter']=offer();mark('after-'+str(len(x['newRows'])));checkpoint('after-'+str(len(x['newRows'])))
+             if higher or m['level']==3:
+              x['higherObserved']={'task':t['id'],'level':m['level'],'recipe':t['recipe'],'prompt':t['prompt'],'derivation':why,'event':events1[-1],'nativeOfferUsed':higher}
+              x['stop']='HIGHER_FIRST_INDEPENDENT_OBSERVED_STRUCTURAL_ADJUDICATION_REQUIRED';break
+             ordinary+=1
+             q=loc(p,'topicChallenge')
+             if row['offerAfter']['visible'] and q.count() and q.first.is_enabled():
+              q.first.click();ready(p);higher=True;row['chosenHigher']=meta();checkpoint('higher-open')
+              assert row['chosenHigher']['level']>m['level']
+              continue
+             if ordinary==2:
+              x['stop']='TWO_REMAINING_ORIGINAL_SLOTS_NO_CHALLENGE';break
+             q=loc(p,'next')
+             if not(q.count() and q.first.is_enabled()):x['stop']='NO_NEXT';break
+             q.first.click();ready(p);checkpoint('next-slot')
+            x['identityAfter']=ident2();assert x['identityBefore']==x['identityAfter']
+            x['oldExact']=old_exact(base,rd);assert all(x['oldExact'].values())
+            after=raw(KEY);x['newMain']=after['competition']['attempts'][n:];x['newExtensions']=after['competition']['extensions'][e:]
+            assert not x['newExtensions'];x['declarationExact']=after['topicPractice']['session']['declaredSkillIds']==ss['declaredSkillIds'];assert x['declarationExact']
+            assert not x['errors']
+            x['status']='OBSERVED_BOUNDED_NATIVE_FRONTIER';checkpoint('final');ctx.close();b.close()
+          except Exception:
+           x['errors'].append(traceback.format_exc());x['status']='HOLD_OR_FAIL'
+           try:checkpoint('error')
+           except:pass
+           raise
+          finally:
+           save()
+           print('PB_FRONTIER '+json.dumps({k:x.get(k) for k in ('formal','engine','sourceArtifact','archiveSHA256','status','stop','higherObserved','newMain','newExtensions','oldExact','declarationExact','errors')},ensure_ascii=False),flush=True)
+           print('PB_FRONTIER_ROWS '+json.dumps([{'task':v.get('task',{}).get('id'),'prompt':v.get('task',{}).get('prompt'),'recipe':v.get('task',{}).get('recipe'),'level':v.get('meta',{}).get('level'),'offerBefore':v.get('offerBefore'),'offerAfter':v.get('offerAfter'),'derivationError':v.get('derivationError'),'derivation':v.get('derivation'),'event':v.get('event')} for v in x.get('newRows',[])],ensure_ascii=False),flush=True)
+           srv.shutdown()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r11-residual-pb-structural-frontier-${{ matrix.engine }}
+          path: r11-probe-output/
