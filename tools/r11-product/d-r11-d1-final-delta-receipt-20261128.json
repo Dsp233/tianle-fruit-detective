@@ -26052,11 +26052,407 @@
         "index": 218,
         "previousDependency": "PHYSICAL_DEVICE_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE",
         "automationAcceptance": "在1024×768及必要横屏尺寸的Chromium/WebKit真实触控操作首页、数学拖放/选择、阅读选择及返回；继承既有触控、布局证据，仅补缺失操作。",
         "removedOriginalOnlyRequirement": "指定实体iPad硬件触控及真实设备观察不再为交付门槛。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "originalOnlyStatus": "WAIVED_NOT_PASS",
+        "actualReceipt": {
+          "date": "2026-12-07",
+          "assertion": "1024x768 both actual public browsers through ordinary home/control path: touch traveled to math choose control via trusted pointer and touch event; note focus and geometry work through actual viewport rotation; Day 1 actual reading option becomes aria-pressed=true and can leave to normal reading home, no math or reading submission in this probe. This is the current selectable-math path, not any unavailable old template drag mechanism.",
+          "current": {
+            "dev-orientation-chromium": {
+              "releaseBefore": {
+                "mode": "release",
+                "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+              },
+              "releaseAfter": {
+                "mode": "release",
+                "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+              },
+              "ordinaryEntrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+              "version": "143.0.7499.0",
+              "engine": "chromium",
+              "landscapeStart": {
+                "w": 1024,
+                "h": 768,
+                "orientation": "landscape",
+                "touchPoints": 1,
+                "scrollWidth": 1024,
+                "control": 131.375
+              },
+              "portraitActual": {
+                "w": 768,
+                "h": 1024,
+                "orientation": "portrait",
+                "touchPoints": 1,
+                "scrollWidth": 768,
+                "control": 84.125
+              },
+              "landscapeEnd": {
+                "w": 1024,
+                "h": 768,
+                "orientation": "landscape",
+                "touchPoints": 1,
+                "scrollWidth": 1024,
+                "control": 131.375
+              },
+              "touchOptionText": "63",
+              "trustedEvents": [
+                {
+                  "type": "pointerdown",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "touchstart",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "pointerup",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "touchend",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "focusin",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "focusin",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "pointerdown",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": null
+                },
+                {
+                  "type": "touchstart",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "pointerup",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": null
+                },
+                {
+                  "type": "touchend",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "focusin",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "pointerdown",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": null
+                },
+                {
+                  "type": "touchstart",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "pointerup",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": null
+                },
+                {
+                  "type": "touchend",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "focusin",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                }
+              ],
+              "noteFocusAfterResize": true,
+              "scope": "Actual resizing Chromium/WebKit emulation viewport and normal UI trusted touch selection plus concrete focus. No OS orientation event, device claims, math submission, special testing entry or reading re-run.",
+              "fullSHA": "5474c4c8d4a86645d76d7ecf99397b1b24054f126563c2977b42ec46adb0b923"
+            },
+            "dev-orientation-webkit": {
+              "releaseBefore": {
+                "mode": "release",
+                "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+              },
+              "releaseAfter": {
+                "mode": "release",
+                "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+              },
+              "ordinaryEntrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+              "version": "26.5",
+              "engine": "webkit",
+              "landscapeStart": {
+                "w": 1024,
+                "h": 768,
+                "orientation": "landscape",
+                "touchPoints": 0,
+                "scrollWidth": 1024,
+                "control": 131.375
+              },
+              "portraitActual": {
+                "w": 768,
+                "h": 1024,
+                "orientation": "portrait",
+                "touchPoints": 0,
+                "scrollWidth": 768,
+                "control": 84.125
+              },
+              "landscapeEnd": {
+                "w": 1024,
+                "h": 768,
+                "orientation": "landscape",
+                "touchPoints": 0,
+                "scrollWidth": 1024,
+                "control": 131.375
+              },
+              "touchOptionText": "63",
+              "trustedEvents": [
+                {
+                  "type": "pointerdown",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "touchstart",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "pointerup",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "touchend",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "focusin",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "focusin",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "competitionPick"
+                },
+                {
+                  "type": "pointerdown",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": null
+                },
+                {
+                  "type": "touchstart",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "pointerup",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": null
+                },
+                {
+                  "type": "touchend",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "focusin",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "pointerdown",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": null
+                },
+                {
+                  "type": "touchstart",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "pointerup",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": null
+                },
+                {
+                  "type": "touchend",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                },
+                {
+                  "type": "focusin",
+                  "trust": true,
+                  "pointer": null,
+                  "a": null
+                }
+              ],
+              "noteFocusAfterResize": true,
+              "scope": "Actual resizing Chromium/WebKit emulation viewport and normal UI trusted touch selection plus concrete focus. No OS orientation event, device claims, math submission, special testing entry or reading re-run.",
+              "fullSHA": "6f1c73c5b569333ca61d5d03018b949b462843f9f5c6ce9ea2c00edab448367c"
+            },
+            "dev01-reading-chromium": {
+              "before": {
+                "mode": "release",
+                "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+              },
+              "after": {
+                "mode": "release",
+                "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+              },
+              "engine": "chromium",
+              "engineVersion": "143.0.7499.0",
+              "entrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+              "viewport": [
+                1024,
+                768
+              ],
+              "pickedIndex": "1",
+              "selectedVisibleState": {
+                "pressed": "true",
+                "css": "rd-option rd-selected",
+                "index": "1",
+                "label": null
+              },
+              "touchEvents": [
+                {
+                  "type": "pointerdown",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": "rdPick"
+                },
+                {
+                  "type": "touchstart",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "rdPick"
+                },
+                {
+                  "type": "touchend",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "rdPick"
+                }
+              ],
+              "returnedReaderHome": true,
+              "gradeSubmitted": false,
+              "pageErrors": [],
+              "fullSHA": "4a5dab260ea0db6cf27dab95e9c171f283aea06242c2825b5248c1368f9277f3"
+            },
+            "dev01-reading-webkit": {
+              "before": {
+                "mode": "release",
+                "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+              },
+              "after": {
+                "mode": "release",
+                "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+              },
+              "engine": "webkit",
+              "engineVersion": "26.5",
+              "entrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+              "viewport": [
+                1024,
+                768
+              ],
+              "pickedIndex": "1",
+              "selectedVisibleState": {
+                "pressed": "true",
+                "css": "rd-option rd-selected",
+                "index": "1",
+                "label": null
+              },
+              "touchEvents": [
+                {
+                  "type": "pointerdown",
+                  "trust": true,
+                  "pointer": "touch",
+                  "a": "rdPick"
+                },
+                {
+                  "type": "touchstart",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "rdPick"
+                },
+                {
+                  "type": "touchend",
+                  "trust": true,
+                  "pointer": null,
+                  "a": "rdPick"
+                }
+              ],
+              "returnedReaderHome": true,
+              "gradeSubmitted": false,
+              "pageErrors": [],
+              "fullSHA": "1feba3d9d4128d8a360960aa21233a21bf3c6293430d7c3c7aab9b83397af80a"
+            }
+          },
+          "inherited": [
+            {
+              "commit": "9586c82a3c78cc230d95478b8fd8c335d5d1bb05",
+              "assertion": "Current dual-browser truthful home/math/read/return at normal UI and read-home/math picker."
+            },
+            {
+              "commit": "39bd62a4b986f11eb20bf6c054f5264924fef96f",
+              "assertion": "Prior targeted 844x390 dual-engine Day60 actual timeline choice focus, multi-select and undo; no re-run."
+            },
+            {
+              "commit": "22462402a9a0b36d07678eb7bb27eb2bf6fb4bea",
+              "assertion": "Prior targeted 390x844 dual-engine actual reading touch selection; no repeat."
+            }
+          ],
+          "boundary": "Old template math drag, real hardware, and iPadOS input stack were not exercised. Native WebKit 26.5 trusted touch events observed despite maxTouchPoints reporting 0 in headless emulation."
+        }
       },
       {
         "contractId": "DEV-03",
@@ -26718,7 +27114,7 @@
     ],
     "signedDelta": 0,
     "scopeWaivedRows": 1,
-    "automationPendingRows": 2,
-    "revisedSoftwarePassedRows": 10
+    "automationPendingRows": 1,
+    "revisedSoftwarePassedRows": 11
   }
 }
