@@ -26804,11 +26804,18 @@
         "index": 546,
         "previousDependency": "HUMAN_OBSERVATION_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE_NATIVE",
         "automationAcceptance": "独立测试者仅依实际显示的题面复述任务目标并核对动作、题意和反馈一致；不读取隐藏答案，不代称儿童理解。",
         "removedOriginalOnlyRequirement": "真实儿童用自己的话表达理解解除。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "softwareAssertionPass": true,
+        "evidence": {
+          "ref": "bea1324bf073d8deee6411cd69e8ce69d78893a6",
+          "scope": "Actual display task meaning paraphrased independently; Day1 first reading correct option derived from chronological passage and verified native saved grade/explanation both engines. Exact same first math question solved independently 180−70=110 and inherited actual official grading 95a8b60f. Other personas or actual child not asserted."
+        },
+        "originalOnlyRequirementDisposition": "WAIVED_NOT_PASS actual child ability to explain in own words.",
+        "remainingRevisedSoftwareAssertions": []
       },
       {
         "contractId": "V13-HUM-07",
@@ -26877,11 +26884,206 @@
         "index": 598,
         "previousDependency": "PHYSICAL_DEVICE_RETAINED",
         "externalGate": false,
-        "disposition": "AUTO_PENDING",
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE_NATIVE",
         "automationAcceptance": "沿原冷启3次/频道、切换10次、白屏/崩溃、加载耗时和内存要求，在实际双浏览器运行设备上复用和补齐可测断言；记录实际环境，不冒充真机数据。",
         "removedOriginalOnlyRequirement": "真实iPad型号/iOS和实体设备内存及录屏要求解除。",
         "fullOriginalContractPass": false,
-        "newTestPass": false
+        "newTestPass": true,
+        "softwareAssertionPass": true,
+        "evidence": {
+          "formal": "9a788b622a19f008baa1e8a2c984670fd738725e",
+          "actualRuntime": "Cloud Linux; browser-version and RSS recorded, not iPad",
+          "libraryZip": {
+            "id": "libfile_efdb9dcad4448191ab519c69d8211e1a",
+            "sha256": "ad6caf935a275715108ee1c85aa03c5427cb2ded08eedd5d1b5b304781e59665"
+          },
+          "engines": {
+            "chromium": {
+              "version": "143.0.7499.0",
+              "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e",
+              "cold": [
+                [
+                  "cold-math-1",
+                  7729
+                ],
+                [
+                  "cold-reading-1",
+                  4796
+                ],
+                [
+                  "cold-math-2",
+                  6069
+                ],
+                [
+                  "cold-reading-2",
+                  4198
+                ],
+                [
+                  "cold-math-3",
+                  6962
+                ],
+                [
+                  "cold-reading-3",
+                  6522
+                ]
+              ],
+              "switch": [
+                [
+                  "switch-1-math",
+                  3843
+                ],
+                [
+                  "switch-2-reading",
+                  297
+                ],
+                [
+                  "switch-3-math",
+                  972
+                ],
+                [
+                  "switch-4-reading",
+                  78
+                ],
+                [
+                  "switch-5-math",
+                  385
+                ],
+                [
+                  "switch-6-reading",
+                  100
+                ],
+                [
+                  "switch-7-math",
+                  324
+                ],
+                [
+                  "switch-8-reading",
+                  136
+                ],
+                [
+                  "switch-9-math",
+                  459
+                ],
+                [
+                  "switch-10-reading",
+                  50
+                ]
+              ],
+              "coldEntrySHA256": [
+                "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a"
+              ],
+              "peakLinuxNamedBrowserProcessRSSKiB": 626816,
+              "sampleCount": 290,
+              "hars": {
+                "cold-reading-3.har": "86e4a4458ce7e1828333c04db3f300ddf357a24384d38814bbf715af18881f8c",
+                "cold-math-3.har": "2a28be2b3cb7f91c479eb5d61b18f68a7bf904f2bc44854dc30c4662b7b7513a",
+                "cold-reading-2.har": "d8133fc82c9f52bc01450bdb8a6deda27daa3ad1e7c0e6abaa243fcd9a64bc7d",
+                "cold-math-2.har": "d8a00826089895bacc0938961d3ab7ff73e4d9c9b4e9b2f9ae8ab21dcd73cb97",
+                "cold-reading-1.har": "c97aae145980d31f3b69e9c4147890dac1e1fd3655f1e922219753fdaee48e29",
+                "cold-math-1.har": "573181648c0f1a09bf61ecf504fc21611cdbd50977f62c7ff345b20c098bcfd4"
+              },
+              "receiptSHA256": "04bf079aeac2e8fbedd1e5f9150ad6424cbef1fcc1e62b85302e3c22dcef4d9e",
+              "errors": [],
+              "requestFailures": [],
+              "crashes": [],
+              "limits": "Linux browser process summed RSS, sharing may be double-counted; no iPad hardware or real iOS. No learner answers. Native UI cold launches 3 per channel; latest isolated uninterrupted context used for ten switches."
+            },
+            "webkit": {
+              "version": "26.5",
+              "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e",
+              "cold": [
+                [
+                  "cold-math-1",
+                  9482
+                ],
+                [
+                  "cold-reading-1",
+                  6409
+                ],
+                [
+                  "cold-math-2",
+                  9975
+                ],
+                [
+                  "cold-reading-2",
+                  7756
+                ],
+                [
+                  "cold-math-3",
+                  8740
+                ],
+                [
+                  "cold-reading-3",
+                  8041
+                ]
+              ],
+              "switch": [
+                [
+                  "switch-1-math",
+                  3512
+                ],
+                [
+                  "switch-2-reading",
+                  191
+                ],
+                [
+                  "switch-3-math",
+                  725
+                ],
+                [
+                  "switch-4-reading",
+                  161
+                ],
+                [
+                  "switch-5-math",
+                  667
+                ],
+                [
+                  "switch-6-reading",
+                  187
+                ],
+                [
+                  "switch-7-math",
+                  554
+                ],
+                [
+                  "switch-8-reading",
+                  172
+                ],
+                [
+                  "switch-9-math",
+                  262
+                ],
+                [
+                  "switch-10-reading",
+                  228
+                ]
+              ],
+              "coldEntrySHA256": [
+                "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a"
+              ],
+              "peakLinuxNamedBrowserProcessRSSKiB": 109268,
+              "sampleCount": 435,
+              "hars": {
+                "cold-reading-3.har": "988e2e2904491399e7593f75e4fff9c439b7948bcf5b3bffc0a9f328cecc7323",
+                "cold-math-3.har": "623077b67620705445b4fc25de4aca7fe9bd28642be831e364a928e4181bff61",
+                "cold-reading-2.har": "0b7f5147d15d1a22683a5cd7ae9e5e50e21ef9c7472c1b3e2110fe985effcd7b",
+                "cold-math-2.har": "7a0c57327df9a918b905df7963267265993a9087b2eece69dbf9291dfcfa3b6c",
+                "cold-reading-1.har": "a7dd709080494cb5ceaedab330f3a00c3191c764165033e0ba4d7d62f1d018e4",
+                "cold-math-1.har": "43e866eb2495d81d29e774b0fa1d549bf7355635328ee51d56abfc818ef9f595"
+              },
+              "receiptSHA256": "7cd7b233913f0c230d8b4b3cbc84b76430219b79517c3dbd7f48fedf3f4f5f51",
+              "errors": [],
+              "requestFailures": [],
+              "crashes": [],
+              "limits": "Linux browser process summed RSS, sharing may be double-counted; no iPad hardware or real iOS. No learner answers. Native UI cold launches 3 per channel; latest isolated uninterrupted context used for ten switches."
+            }
+          },
+          "scope": "Actual 3 native cold launches per channel per engine (12 unique total), ten real official UI channel switches in an uninterrupted browser context per engine (20 total), actual HAR/RSS/CPU environment receipt, zero crash/white-screen/page/network failure. Retain original scoped FIX2-LOAD-05 Linux and HTTP exact receipt 7d1d4db5 / 47736683760 and network prior 47528743543; no duplication.",
+          "originalAlreadyVerifiedRun": 47736683760
+        },
+        "originalOnlyRequirementDisposition": "WAIVED_NOT_PASS actual iPad model/iOS/hardware memory and recording.",
+        "remainingRevisedSoftwareAssertions": []
       },
       {
         "contractId": "FIX2-DEVICE-02",
