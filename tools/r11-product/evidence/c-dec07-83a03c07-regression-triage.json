@@ -1,0 +1,61 @@
+{
+  "task": "AMC8 R1.1 C directed regression and RD-19 delta triage",
+  "formal": "83a03c077ac616d82869f7fde3eea40218fa2f21",
+  "priorFormal": "0e4c6060a75e6bfec60101b7dbd45869b01c8ae8",
+  "auxiliaryFailures": [
+    {
+      "workflow": "W1 reading visual and language regression",
+      "run": 47809741999,
+      "job": 146596767089,
+      "firstFailedStep": {
+        "number": 5,
+        "name": "Verify current release bytes without rebuilding"
+      },
+      "browserAssertions": "SKIPPED"
+    },
+    {
+      "workflow": "RC79 public focused verification",
+      "run": 47809741377,
+      "job": 146596764404,
+      "firstFailedStep": {
+        "number": 3,
+        "name": "Identify the checked-out release"
+      },
+      "browserAssertions": "SKIPPED"
+    }
+  ],
+  "sharedFailure": {
+    "script": "reading-art/build.py --verify-release",
+    "exception": "FileNotFoundError",
+    "asset": "assets/reading-art/64735518ae081dcd55dba10052ed8a66038d3296ab7a01aae65024c09ecc58ea.json",
+    "contentsLookupPrior": 404,
+    "contentsLookupCurrent": 404,
+    "authenticatedGitHubCommitComparison": "No reading-art or auxiliary workflow changes; #241 merge changes three entry points and the ordinary mathematics H2 payload only.",
+    "actualCheckoutIdentityMatched": true
+  },
+  "production": {
+    "gateRun": 47809582355,
+    "gate": "PASS",
+    "pagesRun": 47809741349,
+    "pages": "PASS",
+    "pagesSmokeJob": 146597677897,
+    "pagesSmoke": "PUBLIC_SMOKE_PASS",
+    "publicSourceSha": "83a03c077ac616d82869f7fde3eea40218fa2f21",
+    "postDeployExactOrdinaryH2IndependentD1": "27995e8c4db7885b6db6dfea69be810987877d22"
+  },
+  "rd19": {
+    "currentReadingDataId": "e7838837f5ff6ceb938c09191edff26a826e0baa21b2d2f4037c552e0f3adc1c",
+    "currentReadingScriptIds": [
+      "4117adf65ef023e4388ed9650d52dc40d34c1f466d2b6548afdff69c7f04ce8c",
+      "6a1bfc613165933c305bad79e164640e3ab33e3fb48d0f7017143908e6f8c672"
+    ],
+    "priorAndCurrentReadingDescriptorsIdentical": true,
+    "exactPrior35NamedRiskMap": "458d686c1d57c4a0703285eca3c3eef1e3ecb244",
+    "retainDay49DualEngine": 47723937737,
+    "decision": "PARTIAL_RETAINED_NO_NEW_ELIGIBLE_ASSERTION_FROM_PRODUCT_DELTA",
+    "boundary": "Original broader legacy visual/semantic evidence and authentic old-save risk reachability are not inferred from prior scoped reading evidence or unchanged bytes. No new entry for a previously unverified exact risk was evidenced. No rerun and no new UI pass."
+  },
+  "decision": "PREEXISTING_AUXILIARY_RELEASE_VERIFIER_MISMATCH_NO_NEW_PRODUCT_REGRESSION_EVIDENCE",
+  "boundary": "Not a claim that the auxiliary workflows or broad browser suites passed. No deploy, workflow edit, new issue, or contract signoff from this evidence.",
+  "signedDelta": 0
+}
