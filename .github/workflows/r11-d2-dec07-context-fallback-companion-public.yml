@@ -1,0 +1,72 @@
+name: R1.1 D2 exact context fallback public pronunciation retest
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-context-fallback-companion-public.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    name: Public context fallback ${{ matrix.browser }}
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Verify two exact actual public reserve contexts and raw shipping byte identity
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import os,json,hashlib,re
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='a5f583672f4d009e1c0bd028af7211b5d84ba8d6'
+          with sync_playwright() as w:
+           b=getattr(w,os.environ['D2_ENGINE']).launch()
+           from pathlib import Path
+           records=[]
+           for day,skills,stage,texts in [(51,[],'q1',['名字']),(58,['加减法','时间'],'panel2',['收拾'])]:
+            ctx=b.new_context(viewport={'width':1024,'height':768},ignore_https_errors=True); p=ctx.new_page();p.set_default_timeout(14000);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+            def guard():
+             r=p.request.get(base+'amc8-g1-release.json');assert r.json()['sourceSha']==formal;return r.json()
+            try:
+             before=guard();q=p.goto(base,wait_until='domcontentloaded');html=q.body();assert hashlib.sha256(html).hexdigest()=='94208b1e349f6494c6d9179cad6b1e6df3e4b3c5acd52c04e808c11111749ec1'
+             p.locator('[data-home-hub] [data-action=reading]').click()
+             if skills:
+              p.locator('[data-action=rdParent]:visible').click(); p.get_by_role('button',name='我是家长，确认调整设置',exact=True).click()
+              for s in skills:
+               opt=p.locator('[data-action=rdKnown][data-value="'+s+'"]')
+               if opt.get_attribute('aria-pressed')=='false':opt.click()
+               assert opt.get_attribute('aria-pressed')=='true'
+              p.locator('[data-action=rdHome]:visible').click()
+             p.locator('[data-action=rdPlan]:visible').click()
+             p.get_by_role('button',name=f'第{day}天独立补练',exact=True).click()
+             if stage=='q1':p.locator('[data-action=rdReadDone]:visible').click()
+             if stage=='panel2':p.locator('[data-action=rdPanelNext]:visible').click()
+             loc=p.locator('main' if stage=='panel2' else '[data-action=rdPick][data-index="1"]:visible')
+             checks={}
+             for t in texts:
+              shown=loc.evaluate("""(e,n)=>{const a=[...e.querySelectorAll('.rd-char')].filter(r=>r.getBoundingClientRect().width>0).map(r=>{const p=r.querySelector('.rd-pinyin');return [r.querySelector('.rd-base')?.textContent??'',p?.textContent??'',p?.getAttribute('aria-hidden'),p?.getBoundingClientRect().height>0]}).filter(r=>r[0]);const t=a.map(r=>r[0]).join('');return [...t.matchAll(new RegExp(n,'g'))].map(m=>a.slice(m.index,m.index+n.length));}""",t)
+              checks[t]=shown
+             records.append({'day':day,'stage':stage,'title':p.locator('main h1').all_text_contents(),'before':before,'after':guard(),'checks':checks,'error':errors,'answerSubmitCount':0,'engine':b.version})
+            except Exception as e:print(json.dumps({'day':day,'error':str(e),'body':p.locator('body').inner_text()[-950:]},ensure_ascii=False),flush=True)
+            ctx.close()
+           b.close()
+           Path('evidence/receipt.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+           print('D2_FALLBACK_PROBE='+json.dumps(records,ensure_ascii=False),flush=True)
+           assert len(records)==2 and all(any(x.get('checks',{}).values()) and not x.get('error') for x in records),records
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-context-fallback-companion-public-${{ matrix.browser }}
+          path: evidence/
