@@ -1,0 +1,54 @@
+{
+  "formal": "a5098a215c7e56845b52343823c070b9617d62f6",
+  "otherFourReceipt": "9bfd8e07ca525580b0252590202fb6fd32004ca3",
+  "scope": "Public documented QA Chromium only. Retry only original unresolved navigation timeout on routes-0001 with longer load wait. Exact live SHA/entry identity before and after, verified original recipe+prompt, visible hint levels and route, no submissions.",
+  "data": [
+    [
+      "IDENTITY",
+      {
+        "before": {
+          "index.html": "9c00251d56d9966bb350e16fa51557dcf1bb5adcd1983d7246f30e21712fbd8e",
+          "qa/index.html": "e263044193fd8c60d74ae8166be9dce5c53e62a0ee16e9e81ee38c063995abcf"
+        },
+        "engine": "143.0.7499.0"
+      }
+    ],
+    [
+      "CASE",
+      {
+        "case": "routes-0001",
+        "task": "COMP-E3BFBF87",
+        "recipe": {
+          "familyId": "reverseDigits",
+          "configuration": "reverseDigits",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "prompt": "一个两位数的十位数字比个位数字大，两个数字的和是 11。把两个数字交换后，数比原来小 9。原来的数是多少？ 🔊",
+        "node": "smaller-digit",
+        "visible": [
+          "结合数字和与数字差，较小的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "nodePrompt": "结合数字和与数字差，较小的个位数字是多少？",
+        "systemTransit": [
+          "digit-gap"
+        ],
+        "attemptCount": 0
+      }
+    ],
+    [
+      "IDENTITY",
+      {
+        "after": {
+          "index.html": "9c00251d56d9966bb350e16fa51557dcf1bb5adcd1983d7246f30e21712fbd8e",
+          "qa/index.html": "e263044193fd8c60d74ae8166be9dce5c53e62a0ee16e9e81ee38c063995abcf"
+        }
+      }
+    ]
+  ],
+  "result": "5/5 across receipts reproduced a generic H2 without actionable case-specific mathematical increment. No WebKit or normal learner route claim. Not a signed contract, only scoped failure reproduced.",
+  "newFullSignoffs": [],
+  "d1Signed": "178/214"
+}
