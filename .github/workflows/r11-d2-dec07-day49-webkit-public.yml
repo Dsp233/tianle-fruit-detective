@@ -56,7 +56,7 @@ jobs:
                       assert p.goto(base,wait_until='domcontentloaded').ok
                       p.locator('[data-home-hub] [data-action=reading]').click()
                       p.wait_for_function("window.__AMC8_ReadingRuntime&&window.__AMC8_ReadingRuntime.engine().status().status==='ready'",timeout=60000)
-                      button(p,r'(十二|12)周计划')
+                      p.locator('#app [data-action=rdPlan]:visible').click()
                       button(p,pattern)
                       p.locator('[data-action=rdPanelNext]:visible').click()
                       node=p.locator('.rd-story-art[data-art-panel="2"] img:visible')
