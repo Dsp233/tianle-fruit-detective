@@ -1,0 +1,56 @@
+{
+  "assertions": {
+    "after-legacy-load": {
+      "downloadFormat": "tianle-record-backup-v1",
+      "downloadHash": "a2d3b3e54a6b8e1d0b590e6a98f2253c1cccf319004d327ada56b27f1e6abdf4",
+      "knownMismatches": [],
+      "rowHash": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+      "rows": 320,
+      "storeStatus": "ready",
+      "visibleRecordSummary": "已记录完成 1 道不同题，0 道未用提示首答正确，完成 1 道变式。"
+    },
+    "after-real-write-and-refresh": {
+      "downloadFormat": "tianle-record-backup-v1",
+      "downloadHash": "ee9e706fb2c11743544d2f29dad8d6773c0adca2ce58019ca4b027986fa7ff7b",
+      "knownMismatches": [],
+      "rowHash": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+      "rows": 320,
+      "storeStatus": "ready",
+      "visibleRecordSummary": "已记录完成 1 道不同题，0 道未用提示首答正确，完成 1 道变式。"
+    }
+  },
+  "contract": "RC69-RETENTION-001 / WP23 variant history beyond historical 300 raw rows",
+  "engine": "143.0.7499.0",
+  "entrySha256": "94208b1e349f6494c6d9179cad6b1e6df3e4b3c5acd52c04e808c11111749ec1",
+  "fixtureSha256": "62d69035c24905f503c3ed60d52809e07623c3639c3eeb1f0e746de52397a7a3",
+  "formalRelease": "a5f583672f4d009e1c0bd028af7211b5d84ba8d6",
+  "identity": {
+    "correctInput": "56",
+    "recipe": {
+      "engine": 3,
+      "familyId": "reverseDigits",
+      "generatorRevision": 3,
+      "seed": 1
+    },
+    "signature": "{\"engine\":1,\"topicIds\":[\"A01\"],\"family\":\"reverseDigits\",\"math\":{\"a\":6,\"b\":5}}",
+    "taskId": "COMP-E3BFBF87",
+    "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A01\\\"],\\\"family\\\":\\\"reverseDigits\\\",\\\"math\\\":{\\\"a\\\":6,\\\"b\\\":5}}\",\"variation\":\"condition-transfer\"}"
+  },
+  "inputExtensionRowsSHA256": "842cced83c233ccb731ac63ad79b44db245c91a8aa51fb81320dd9a1db621b26",
+  "inputRows": 320,
+  "ordinaryWriteSettingsPersisted": true,
+  "releaseAfter": {
+    "mode": "release",
+    "sourceSha": "a5f583672f4d009e1c0bd028af7211b5d84ba8d6"
+  },
+  "result": "PASS scoped retention/no-count-inflation in this exact synthetic historic extension ledger only",
+  "sourceExtensionKey": "competition.extensions",
+  "sourceFixtureBaseline": "d9fd431b633ec2163a0026e5f4006c61c2e86927",
+  "syntheticOnly": true,
+  "provenanceNote": "Actual working source wrapper adds one trailing newline to exact repo Git blob 83abffa78b5b4d0f8f422917a0a2db1ee2cf65a2; parsed document identical. Generated explicit stress rows are all synthetic, not recovered historical learner data. Repo fixture baseline preserved; browser current math definition derives exact recipe identity. Actual native export used distinct per-event records for one variation. Ordinary write changed only test profile selection and read-back proved A02 persisted. Holds new variant append, rollback and WebKit outside this narrowly observed retention scope.",
+  "canonicalSourceSHA256": "6e9bd615a18cb89e513aa13b821c818d75f9cb63c62080c21b13b2f8315a3553",
+  "artifacts": {
+    "libraryId": "libfile_ec9102aa2ca0819195e5da162b5985d1",
+    "zipSHA256": "4e05bef017cf4fa4f7283d7f5dff0d63413d3ada01c83efaa0223fbcf1021bcf"
+  }
+}
