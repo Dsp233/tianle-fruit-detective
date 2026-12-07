@@ -1,0 +1,131 @@
+{
+  "status": "PASS_REVISED_V12_UI_03_VISIBLE_BROWSER_COMPOSITION_INPUT_AND_PERSISTENCE",
+  "contract": "V12-UI-03",
+  "row": 401,
+  "evidence": [
+    {
+      "before": {
+        "mode": "release",
+        "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+      },
+      "after": {
+        "mode": "release",
+        "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+      },
+      "engine": "chromium",
+      "version": "143.0.7499.0",
+      "entrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+      "reloadedEntrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+      "pageErrors": [],
+      "note": "输入验证：位值核对，6＋5＝11",
+      "sameTaskAfterNativeReload": true,
+      "filteredEvents": [
+        {
+          "name": "compositionstart",
+          "data": "",
+          "isTrusted": false,
+          "inputType": null
+        },
+        {
+          "name": "compositionupdate",
+          "data": "位值",
+          "isTrusted": false,
+          "inputType": null
+        },
+        {
+          "name": "beforeinput",
+          "data": "输入验证：位值核对，6＋5＝11",
+          "isTrusted": true,
+          "inputType": "insertText"
+        },
+        {
+          "name": "input",
+          "data": "输入验证：位值核对，6＋5＝11",
+          "isTrusted": true,
+          "inputType": "insertText"
+        },
+        {
+          "name": "compositionend",
+          "data": "位值",
+          "isTrusted": false,
+          "inputType": null
+        }
+      ],
+      "onlyVisibleApplicationInput": true,
+      "verifiedLocalDraftAndRenderedResumedNotesEqual": true,
+      "gradedAttemptsMade": 0,
+      "screenshotSha": [
+        "29a1532e9faf9754a1056266a79e3f28c12d51c3a40bd9b3c470b5195a536c0f",
+        "51dd4bdf4518b0b90ef3539184b8fef6ebf5a524f35e73ae1e8002bb4e4eebbc"
+      ],
+      "scope": "Real trusted browser insert_text underlying input event; composition lifecycle intentionally dispatched to reproduce software event boundary, not native OS keyboard/IME. Normal visible route and refresh. No seeded state or hidden answers."
+    },
+    {
+      "before": {
+        "mode": "release",
+        "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+      },
+      "after": {
+        "mode": "release",
+        "sourceSha": "9a788b622a19f008baa1e8a2c984670fd738725e"
+      },
+      "engine": "webkit",
+      "version": "26.5",
+      "entrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+      "reloadedEntrySHA256": "8ca02ffdcadc248635d18dcdb94e9e891bc0576636da24d86cdaf0ac939fe93a",
+      "pageErrors": [],
+      "note": "输入验证：位值核对，6＋5＝11",
+      "sameTaskAfterNativeReload": true,
+      "filteredEvents": [
+        {
+          "name": "compositionstart",
+          "data": "",
+          "isTrusted": false,
+          "inputType": null
+        },
+        {
+          "name": "compositionupdate",
+          "data": "位值",
+          "isTrusted": false,
+          "inputType": null
+        },
+        {
+          "name": "beforeinput",
+          "data": "输入验证：位值核对，6＋5＝11",
+          "isTrusted": true,
+          "inputType": "insertText"
+        },
+        {
+          "name": "input",
+          "data": "输入验证：位值核对，6＋5＝11",
+          "isTrusted": true,
+          "inputType": "insertText"
+        },
+        {
+          "name": "compositionend",
+          "data": "位值",
+          "isTrusted": false,
+          "inputType": null
+        }
+      ],
+      "onlyVisibleApplicationInput": true,
+      "verifiedLocalDraftAndRenderedResumedNotesEqual": true,
+      "gradedAttemptsMade": 0,
+      "screenshotSha": [
+        "5395f2c453f56c87244ec4158b1200a8361b3ebadf874e37d2a2e56a3fe69210",
+        "be106ba18613c955cde6fd2c300fbfaadff017561be9554ca5f298108628f45b"
+      ],
+      "scope": "Real trusted browser insert_text underlying input event; composition lifecycle intentionally dispatched to reproduce software event boundary, not native OS keyboard/IME. Normal visible route and refresh. No seeded state or hidden answers."
+    }
+  ],
+  "libraryZip": {
+    "id": "libfile_803ea246be188191a277eeabaae083db",
+    "sha256": "df8476364c1980ef26314480741cff5ddcb9520656c90b66af4c3fbbcb4e63df"
+  },
+  "scope": "Actual trusted beforeinput/input on visible ordinary text field containing Chinese, fullwidth mathematical symbols and digits, between explicitly injected compositionstart/update/end signals in verified native engines. Actual same question restored the identical draft after reload. Existing real browser touch viewport and numerical graded persistence evidence reused from independent original receipts. This is not an actual OS IME, soft keyboard mock-up or child observation; no grading in new scoped check.",
+  "prior": {
+    "touchBothEngines": "V12-UI-03.dec01ExactResidualContinuation",
+    "priorNativeActualMathSaved": "49c8649e4195fa81a2caa69d7aa18cb63797f7c9"
+  },
+  "newOriginalSigned": 0
+}
