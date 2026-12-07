@@ -1,0 +1,110 @@
+name: R1.1 D2 exact Day43 correct feedback reserve candidate retest
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day43-feedback-neutral-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: Day43 correct feedback reserve candidate ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b1b55c196d3d14ad6c8d4c8be37c84588178177c
+          path: frozen-candidate
+          persist-credentials: false
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Verify exact Day43 ordinary revealed feedback and controls in actual native browser
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import os,json,hashlib,re,subprocess,gzip,base64
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='a3dc949082b4931cb34ea55c412fa25a122830f1'
+          candidate='b1b55c196d3d14ad6c8d4c8be37c84588178177c'
+          ce='ab0ff580eeb9f59d53abb9febc46a1493070bc9a45c098174379c0178e06c533'
+          packet='e7838837f5ff6ceb938c09191edff26a826e0baa21b2d2f4037c552e0f3adc1c'
+          H=lambda r:hashlib.sha256(r).hexdigest()
+          from urllib.parse import urlsplit
+          root=Path('frozen-candidate')
+          assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD']).decode().strip()==candidate
+          assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD^{tree}']).decode().strip()=='a75e09ba9af81179a57f5f6b19647f875e5c78b0'
+          html=(root/'index.html').read_bytes();assert H(html)==ce
+          meta=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',html).group(1))['reading']['data'][0]
+          assert meta['id']==packet
+          keys={'index.html',*meta['parts']}
+          chunks=[]
+          for k in meta['parts']:
+           v=(root/k).read_bytes();assert H(v)==Path(k).stem
+           chunks.append(base64.b64decode(json.loads(v)['gz']))
+          assert H(gzip.decompress(b''.join(chunks)))==packet
+          engine=os.environ['D2_ENGINE']
+          with sync_playwright() as w:
+           browser=getattr(w,engine).launch()
+           result={'engine':engine,'version':browser.version,'formalBase':formal,'candidate':candidate,'cases':[]}
+           for day in [43]:
+            ctx=browser.new_context(viewport={'width':1024,'height':768}); p=ctx.new_page(); p.set_default_timeout(40000)
+            errors=[]; p.on('pageerror',lambda e:errors.append(str(e))); served={}
+            def guard():
+             u=p.request.get(base+'amc8-g1-release.json').json();assert u['sourceSha']==formal,u;return u
+            def compare(q,term,expect):
+             x=q.evaluate("""(e,n)=>{const a=[...e.querySelectorAll('.rd-char')].filter(r=>r.getBoundingClientRect().width>0).map(r=>{const py=r.querySelector('.rd-pinyin');return [r.querySelector('.rd-base')?.textContent||'',py?.textContent??'',py?.getAttribute('aria-hidden'),py?.getBoundingClientRect().height>0]}).filter(r=>r[0]);const t=a.map(q=>q[0]).join('');const i=t.indexOf(n);return i<0?null:a.slice(i,i+n.length)}""",term)
+             assert x==[[c,v,'false',True] for c,v in zip(term,expect)],x
+             return x
+            def overlay(route):
+             key=urlsplit(route.request.url).path.split('/tianle-fruit-detective/',1)[1] or 'index.html'
+             if key not in keys:route.continue_();return
+             body=(root/key).read_bytes();served[key]=H(body)
+             route.fulfill(status=200,body=body,content_type='text/html' if key=='index.html' else 'application/json')
+            before=guard();p.route(base+'**',overlay)
+            response=p.goto(base,wait_until='domcontentloaded');assert response.ok and H(response.body())==ce
+            p.locator('[data-home-hub] [data-action=reading]').click()
+            p.locator('[data-action=rdPlan]:visible').click()
+            p.get_by_role('button',name=f'第{day}天独立补练',exact=True).click()
+            def clean(el):
+             return el.evaluate("""e=>{const c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(x=>x.remove());return c.textContent.trim()}""")
+            p.locator('[data-action=rdReadDone]:visible').click()
+            q=p.locator('.rd-question h2')
+            assert clean(q)=='备用工具放在哪里？'
+            options={clean(x):x for x in p.locator('[data-action=rdPick]:visible').all()}
+            negative=compare(options['常用工具上面没有盒子'],'盒子',['hé','zi'])
+            options['带盖的小盒里'].click()
+            p.locator('[data-action=rdSubmit]:visible').click()
+            p.locator('[data-action=rdReveal]:visible').click()
+            feedback=p.locator('main');assert '故事明确把备用工具存放在带盖的小盒中。' in clean(feedback)
+            first=compare(feedback,'故事',['gù','shi'])
+            sentinel=compare(feedback,'备用',['bèi','yòng'])
+            geometry=feedback.evaluate("""e=>{const a=[...e.querySelectorAll('.rd-char .rd-pinyin')].map(x=>x.getBoundingClientRect()).filter(r=>r.width&&r.height);return {visibleCount:a.length,left:Math.min(...a.map(x=>x.left)),right:Math.max(...a.map(x=>x.right)),viewportWidth:innerWidth}}""")
+            assert geometry['visibleCount']>0 and geometry['left']>=0 and geometry['right']<=geometry['viewportWidth'],geometry
+            after=guard()
+            assert not errors and set(served)==keys
+            result['cases'].append({'day':day,'first':first,'before':before,'after':after,'responseHashes':served,'errors':errors,'disposableCorrectSubmitCount':1,'negativeControl':negative,'geometry':geometry,'sentinel':sentinel})
+            print('D2_ONE_CASE='+json.dumps(result['cases'][-1],ensure_ascii=False),flush=True)
+            Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+            ctx.close()
+           browser.close()
+           result.update(status='EXACT_DAY43_CANDIDATE_FEEDBACK_PASS_ONLY',signedDelta=0,mode='candidate overlay, ordinary post-answer feedback, isolated disposable profile, official baseline inherited')
+           Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+           print('D2_43_CANDIDATE='+json.dumps(result,ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day43-feedback-neutral-candidate-${{ matrix.browser }}
+          path: evidence/
