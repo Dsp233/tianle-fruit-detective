@@ -1,0 +1,120 @@
+name: R1.1 D2 exact Day66/71 new scoped reserve candidate retest
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day6671-scoped-fallback-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: Day66/71 new scoped reserve candidate ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c89089a56e40934f5db3e992d7cb9ea459eaa227
+          path: frozen-candidate
+          persist-credentials: false
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Verify exact Day66 story and Day71 unsubmitted option locations in actual native browser
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import os,json,hashlib,re,subprocess,gzip,base64
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='0cf93eeaef3c2f4e9e41ccd52351e3a5c808c53a'
+          candidate='c89089a56e40934f5db3e992d7cb9ea459eaa227'
+          ce='1ecc13a2c87b75ee82a99897bed1cf6e8573008249c1d639d0849029765adaa6'
+          packet='dd374d4d4c7d0094fbf6e5f36cbbf95e61e2757f5b9da12a0c43489d8314753f'
+          H=lambda r:hashlib.sha256(r).hexdigest()
+          from urllib.parse import urlsplit
+          root=Path('frozen-candidate')
+          assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD']).decode().strip()==candidate
+          assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD^{tree}']).decode().strip()=='43fe41d38cc8a805ce875c64064a250054624cbc'
+          html=(root/'index.html').read_bytes();assert H(html)==ce
+          meta=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',html).group(1))['reading']['data'][0]
+          assert meta['id']==packet
+          keys={'index.html',*meta['parts']}
+          chunks=[]
+          for k in meta['parts']:
+           v=(root/k).read_bytes();assert H(v)==Path(k).stem
+           chunks.append(base64.b64decode(json.loads(v)['gz']))
+          assert H(gzip.decompress(b''.join(chunks)))==packet
+          engine=os.environ['D2_ENGINE']
+          with sync_playwright() as w:
+           browser=getattr(w,engine).launch()
+           result={'engine':engine,'version':browser.version,'formalBase':formal,'candidate':candidate,'cases':[]}
+           for day in [66,71]:
+            ctx=browser.new_context(viewport={'width':1024,'height':768}); p=ctx.new_page(); p.set_default_timeout(40000)
+            errors=[]; p.on('pageerror',lambda e:errors.append(str(e))); served={}
+            def guard():
+             u=p.request.get(base+'amc8-g1-release.json').json();assert u['sourceSha']==formal,u;return u
+            def compare(q,term,expect):
+             x=q.evaluate("""(e,n)=>{const a=[...e.querySelectorAll('.rd-char')].filter(r=>r.getBoundingClientRect().width>0).map(r=>{const py=r.querySelector('.rd-pinyin');return [r.querySelector('.rd-base')?.textContent||'',py?.textContent??'',py?.getAttribute('aria-hidden'),py?.getBoundingClientRect().height>0]}).filter(r=>r[0]);const t=a.map(q=>q[0]).join('');const i=t.indexOf(n);return i<0?null:a.slice(i,i+n.length)}""",term)
+             assert x==[[c,v,'false',True] for c,v in zip(term,expect)],x
+             return x
+            def overlay(route):
+             key=urlsplit(route.request.url).path.split('/tianle-fruit-detective/',1)[1] or 'index.html'
+             if key not in keys:route.continue_();return
+             body=(root/key).read_bytes();served[key]=H(body)
+             route.fulfill(status=200,body=body,content_type='text/html' if key=='index.html' else 'application/json')
+            before=guard();p.route(base+'**',overlay)
+            response=p.goto(base,wait_until='domcontentloaded');assert response.ok and H(response.body())==ce
+            p.locator('[data-home-hub] [data-action=reading]').click()
+            if True:
+             p.locator('[data-action=rdParent]:visible').click()
+             p.get_by_role('button',name='我是家长，确认调整设置',exact=True).click()
+             for k in ['简单逻辑']:
+              q=p.locator('[data-action=rdKnown][data-value="'+k+'"]')
+              if q.get_attribute('aria-pressed')=='false':q.click()
+              assert q.get_attribute('aria-pressed')=='true'
+             p.locator('[data-action=rdHome]:visible').click()
+            p.locator('[data-action=rdPlan]:visible').click()
+            p.get_by_role('button',name=f'第{day}天独立补练',exact=True).click()
+            def clean(el):
+             return el.evaluate("""e=>{const c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(x=>x.remove());return c.textContent.trim()}""")
+            if day==66:
+             p.locator('[data-action=rdPanelNext]:visible').click()
+             first=compare(p.locator('main'),'清楚',['qīng','chu'])
+             sentinel=compare(p.locator('main'),'尽量',['jǐn','liàng'])
+             loc=p.locator('main')
+            else:
+             p.locator('[data-action=rdReadDone]:visible').click()
+             q3=p.locator('.rd-question h2')
+             assert clean(q3)=='哪条记录不支持“全都不能发芽”的说法？'
+             options={clean(x):x for x in p.locator('[data-action=rdPick]:visible').all()}
+             loc=options['有一颗迟迟没有动静']
+             first=compare(loc,'动静',['dòng','jing'])
+             sentinel=compare(options['另外几颗已经露出小根'],'露出',['lù','chū'])
+            geometry=loc.evaluate("""e=>{const frame=e.getBoundingClientRect(); const a=[...e.querySelectorAll('.rd-char .rd-pinyin')].map(x=>x.getBoundingClientRect()).filter(r=>r.width&&r.height);return {visibleCount:a.length,left:Math.min(...a.map(x=>x.left)),right:Math.max(...a.map(x=>x.right)),frameLeft:frame.left,frameRight:frame.right,viewportWidth:innerWidth}}""")
+            assert geometry['visibleCount']>0 and geometry['left']>=0 and geometry['right']<=geometry['viewportWidth'],geometry
+            after=guard()
+            assert not errors and set(served)==keys
+            result['cases'].append({'day':day,'first':first,'before':before,'after':after,'responseHashes':served,'errors':errors,'navigationAnswerSubmitCount':0,'targetAnswerSubmitCount':0,'geometry':geometry,'sentinel':sentinel})
+            print('D2_ONE_CASE='+json.dumps(result['cases'][-1],ensure_ascii=False),flush=True)
+            Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+            ctx.close()
+           browser.close()
+           result.update(status='TWO_EXACT_CANDIDATE_CONTEXTS_PASS_ONLY',signedDelta=0,mode='candidate-only exact isolated overlay; inherited formal diagnosis, no baseline repeat')
+           Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+           print('D2_6671_CANDIDATE='+json.dumps(result,ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day6671-scoped-fallback-candidate-${{ matrix.browser }}
+          path: evidence/
