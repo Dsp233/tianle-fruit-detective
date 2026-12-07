@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-07",
+  "caseId": "AMC8-2006-04",
+  "contractId": "Q10",
+  "classification": "PASS_EXACT_NATIVE_SOFTWARE_VOICE_SWITCH_AND_STOP_NO_ACOUSTIC_ASSERTION",
+  "scope": "Ordinary public exact untouched target. Actual native utterance includes all frozen question givens and visible compass legend, not an asserted answer. Click hint speaker then actual stop; native calls cancel before new allowed-only H1 and again for user stop, both utterances failed runtime synthesis without any actual acoustics asserted. Exact image unchanged; no target answer submitted. Preparatory selections used only to reach original task.",
+  "actual": {
+    "before": {
+      "mode": "release",
+      "sourceSha": "b461f203fc9d69785e26a59657b86da1d4b171fc"
+    },
+    "entrySHA256": "fb7e384e9d3d59a550f5167d00ef366aba5dbfbc64da003202272b91b11a8021",
+    "version": "143.0.7499.0",
+    "steps": [
+      {
+        "tag": "first-preparation",
+        "fields": [
+          {
+            "a": "rtmBack",
+            "c": null,
+            "text": "返回首页",
+            "disabled": false,
+            "route": null,
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmBack"
+              ]
+            ]
+          },
+          {
+            "a": "rtmRead",
+            "c": null,
+            "text": "🔊 朗读题目",
+            "disabled": false,
+            "route": null,
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmRead"
+              ]
+            ]
+          },
+          {
+            "a": "rtmStop",
+            "c": null,
+            "text": "停止朗读",
+            "disabled": false,
+            "route": null,
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmStop"
+              ]
+            ]
+          },
+          {
+            "a": "rtmHint",
+            "c": null,
+            "text": "提示",
+            "disabled": false,
+            "route": null,
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmHint"
+              ]
+            ]
+          },
+          {
+            "a": "rtmChoice",
+            "c": null,
+            "text": "转90°",
+            "disabled": false,
+            "route": "wrong2",
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmChoice"
+              ],
+              [
+                "data-value",
+                "wrong2"
+              ]
+            ]
+          },
+          {
+            "a": "rtmChoice",
+            "c": null,
+            "text": "不改变",
+            "disabled": false,
+            "route": "valid",
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmChoice"
+              ],
+              [
+                "data-value",
+                "valid"
+              ]
+            ]
+          },
+          {
+            "a": "rtmChoice",
+            "c": null,
+            "text": "反向",
+            "disabled": false,
+            "route": "wrong1",
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmChoice"
+              ],
+              [
+                "data-value",
+                "wrong1"
+              ]
+            ]
+          },
+          {
+            "a": "rtmSubmit",
+            "c": null,
+            "text": "提交答案",
+            "disabled": false,
+            "route": null,
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmSubmit"
+              ]
+            ]
+          },
+          {
+            "a": "rtmNext",
+            "c": null,
+            "text": "保留当前尝试，换一道新题",
+            "disabled": false,
+            "route": null,
+            "value": "",
+            "attrs": [
+              [
+                "data-action",
+                "rtmNext"
+              ]
+            ]
+          }
+        ],
+        "aria": "- main:\n  - paragraph: 本组已练 1/10 题 · 为 对称、旋转、翻折与切割、余数、末位与循环、分数、小数与数轴 作准备 · 对应 AMC8 2006 第 4 题（AMC8-2006-04） 的准备练习\n  - button \"返回首页\"\n  - heading \"指针转完整2圈，方向改变吗？\" [level=1]\n  - button \"🔊 朗读题目\"\n  - button \"停止朗读\"\n  - button \"提示\"\n  - button \"转90°\"\n  - button \"不改变\"\n  - button \"反向\"\n  - button \"提交答案\"\n  - status\n  - button \"保留当前尝试，换一道新题\""
+      }
+    ],
+    "engine": "chromium",
+    "originalFigureBefore": {
+      "src": "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/828a78fd1cea1d1fca94b86aa4d824eca5c40451c10fb5207a4707ff374b8956.png",
+      "naturalWidth": 372,
+      "naturalHeight": 348
+    },
+    "oracle": "West plus 2 1/4 clockwise minus 3 3/4 clockwise equals net half rotation modulo whole turns, so East. No answers submitted on target at all.",
+    "afterQuestionSpeech": [
+      {
+        "type": "cancel",
+        "text": null,
+        "lang": null
+      },
+      {
+        "type": "speak",
+        "text": "指针最初向西，先顺时针转2又1/4圈，再逆时针转3又3/4圈。最终方向？ N表示北，E表示东，S表示南，W表示西。",
+        "lang": "zh-CN"
+      },
+      {
+        "type": "error",
+        "error": "synthesis-failed"
+      }
+    ],
+    "afterVisibleHintSpeech": [
+      {
+        "type": "cancel",
+        "text": null,
+        "lang": null
+      },
+      {
+        "type": "speak",
+        "text": "指针最初向西，先顺时针转2又1/4圈，再逆时针转3又3/4圈。最终方向？ N表示北，E表示东，S表示南，W表示西。",
+        "lang": "zh-CN"
+      },
+      {
+        "type": "error",
+        "error": "synthesis-failed"
+      },
+      {
+        "type": "cancel",
+        "text": null,
+        "lang": null
+      },
+      {
+        "type": "speak",
+        "text": "先核对所求量与全部条件，再选能连接已知量的关系。",
+        "lang": "zh-CN"
+      },
+      {
+        "type": "error",
+        "error": "synthesis-failed"
+      }
+    ],
+    "afterVisibleStop": [
+      {
+        "type": "cancel",
+        "text": null,
+        "lang": null
+      },
+      {
+        "type": "speak",
+        "text": "指针最初向西，先顺时针转2又1/4圈，再逆时针转3又3/4圈。最终方向？ N表示北，E表示东，S表示南，W表示西。",
+        "lang": "zh-CN"
+      },
+      {
+        "type": "error",
+        "error": "synthesis-failed"
+      },
+      {
+        "type": "cancel",
+        "text": null,
+        "lang": null
+      },
+      {
+        "type": "speak",
+        "text": "先核对所求量与全部条件，再选能连接已知量的关系。",
+        "lang": "zh-CN"
+      },
+      {
+        "type": "error",
+        "error": "synthesis-failed"
+      },
+      {
+        "type": "cancel",
+        "text": null,
+        "lang": null
+      }
+    ],
+    "currentAX": "- main:\n  - paragraph: 本组已练 4/10 题 · 把知识用起来 · AMC8真题 · AMC8 2006 第 4 题（AMC8-2006-04）\n  - button \"返回首页\"\n  - heading \"指针最初向西，先顺时针转2又1/4圈，再逆时针转3又3/4圈。最终方向？\" [level=1]\n  - paragraph: N表示北，E表示东，S表示南，W表示西。\n  - figure \"题目图示 1\":\n    - img \"题目原有图示 1\"\n    - text: 题目图示 1\n    - group: 放大查看图示 1\n  - button \"🔊 朗读题目\"\n  - button \"停止朗读\"\n  - button \"查看提示\" [expanded]\n  - paragraph: 先核对所求量与全部条件，再选能连接已知量的关系。\n  - button \"🔊 朗读提示\"\n  - button \"停止朗读\"\n  - button \"收起提示\"\n  - button \"北\"\n  - button \"东\"\n  - button \"南\"\n  - button \"西\"\n  - button \"西北\"\n  - button \"提交答案\"\n  - status\n  - button \"保留当前尝试，换一道新题\"",
+    "originalFigureAfter": {
+      "src": "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/828a78fd1cea1d1fca94b86aa4d824eca5c40451c10fb5207a4707ff374b8956.png",
+      "naturalWidth": 372,
+      "naturalHeight": 348
+    },
+    "after": {
+      "mode": "release",
+      "sourceSha": "b461f203fc9d69785e26a59657b86da1d4b171fc"
+    }
+  },
+  "externalGate": false,
+  "newSignoffs": 0
+}
