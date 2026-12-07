@@ -1,0 +1,94 @@
+name: R1.1 D2 exact Day49 public WebKit retest
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day49-webkit-public.yml']
+permissions:
+  contents: read
+jobs:
+  day49-webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Actual public learner navigation and exact decoded panel
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import json,hashlib,time,re,traceback
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          sha='a5098a215c7e56845b52343823c070b9617d62f6'
+          art='e878de35d9d99fc3fcbd244872b562d199097ae386dafa492f797839250982da'
+          out=Path('evidence')
+          result={'contract':'RD-19','formal':sha,'engine':'webkit','scope':'Day49 panel2 public normal Core and Extra only; no parent contract promotion','rows':[]}
+          def save(): (out/'receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          def ident(page):
+              r=page.request.get(base+'amc8-g1-release.json?d2='+str(time.time_ns()))
+              assert r.ok and r.json()['sourceSha']==sha, r.text()
+              return r.json()['sourceSha']
+          def visible_buttons(page):
+              return page.locator('#app button:visible').evaluate_all("""els=>els.map(e=>{let c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(n=>n.remove());return {text:c.textContent.replace(/\s+/g,''),action:e.dataset.action||'',label:e.getAttribute('aria-label')||''}})""")
+          def button(page,pattern):
+              q=page.locator('#app button:visible')
+              for _ in range(20):
+                  rows=visible_buttons(page)
+                  hits=[i for i,v in enumerate(rows) if re.search(pattern,v['text']+' '+v['label'])]
+                  if len(hits)==1:
+                      q.nth(hits[0]).click();return
+                  page.wait_for_timeout(500)
+              raise AssertionError({'pattern':pattern,'buttons':rows})
+          try:
+              with sync_playwright() as pw:
+                  b=pw.webkit.launch()
+                  result['version']=b.version
+                  for kind,pattern in [('CORE',r'第0?49天课程'),('EXTRA',r'第0?49天自愿挑战')]:
+                      ctx=b.new_context(viewport={'width':1024,'height':768})
+                      p=ctx.new_page();p.set_default_timeout(20000)
+                      row={'material':'R2-D049-'+kind,'errors':[]};result['rows'].append(row)
+                      p.on('pageerror',lambda e:row['errors'].append(str(e)))
+                      row['identityBefore']=ident(p)
+                      assert p.goto(base,wait_until='domcontentloaded').ok
+                      p.locator('[data-home-hub] [data-action=reading]').click()
+                      p.wait_for_function("window.__AMC8_ReadingRuntime&&window.__AMC8_ReadingRuntime.engine().status().status==='ready'",timeout=60000)
+                      button(p,r'(十二|12)周计划')
+                      button(p,pattern)
+                      p.locator('[data-action=rdPanelNext]:visible').click()
+                      node=p.locator('.rd-story-art[data-art-panel="2"] img:visible')
+                      node.wait_for()
+                      node.scroll_into_view_if_needed()
+                      p.wait_for_function("()=>[...document.querySelectorAll('.rd-story-art[data-art-panel=2] img')].some(x=>x.naturalWidth>0)",timeout=20000)
+                      row['image']=node.evaluate("e=>({src:e.currentSrc,width:e.naturalWidth,height:e.naturalHeight})")
+                      assert row['image']['src'].endswith('/'+art+'.webp'),row
+                      assert (row['image']['width'],row['image']['height'])==(1024,1536),row
+                      response=p.request.get(row['image']['src'])
+                      assert response.ok
+                      row['imageSHA256']=hashlib.sha256(response.body()).hexdigest()
+                      assert row['imageSHA256']==art
+                      row['visibleText']=p.locator('#app').inner_text()[:4000]
+                      assert '修复规则卡' in re.sub(r'\s+','',row['visibleText'])
+                      node.screenshot(path=str(out/(kind+'-panel2.png')))
+                      p.screenshot(path=str(out/(kind+'-page.png')))
+                      row['identityAfter']=ident(p)
+                      assert not row['errors'],row
+                      row['pass']=True;save();ctx.close()
+                  b.close()
+              result['status']='PASS_AFFECTED_ASSERTION_ONLY'
+          except Exception:
+              result['status']='FAIL_OR_HOLD'
+              result['error']=traceback.format_exc()
+              raise
+          finally:
+              save()
+              print(json.dumps(result,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day49-webkit-public
+          path: evidence/
