@@ -1,0 +1,118 @@
+name: R1.1 D2 exact Day72 reserve candidate retest
+on:
+  push:
+    branches: [codex/r11-d2-final-20261128]
+    paths: ['.github/workflows/r11-d2-dec07-day72-reserve-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    name: Day72 reserve candidate ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      D2_ENGINE: ${{ matrix.browser }}
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 68ad506e12c66f8edd478f180d68597284b0f6a5
+          path: frozen-candidate
+          persist-credentials: false
+      - name: Install matching driver
+        run: python -m pip install playwright==1.57.0
+      - name: Verify reserve story and unsubmitted Q1 option in actual native browser
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import os,json,hashlib,re,subprocess,gzip,base64
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+          base='https://dsp233.github.io/tianle-fruit-detective/'
+          formal='106cf4ace8239676a8b3f32bef517dbb7646d1bf'
+          candidate='68ad506e12c66f8edd478f180d68597284b0f6a5'
+          ce='94208b1e349f6494c6d9179cad6b1e6df3e4b3c5acd52c04e808c11111749ec1'
+          packet='d229dd64a830c74ace79b5100e8b379e114c365e365301139e804bb065faca00'
+          root=Path('frozen-candidate')
+          assert subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD']).decode().strip()==candidate
+          index=(root/'index.html').read_bytes()
+          H=lambda r:hashlib.sha256(r).hexdigest()
+          assert H(index)==ce
+          info=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',index).group(1))['reading']['data'][0]
+          assert info['id']==packet
+          keys={'index.html',*info['parts']}; parts=[]
+          for k in info['parts']:
+           r=(root/k).read_bytes();assert H(r)==Path(k).stem
+           parts.append(base64.b64decode(json.loads(r)['gz']))
+          assert H(gzip.decompress(b''.join(parts)))==packet
+          engine=os.environ['D2_ENGINE']
+          with sync_playwright() as w:
+           b=getattr(w,engine).launch()
+           result={'engine':engine,'version':b.version,'candidate':candidate,'cases':[]}
+           for patched in (False,True):
+            ctx=b.new_context(viewport={'width':1024,'height':768})
+            p=ctx.new_page();p.set_default_timeout(40000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+            def guard():
+             u=p.request.get(base+'amc8-g1-release.json').json();assert u['sourceSha']==formal,u;return u
+            def clean(el):
+             return el.evaluate("""e=>{const c=e.cloneNode(true);c.querySelectorAll('.rd-pinyin').forEach(x=>x.remove());return c.textContent.trim()}""")
+            def scoped(q,needle):
+             x=q.evaluate("""(e,n)=>{const a=[...e.querySelectorAll('.rd-char')].filter(r=>r.getBoundingClientRect().width>0).map(r=>{const py=r.querySelector('.rd-pinyin');return [r.querySelector('.rd-base')?.textContent||'',py?.textContent??'',py?.getAttribute('aria-hidden'),py?.getBoundingClientRect().height>0]}).filter(r=>r[0]);const t=a.map(q=>q[0]).join('');const i=t.indexOf(n);return i<0?null:a.slice(i,i+n.length)}""",needle)
+             assert x and all(y[2]=='false' and y[3] for y in x),x
+             return x
+            before=guard()
+            responses={}
+            if patched:
+             def overlay(route):
+              relative=urlsplit(route.request.url).path.split('/tianle-fruit-detective/',1)[1] or 'index.html'
+              if relative not in keys:route.continue_();return
+              payload=(root/relative).read_bytes();responses[relative]=H(payload)
+              route.fulfill(status=200,body=payload,content_type='text/html' if relative=='index.html' else 'application/json')
+             p.route(base+'**',overlay)
+            res=p.goto(base,wait_until='domcontentloaded');blob=res.body();entry=hashlib.sha256(blob).hexdigest()
+            assert entry==(ce if patched else '74477171b1bb2c19f3c0e217c07aa738bcfc47bb7b193da6d2b9c77c38361a74')
+            d=json.loads(re.search(rb'id="learning-delivery" type="application/json">(.*?)</script>',blob).group(1))['reading']['data'][0]
+            assert d['id']==(packet if patched else '70acb96881ba664e63d4f4b3210e64bc4ef71aebab3846299137415bd82b88bd')
+            p.locator('[data-home-hub] [data-action=reading]').click()
+            p.locator('[data-action=rdParent]:visible').click()
+            p.get_by_role('button',name='我是家长，确认调整设置',exact=True).click()
+            q=p.locator('[data-action=rdKnown][data-value="简单逻辑"]')
+            if q.get_attribute('aria-pressed')=='false':q.click()
+            assert q.get_attribute('aria-pressed')=='true'
+            p.locator('[data-action=rdHome]:visible').click()
+            p.locator('[data-action=rdPlan]:visible').click()
+            p.get_by_role('button',name='第72天独立补练',exact=True).click()
+            title=clean(p.locator('main h1'));assert title=='两条不同的建议',title
+            story=scoped(p.locator('main'),'热闹的鼓点')
+            energy=scoped(p.locator('main'),'说得很有精神')
+            p.locator('[data-action=rdReadDone]:visible').click()
+            prompt=clean(p.locator('.rd-question h2'));assert prompt=='这次配音任务最需要让听众知道什么？'
+            options=p.locator('[data-action=rdPick]:visible').all()
+            texts=[clean(x) for x in options];target=options[texts.index('哪种鼓点最热闹')]
+            option=scoped(target,'热闹')
+            assert not errs,errs
+            out={'before':before,'after':guard(),'engine':b.version,'entry':entry,'packet':d['id'],'title':title,'prompt':prompt,'storyHot':story,'storyEnergy':energy,'answerOptionHot':option,'errors':errs,'submitted':0}
+            want='nao' if patched else 'nào'
+            assert story[1][1]==option[1][1]==want and energy[-1][1]=='shén',out
+            if patched:assert set(responses)==keys,responses
+            out.update(patched=patched,responses=responses)
+            result['cases'].append(out);ctx.close()
+            Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+           b.close()
+           result['status']='EXACT_TWO_RESERVE_CONTEXTS_CANDIDATE_PASS_ONLY'
+           result['signedDelta']=0
+           Path('evidence/receipt.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+           print(json.dumps(result,ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-day72-reserve-candidate-${{ matrix.browser }}
+          path: evidence/
