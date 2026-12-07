@@ -26872,6 +26872,35 @@
     ],
     "signedDelta": 0,
     "scopeWaivedRows": 2,
-    "automationPendingRows": 14
+    "automationPendingRows": 14,
+    "earlierInternalSoftwareDispositions": [
+      {
+        "contractId": "V12-READ-09",
+        "index": 374,
+        "disposition": "PASS_REVISED_SOFTWARE_SCOPE_INHERITED",
+        "softwareAssertionPass": true,
+        "frozenGoal": "阅读课程连续性与疲劳",
+        "scope": "Actual continuous reading duration, visible rest affordance and same-task continuity after actual rest; original text has no specified automatic fatigue recognition threshold.",
+        "evidenceReuse": [
+          {
+            "ref": "e2544ef484c611b58b83f915aad0aa6518fe90ec",
+            "run": 47229870895,
+            "artifacts": [
+              15787278267,
+              15786933488
+            ],
+            "checks": "Both engines actual >16 minutes foreground, 34 total sampled checkpoints with rest affordance; real 90-second rest, clock delta 0, same reading task resumed and five historical stores exact."
+          },
+          {
+            "sameLedger": "dec04FatigueResidualSourceAndTimeline",
+            "checks": "Exact issued reading packet and original source contract mismatch adjudication: no invented automatic threshold. Reader offers 休息一下/继续; old manual restoration evidence retained."
+          }
+        ],
+        "originalOnlyRequirementDisposition": "WAIVED_NOT_PASS for actual child fatigue recognition/human fatigue evidence, nor test pass for automatic recognition not stated in original",
+        "fullOriginalContractPass": false,
+        "newTestPass": false,
+        "remainingRevisedSoftwareAssertions": []
+      }
+    ]
   }
 }
