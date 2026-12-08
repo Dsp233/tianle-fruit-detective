@@ -1,0 +1,195 @@
+{
+  "case": "HINT-10 original routes-0083 target only",
+  "status": "SCOPED_PAIRED_CANDIDATE_PASS_NOT_FORMAL",
+  "candidate": "6d54b84a3167781f4ea1b7264eecf975c712d86f",
+  "base": "27ff64ced3ad8070bb195c8e81696103ca050b01",
+  "fixture": "3b907525b419c9899be6307a7a7bfa39d3e5a70258c57723a3ab06cc52dac78e",
+  "independentDefect": "ea582b89",
+  "sourceDiff": {
+    "before": "063851dbe1101b9ead1e224cb694728dd89e40298c8f4a2dd520ffc48ab51963",
+    "candidate": "2135eec06e14f43c74f38f623461170c77fbd1d5a72bbc0c3b8121b23dde26b8",
+    "result": "One exact conditional H2 insert on engine3/seed1/rev6/math21,5,8, equal-differences target with gap and terms dependencies. Diff preserves exact grader and other figure/entry code; no adjacent browser rerun."
+  },
+  "oracle": "Number of equal parts is the five confirmed intervals, each 8. Repeated addition compares against multiplication: 8+8+8+8+8=40, also matches 61−21. Generic baseline target prompt already says multiply; candidate offers a distinct check without providing any digits or numeric expression. Confirmed 8 and 5 remain in the same learner figure; they are not unexpected exposure.",
+  "tests": [
+    {
+      "mode": "baseline",
+      "route": "equal-differences",
+      "overlays": [],
+      "errors": [],
+      "publicMarker": "27ff64ced3ad8070bb195c8e81696103ca050b01",
+      "docSHA256": "0c1d6ebdabc2939a0a75143c440c1990aef19656b8a0ca4918123ac5755dead1",
+      "identity": {
+        "task": "COMP-C1682453",
+        "session": "1796716656604-eyu90m",
+        "topics": [
+          "A01",
+          "A02",
+          "C01",
+          "C02"
+        ],
+        "attempts": 0,
+        "recipe": {
+          "engine": 3,
+          "familyId": "telescopingDifferences",
+          "seed": 1,
+          "generatorRevision": 6
+        }
+      },
+      "stem": "计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？ 🔊",
+      "beforePrerequisite": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 每个括号的差是多少？（你的确认） 8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 从题目两个端点之间，共有几个这样的差？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 把第一个括号右边的数当作起点，最后一个括号左边的数当作终点。用终点减去起点，再除以刚确认的每一段相邻差。数的是两端之间的间隔，不是端点的个数。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "h1": {
+        "value": "",
+        "statuses": [
+          "找关键关系，试试更简洁的解法",
+          "每个差乘括号数量，合计多少？ 想想题干中哪条条件能帮助你。",
+          "这一步与条件一致。",
+          "",
+          "当前页面已准备评审。"
+        ],
+        "svg": [
+          [
+            "scene-svg",
+            "已确认的量与条件依赖；尚未确认的量留空",
+            "已确认的量与条件依赖；尚未确认的量留空每个括号的差是多少？（你的确认）8 从题目两个端点之间，共有几个这样的差？（你的确认）5 "
+          ]
+        ],
+        "AX": "- main:\n  - paragraph: 第 1 / 10 题 · 进阶\n  - heading \"一串差\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"61\"\n      - button \"划掉选项 61\": 划掉\n      - button \"32\"\n      - button \"划掉选项 32\": 划掉\n      - button \"8\"\n      - button \"划掉选项 8\": 划掉\n      - button \"40\"\n      - button \"划掉选项 40\": 划掉\n      - button \"48\"\n      - button \"划掉选项 48\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - button \"自己画一张关系草图\"\n    - heading \"我的数量关系\" [level=2]\n    - figure \"已确认的量与条件依赖；尚未确认的量留空\":\n      - img \"已确认的量与条件依赖；尚未确认的量留空\": 每个括号的差是多少？（你的确认） 8 从题目两个端点之间，共有几个这样的差？（你的确认） 5\n      - text: 已确认的量与条件依赖；尚未确认的量留空\n    - group: 选择另一个目标 / 修改已确认关系\n    - text: 每个差乘括号数量，合计多少？\n    - textbox \"当前步骤作答\":\n      - /placeholder: 你的关系、算式或结果\n    - button \"确认这一步\"\n    - button \"给当前步骤一点提示\"\n    - button \"🔊 听当前目标\"\n    - button \"暂停 / 继续朗读\"\n    - button \"停止\"\n    - status: 每个差乘括号数量，合计多少？ 想想题干中哪条条件能帮助你。\n    - status: 这一步与条件一致。\n    - button \"重新建图\"\n    - button \"收起，保留草稿\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"对照解法，比较条件变化\"\n    - button \"先独立想，再做变式\""
+      },
+      "h2": {
+        "value": "",
+        "statuses": [
+          "找关键关系，试试更简洁的解法",
+          "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "这一步与条件一致。",
+          "",
+          "当前页面已准备评审。"
+        ],
+        "svg": [
+          [
+            "scene-svg",
+            "已确认的量与条件依赖；尚未确认的量留空",
+            "已确认的量与条件依赖；尚未确认的量留空每个括号的差是多少？（你的确认）8 从题目两个端点之间，共有几个这样的差？（你的确认）5 "
+          ]
+        ],
+        "AX": "- main:\n  - paragraph: 第 1 / 10 题 · 进阶\n  - heading \"一串差\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"61\"\n      - button \"划掉选项 61\": 划掉\n      - button \"32\"\n      - button \"划掉选项 32\": 划掉\n      - button \"8\"\n      - button \"划掉选项 8\": 划掉\n      - button \"40\"\n      - button \"划掉选项 40\": 划掉\n      - button \"48\"\n      - button \"划掉选项 48\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - button \"自己画一张关系草图\"\n    - heading \"我的数量关系\" [level=2]\n    - figure \"已确认的量与条件依赖；尚未确认的量留空\":\n      - img \"已确认的量与条件依赖；尚未确认的量留空\": 每个括号的差是多少？（你的确认） 8 从题目两个端点之间，共有几个这样的差？（你的确认） 5\n      - text: 已确认的量与条件依赖；尚未确认的量留空\n    - group: 选择另一个目标 / 修改已确认关系\n    - text: 每个差乘括号数量，合计多少？\n    - textbox \"当前步骤作答\":\n      - /placeholder: 你的关系、算式或结果\n    - button \"确认这一步\"\n    - button \"提示已用完\"\n    - button \"🔊 听当前目标\"\n    - button \"暂停 / 继续朗读\"\n    - button \"停止\"\n    - status: 把涉及同一量的条件放在一起；先只核对当前目标。\n    - paragraph: 可以看这一步示范、保留草稿，或跳过。\n    - button \"看这一步示范\"\n    - status: 这一步与条件一致。\n    - button \"重新建图\"\n    - button \"收起，保留草稿\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"对照解法，比较条件变化\"\n    - button \"先独立想，再做变式\""
+      },
+      "oracle": "5 equal parts of 8, 8+8+8+8+8=40 and matches 61−21",
+      "nativeStructured40": {
+        "target": {
+          "input": "40",
+          "providedBy": "student",
+          "at": 1796719940729
+        },
+        "gap": {
+          "input": "8",
+          "providedBy": "student",
+          "at": 1796719123654
+        },
+        "terms": {
+          "input": "5",
+          "providedBy": "student",
+          "at": 1796719939442
+        },
+        "mainAttempts": 0
+      },
+      "mainAttemptsAfter": 0,
+      "markerAtEnd": "27ff64ced3ad8070bb195c8e81696103ca050b01"
+    },
+    {
+      "mode": "candidate",
+      "route": "equal-differences",
+      "overlays": [
+        {
+          "path": "index.html",
+          "sha256": "a4cdecf4e689e1fa31313ddc160401ac5c0989835e188e8328a120e347879d8c",
+          "gitBlob": "724f043e2c3739cae0e5686d83d1d8c929e9f083"
+        },
+        {
+          "path": "assets/final-integration/9273d5c4e71627cea618acc918bb4b688ad26b11ea4c4485aaa004ed57e9310c.json",
+          "sha256": "9273d5c4e71627cea618acc918bb4b688ad26b11ea4c4485aaa004ed57e9310c",
+          "gitBlob": "f71d86e9fac797bd2aa44f467600a297039feef5"
+        }
+      ],
+      "errors": [],
+      "publicMarker": "27ff64ced3ad8070bb195c8e81696103ca050b01",
+      "docSHA256": "a4cdecf4e689e1fa31313ddc160401ac5c0989835e188e8328a120e347879d8c",
+      "identity": {
+        "task": "COMP-C1682453",
+        "session": "1796716656604-eyu90m",
+        "topics": [
+          "A01",
+          "A02",
+          "C01",
+          "C02"
+        ],
+        "attempts": 0,
+        "recipe": {
+          "engine": 3,
+          "familyId": "telescopingDifferences",
+          "seed": 1,
+          "generatorRevision": 6
+        }
+      },
+      "stem": "计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？ 🔊",
+      "beforePrerequisite": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 每个括号的差是多少？（你的确认） 8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 从题目两个端点之间，共有几个这样的差？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 把第一个括号右边的数当作起点，最后一个括号左边的数当作终点。用终点减去起点，再除以刚确认的每一段相邻差。数的是两端之间的间隔，不是端点的个数。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "h1": {
+        "value": "",
+        "statuses": [
+          "找关键关系，试试更简洁的解法",
+          "每个差乘括号数量，合计多少？ 想想题干中哪条条件能帮助你。",
+          "这一步与条件一致。",
+          "",
+          "当前页面已准备评审。"
+        ],
+        "svg": [
+          [
+            "scene-svg",
+            "已确认的量与条件依赖；尚未确认的量留空",
+            "已确认的量与条件依赖；尚未确认的量留空每个括号的差是多少？（你的确认）8 从题目两个端点之间，共有几个这样的差？（你的确认）5 "
+          ]
+        ],
+        "AX": "- main:\n  - paragraph: 第 1 / 10 题 · 进阶\n  - heading \"一串差\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"61\"\n      - button \"划掉选项 61\": 划掉\n      - button \"32\"\n      - button \"划掉选项 32\": 划掉\n      - button \"8\"\n      - button \"划掉选项 8\": 划掉\n      - button \"40\"\n      - button \"划掉选项 40\": 划掉\n      - button \"48\"\n      - button \"划掉选项 48\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - button \"自己画一张关系草图\"\n    - heading \"我的数量关系\" [level=2]\n    - figure \"已确认的量与条件依赖；尚未确认的量留空\":\n      - img \"已确认的量与条件依赖；尚未确认的量留空\": 每个括号的差是多少？（你的确认） 8 从题目两个端点之间，共有几个这样的差？（你的确认） 5\n      - text: 已确认的量与条件依赖；尚未确认的量留空\n    - group: 选择另一个目标 / 修改已确认关系\n    - text: 每个差乘括号数量，合计多少？\n    - textbox \"当前步骤作答\":\n      - /placeholder: 你的关系、算式或结果\n    - button \"确认这一步\"\n    - button \"给当前步骤一点提示\"\n    - button \"🔊 听当前目标\"\n    - button \"暂停 / 继续朗读\"\n    - button \"停止\"\n    - status: 每个差乘括号数量，合计多少？ 想想题干中哪条条件能帮助你。\n    - status: 这一步与条件一致。\n    - button \"重新建图\"\n    - button \"收起，保留草稿\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"对照解法，比较条件变化\"\n    - button \"先独立想，再做变式\""
+      },
+      "h2": {
+        "value": "",
+        "statuses": [
+          "找关键关系，试试更简洁的解法",
+          "把图中已确认的每个括号的差看成一份。按已确认的间隔数取同样多份，数间隔而不是数端点。可以把这些一样大的份重复相加，用来核对你的乘法。",
+          "这一步与条件一致。",
+          "",
+          "当前页面已准备评审。"
+        ],
+        "svg": [
+          [
+            "scene-svg",
+            "已确认的量与条件依赖；尚未确认的量留空",
+            "已确认的量与条件依赖；尚未确认的量留空每个括号的差是多少？（你的确认）8 从题目两个端点之间，共有几个这样的差？（你的确认）5 "
+          ]
+        ],
+        "AX": "- main:\n  - paragraph: 第 1 / 10 题 · 进阶\n  - heading \"一串差\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 计算 (29−21)+(37−29)+……+(61−53)。省略部分保持同样的相邻两数相减。结果是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"61\"\n      - button \"划掉选项 61\": 划掉\n      - button \"32\"\n      - button \"划掉选项 32\": 划掉\n      - button \"8\"\n      - button \"划掉选项 8\": 划掉\n      - button \"40\"\n      - button \"划掉选项 40\": 划掉\n      - button \"48\"\n      - button \"划掉选项 48\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - button \"自己画一张关系草图\"\n    - heading \"我的数量关系\" [level=2]\n    - figure \"已确认的量与条件依赖；尚未确认的量留空\":\n      - img \"已确认的量与条件依赖；尚未确认的量留空\": 每个括号的差是多少？（你的确认） 8 从题目两个端点之间，共有几个这样的差？（你的确认） 5\n      - text: 已确认的量与条件依赖；尚未确认的量留空\n    - group: 选择另一个目标 / 修改已确认关系\n    - text: 每个差乘括号数量，合计多少？\n    - textbox \"当前步骤作答\":\n      - /placeholder: 你的关系、算式或结果\n    - button \"确认这一步\"\n    - button \"提示已用完\"\n    - button \"🔊 听当前目标\"\n    - button \"暂停 / 继续朗读\"\n    - button \"停止\"\n    - status: 把图中已确认的每个括号的差看成一份。按已确认的间隔数取同样多份，数间隔而不是数端点。可以把这些一样大的份重复相加，用来核对你的乘法。\n    - paragraph: 可以看这一步示范、保留草稿，或跳过。\n    - button \"看这一步示范\"\n    - status: 这一步与条件一致。\n    - button \"重新建图\"\n    - button \"收起，保留草稿\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"对照解法，比较条件变化\"\n    - button \"先独立想，再做变式\""
+      },
+      "oracle": "5 equal parts of 8, 8+8+8+8+8=40 and matches 61−21",
+      "nativeStructured40": {
+        "target": {
+          "input": "40",
+          "providedBy": "student",
+          "at": 1796719940801
+        },
+        "gap": {
+          "input": "8",
+          "providedBy": "student",
+          "at": 1796719123654
+        },
+        "terms": {
+          "input": "5",
+          "providedBy": "student",
+          "at": 1796719939460
+        },
+        "mainAttempts": 0
+      },
+      "mainAttemptsAfter": 0,
+      "markerAtEnd": "27ff64ced3ad8070bb195c8e81696103ca050b01"
+    }
+  ]
+}
