@@ -1,0 +1,991 @@
+{
+  "scope": "Independent candidate 633cd85b keyboard draft feedback, Chromium before WebKit completes",
+  "officialSource": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+  "cOfficialEvidence": "6e3a857b7a544eb871511121d9f3c3fd306b34e1",
+  "cCandidateEvidence": "fd5cf7c30979be0746e6f1b6bec17c90d05d60cd",
+  "status": "CHROMIUM_SCOPED_PASS_WEBKIT_PENDING",
+  "rows": [
+    {
+      "candidate": "633cd85b2d0f9df94a675ed8e568cf7ef9cd169a",
+      "officialPages": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "candidateIndexBlob": "88ad5cc78a1b257e803487e5c2418004dcca1696",
+      "candidatePacketBlob": "dc22f0b6904cb0184bd9e956b1cdbff933dbb95b",
+      "candidateIndexSHA256": "3d3de50220a80b51e7896d5a22221fec0ce4ce9a6c4b7b041e9aae76a8f007be",
+      "candidatePacketSHA256": "ed22239bde6f16ef58b185ec583737708945dad5058fcef2bd1446e7d3276f0d",
+      "officialIndexSHA256": "7343f3d47a87ddca94fe5ee5d182a1ad9529c7f593b2847e71d08ae8f61e7c28",
+      "manifestDiff": [
+        [
+          "scripts",
+          {
+            "id": "868b419c61d174b06664a7165774ecb8bffa44e26e81500f9315f468d15a565d",
+            "kind": "js",
+            "bytes": 65833,
+            "gzipBytes": 20951,
+            "parts": [
+              "assets/final-integration/6d5b13cb981d8c591b68c14c51625786eb70121186b161552410468777bd8ff5.json"
+            ]
+          },
+          {
+            "id": "868b419c61d174b06664a7165774ecb8bffa44e26e81500f9315f468d15a565d",
+            "kind": "js",
+            "bytes": 65833,
+            "gzipBytes": 20951,
+            "parts": [
+              "assets/final-integration/ed22239bde6f16ef58b185ec583737708945dad5058fcef2bd1446e7d3276f0d.json"
+            ]
+          }
+        ]
+      ],
+      "codeDiff": "--- \n+++ \n@@ -58,6 +58,25 @@\n     &&a.input===m.value&&document.activeElement===m.button;\n    write.afterSave();\n    if(refreshChoice&&g02KeyboardFocus===m)render();\n+   else if(write.editingInput&&!pendingWrite&&view==='examMapping'){\n+    const current=active();\n+    // Reflect the confirmed draft without replacing the focused answer button.\n+    if(current?.kind==='training'&&current.originProblemGroupId==='AMC8-2007-08'\n+       &&['RTM-2007-08-DECISION','RTM-2007-08-CONTRAST'].includes(current.id)\n+       &&current.definition?.answerContract?.kind==='choice'&&!current.feedback&&!current.targetedFeedback){\n+     const task=document.querySelector('[data-rtm-task]');\n+     const status=task?.querySelector('[data-rtm-feedback]');\n+     if(task?.dataset.rtmTask===current.id&&status?.textContent==='正在保存，请稍候。'){\n+      for(const choice of task.querySelectorAll('button[data-action=\"rtmChoice\"]')){\n+       const selected=choice.dataset.value===current.input;\n+       choice.setAttribute('aria-pressed',String(selected));\n+       choice.classList.toggle('primary',selected);\n+       choice.classList.toggle('secondary',!selected);\n+      }\n+      status.textContent='';\n+     }\n+    }\n+   }\n    return;\n   }\n   if(state.status==='conflict'||state.status==='read_only'||state.status==='unsaved'){\n@@ -605,7 +624,12 @@\n    input(data.value);\n    // When a trusted exact choice has a protected write in flight, retain\n    // the actual DOM focus and prior honest selection until that write settles.\n-   if(!(pendingWrite?.editingInput&&g02KeyboardFocus?.action==='rtmChoice'))render();\n+   const a=active(), task=document.querySelector('[data-rtm-task]'), status=task?.querySelector('[data-rtm-feedback]');\n+   const exactPending=!!(pendingWrite?.editingInput&&view==='examMapping'&&a?.kind==='training'\n+     &&a.originProblemGroupId==='AMC8-2007-08'&&['RTM-2007-08-DECISION','RTM-2007-08-CONTRAST'].includes(a.id)\n+     &&a.definition?.answerContract?.kind==='choice'&&!a.feedback&&!a.targetedFeedback&&task?.dataset.rtmTask===a.id&&status);\n+   if(exactPending)status.textContent=message;\n+   else if(!(pendingWrite?.editingInput&&g02KeyboardFocus?.action==='rtmChoice'))render();\n   }\n   if(action==='rtmHint')help();\n   if(action==='rtmCloseHint'){stop();const next=state();if(next?.sessions.active){next.sessions.active.hintsOpen=false;commit(next);render()}}\n",
+      "engine": "chromium",
+      "mode": "official",
+      "captures": [
+        {
+          "pending": false,
+          "at": 1796771226397,
+          "task": "RTM-2007-08-DECISION",
+          "attempt": "rtm-1796771226225-f7kbn327",
+          "phase": "decision",
+          "persistedDraft": "",
+          "relatedPracticeOf": null,
+          "indicator": "",
+          "statusRole": "status",
+          "focused": null,
+          "focusedAction": null,
+          "choices": [
+            [
+              "9",
+              "wrong2",
+              "false"
+            ],
+            [
+              "3",
+              "valid",
+              "false"
+            ],
+            [
+              "6",
+              "wrong1",
+              "false"
+            ]
+          ],
+          "figures": [],
+          "events": [
+            {
+              "id": "rtm-1796771226225-f7kbn327:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            }
+          ],
+          "label": "DECISION before"
+        },
+        {
+          "pending": false,
+          "at": 1796771226531,
+          "task": "RTM-2007-08-DECISION",
+          "attempt": "rtm-1796771226225-f7kbn327",
+          "phase": "decision",
+          "persistedDraft": "valid",
+          "relatedPracticeOf": null,
+          "indicator": "正在保存，请稍候。",
+          "statusRole": "status",
+          "focused": null,
+          "focusedAction": null,
+          "choices": [
+            [
+              "9",
+              "wrong2",
+              "false"
+            ],
+            [
+              "3",
+              "valid",
+              "false"
+            ],
+            [
+              "6",
+              "wrong1",
+              "false"
+            ]
+          ],
+          "figures": [],
+          "events": [
+            {
+              "id": "rtm-1796771226225-f7kbn327:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            }
+          ],
+          "label": "DECISION first observed after event"
+        },
+        {
+          "pending": false,
+          "at": 1796771230445,
+          "task": "RTM-2007-08-DECISION",
+          "attempt": "rtm-1796771226225-f7kbn327",
+          "phase": "decision",
+          "persistedDraft": "valid",
+          "relatedPracticeOf": null,
+          "indicator": "正在保存，请稍候。",
+          "statusRole": "status",
+          "focused": null,
+          "focusedAction": null,
+          "choices": [
+            [
+              "9",
+              "wrong2",
+              "false"
+            ],
+            [
+              "3",
+              "valid",
+              "false"
+            ],
+            [
+              "6",
+              "wrong1",
+              "false"
+            ]
+          ],
+          "figures": [],
+          "events": [
+            {
+              "id": "rtm-1796771226225-f7kbn327:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            }
+          ],
+          "label": "DECISION 4s after physical key"
+        },
+        {
+          "pending": false,
+          "at": 1796771230968,
+          "task": "RTM-2007-08-CONTRAST",
+          "attempt": "rtm-1796771230602-szwwoapq",
+          "phase": "contrast",
+          "persistedDraft": "",
+          "relatedPracticeOf": "rtm-1796771226225-f7kbn327",
+          "indicator": "",
+          "statusRole": "status",
+          "focused": null,
+          "focusedAction": null,
+          "choices": [
+            [
+              "把整个梯形下底当三角形底",
+              "valid",
+              "false"
+            ],
+            [
+              "没有问题",
+              "wrong1",
+              "false"
+            ],
+            [
+              "三角形面积不能除2",
+              "wrong2",
+              "false"
+            ]
+          ],
+          "figures": [
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "题目原有图示 1",
+              506,
+              293
+            ],
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "放大的题目原有图示 1",
+              506,
+              293
+            ]
+          ],
+          "events": [
+            {
+              "id": "rtm-1796771226225-f7kbn327:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771226225-f7kbn327:2",
+              "type": "response_submitted",
+              "taskId": "RTM-2007-08-DECISION",
+              "response": {
+                "eventId": "rtm-1796771226225-f7kbn327:2",
+                "type": "response_submitted",
+                "at": 1796771230471,
+                "attemptId": "rtm-1796771226225-f7kbn327",
+                "sequence": 2,
+                "mathKey": "rtm:{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6}",
+                "examId": null,
+                "originProblemGroupId": "AMC8-2007-08",
+                "structureClusterId": "trapezoid-rectangle-tail",
+                "mappingBuildId": "ebb52ecd62da3e3ed4c5a27e56dba840e925828650729c7282a85001578118c5",
+                "presentationKind": "synthetic",
+                "renderingMode": "authored_training",
+                "priorExposure": false,
+                "mode": "training",
+                "assignmentId": null,
+                "pathwayStage": null,
+                "taskId": "RTM-2007-08-DECISION",
+                "taskEvidenceKey": "{\"presentedFigures\":[],\"presentedGivens\":\"\",\"presentedHints\":[\"先找出这一步连接的是哪些已知条件。\",\"逐一比较选项：哪个关系同时符合数量、对象和单位？\"],\"presentedOptions\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"presentedPrompt\":\"DC=6、DE=AB=3，则EC多少？\",\"presentedTable\":[],\"task\":{\"answerContract\":{\"expected\":\"valid\",\"kind\":\"choice\"},\"contentRevision\":1,\"hints\":[\"先核对所求量与全部条件，再选能连接已知量的关系。\"],\"load\":{\"calculation\":2,\"reading\":2},\"mathFacts\":{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6},\"options\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"prompt\":\"DC=6、DE=AB=3，则EC多少？\",\"requiredKnowledge\":[\"G03.01\",\"G03.02\",\"G02.05\"],\"role\":\"decision\",\"taskId\":\"RTM-2007-08-DECISION\"}}",
+                "connectedGroupId": "connected-1796771226224-eajaztv8",
+                "connectedStage": "decision",
+                "readinessSnapshot": null,
+                "evidenceScope": "local_decision_prompt",
+                "diagnosticOf": null,
+                "supportSnapshot": {
+                  "methodHelpCount": 0,
+                  "answerRevealed": false,
+                  "statementRead": false
+                },
+                "input": "valid",
+                "normalizedInput": "valid",
+                "parserRevision": 1,
+                "result": {
+                  "outcome": "VERIFIED",
+                  "level": "E2",
+                  "evidenceScope": "local_decision_prompt",
+                  "methodAssisted": false
+                },
+                "submissionOrdinal": 1,
+                "recordOrdinal": 2
+              }
+            },
+            {
+              "id": "rtm-1796771226225-f7kbn327:3",
+              "type": "attempt_finished",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771230602-szwwoapq:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-CONTRAST"
+            }
+          ],
+          "label": "CONTRAST before"
+        },
+        {
+          "pending": true,
+          "at": 1796771230979,
+          "task": "RTM-2007-08-CONTRAST",
+          "attempt": "rtm-1796771230602-szwwoapq",
+          "phase": "contrast",
+          "persistedDraft": "",
+          "relatedPracticeOf": "rtm-1796771226225-f7kbn327",
+          "indicator": "正在保存，请稍候。",
+          "statusRole": "status",
+          "focused": null,
+          "focusedAction": null,
+          "choices": [
+            [
+              "把整个梯形下底当三角形底",
+              "valid",
+              "false"
+            ],
+            [
+              "没有问题",
+              "wrong1",
+              "false"
+            ],
+            [
+              "三角形面积不能除2",
+              "wrong2",
+              "false"
+            ]
+          ],
+          "figures": [
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "题目原有图示 1",
+              506,
+              293
+            ],
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "放大的题目原有图示 1",
+              506,
+              293
+            ]
+          ],
+          "events": [
+            {
+              "id": "rtm-1796771226225-f7kbn327:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771226225-f7kbn327:2",
+              "type": "response_submitted",
+              "taskId": "RTM-2007-08-DECISION",
+              "response": {
+                "eventId": "rtm-1796771226225-f7kbn327:2",
+                "type": "response_submitted",
+                "at": 1796771230471,
+                "attemptId": "rtm-1796771226225-f7kbn327",
+                "sequence": 2,
+                "mathKey": "rtm:{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6}",
+                "examId": null,
+                "originProblemGroupId": "AMC8-2007-08",
+                "structureClusterId": "trapezoid-rectangle-tail",
+                "mappingBuildId": "ebb52ecd62da3e3ed4c5a27e56dba840e925828650729c7282a85001578118c5",
+                "presentationKind": "synthetic",
+                "renderingMode": "authored_training",
+                "priorExposure": false,
+                "mode": "training",
+                "assignmentId": null,
+                "pathwayStage": null,
+                "taskId": "RTM-2007-08-DECISION",
+                "taskEvidenceKey": "{\"presentedFigures\":[],\"presentedGivens\":\"\",\"presentedHints\":[\"先找出这一步连接的是哪些已知条件。\",\"逐一比较选项：哪个关系同时符合数量、对象和单位？\"],\"presentedOptions\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"presentedPrompt\":\"DC=6、DE=AB=3，则EC多少？\",\"presentedTable\":[],\"task\":{\"answerContract\":{\"expected\":\"valid\",\"kind\":\"choice\"},\"contentRevision\":1,\"hints\":[\"先核对所求量与全部条件，再选能连接已知量的关系。\"],\"load\":{\"calculation\":2,\"reading\":2},\"mathFacts\":{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6},\"options\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"prompt\":\"DC=6、DE=AB=3，则EC多少？\",\"requiredKnowledge\":[\"G03.01\",\"G03.02\",\"G02.05\"],\"role\":\"decision\",\"taskId\":\"RTM-2007-08-DECISION\"}}",
+                "connectedGroupId": "connected-1796771226224-eajaztv8",
+                "connectedStage": "decision",
+                "readinessSnapshot": null,
+                "evidenceScope": "local_decision_prompt",
+                "diagnosticOf": null,
+                "supportSnapshot": {
+                  "methodHelpCount": 0,
+                  "answerRevealed": false,
+                  "statementRead": false
+                },
+                "input": "valid",
+                "normalizedInput": "valid",
+                "parserRevision": 1,
+                "result": {
+                  "outcome": "VERIFIED",
+                  "level": "E2",
+                  "evidenceScope": "local_decision_prompt",
+                  "methodAssisted": false
+                },
+                "submissionOrdinal": 1,
+                "recordOrdinal": 2
+              }
+            },
+            {
+              "id": "rtm-1796771226225-f7kbn327:3",
+              "type": "attempt_finished",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771230602-szwwoapq:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-CONTRAST"
+            }
+          ],
+          "label": "CONTRAST first observed after event"
+        },
+        {
+          "pending": false,
+          "at": 1796771234994,
+          "task": "RTM-2007-08-CONTRAST",
+          "attempt": "rtm-1796771230602-szwwoapq",
+          "phase": "contrast",
+          "persistedDraft": "wrong1",
+          "relatedPracticeOf": "rtm-1796771226225-f7kbn327",
+          "indicator": "正在保存，请稍候。",
+          "statusRole": "status",
+          "focused": null,
+          "focusedAction": null,
+          "choices": [
+            [
+              "把整个梯形下底当三角形底",
+              "valid",
+              "false"
+            ],
+            [
+              "没有问题",
+              "wrong1",
+              "false"
+            ],
+            [
+              "三角形面积不能除2",
+              "wrong2",
+              "false"
+            ]
+          ],
+          "figures": [
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "题目原有图示 1",
+              506,
+              293
+            ],
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "放大的题目原有图示 1",
+              506,
+              293
+            ]
+          ],
+          "events": [
+            {
+              "id": "rtm-1796771226225-f7kbn327:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771226225-f7kbn327:2",
+              "type": "response_submitted",
+              "taskId": "RTM-2007-08-DECISION",
+              "response": {
+                "eventId": "rtm-1796771226225-f7kbn327:2",
+                "type": "response_submitted",
+                "at": 1796771230471,
+                "attemptId": "rtm-1796771226225-f7kbn327",
+                "sequence": 2,
+                "mathKey": "rtm:{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6}",
+                "examId": null,
+                "originProblemGroupId": "AMC8-2007-08",
+                "structureClusterId": "trapezoid-rectangle-tail",
+                "mappingBuildId": "ebb52ecd62da3e3ed4c5a27e56dba840e925828650729c7282a85001578118c5",
+                "presentationKind": "synthetic",
+                "renderingMode": "authored_training",
+                "priorExposure": false,
+                "mode": "training",
+                "assignmentId": null,
+                "pathwayStage": null,
+                "taskId": "RTM-2007-08-DECISION",
+                "taskEvidenceKey": "{\"presentedFigures\":[],\"presentedGivens\":\"\",\"presentedHints\":[\"先找出这一步连接的是哪些已知条件。\",\"逐一比较选项：哪个关系同时符合数量、对象和单位？\"],\"presentedOptions\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"presentedPrompt\":\"DC=6、DE=AB=3，则EC多少？\",\"presentedTable\":[],\"task\":{\"answerContract\":{\"expected\":\"valid\",\"kind\":\"choice\"},\"contentRevision\":1,\"hints\":[\"先核对所求量与全部条件，再选能连接已知量的关系。\"],\"load\":{\"calculation\":2,\"reading\":2},\"mathFacts\":{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6},\"options\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"prompt\":\"DC=6、DE=AB=3，则EC多少？\",\"requiredKnowledge\":[\"G03.01\",\"G03.02\",\"G02.05\"],\"role\":\"decision\",\"taskId\":\"RTM-2007-08-DECISION\"}}",
+                "connectedGroupId": "connected-1796771226224-eajaztv8",
+                "connectedStage": "decision",
+                "readinessSnapshot": null,
+                "evidenceScope": "local_decision_prompt",
+                "diagnosticOf": null,
+                "supportSnapshot": {
+                  "methodHelpCount": 0,
+                  "answerRevealed": false,
+                  "statementRead": false
+                },
+                "input": "valid",
+                "normalizedInput": "valid",
+                "parserRevision": 1,
+                "result": {
+                  "outcome": "VERIFIED",
+                  "level": "E2",
+                  "evidenceScope": "local_decision_prompt",
+                  "methodAssisted": false
+                },
+                "submissionOrdinal": 1,
+                "recordOrdinal": 2
+              }
+            },
+            {
+              "id": "rtm-1796771226225-f7kbn327:3",
+              "type": "attempt_finished",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771230602-szwwoapq:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-CONTRAST"
+            }
+          ],
+          "label": "CONTRAST 4s after physical key"
+        }
+      ],
+      "overlays": [],
+      "browserVersion": "143.0.7499.0",
+      "releaseBefore": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "servedSHA256": "7343f3d47a87ddca94fe5ee5d182a1ad9529c7f593b2847e71d08ae8f61e7c28",
+      "graphAX": "- main:\n  - paragraph: 本组已练 2/10 题 · 为 分割、拼合与复合面积、角、三角形与多边形 作准备 · 对应 AMC8 2007 第 8 题（AMC8-2007-08） 的相关练习\n  - button \"返回首页\"\n  - paragraph: 这是关联上一题的练习，不计作未见独立迁移检验。\n  - heading \"如图，直角梯形ABCD中AB∥DC，AD⊥DC，AB=AD=3，DC=6，E在DC且BE∥AD。直接用6×3/2求△BEC面积，为什么不对？\" [level=1]\n  - figure \"题目图示 1\":\n    - img \"题目原有图示 1\"\n    - text: 题目图示 1\n    - group: 放大查看图示 1\n  - button \"🔊 朗读题目\"\n  - button \"停止朗读\"\n  - button \"提示\"\n  - button \"把整个梯形下底当三角形底\"\n  - button \"没有问题\"\n  - button \"三角形面积不能除2\"\n  - button \"提交答案\"\n  - status: 正在保存，请稍候。\n  - button \"保留当前尝试，换一道新题\"",
+      "releaseAfter": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "status": "CURRENT_NATIVE_CELLS_OBSERVED"
+    },
+    {
+      "candidate": "633cd85b2d0f9df94a675ed8e568cf7ef9cd169a",
+      "officialPages": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "candidateIndexBlob": "88ad5cc78a1b257e803487e5c2418004dcca1696",
+      "candidatePacketBlob": "dc22f0b6904cb0184bd9e956b1cdbff933dbb95b",
+      "candidateIndexSHA256": "3d3de50220a80b51e7896d5a22221fec0ce4ce9a6c4b7b041e9aae76a8f007be",
+      "candidatePacketSHA256": "ed22239bde6f16ef58b185ec583737708945dad5058fcef2bd1446e7d3276f0d",
+      "officialIndexSHA256": "7343f3d47a87ddca94fe5ee5d182a1ad9529c7f593b2847e71d08ae8f61e7c28",
+      "manifestDiff": [
+        [
+          "scripts",
+          {
+            "id": "868b419c61d174b06664a7165774ecb8bffa44e26e81500f9315f468d15a565d",
+            "kind": "js",
+            "bytes": 65833,
+            "gzipBytes": 20951,
+            "parts": [
+              "assets/final-integration/6d5b13cb981d8c591b68c14c51625786eb70121186b161552410468777bd8ff5.json"
+            ]
+          },
+          {
+            "id": "868b419c61d174b06664a7165774ecb8bffa44e26e81500f9315f468d15a565d",
+            "kind": "js",
+            "bytes": 65833,
+            "gzipBytes": 20951,
+            "parts": [
+              "assets/final-integration/ed22239bde6f16ef58b185ec583737708945dad5058fcef2bd1446e7d3276f0d.json"
+            ]
+          }
+        ]
+      ],
+      "codeDiff": "--- \n+++ \n@@ -58,6 +58,25 @@\n     &&a.input===m.value&&document.activeElement===m.button;\n    write.afterSave();\n    if(refreshChoice&&g02KeyboardFocus===m)render();\n+   else if(write.editingInput&&!pendingWrite&&view==='examMapping'){\n+    const current=active();\n+    // Reflect the confirmed draft without replacing the focused answer button.\n+    if(current?.kind==='training'&&current.originProblemGroupId==='AMC8-2007-08'\n+       &&['RTM-2007-08-DECISION','RTM-2007-08-CONTRAST'].includes(current.id)\n+       &&current.definition?.answerContract?.kind==='choice'&&!current.feedback&&!current.targetedFeedback){\n+     const task=document.querySelector('[data-rtm-task]');\n+     const status=task?.querySelector('[data-rtm-feedback]');\n+     if(task?.dataset.rtmTask===current.id&&status?.textContent==='正在保存，请稍候。'){\n+      for(const choice of task.querySelectorAll('button[data-action=\"rtmChoice\"]')){\n+       const selected=choice.dataset.value===current.input;\n+       choice.setAttribute('aria-pressed',String(selected));\n+       choice.classList.toggle('primary',selected);\n+       choice.classList.toggle('secondary',!selected);\n+      }\n+      status.textContent='';\n+     }\n+    }\n+   }\n    return;\n   }\n   if(state.status==='conflict'||state.status==='read_only'||state.status==='unsaved'){\n@@ -605,7 +624,12 @@\n    input(data.value);\n    // When a trusted exact choice has a protected write in flight, retain\n    // the actual DOM focus and prior honest selection until that write settles.\n-   if(!(pendingWrite?.editingInput&&g02KeyboardFocus?.action==='rtmChoice'))render();\n+   const a=active(), task=document.querySelector('[data-rtm-task]'), status=task?.querySelector('[data-rtm-feedback]');\n+   const exactPending=!!(pendingWrite?.editingInput&&view==='examMapping'&&a?.kind==='training'\n+     &&a.originProblemGroupId==='AMC8-2007-08'&&['RTM-2007-08-DECISION','RTM-2007-08-CONTRAST'].includes(a.id)\n+     &&a.definition?.answerContract?.kind==='choice'&&!a.feedback&&!a.targetedFeedback&&task?.dataset.rtmTask===a.id&&status);\n+   if(exactPending)status.textContent=message;\n+   else if(!(pendingWrite?.editingInput&&g02KeyboardFocus?.action==='rtmChoice'))render();\n   }\n   if(action==='rtmHint')help();\n   if(action==='rtmCloseHint'){stop();const next=state();if(next?.sessions.active){next.sessions.active.hintsOpen=false;commit(next);render()}}\n",
+      "engine": "chromium",
+      "mode": "candidate",
+      "captures": [
+        {
+          "pending": false,
+          "at": 1796771226531,
+          "task": "RTM-2007-08-DECISION",
+          "attempt": "rtm-1796771226379-7i9wjg1q",
+          "phase": "decision",
+          "persistedDraft": "",
+          "relatedPracticeOf": null,
+          "indicator": "",
+          "statusRole": "status",
+          "focused": null,
+          "focusedAction": null,
+          "choices": [
+            [
+              "9",
+              "wrong2",
+              "false"
+            ],
+            [
+              "3",
+              "valid",
+              "false"
+            ],
+            [
+              "6",
+              "wrong1",
+              "false"
+            ]
+          ],
+          "figures": [],
+          "events": [
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            }
+          ],
+          "label": "DECISION before"
+        },
+        {
+          "pending": true,
+          "at": 1796771226645,
+          "task": "RTM-2007-08-DECISION",
+          "attempt": "rtm-1796771226379-7i9wjg1q",
+          "phase": "decision",
+          "persistedDraft": "",
+          "relatedPracticeOf": null,
+          "indicator": "正在保存，请稍候。",
+          "statusRole": "status",
+          "focused": "valid",
+          "focusedAction": "rtmChoice",
+          "choices": [
+            [
+              "9",
+              "wrong2",
+              "false"
+            ],
+            [
+              "3",
+              "valid",
+              "false"
+            ],
+            [
+              "6",
+              "wrong1",
+              "false"
+            ]
+          ],
+          "figures": [],
+          "events": [
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            }
+          ],
+          "label": "DECISION first observed after event"
+        },
+        {
+          "pending": false,
+          "at": 1796771230550,
+          "task": "RTM-2007-08-DECISION",
+          "attempt": "rtm-1796771226379-7i9wjg1q",
+          "phase": "decision",
+          "persistedDraft": "valid",
+          "relatedPracticeOf": null,
+          "indicator": "",
+          "statusRole": "status",
+          "focused": "valid",
+          "focusedAction": "rtmChoice",
+          "choices": [
+            [
+              "9",
+              "wrong2",
+              "false"
+            ],
+            [
+              "3",
+              "valid",
+              "true"
+            ],
+            [
+              "6",
+              "wrong1",
+              "false"
+            ]
+          ],
+          "figures": [],
+          "events": [
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            }
+          ],
+          "label": "DECISION 4s after physical key"
+        },
+        {
+          "pending": false,
+          "at": 1796771231017,
+          "task": "RTM-2007-08-CONTRAST",
+          "attempt": "rtm-1796771230713-jy2tg4lp",
+          "phase": "contrast",
+          "persistedDraft": "",
+          "relatedPracticeOf": "rtm-1796771226379-7i9wjg1q",
+          "indicator": "",
+          "statusRole": "status",
+          "focused": null,
+          "focusedAction": null,
+          "choices": [
+            [
+              "把整个梯形下底当三角形底",
+              "valid",
+              "false"
+            ],
+            [
+              "没有问题",
+              "wrong1",
+              "false"
+            ],
+            [
+              "三角形面积不能除2",
+              "wrong2",
+              "false"
+            ]
+          ],
+          "figures": [
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "题目原有图示 1",
+              506,
+              293
+            ],
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "放大的题目原有图示 1",
+              506,
+              293
+            ]
+          ],
+          "events": [
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:2",
+              "type": "response_submitted",
+              "taskId": "RTM-2007-08-DECISION",
+              "response": {
+                "eventId": "rtm-1796771226379-7i9wjg1q:2",
+                "type": "response_submitted",
+                "at": 1796771230587,
+                "attemptId": "rtm-1796771226379-7i9wjg1q",
+                "sequence": 2,
+                "mathKey": "rtm:{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6}",
+                "examId": null,
+                "originProblemGroupId": "AMC8-2007-08",
+                "structureClusterId": "trapezoid-rectangle-tail",
+                "mappingBuildId": "ebb52ecd62da3e3ed4c5a27e56dba840e925828650729c7282a85001578118c5",
+                "presentationKind": "synthetic",
+                "renderingMode": "authored_training",
+                "priorExposure": false,
+                "mode": "training",
+                "assignmentId": null,
+                "pathwayStage": null,
+                "taskId": "RTM-2007-08-DECISION",
+                "taskEvidenceKey": "{\"presentedFigures\":[],\"presentedGivens\":\"\",\"presentedHints\":[\"先找出这一步连接的是哪些已知条件。\",\"逐一比较选项：哪个关系同时符合数量、对象和单位？\"],\"presentedOptions\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"presentedPrompt\":\"DC=6、DE=AB=3，则EC多少？\",\"presentedTable\":[],\"task\":{\"answerContract\":{\"expected\":\"valid\",\"kind\":\"choice\"},\"contentRevision\":1,\"hints\":[\"先核对所求量与全部条件，再选能连接已知量的关系。\"],\"load\":{\"calculation\":2,\"reading\":2},\"mathFacts\":{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6},\"options\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"prompt\":\"DC=6、DE=AB=3，则EC多少？\",\"requiredKnowledge\":[\"G03.01\",\"G03.02\",\"G02.05\"],\"role\":\"decision\",\"taskId\":\"RTM-2007-08-DECISION\"}}",
+                "connectedGroupId": "connected-1796771226378-npty6g9l",
+                "connectedStage": "decision",
+                "readinessSnapshot": null,
+                "evidenceScope": "local_decision_prompt",
+                "diagnosticOf": null,
+                "supportSnapshot": {
+                  "methodHelpCount": 0,
+                  "answerRevealed": false,
+                  "statementRead": false
+                },
+                "input": "valid",
+                "normalizedInput": "valid",
+                "parserRevision": 1,
+                "result": {
+                  "outcome": "VERIFIED",
+                  "level": "E2",
+                  "evidenceScope": "local_decision_prompt",
+                  "methodAssisted": false
+                },
+                "submissionOrdinal": 1,
+                "recordOrdinal": 2
+              }
+            },
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:3",
+              "type": "attempt_finished",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771230713-jy2tg4lp:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-CONTRAST"
+            }
+          ],
+          "label": "CONTRAST before"
+        },
+        {
+          "pending": true,
+          "at": 1796771231029,
+          "task": "RTM-2007-08-CONTRAST",
+          "attempt": "rtm-1796771230713-jy2tg4lp",
+          "phase": "contrast",
+          "persistedDraft": "",
+          "relatedPracticeOf": "rtm-1796771226379-7i9wjg1q",
+          "indicator": "正在保存，请稍候。",
+          "statusRole": "status",
+          "focused": "wrong1",
+          "focusedAction": "rtmChoice",
+          "choices": [
+            [
+              "把整个梯形下底当三角形底",
+              "valid",
+              "false"
+            ],
+            [
+              "没有问题",
+              "wrong1",
+              "false"
+            ],
+            [
+              "三角形面积不能除2",
+              "wrong2",
+              "false"
+            ]
+          ],
+          "figures": [
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "题目原有图示 1",
+              506,
+              293
+            ],
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "放大的题目原有图示 1",
+              506,
+              293
+            ]
+          ],
+          "events": [
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:2",
+              "type": "response_submitted",
+              "taskId": "RTM-2007-08-DECISION",
+              "response": {
+                "eventId": "rtm-1796771226379-7i9wjg1q:2",
+                "type": "response_submitted",
+                "at": 1796771230587,
+                "attemptId": "rtm-1796771226379-7i9wjg1q",
+                "sequence": 2,
+                "mathKey": "rtm:{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6}",
+                "examId": null,
+                "originProblemGroupId": "AMC8-2007-08",
+                "structureClusterId": "trapezoid-rectangle-tail",
+                "mappingBuildId": "ebb52ecd62da3e3ed4c5a27e56dba840e925828650729c7282a85001578118c5",
+                "presentationKind": "synthetic",
+                "renderingMode": "authored_training",
+                "priorExposure": false,
+                "mode": "training",
+                "assignmentId": null,
+                "pathwayStage": null,
+                "taskId": "RTM-2007-08-DECISION",
+                "taskEvidenceKey": "{\"presentedFigures\":[],\"presentedGivens\":\"\",\"presentedHints\":[\"先找出这一步连接的是哪些已知条件。\",\"逐一比较选项：哪个关系同时符合数量、对象和单位？\"],\"presentedOptions\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"presentedPrompt\":\"DC=6、DE=AB=3，则EC多少？\",\"presentedTable\":[],\"task\":{\"answerContract\":{\"expected\":\"valid\",\"kind\":\"choice\"},\"contentRevision\":1,\"hints\":[\"先核对所求量与全部条件，再选能连接已知量的关系。\"],\"load\":{\"calculation\":2,\"reading\":2},\"mathFacts\":{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6},\"options\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"prompt\":\"DC=6、DE=AB=3，则EC多少？\",\"requiredKnowledge\":[\"G03.01\",\"G03.02\",\"G02.05\"],\"role\":\"decision\",\"taskId\":\"RTM-2007-08-DECISION\"}}",
+                "connectedGroupId": "connected-1796771226378-npty6g9l",
+                "connectedStage": "decision",
+                "readinessSnapshot": null,
+                "evidenceScope": "local_decision_prompt",
+                "diagnosticOf": null,
+                "supportSnapshot": {
+                  "methodHelpCount": 0,
+                  "answerRevealed": false,
+                  "statementRead": false
+                },
+                "input": "valid",
+                "normalizedInput": "valid",
+                "parserRevision": 1,
+                "result": {
+                  "outcome": "VERIFIED",
+                  "level": "E2",
+                  "evidenceScope": "local_decision_prompt",
+                  "methodAssisted": false
+                },
+                "submissionOrdinal": 1,
+                "recordOrdinal": 2
+              }
+            },
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:3",
+              "type": "attempt_finished",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771230713-jy2tg4lp:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-CONTRAST"
+            }
+          ],
+          "label": "CONTRAST first observed after event"
+        },
+        {
+          "pending": false,
+          "at": 1796771235024,
+          "task": "RTM-2007-08-CONTRAST",
+          "attempt": "rtm-1796771230713-jy2tg4lp",
+          "phase": "contrast",
+          "persistedDraft": "wrong1",
+          "relatedPracticeOf": "rtm-1796771226379-7i9wjg1q",
+          "indicator": "",
+          "statusRole": "status",
+          "focused": "wrong1",
+          "focusedAction": "rtmChoice",
+          "choices": [
+            [
+              "把整个梯形下底当三角形底",
+              "valid",
+              "false"
+            ],
+            [
+              "没有问题",
+              "wrong1",
+              "true"
+            ],
+            [
+              "三角形面积不能除2",
+              "wrong2",
+              "false"
+            ]
+          ],
+          "figures": [
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "题目原有图示 1",
+              506,
+              293
+            ],
+            [
+              "https://dsp233.github.io/tianle-fruit-detective/assets/loading-r1/2b990d492e3537be93485b66eb0b83f146e7ee8bdb46de756beabf7b555d5ad7.png",
+              "放大的题目原有图示 1",
+              506,
+              293
+            ]
+          ],
+          "events": [
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:2",
+              "type": "response_submitted",
+              "taskId": "RTM-2007-08-DECISION",
+              "response": {
+                "eventId": "rtm-1796771226379-7i9wjg1q:2",
+                "type": "response_submitted",
+                "at": 1796771230587,
+                "attemptId": "rtm-1796771226379-7i9wjg1q",
+                "sequence": 2,
+                "mathKey": "rtm:{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6}",
+                "examId": null,
+                "originProblemGroupId": "AMC8-2007-08",
+                "structureClusterId": "trapezoid-rectangle-tail",
+                "mappingBuildId": "ebb52ecd62da3e3ed4c5a27e56dba840e925828650729c7282a85001578118c5",
+                "presentationKind": "synthetic",
+                "renderingMode": "authored_training",
+                "priorExposure": false,
+                "mode": "training",
+                "assignmentId": null,
+                "pathwayStage": null,
+                "taskId": "RTM-2007-08-DECISION",
+                "taskEvidenceKey": "{\"presentedFigures\":[],\"presentedGivens\":\"\",\"presentedHints\":[\"先找出这一步连接的是哪些已知条件。\",\"逐一比较选项：哪个关系同时符合数量、对象和单位？\"],\"presentedOptions\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"presentedPrompt\":\"DC=6、DE=AB=3，则EC多少？\",\"presentedTable\":[],\"task\":{\"answerContract\":{\"expected\":\"valid\",\"kind\":\"choice\"},\"contentRevision\":1,\"hints\":[\"先核对所求量与全部条件，再选能连接已知量的关系。\"],\"load\":{\"calculation\":2,\"reading\":2},\"mathFacts\":{\"goal\":\"triangle_base\",\"rectangleWidth\":3,\"wholeBase\":6},\"options\":[{\"id\":\"wrong2\",\"text\":\"9\"},{\"id\":\"valid\",\"text\":\"3\"},{\"id\":\"wrong1\",\"text\":\"6\"}],\"prompt\":\"DC=6、DE=AB=3，则EC多少？\",\"requiredKnowledge\":[\"G03.01\",\"G03.02\",\"G02.05\"],\"role\":\"decision\",\"taskId\":\"RTM-2007-08-DECISION\"}}",
+                "connectedGroupId": "connected-1796771226378-npty6g9l",
+                "connectedStage": "decision",
+                "readinessSnapshot": null,
+                "evidenceScope": "local_decision_prompt",
+                "diagnosticOf": null,
+                "supportSnapshot": {
+                  "methodHelpCount": 0,
+                  "answerRevealed": false,
+                  "statementRead": false
+                },
+                "input": "valid",
+                "normalizedInput": "valid",
+                "parserRevision": 1,
+                "result": {
+                  "outcome": "VERIFIED",
+                  "level": "E2",
+                  "evidenceScope": "local_decision_prompt",
+                  "methodAssisted": false
+                },
+                "submissionOrdinal": 1,
+                "recordOrdinal": 2
+              }
+            },
+            {
+              "id": "rtm-1796771226379-7i9wjg1q:3",
+              "type": "attempt_finished",
+              "taskId": "RTM-2007-08-DECISION"
+            },
+            {
+              "id": "rtm-1796771230713-jy2tg4lp:1",
+              "type": "problem_presented",
+              "taskId": "RTM-2007-08-CONTRAST"
+            }
+          ],
+          "label": "CONTRAST 4s after physical key"
+        }
+      ],
+      "overlays": [
+        [
+          "index.html",
+          "3d3de50220a80b51e7896d5a22221fec0ce4ce9a6c4b7b041e9aae76a8f007be",
+          "88ad5cc78a1b257e803487e5c2418004dcca1696"
+        ],
+        [
+          "assets/final-integration/ed22239bde6f16ef58b185ec583737708945dad5058fcef2bd1446e7d3276f0d.json",
+          "ed22239bde6f16ef58b185ec583737708945dad5058fcef2bd1446e7d3276f0d",
+          "dc22f0b6904cb0184bd9e956b1cdbff933dbb95b"
+        ]
+      ],
+      "browserVersion": "143.0.7499.0",
+      "releaseBefore": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "servedSHA256": "3d3de50220a80b51e7896d5a22221fec0ce4ce9a6c4b7b041e9aae76a8f007be",
+      "graphAX": "- main:\n  - paragraph: 本组已练 2/10 题 · 为 分割、拼合与复合面积、角、三角形与多边形 作准备 · 对应 AMC8 2007 第 8 题（AMC8-2007-08） 的相关练习\n  - button \"返回首页\"\n  - paragraph: 这是关联上一题的练习，不计作未见独立迁移检验。\n  - heading \"如图，直角梯形ABCD中AB∥DC，AD⊥DC，AB=AD=3，DC=6，E在DC且BE∥AD。直接用6×3/2求△BEC面积，为什么不对？\" [level=1]\n  - figure \"题目图示 1\":\n    - img \"题目原有图示 1\"\n    - text: 题目图示 1\n    - group: 放大查看图示 1\n  - button \"🔊 朗读题目\"\n  - button \"停止朗读\"\n  - button \"提示\"\n  - button \"把整个梯形下底当三角形底\"\n  - button \"没有问题\" [pressed]\n  - button \"三角形面积不能除2\"\n  - button \"提交答案\"\n  - status\n  - button \"保留当前尝试，换一道新题\"",
+      "releaseAfter": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "status": "CURRENT_NATIVE_CELLS_OBSERVED"
+    }
+  ],
+  "signed": []
+}
