@@ -1,0 +1,72 @@
+{
+  "contract": "V12-MATH-10 original 385, software operational proof requirement only",
+  "skill": "N03.04 最大等分",
+  "url": "https://dsp233.github.io/tianle-fruit-detective/amc8/index.html",
+  "browser": "live official Chromium cloud browser through math → parent read UI → knowledge map → 公因数与公倍数 → 最大等分 → 练",
+  "prompt": "12×18纸板要铺同样大小的整数边长正方形，不能留边角。实际试铺并选最大可行边长；再试它以上到短边的所有整数，排除更大的方案。",
+  "independentExpected": "gcd(12,18)=6, divide both; every larger integer through 12 must have at least one nonzero remainder, and any above 12 cannot fit the shorter side. 9 and 12 are useful one-side-only alternatives.",
+  "retainedSelection": 6,
+  "retainedReason": "边长必须同时整除长和宽，并取其中最大",
+  "actualTrials": [
+    {
+      "width": 6,
+      "xRemainder": 0,
+      "yRemainder": 0,
+      "utc": "2026-12-08T22:38:09.785Z",
+      "actualAX": "12乘18纸板，边长6分格，横余0、纵余0"
+    },
+    {
+      "width": 7,
+      "xRemainder": 5,
+      "yRemainder": 4,
+      "utc": "2026-12-08T22:38:10.350Z",
+      "actualAX": "12乘18纸板，边长7分格，横余5、纵余4"
+    },
+    {
+      "width": 8,
+      "xRemainder": 4,
+      "yRemainder": 2,
+      "utc": "2026-12-08T22:38:10.965Z",
+      "actualAX": "12乘18纸板，边长8分格，横余4、纵余2"
+    },
+    {
+      "width": 9,
+      "xRemainder": 3,
+      "yRemainder": 0,
+      "utc": "2026-12-08T22:38:11.519Z",
+      "actualAX": "12乘18纸板，边长9分格，横余3、纵余0"
+    },
+    {
+      "width": 10,
+      "xRemainder": 2,
+      "yRemainder": 8,
+      "utc": "2026-12-08T22:38:12.079Z",
+      "actualAX": "12乘18纸板，边长10分格，横余2、纵余8"
+    },
+    {
+      "width": 11,
+      "xRemainder": 1,
+      "yRemainder": 7,
+      "utc": "2026-12-08T22:38:12.683Z",
+      "actualAX": "12乘18纸板，边长11分格，横余1、纵余7"
+    },
+    {
+      "width": 12,
+      "xRemainder": 0,
+      "yRemainder": 6,
+      "utc": "2026-12-08T22:38:13.313Z",
+      "actualAX": "12乘18纸板，边长12分格，横余0、纵余6"
+    }
+  ],
+  "before": {
+    "justTried": 6,
+    "actualFeedback": "共同要求两边都满足。下一次要排除0和更晚的重合；最大边长要铺满两边并排除所有更大的整数方案。",
+    "passed": false
+  },
+  "after": {
+    "utc": "2026-12-08T22:38:13.604Z",
+    "actualFeedback": "答对了！边长6恰好铺2×3个正方形；7到12都不能同时整除两边，6最大。",
+    "passed": true
+  },
+  "limits": "Comparison changes the native operation trail, not selected solution or reason. This is practice, not independent or delayed test; no whole sign. N03.02 and all timers were untouched."
+}
