@@ -1,0 +1,35 @@
+{
+  "contract": "V12-MATH-10, N03.05 fixed transfer; missing interior proof case and pane-state persistence only",
+  "priorGoalClassification": "4bda4f81c9c403bf0aa9346f15e31c8745c2cbf5",
+  "official": "https://dsp233.github.io/tianle-fruit-detective/amc8/index.html",
+  "browser": "official Chrome UI via native browser",
+  "expected": "Even when both conceptual goals and both numeric fields are right, every larger width must actually be tried. A gap at width5 within 4–6 cannot be skipped. Tabs in one task should retain the unrelated selections.",
+  "observed": [
+    {
+      "utc": "2026-12-08T23:52:34.048Z",
+      "actual": "甲时刻1、4、7、10；乙时刻2、6、10，单位分钟",
+      "selected": "10分 [pressed], 最小正重合；最大可行边长"
+    },
+    {
+      "utc": "2026-12-08T23:52:37.134Z",
+      "actual": "我填的实际边长：6厘米；我选最大边长：3格；已试 3可行、4有余、6有余。",
+      "judge": "共同要求两边都满足。下一次要排除0和更晚的重合；最大边长要铺满两边并排除所有更大的整数方案。",
+      "outcome": "not passed"
+    },
+    {
+      "utc": "2026-12-08T23:52:37.697Z",
+      "actual": "6乘9纸板，边长5分格，横余1、纵余4；我选最大边长：3格；已试 3可行、4有余、6有余、5有余。",
+      "action": "added only missing native width5 trial"
+    },
+    {
+      "utc": "2026-12-08T23:52:37.980Z",
+      "actual": "switch to ring pane; exact initial selection and image still present"
+    },
+    {
+      "utc": "2026-12-08T23:52:38.264Z",
+      "judge": "答对了！事件首次重合10分钟；纸板最大方块3格即6厘米。两故事的目标和基准分别核对。",
+      "outcome": "passed despite submission coming from ring pane"
+    }
+  ],
+  "limits": "Same fixed task reused solely for new experimentally isolated missing interior evidence/pane switch, not a novel prompt or clean independent result. No delayed action, scheduling, full sign."
+}
