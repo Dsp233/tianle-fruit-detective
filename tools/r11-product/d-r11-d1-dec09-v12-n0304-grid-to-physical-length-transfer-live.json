@@ -1,0 +1,61 @@
+{
+  "contract": "V12-MATH-10 original 385; N03.04 changed representation only",
+  "prior": "487d9b44a978a7d4e32c9e26275aa38928a47e77",
+  "url": "https://dsp233.github.io/tianle-fruit-detective/amc8/index.html",
+  "browser": "live native Chromium, ordinary public math knowledge flow",
+  "prompt": "6格×9格纸板，每格边长2厘米。试铺最大整数格边长正方形，排除更大方案，再写实际边长。",
+  "independentExpected": "gcd(6,9)=3 grid units; ×2 cm per grid gives 6 cm. Grid widths 4,5,6 each leave remainder in at least one dimension.",
+  "nativeTrials": [
+    {
+      "size": 3,
+      "x": 0,
+      "y": 0,
+      "actualAX": "6乘9纸板，边长3分格，横余0、纵余0"
+    },
+    {
+      "size": 4,
+      "x": 2,
+      "y": 1,
+      "actualAX": "6乘9纸板，边长4分格，横余2、纵余1"
+    },
+    {
+      "size": 5,
+      "x": 1,
+      "y": 4,
+      "actualAX": "6乘9纸板，边长5分格，横余1、纵余4"
+    },
+    {
+      "size": 6,
+      "x": 0,
+      "y": 3,
+      "actualAX": "6乘9纸板，边长6分格，横余0、纵余3"
+    }
+  ],
+  "submitted": [
+    {
+      "utc": "2026-12-08T22:52:29.092Z",
+      "widthGrid": 3,
+      "centimeters": 3,
+      "actualFeedback": "共同要求两边都满足。下一次要排除0和更晚的重合；最大边长要铺满两边并排除所有更大的整数方案。",
+      "passed": false
+    },
+    {
+      "utc": "2026-12-08T22:52:30.242Z",
+      "widthGrid": 3,
+      "centimeters": 6,
+      "actualFeedback": "答对了！最大边长3格，每格2厘米，所以实际6厘米；3是格数。",
+      "passed": true
+    }
+  ],
+  "unchangedAcrossSubmissions": "selected 3 grid units and same four actual tiling/exclusion trials; only the centimeter field changed",
+  "after": [
+    "换情境或表示 · 已试过",
+    "独立新题一 enabled, not entered",
+    "隔日新实例 disabled"
+  ],
+  "limits": [
+    "Deliberate wrong-first diagnostic, not clean first-answer credit",
+    "No delayed action or new schedule",
+    "No full signature"
+  ]
+}
