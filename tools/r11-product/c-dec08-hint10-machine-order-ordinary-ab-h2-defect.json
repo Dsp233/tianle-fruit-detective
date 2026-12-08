@@ -1,0 +1,81 @@
+{
+  "entrySHA": "a4cdecf4e689e1fa31313ddc160401ac5c0989835e188e8328a120e347879d8c",
+  "fixtureSHA": "ab32fef79f02c54e3dc44e3acfc0346896270ca4ebe94c277e39a073410d30ca",
+  "before": "c8cca7f63e3c00b6de254cc81e7d7c1789110e5f",
+  "nativeState": {
+    "item": "COMP-616D230A",
+    "recipe": {
+      "engine": 3,
+      "familyId": "machineOrder",
+      "seed": 213,
+      "generatorRevision": 3
+    },
+    "math": {
+      "a": 6,
+      "b": 3,
+      "c": 3,
+      "d": 3,
+      "x": 5
+    },
+    "session": "1796715434285-opmybw",
+    "topic": [
+      "A01",
+      "A02",
+      "L04"
+    ],
+    "source": [
+      "original"
+    ],
+    "attempts": 18,
+    "scope": [
+      {
+        "id": "family-quantities",
+        "missing": [],
+        "unverified": []
+      },
+      {
+        "id": "input-cancellation",
+        "missing": [],
+        "unverified": []
+      }
+    ]
+  },
+  "nativeOptions": [
+    [
+      "family-quantities",
+      "连接本题的数量关系"
+    ],
+    [
+      "input-cancellation",
+      "先移除两条路径相同的输入部分"
+    ]
+  ],
+  "stem": "甲把输入乘 6 再加 3，乙把输入乘 3 再加 3。输入 5，先甲后乙与先乙后甲的最终结果相差多少？ 🔊",
+  "levels": [
+    {
+      "level": 1,
+      "statuses": [
+        "先甲后乙，完整输出是多少？ 想想题干中哪条条件能帮助你。"
+      ],
+      "figures": [],
+      "value": "",
+      "aria": "- heading \"我的数量关系\" [level=2]\n- paragraph: 先保留原题图，再添加你确认的数量关系。\n- group: 选择另一个目标 / 修改已确认关系\n- text: 先甲后乙，完整输出是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 先甲后乙，完整输出是多少？ 想想题干中哪条条件能帮助你。\n- button \"重新建图\"\n- button \"收起，保留草稿\""
+    },
+    {
+      "level": 2,
+      "statuses": [
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "figures": [],
+      "value": "",
+      "aria": "- heading \"我的数量关系\" [level=2]\n- paragraph: 先保留原题图，再添加你确认的数量关系。\n- group: 选择另一个目标 / 修改已确认关系\n- text: 先甲后乙，完整输出是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 把涉及同一量的条件放在一起；先只核对当前目标。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- button \"重新建图\"\n- button \"收起，保留草稿\""
+    }
+  ],
+  "after": "c8cca7f63e3c00b6de254cc81e7d7c1789110e5f",
+  "scope": "original enabled HINT-10 routes-0111 machineOrder/family-quantities/AB ordinary only; exact seed213 rev3",
+  "roster": "f766a8bd7d70da7110ddb551fd06150ca72da6f3",
+  "noOverlay": true,
+  "priorUnansweredBaseline": "same archived synthetic P-A slot 7; historical attempt count stays 18, exact target no grade submitted",
+  "truePreHintCheckpointSHA256": "41e50da5fe960340cc9af3704d17e13bb5c735a42c724bad0d795d5ed778dcf6",
+  "adjudication": "Verified exact nonincrement: H2 generic with zero scoped figures; cannot guide carrying the complete A output to B, though stem itself provides the two machine rules. No active-route variant leakage/grade bug. Narrow pedagogical remedy: execute A's multiply-and-add fully; use all of that output rather than original input as B's input and execute B's multiply-and-add. Do not disclose numbers or touch prior #203 input-cancellation, BA/target, no broad HINT sign."
+}
