@@ -1,0 +1,32 @@
+{
+  "formal": "311554c259d848b4ed5a0a17314b9b385e97ebd9",
+  "scope": "Ordinary Original-only resumed topic Previous on untouched slots 3 and 5; no history OPS-08 attribution.",
+  "actual": {
+    "slot5": "0b8e392c1675ac71eeb3986a91577220e4e481aa",
+    "slot3": "37235343cd45e37f0b7ea0261bb03bc51a0eebff",
+    "preRetry": "72ebd4c7b79141b9383c1cb0818ebe5f8cb9faaa",
+    "saveRetryDidNotResolve": true,
+    "exportedRecordMatchesParsedStoredRecordEveryField": true,
+    "inMemoryAndStoredCurrentItemDraftBothExactlyMatchExportedCompleteDraft": true,
+    "revisionEach": 75,
+    "pendingAttemptIDs": [],
+    "storageReadError": null,
+    "draft": "Empty ordinary and variant inputs, choice -1; zero hints/attempts/submissions, empty sketch/reasoning/model learner fields."
+  },
+  "source": [
+    {
+      "raw": "aaa325bd6eeed96b977b9d708a3f3955b56e8c9f152ca2db247f1f35e64b5078",
+      "observation": "freshDraft().work===null. hasUnsubmittedMathDraft compares whole draft ignoring only startedAt. confirmMathNavigation requires ready store and no pending first; then false-dirty invokes native confirmation; else falls back to blocked banner."
+    },
+    {
+      "raw": "f784f8a11ddb8da3106f62955c5faf7a0c91cb8826c1cf9c934a2d55fc84452b",
+      "observation": "topicOpenCurrent always prepares then persists before user input, topicPrevious guard runs upstream of cursor decrement."
+    },
+    {
+      "raw": "2615a222e028bf693e8c7213ed7e55ac0c3fafe33b17925161141915ffa49cc4",
+      "observation": "CompetitionController.prepare builds work identity, sealed blank scope resources (reasoning/sketch/model) and can consult prior history; do not call full prepare against fake state."
+    }
+  ],
+  "causalBoundary": "Direct code and native export establish false dirty once store is ready. Native dialog/status still needed to uniquely attribute observed block, which can also be caused by real retained pending or writer fault.",
+  "minimalFix": "Topic clean-eligibility compare to pure equally initialized blank work for exact task/session. Same primitive defaults and canonical fresh model/graph/restored sketches, no call to side-effectful prepare/history/displayOrder, no disabling confirmation, no patch to store protocols. Preserve actual learner draft, any unknown work fields/migration and nonready behavior. Two-engine current exact synthetic slot and true dirty reject/export control plus multi-tab protect negative before release."
+}
