@@ -1,0 +1,129 @@
+{
+  "contract": "V12-MATH-10 original row385, fixed L02.05 boundary equality and non-complete lower enumeration software assertion",
+  "inherited": "ca67f54f951fd3d63e5ffabe761084783ad10e49",
+  "official": {
+    "mode": "release",
+    "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+  },
+  "task": "T-L02-05-1",
+  "run": "Actual official ordinary Chromium, same isolated synthetic profile. Native board shows equality at 12÷4, new candidate feasible exactly on zero remainder, next fails by four. Actual tests 2/3/4; 0 and 1 deliberately left untested. Submission first correct and feedback explicitly notes complete lower enumeration unnecessary. This contrasts old partly filled bound and explicit search for the adjacent failure, not a novel optimization method.",
+  "evidence": {
+    "id": "1796748918095-ijn6tv4mme-3",
+    "taskInstanceId": "T-L02-05-1",
+    "skillIds": [
+      "L02.05"
+    ],
+    "contentVersion": 74,
+    "evidenceVersion": 2,
+    "evidenceRuleVersion": 4,
+    "evidenceScope": "micro-skill",
+    "assessmentType": "guided-transfer",
+    "formalEligible": false,
+    "startedAt": 1796749688381,
+    "submittedAt": 1796749700734,
+    "firstSubmissionCorrect": true,
+    "unassistedFirstSubmissionCorrect": true,
+    "independent": false,
+    "repeatOfKnownInstance": false,
+    "hintEvents": [],
+    "teachingExposure": [],
+    "motionFirstResponse": null,
+    "modelViewed": false,
+    "operationSummary": {
+      "mode": "constraintLab",
+      "moves": 0,
+      "position": null,
+      "values": null,
+      "bundled": false,
+      "tens": 0,
+      "ones": 0,
+      "barHeights": [],
+      "work": {
+        "divided": false,
+        "peeled": 0,
+        "filled": 0,
+        "extra": 0,
+        "pairs": 0,
+        "bags": 0,
+        "probed": false,
+        "tried": [
+          2,
+          3,
+          4
+        ],
+        "trial": 4,
+        "choice": "3",
+        "moves": 4,
+        "log": [
+          [
+            "trial",
+            [
+              0,
+              []
+            ]
+          ],
+          [
+            "trial",
+            [
+              2,
+              [
+                2
+              ]
+            ]
+          ],
+          [
+            "trial",
+            [
+              3,
+              [
+                2,
+                3
+              ]
+            ]
+          ],
+          [
+            "choice",
+            ""
+          ]
+        ]
+      }
+    },
+    "answer": {
+      "selected": [],
+      "selectedIds": [],
+      "choice": -1,
+      "choiceId": null,
+      "reason": -1,
+      "reasonId": null,
+      "displayOrders": {
+        "control:answer": [
+          "T-L02-05-1:v74:control:answer:2",
+          "T-L02-05-1:v74:control:answer:3",
+          "T-L02-05-1:v74:control:answer:1",
+          "T-L02-05-1:v74:control:answer:4",
+          "T-L02-05-1:v74:control:answer:0"
+        ]
+      },
+      "number": "",
+      "tokens": [],
+      "entries": [],
+      "explore": []
+    },
+    "gradingResult": "correct",
+    "explanationEvidence": null,
+    "phase": "迁移",
+    "stageKind": "transfer",
+    "changeDimension": "有剩余改为恰好用完；最大可行与邻近不可行证明",
+    "sessionId": "1796748918095-ijn6tv4mme",
+    "diagnosticFollowUpId": null
+  },
+  "storedStage": {
+    "transferPassed": true
+  },
+  "scope": "Fixed guided transfer only, no formal independence, no new timer/entire contract.",
+  "rawTrace": {
+    "sha256": "5b3969ddc868557326ebb50454094cb2057e0d198dadc818c940ee1abfb44b9a",
+    "steps": 7,
+    "gzipBase64": "H4sIAAAAAAACA+2az08bRxTH/5WVr8Wt1/ZiUykHVKnqoVUrJTfMYbw7xhbLrrW7VEEUySYVxYBjFwxxgAbMz6AGmzYRBdtgqX8K2Zldn8if0Dc7GFBJpR6a9MBeVvPezHzfzHvzPjISk4GsoacyKg58LgS+NLCZFjKagrMYPpolfGtkRjIaUoO6pk4I3wUHBXNCs9LYysjCuImNoIJlFRnIyuiaMBgSPxkMhfsETQeRNDYyFlaEMWyldUXAj7O6OW7gQJ8QMC2cNSHg0GRAQ2NeaCRb40gVhhIBWc3Io4lAXwKWoRHsjb4OhT8NST9YBtLMFDYSgWEugyy2eTJgIXOUqTwKwspgSAqK3rysZ9n80DAz9HFDZpY2rqrMxqYJh77lUHXrxjKwnMneWg5ZGsvemld1pDBpbt58WShkWRgWm73Q+LGFNRbs2sNzwszJqSmwk7oywc7P7yn8+YfgdvLOfstpPbFPNxNaQqPFLfsk5+wX6copaZfcxjKY8E1oFzNlgZzX6VzOfXKW0PhGJkFKe3yLW3vp7DQ/o7/U7NaxJ7b+qrtVpZVTUqpetlfpeoEUDuyz5+CxT5o0f0R2z5zKS1JfuGyv0fUc2dknpYZbW7BPnnanW27nZ/ukyD1uI0+rT9/mppmuGO5uPbtsL9BGibZq7tZ8FGyYo42Ke/7EE1rl2+AWtDYLcmSmCE52l6152NnNFej8wVXI+gJdfgN+unzkBaDbObqxS86WSKFIl4r22bpwsb4E/lsHdlZ/hN12u8ojeHloLpHDqhjmB2Ongiw1lkMw8gZibxDuDSK9QdQbQIR/voDzZh9SAmGvU8KnrlLC93DldxuVuZ4ncscj3vFE73hCtzwXMwcCXdwhay8ge/Rwl/sFUma1ddbqNzbPmDN3THN55l2sCeSoREtleBW9rDqHFZYunk/vebDKFuvu+amzvMBu4nae02qDlaxQhIiwgt24zDJO1pqkvkrqL+zzeVbuUtlu7tjtVbd+1N1bAem3uTwvGD8EWVzg0e2zDpQNHhnogGD3pyLJw2Mowl6nskFny3TlCPSd+VfOr/M9qWnnNTTGBt08IY1TLktnV2ghB48HPO5vNag0O9vsDl05JKVtt3MEJyflPXq47dTqoMDokMqMAI54S0IPvg9F0MiG6cPGh40PGx82HwM2N799hhRkoSDMQic/kKGb4bdPRrMeGRmkDvPJ75E6jh8kEolAmH2GfVD5oPpAoOKK74MVl3GPX5OdDZ9C95pCEZ9CPoU+GoWuDZ9EPon+RqKoTyKfRP8PibiR0JwD6K+i26k67ebV/Xwi3QcifZHWdRP7P458JPlI8pH0oZF0gyM5jdnI58s95AtzwEv0Dg9r3U4Feu766sLFzOI9ZA10IvSa3Zy5bOeZPrTWdQJ69WCa7l5e7Ofm1WFZbZ9tdiFGu0lmj+Fq3XwR6gRIupX0Hrvc+u/u/va/ZZvT2ndah1cluX8UYz2uwJ9s+sgNBDTLmHj41WBY6medHotEI6mIEo2heExRZDQQTWEJY0kR42EkImVACg/IsZQ0EEmG49EYjolKKI5wPNUv4pgcjrOQSZzSDQ7AMV3xkGlgFSOT//eBB7yHacT8/bKoSLBbiSExLokoOYCwNCD1yzgZFyNSMomkVBinogFGI5SysPENMkax8R+LT/0FKS0c94ghAAA="
+  }
+}
