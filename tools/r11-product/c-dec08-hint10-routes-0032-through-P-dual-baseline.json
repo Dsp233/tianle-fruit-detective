@@ -1,0 +1,357 @@
+{
+  "contract": "HINT-10 row 467",
+  "scope": "routes-0032 exact subtract-through / through-P multiplication step only",
+  "records": {
+    "result.json": {
+      "formal": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "entrySHA256": "bc5c4f50ebb0eacb27e9ae68d1c7c0cf13326b91996c402d3be849b2e0b2dacc",
+      "original": {
+        "routeCaseId": "routes-0032",
+        "familyId": "gridDetour",
+        "configurationId": "gridDetour",
+        "routeId": "subtract-through",
+        "taskId": "COMP-0C71AABB",
+        "recipe": {
+          "familyId": "gridDetour",
+          "configuration": "gridDetour",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "nodeId": "through-P",
+        "nodePrompt": "怎样配对前后段？经过P的完整路线共有多少条？",
+        "prompt": "方格路从 A 到 B，要向右走 3 段、向上走 3 段；每一步只能向右或向上。点 P 在 A 右方 2 段、上方 2 段。不能经过 P 的最短路线有多少条？ 🔊",
+        "h1": "怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h1IsNodePromptPlusGeneric": true,
+        "fixedCaseKey": false
+      },
+      "observations": {
+        "chromium": {
+          "version": "153.0.8010.0",
+          "actualQA": {
+            "familyId": "gridDetour",
+            "configuration": "gridDetour",
+            "seed": 1,
+            "generatorRevision": 3,
+            "taskId": "COMP-0C71AABB"
+          },
+          "observedCorrectStructuredStep": {
+            "value": "12",
+            "nativePrerequisites": [
+              [
+                "all-routes",
+                "20",
+                "to-P"
+              ],
+              [
+                "to-P",
+                "6",
+                "from-P"
+              ],
+              [
+                "from-P",
+                "2",
+                "through-P"
+              ]
+            ],
+            "oracle": "each of 6 A-to-P shortest routes can pair with each of 2 P-to-B routes; 6×2=12",
+            "nativeUIafter": {
+              "id": "COMP-0C71AABB",
+              "route": "subtract-through",
+              "node": "target",
+              "hints": [
+                "避开P的路线有多少条？ 想想题干中哪条条件能帮助你。",
+                "把涉及同一量的条件放在一起；先只核对当前目标。"
+              ],
+              "text": "我的数量关系\n先不考虑P，最短路线共有多少条？（你的确认）\n20 条\n从A到P有多少条最短路线？（你的确认）\n6 条\n从P到B有多少条最短路线？（你的确认）\n2 条\n怎样配对前后段？经过P的完整路线共有多少条？（你的\n确认）\n12 条\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n避开P的路线有多少条？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+              "figures": [
+                [
+                  "figure",
+                  null,
+                  "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条怎样配对前后段？经过P的完整路线共有多少条？（你的确认）12 条已确认的量与条件依赖；尚未确认的量留空"
+                ],
+                [
+                  "svg",
+                  "已确认的量与条件依赖；尚未确认的量留空",
+                  "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条怎样配对前后段？经过P的完整路线共有多少条？（你的确认）12 条"
+                ]
+              ],
+              "inputs": [
+                ""
+              ],
+              "attempts": 0
+            }
+          },
+          "before": {
+            "id": "COMP-0C71AABB",
+            "route": "subtract-through",
+            "node": "through-P",
+            "hints": [
+              "怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n先不考虑P，最短路线共有多少条？（你的确认）\n20 条\n从A到P有多少条最短路线？（你的确认）\n6 条\n从P到B有多少条最短路线？（你的确认）\n2 条\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n怎样配对前后段？经过P的完整路线共有多少条？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条"
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH1": {
+            "id": "COMP-0C71AABB",
+            "route": "subtract-through",
+            "node": "through-P",
+            "hints": [
+              "怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n先不考虑P，最短路线共有多少条？（你的确认）\n20 条\n从A到P有多少条最短路线？（你的确认）\n6 条\n从P到B有多少条最短路线？（你的确认）\n2 条\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n怎样配对前后段？经过P的完整路线共有多少条？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条"
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH2": {
+            "id": "COMP-0C71AABB",
+            "route": "subtract-through",
+            "node": "through-P",
+            "hints": [
+              "怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n先不考虑P，最短路线共有多少条？（你的确认）\n20 条\n从A到P有多少条最短路线？（你的确认）\n6 条\n从P到B有多少条最短路线？（你的确认）\n2 条\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n怎样配对前后段？经过P的完整路线共有多少条？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条"
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "network": [
+            {
+              "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28.json",
+              "status": 200,
+              "sha256": "52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28"
+            }
+          ],
+          "nativeNoPriorHintDisplay": true,
+          "noOverlays": true
+        }
+      },
+      "identityAfter": {
+        "mode": "release",
+        "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+      },
+      "scope": "original mapped QA through-P multiplication step only, actual accepted 20/6/2 predecessors with no earlier hints, no main submission; Chromium exact entry and packet bytes; WebKit native HTTP 200"
+    },
+    "webkit.json": {
+      "formal": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "entrySHA256": "bc5c4f50ebb0eacb27e9ae68d1c7c0cf13326b91996c402d3be849b2e0b2dacc",
+      "original": {
+        "routeCaseId": "routes-0032",
+        "familyId": "gridDetour",
+        "configurationId": "gridDetour",
+        "routeId": "subtract-through",
+        "taskId": "COMP-0C71AABB",
+        "recipe": {
+          "familyId": "gridDetour",
+          "configuration": "gridDetour",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "nodeId": "through-P",
+        "nodePrompt": "怎样配对前后段？经过P的完整路线共有多少条？",
+        "prompt": "方格路从 A 到 B，要向右走 3 段、向上走 3 段；每一步只能向右或向上。点 P 在 A 右方 2 段、上方 2 段。不能经过 P 的最短路线有多少条？ 🔊",
+        "h1": "怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h1IsNodePromptPlusGeneric": true,
+        "fixedCaseKey": false
+      },
+      "observations": {
+        "webkit": {
+          "version": "26.0",
+          "actualQA": {
+            "familyId": "gridDetour",
+            "configuration": "gridDetour",
+            "seed": 1,
+            "generatorRevision": 3,
+            "taskId": "COMP-0C71AABB"
+          },
+          "observedCorrectStructuredStep": {
+            "value": "12",
+            "nativePrerequisites": [
+              [
+                "all-routes",
+                "20",
+                "to-P"
+              ],
+              [
+                "to-P",
+                "6",
+                "from-P"
+              ],
+              [
+                "from-P",
+                "2",
+                "through-P"
+              ]
+            ],
+            "oracle": "each of 6 A-to-P shortest routes can pair with each of 2 P-to-B routes; 6×2=12",
+            "nativeUIafter": {
+              "id": "COMP-0C71AABB",
+              "route": "subtract-through",
+              "node": "target",
+              "hints": [
+                "避开P的路线有多少条？ 想想题干中哪条条件能帮助你。",
+                "把涉及同一量的条件放在一起；先只核对当前目标。"
+              ],
+              "text": "我的数量关系\n\n\n先不考虑P，最短路线共有多少条？（你的确认）\n20 条\n从A到P有多少条最短路线？（你的确认）\n6 条\n从P到B有多少条最短路线？（你的确认）\n2 条\n怎样配对前后段？经过P的完整路线共有多少条？（你的\n确认）\n12 条\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n避开P的路线有多少条？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+              "figures": [
+                [
+                  "figure",
+                  null,
+                  "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条怎样配对前后段？经过P的完整路线共有多少条？（你的确认）12 条已确认的量与条件依赖；尚未确认的量留空"
+                ],
+                [
+                  "svg",
+                  "已确认的量与条件依赖；尚未确认的量留空",
+                  "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条怎样配对前后段？经过P的完整路线共有多少条？（你的确认）12 条"
+                ]
+              ],
+              "inputs": [
+                ""
+              ],
+              "attempts": 0
+            }
+          },
+          "before": {
+            "id": "COMP-0C71AABB",
+            "route": "subtract-through",
+            "node": "through-P",
+            "hints": [
+              "怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n\n先不考虑P，最短路线共有多少条？（你的确认）\n20 条\n从A到P有多少条最短路线？（你的确认）\n6 条\n从P到B有多少条最短路线？（你的确认）\n2 条\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n怎样配对前后段？经过P的完整路线共有多少条？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条"
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH1": {
+            "id": "COMP-0C71AABB",
+            "route": "subtract-through",
+            "node": "through-P",
+            "hints": [
+              "怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n\n先不考虑P，最短路线共有多少条？（你的确认）\n20 条\n从A到P有多少条最短路线？（你的确认）\n6 条\n从P到B有多少条最短路线？（你的确认）\n2 条\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n怎样配对前后段？经过P的完整路线共有多少条？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条"
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH2": {
+            "id": "COMP-0C71AABB",
+            "route": "subtract-through",
+            "node": "through-P",
+            "hints": [
+              "怎样配对前后段？经过P的完整路线共有多少条？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n\n先不考虑P，最短路线共有多少条？（你的确认）\n20 条\n从A到P有多少条最短路线？（你的确认）\n6 条\n从P到B有多少条最短路线？（你的确认）\n2 条\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n怎样配对前后段？经过P的完整路线共有多少条？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空先不考虑P，最短路线共有多少条？（你的确认）20 条从A到P有多少条最短路线？（你的确认）6 条从P到B有多少条最短路线？（你的确认）2 条"
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "network": [
+            {
+              "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28.json",
+              "status": 200,
+              "contentAddressFromURL": "52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28"
+            }
+          ],
+          "nativeNoPriorHintDisplay": true,
+          "noOverlays": true
+        }
+      },
+      "identityAfter": {
+        "mode": "release",
+        "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+      },
+      "scope": "original mapped QA through-P multiplication step only, actual accepted 20/6/2 predecessors with no earlier hints, no main submission; Chromium exact entry and packet bytes; WebKit native HTTP 200"
+    }
+  },
+  "ruling": "Both engines show generic rather than actionable H2. Actual two figures remain stable while H2 is applied. Exact prior structured values 20,6,2 accepted at their own nodes without using other hints; independent path product 6×2=12 accepted and advances. An actionable non-disclosure hint would say each validated first half can be paired with every valid second half, then multiply the two counts instead of adding them. No main submission or other-contract result."
+}
