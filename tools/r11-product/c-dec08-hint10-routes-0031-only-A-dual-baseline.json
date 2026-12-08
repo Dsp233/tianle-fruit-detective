@@ -1,0 +1,255 @@
+{
+  "contract": "HINT-10 row 467",
+  "scope": "routes-0031 exact disjoint only-A first node, no other nodes read",
+  "records": {
+    "result.json": {
+      "formal": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "entrySHA256": "bc5c4f50ebb0eacb27e9ae68d1c7c0cf13326b91996c402d3be849b2e0b2dacc",
+      "original": {
+        "routeCaseId": "routes-0031",
+        "familyId": "exactlyOneSet",
+        "configurationId": "exactlyOneSet",
+        "routeId": "disjoint",
+        "taskId": "COMP-F9A262F3",
+        "recipe": {
+          "familyId": "exactlyOneSet",
+          "configuration": "exactlyOneSet",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "nodeId": "only-A",
+        "nodePrompt": "只在甲组的人数是多少？",
+        "prompt": "参加棋类组的有 15 人，参加球类组的有 18 人，其中 14 人两组都参加。恰好参加一个组的有多少人？ 🔊",
+        "h1": "只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h1IsNodePromptPlusGeneric": true,
+        "fixedCaseKey": false
+      },
+      "observations": {
+        "chromium": {
+          "version": "153.0.8010.0",
+          "actualQA": {
+            "familyId": "exactlyOneSet",
+            "configuration": "exactlyOneSet",
+            "seed": 1,
+            "generatorRevision": 3,
+            "taskId": "COMP-F9A262F3"
+          },
+          "observedCorrectStructuredStep": {
+            "value": "1",
+            "oracle": "15 chess participants minus 14 overlap equals 1 chess only",
+            "nativeUIafter": {
+              "id": "COMP-F9A262F3",
+              "route": "disjoint",
+              "node": "only-B",
+              "hints": [
+                "只在乙组的人数是多少？ 想想题干中哪条条件能帮助你。",
+                "把涉及同一量的条件放在一起；先只核对当前目标。"
+              ],
+              "text": "我的数量关系\n只在甲组的人数是多少？（你的确认）\n1 人\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n只在乙组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+              "figures": [
+                [
+                  "figure",
+                  null,
+                  "已确认的量与条件依赖；尚未确认的量留空只在甲组的人数是多少？（你的确认）1 人已确认的量与条件依赖；尚未确认的量留空"
+                ],
+                [
+                  "svg",
+                  "已确认的量与条件依赖；尚未确认的量留空",
+                  "已确认的量与条件依赖；尚未确认的量留空只在甲组的人数是多少？（你的确认）1 人"
+                ]
+              ],
+              "inputs": [
+                ""
+              ],
+              "attempts": 0
+            }
+          },
+          "before": {
+            "id": "COMP-F9A262F3",
+            "route": "disjoint",
+            "node": "only-A",
+            "hints": [
+              "只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+            "figures": [],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH1": {
+            "id": "COMP-F9A262F3",
+            "route": "disjoint",
+            "node": "only-A",
+            "hints": [
+              "只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。\n\n重新建图收起，保留草稿",
+            "figures": [],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH2": {
+            "id": "COMP-F9A262F3",
+            "route": "disjoint",
+            "node": "only-A",
+            "hints": [
+              "只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范重新建图收起，保留草稿",
+            "figures": [],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "network": [
+            {
+              "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28.json",
+              "status": 200,
+              "sha256": "52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28"
+            }
+          ],
+          "noOverlays": true
+        }
+      },
+      "identityAfter": {
+        "mode": "release",
+        "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+      },
+      "scope": "actual authorized QA route, exact disjoint only-A first node, no main submission; Chromium exact entry and packet bytes, WebKit actual native HTTP 200"
+    },
+    "webkit.json": {
+      "formal": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "entrySHA256": "bc5c4f50ebb0eacb27e9ae68d1c7c0cf13326b91996c402d3be849b2e0b2dacc",
+      "original": {
+        "routeCaseId": "routes-0031",
+        "familyId": "exactlyOneSet",
+        "configurationId": "exactlyOneSet",
+        "routeId": "disjoint",
+        "taskId": "COMP-F9A262F3",
+        "recipe": {
+          "familyId": "exactlyOneSet",
+          "configuration": "exactlyOneSet",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "nodeId": "only-A",
+        "nodePrompt": "只在甲组的人数是多少？",
+        "prompt": "参加棋类组的有 15 人，参加球类组的有 18 人，其中 14 人两组都参加。恰好参加一个组的有多少人？ 🔊",
+        "h1": "只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h1IsNodePromptPlusGeneric": true,
+        "fixedCaseKey": false
+      },
+      "observations": {
+        "webkit": {
+          "version": "26.0",
+          "actualQA": {
+            "familyId": "exactlyOneSet",
+            "configuration": "exactlyOneSet",
+            "seed": 1,
+            "generatorRevision": 3,
+            "taskId": "COMP-F9A262F3"
+          },
+          "observedCorrectStructuredStep": {
+            "value": "1",
+            "oracle": "15 chess participants minus 14 overlap equals 1 chess only",
+            "nativeUIafter": {
+              "id": "COMP-F9A262F3",
+              "route": "disjoint",
+              "node": "only-B",
+              "hints": [
+                "只在乙组的人数是多少？ 想想题干中哪条条件能帮助你。",
+                "把涉及同一量的条件放在一起；先只核对当前目标。"
+              ],
+              "text": "我的数量关系\n\n\n只在甲组的人数是多少？（你的确认）\n1 人\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n只在乙组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+              "figures": [
+                [
+                  "figure",
+                  null,
+                  "已确认的量与条件依赖；尚未确认的量留空只在甲组的人数是多少？（你的确认）1 人已确认的量与条件依赖；尚未确认的量留空"
+                ],
+                [
+                  "svg",
+                  "已确认的量与条件依赖；尚未确认的量留空",
+                  "已确认的量与条件依赖；尚未确认的量留空只在甲组的人数是多少？（你的确认）1 人"
+                ]
+              ],
+              "inputs": [
+                ""
+              ],
+              "attempts": 0
+            }
+          },
+          "before": {
+            "id": "COMP-F9A262F3",
+            "route": "disjoint",
+            "node": "only-A",
+            "hints": [
+              "只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+            "figures": [],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH1": {
+            "id": "COMP-F9A262F3",
+            "route": "disjoint",
+            "node": "only-A",
+            "hints": [
+              "只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。\n\n重新建图收起，保留草稿",
+            "figures": [],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH2": {
+            "id": "COMP-F9A262F3",
+            "route": "disjoint",
+            "node": "only-A",
+            "hints": [
+              "只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范重新建图收起，保留草稿",
+            "figures": [],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "network": [
+            {
+              "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28.json",
+              "status": 200,
+              "contentAddressFromURL": "52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28"
+            }
+          ],
+          "noOverlays": true
+        }
+      },
+      "identityAfter": {
+        "mode": "release",
+        "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+      },
+      "scope": "actual authorized QA route, exact disjoint only-A first node, no main submission; Chromium exact entry and packet bytes, WebKit actual native HTTP 200"
+    }
+  },
+  "ruling": "Both engines showed generic second hint and preserved the visible scene. The native exact staged answer is 1, independently computed as 15 chess participants minus 14 also in ball group. Both accepted and advanced to only-B with no main submission. Missing H2 should explain subtracting the intersection from group A, not subtracting all B. No new candidate or production change."
+}
