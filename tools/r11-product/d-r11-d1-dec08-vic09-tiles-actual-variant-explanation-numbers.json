@@ -1,0 +1,143 @@
+{
+  "contract": "V13-VIC-09",
+  "originalRow": 518,
+  "attachedVIC": "VIC07 explanations and critical operands; VIC05 no old phase numbers leak",
+  "prior": [
+    "1f4ade1741c7e7a39caf2698f47272b49bee04ed",
+    "0d9382bf56cd0df2dc03f8db2198aa6eb23b168a"
+  ],
+  "independentCheck": "Variant floor 8×12, original largest-square side2 is not carried over. gcd(8,12)=4; each direction 8/4=2 and 12/4=3; 2×3=6. Graphic continues to depict correct proportional 8×12 schematic and unknown square, exactly says schematic is not to scale for the answer side. Answer/size appear only upon true explicitly opened solution not silently projected into graph. Two copies of same solution paragraph are not different algorithms. One native Chromium math solution only; no sound, broad alternate-route coverage or whole original signature.",
+  "raw": {
+    "before": {
+      "mode": "release",
+      "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+    },
+    "after": {
+      "mode": "release",
+      "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+    },
+    "entrySHA256": "7343f3d47a87ddca94fe5ee5d182a1ad9529c7f593b2847e71d08ae8f61e7c28",
+    "fixtureSha256": "eecc1a7ca38930c4193ddc8064d22a05bc7c2327a17436b24f1740b19dc6fc6d",
+    "mainExactlySame": true,
+    "variantsExactlySame": true,
+    "priorMethod": {
+      "method-v1:natural-digitCount": {
+        "key": "method-v1:natural-digitCount",
+        "firstAt": 1796738111061,
+        "lastAt": 1796738111248,
+        "types": [
+          "final-error-check",
+          "whole-problem-hint"
+        ],
+        "recipe": {
+          "engine": 3,
+          "familyId": "natural-digitCount",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "exactTimestamp": true
+      },
+      "method-v1:rule-ratio-length": {
+        "key": "method-v1:rule-ratio-length",
+        "firstAt": 1796738281732,
+        "lastAt": 1796738281890,
+        "types": [
+          "final-error-check",
+          "whole-problem-hint"
+        ],
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-ratio-length",
+          "seed": 37,
+          "generatorRevision": 3
+        },
+        "exactTimestamp": true
+      },
+      "method-v1:natural-tiles": {
+        "key": "method-v1:natural-tiles",
+        "firstAt": 1796738779590,
+        "lastAt": 1796738779590,
+        "types": [
+          "variation-hint"
+        ],
+        "recipe": {
+          "engine": 3,
+          "familyId": "natural-tiles",
+          "seed": 64,
+          "generatorRevision": 3
+        },
+        "exactTimestamp": true
+      }
+    },
+    "afterMethod": {
+      "method-v1:natural-digitCount": {
+        "key": "method-v1:natural-digitCount",
+        "firstAt": 1796738111061,
+        "lastAt": 1796738111248,
+        "types": [
+          "final-error-check",
+          "whole-problem-hint"
+        ],
+        "recipe": {
+          "engine": 3,
+          "familyId": "natural-digitCount",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "exactTimestamp": true
+      },
+      "method-v1:rule-ratio-length": {
+        "key": "method-v1:rule-ratio-length",
+        "firstAt": 1796738281732,
+        "lastAt": 1796738281890,
+        "types": [
+          "final-error-check",
+          "whole-problem-hint"
+        ],
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-ratio-length",
+          "seed": 37,
+          "generatorRevision": 3
+        },
+        "exactTimestamp": true
+      },
+      "method-v1:natural-tiles": {
+        "key": "method-v1:natural-tiles",
+        "firstAt": 1796738779590,
+        "lastAt": 1796739991488,
+        "types": [
+          "variation-hint",
+          "solution-extension"
+        ],
+        "recipe": {
+          "engine": 3,
+          "familyId": "natural-tiles",
+          "seed": 64,
+          "generatorRevision": 3
+        },
+        "exactTimestamp": true
+      }
+    },
+    "html": [
+      {
+        "name": "actual [\"click\",\"competitionIndependentVariation\"]",
+        "body": "第 6 / 10 题 · 进阶\n\n铺地砖\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n用同样大的正方形砖铺满长 4 米、宽 6 米的地面，不切砖。砖的边长取最大的整数米，需要多少块？ 🔊\n提示\n9\n划掉\n5\n划掉\n11\n划掉\n6\n划掉\n8\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n对照解法，比较条件变化\n先独立想，再做变式\n\n单独作答：既往看过的方法和本次帮助仍会记录。\n\n近期看过关联提示或解法，本次会按带有方法暴露的练习记录。\n\n条件变了，还能用原来的办法吗？\n\n地面尺寸都变为两倍，并且允许重新选择最大的整块正方形砖。最少需要多少块砖？ 🔊\n\n查看已用提示\n\n地面尺寸改变后，重新找允许整铺的正方形砖边长。\n\n🔊 朗读提示 1\n?\n长 8 米\n宽 12 米\n\n地面长宽按比例绘制；角上的未知正方形砖仅作规格示意，不表示已求出的边长。\n\n同规格正方形砖铺满，不切砖；先找最大整数边长\n停止朗读\n收起提示\n下一条提示\n收起，保留我的工具和关系\n数的大小与位值\n四则与运算意义\n分数、小数与数轴\n百分数与估算\n负数、平方与根的入门\n比、倍与份数\n单位率与单位换算\n行程、时间与共同工作\n比例缩放与变化\n未知数与等量\n多步方程与整数约束\n模式与递推\n表格、坐标与函数初识\n整除与数位特征\n质数、因数与因数个数\n公因数与公倍数\n余数、末位与循环\n长度、周长与面积\n角、三角形与多边形\n分割、拼合与复合面积\n圆与弧\n相似与缩放\n直角、勾股与坐标\n立体与展开\n集合、交并差与去重\n有序列举与加乘原理\n排列、组合与限制\n补集、容斥与计数论证\n表格、图像与刻度\n平均、中位数与加权\n样本空间与概率\n对称、旋转、翻折与切割\n约束、奇偶与不变量\n\n先选你认为有用的已学知识，再写出量之间的关系。没有预选工具。\n\n我的数量关系\n核对数量关系\n\n可记录自己检查过的整数候选。\n\n我的候选检查表\n核对候选范围\n自己画一张关系草图\n\n填写精确值；未要求近似时不把四舍五入当成相等。\n\n答案\n检查变式\n\n✓ 变式答案正确。\n\n查看变式解法",
+        "figures": [
+          "<figure class=\"competition-scene\" data-scene-kind=\"scene-tiledRectangle\"><svg class=\"scene-svg\" viewBox=\"0 0 480 240\" role=\"img\" aria-label=\"同规格正方形砖铺满，不切砖；先找最大整数边长\"><title>同规格正方形砖铺满，不切砖；先找最大整数边长</title><defs><linearGradient id=\"scene-2-shine\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff9be\"></stop><stop offset=\".5\" stop-color=\"#f7c64d\"></stop><stop offset=\"1\" stop-color=\"#ca8a18\"></stop></linearGradient><linearGradient id=\"scene-2-blue\" x2=\"0\" y2=\"1\"><stop stop-color=\"#adddf9\"></stop><stop offset=\"1\" stop-color=\"#4694cc\"></stop></linearGradient><linearGradient id=\"scene-2-red\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffb09e\"></stop><stop offset=\"1\" stop-color=\"#d8584b\"></stop></linearGradient></defs><rect x=\"176.33333333333334\" y=\"35\" width=\"97.33333333333333\" height=\"146\" class=\"scene-shape\"></rect><rect x=\"176.33333333333334\" y=\"35\" width=\"26.28\" height=\"26.28\" fill=\"#f6d495\" stroke=\"#967858\"></rect><text x=\"189.47333333333336\" y=\"53.14\" text-anchor=\"middle\">?</text><text x=\"225\" y=\"206\" text-anchor=\"middle\">长 8 米</text><text x=\"285.6666666666667\" y=\"113\" text-anchor=\"start\">宽 12 米</text></svg><p class=\"scene-caption\">地面长宽按比例绘制；角上的未知正方形砖仅作规格示意，不表示已求出的边长。</p><figcaption>同规格正方形砖铺满，不切砖；先找最大整数边长</figcaption></figure>",
+          "<svg class=\"scene-svg\" viewBox=\"0 0 480 240\" role=\"img\" aria-label=\"同规格正方形砖铺满，不切砖；先找最大整数边长\"><title>同规格正方形砖铺满，不切砖；先找最大整数边长</title><defs><linearGradient id=\"scene-2-shine\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff9be\"></stop><stop offset=\".5\" stop-color=\"#f7c64d\"></stop><stop offset=\"1\" stop-color=\"#ca8a18\"></stop></linearGradient><linearGradient id=\"scene-2-blue\" x2=\"0\" y2=\"1\"><stop stop-color=\"#adddf9\"></stop><stop offset=\"1\" stop-color=\"#4694cc\"></stop></linearGradient><linearGradient id=\"scene-2-red\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffb09e\"></stop><stop offset=\"1\" stop-color=\"#d8584b\"></stop></linearGradient></defs><rect x=\"176.33333333333334\" y=\"35\" width=\"97.33333333333333\" height=\"146\" class=\"scene-shape\"></rect><rect x=\"176.33333333333334\" y=\"35\" width=\"26.28\" height=\"26.28\" fill=\"#f6d495\" stroke=\"#967858\"></rect><text x=\"189.47333333333336\" y=\"53.14\" text-anchor=\"middle\">?</text><text x=\"225\" y=\"206\" text-anchor=\"middle\">长 8 米</text><text x=\"285.6666666666667\" y=\"113\" text-anchor=\"start\">宽 12 米</text></svg>"
+        ]
+      },
+      {
+        "name": "actual [\"click\",\"competitionShowVariationSolution\"]",
+        "body": "第 6 / 10 题 · 进阶\n\n铺地砖\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n用同样大的正方形砖铺满长 4 米、宽 6 米的地面，不切砖。砖的边长取最大的整数米，需要多少块？ 🔊\n提示\n9\n划掉\n5\n划掉\n11\n划掉\n6\n划掉\n8\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n对照解法，比较条件变化\n先独立想，再做变式\n\n单独作答：既往看过的方法和本次帮助仍会记录。\n\n近期看过关联提示或解法，本次会按带有方法暴露的练习记录。\n\n条件变了，还能用原来的办法吗？\n\n地面尺寸都变为两倍，并且允许重新选择最大的整块正方形砖。最少需要多少块砖？ 🔊\n\n查看已用提示\n\n地面尺寸改变后，重新找允许整铺的正方形砖边长。\n\n🔊 朗读提示 1\n?\n长 8 米\n宽 12 米\n\n地面长宽按比例绘制；角上的未知正方形砖仅作规格示意，不表示已求出的边长。\n\n同规格正方形砖铺满，不切砖；先找最大整数边长\n停止朗读\n收起提示\n下一条提示\n收起，保留我的工具和关系\n数的大小与位值\n四则与运算意义\n分数、小数与数轴\n百分数与估算\n负数、平方与根的入门\n比、倍与份数\n单位率与单位换算\n行程、时间与共同工作\n比例缩放与变化\n未知数与等量\n多步方程与整数约束\n模式与递推\n表格、坐标与函数初识\n整除与数位特征\n质数、因数与因数个数\n公因数与公倍数\n余数、末位与循环\n长度、周长与面积\n角、三角形与多边形\n分割、拼合与复合面积\n圆与弧\n相似与缩放\n直角、勾股与坐标\n立体与展开\n集合、交并差与去重\n有序列举与加乘原理\n排列、组合与限制\n补集、容斥与计数论证\n表格、图像与刻度\n平均、中位数与加权\n样本空间与概率\n对称、旋转、翻折与切割\n约束、奇偶与不变量\n\n先选你认为有用的已学知识，再写出量之间的关系。没有预选工具。\n\n我的数量关系\n核对数量关系\n\n可记录自己检查过的整数候选。\n\n我的候选检查表\n核对候选范围\n自己画一张关系草图\n\n填写精确值；未要求近似时不把四舍五入当成相等。\n\n答案\n检查变式\n\n✓ 变式答案正确。\n\n查看变式解法\n\n新地面为8×12，最大整数砖边长为4。两边分别铺2与3块，合计6块。\n\n?\n长 8 米\n宽 12 米\n\n地面长宽按比例绘制；角上的未知正方形砖仅作规格示意，不表示已求出的边长。\n\n同规格正方形砖铺满，不切砖；先找最大整数边长\n\n新地面为8×12，最大整数砖边长为4。两边分别铺2与3块，合计6块。",
+        "figures": [
+          "<figure class=\"competition-scene\" data-scene-kind=\"scene-tiledRectangle\"><svg class=\"scene-svg\" viewBox=\"0 0 480 240\" role=\"img\" aria-label=\"同规格正方形砖铺满，不切砖；先找最大整数边长\"><title>同规格正方形砖铺满，不切砖；先找最大整数边长</title><defs><linearGradient id=\"scene-3-shine\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff9be\"></stop><stop offset=\".5\" stop-color=\"#f7c64d\"></stop><stop offset=\"1\" stop-color=\"#ca8a18\"></stop></linearGradient><linearGradient id=\"scene-3-blue\" x2=\"0\" y2=\"1\"><stop stop-color=\"#adddf9\"></stop><stop offset=\"1\" stop-color=\"#4694cc\"></stop></linearGradient><linearGradient id=\"scene-3-red\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffb09e\"></stop><stop offset=\"1\" stop-color=\"#d8584b\"></stop></linearGradient></defs><rect x=\"176.33333333333334\" y=\"35\" width=\"97.33333333333333\" height=\"146\" class=\"scene-shape\"></rect><rect x=\"176.33333333333334\" y=\"35\" width=\"26.28\" height=\"26.28\" fill=\"#f6d495\" stroke=\"#967858\"></rect><text x=\"189.47333333333336\" y=\"53.14\" text-anchor=\"middle\">?</text><text x=\"225\" y=\"206\" text-anchor=\"middle\">长 8 米</text><text x=\"285.6666666666667\" y=\"113\" text-anchor=\"start\">宽 12 米</text></svg><p class=\"scene-caption\">地面长宽按比例绘制；角上的未知正方形砖仅作规格示意，不表示已求出的边长。</p><figcaption>同规格正方形砖铺满，不切砖；先找最大整数边长</figcaption></figure>",
+          "<svg class=\"scene-svg\" viewBox=\"0 0 480 240\" role=\"img\" aria-label=\"同规格正方形砖铺满，不切砖；先找最大整数边长\"><title>同规格正方形砖铺满，不切砖；先找最大整数边长</title><defs><linearGradient id=\"scene-3-shine\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff9be\"></stop><stop offset=\".5\" stop-color=\"#f7c64d\"></stop><stop offset=\"1\" stop-color=\"#ca8a18\"></stop></linearGradient><linearGradient id=\"scene-3-blue\" x2=\"0\" y2=\"1\"><stop stop-color=\"#adddf9\"></stop><stop offset=\"1\" stop-color=\"#4694cc\"></stop></linearGradient><linearGradient id=\"scene-3-red\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffb09e\"></stop><stop offset=\"1\" stop-color=\"#d8584b\"></stop></linearGradient></defs><rect x=\"176.33333333333334\" y=\"35\" width=\"97.33333333333333\" height=\"146\" class=\"scene-shape\"></rect><rect x=\"176.33333333333334\" y=\"35\" width=\"26.28\" height=\"26.28\" fill=\"#f6d495\" stroke=\"#967858\"></rect><text x=\"189.47333333333336\" y=\"53.14\" text-anchor=\"middle\">?</text><text x=\"225\" y=\"206\" text-anchor=\"middle\">长 8 米</text><text x=\"285.6666666666667\" y=\"113\" text-anchor=\"start\">宽 12 米</text></svg>",
+          "<figure class=\"competition-scene\" data-scene-kind=\"scene-tiledRectangle\"><svg class=\"scene-svg\" viewBox=\"0 0 480 240\" role=\"img\" aria-label=\"同规格正方形砖铺满，不切砖；先找最大整数边长\"><title>同规格正方形砖铺满，不切砖；先找最大整数边长</title><defs><linearGradient id=\"scene-5-shine\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff9be\"></stop><stop offset=\".5\" stop-color=\"#f7c64d\"></stop><stop offset=\"1\" stop-color=\"#ca8a18\"></stop></linearGradient><linearGradient id=\"scene-5-blue\" x2=\"0\" y2=\"1\"><stop stop-color=\"#adddf9\"></stop><stop offset=\"1\" stop-color=\"#4694cc\"></stop></linearGradient><linearGradient id=\"scene-5-red\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffb09e\"></stop><stop offset=\"1\" stop-color=\"#d8584b\"></stop></linearGradient></defs><rect x=\"176.33333333333334\" y=\"35\" width=\"97.33333333333333\" height=\"146\" class=\"scene-shape\"></rect><rect x=\"176.33333333333334\" y=\"35\" width=\"26.28\" height=\"26.28\" fill=\"#f6d495\" stroke=\"#967858\"></rect><text x=\"189.47333333333336\" y=\"53.14\" text-anchor=\"middle\">?</text><text x=\"225\" y=\"206\" text-anchor=\"middle\">长 8 米</text><text x=\"285.6666666666667\" y=\"113\" text-anchor=\"start\">宽 12 米</text></svg><p class=\"scene-caption\">地面长宽按比例绘制；角上的未知正方形砖仅作规格示意，不表示已求出的边长。</p><figcaption>同规格正方形砖铺满，不切砖；先找最大整数边长</figcaption></figure>",
+          "<svg class=\"scene-svg\" viewBox=\"0 0 480 240\" role=\"img\" aria-label=\"同规格正方形砖铺满，不切砖；先找最大整数边长\"><title>同规格正方形砖铺满，不切砖；先找最大整数边长</title><defs><linearGradient id=\"scene-5-shine\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff9be\"></stop><stop offset=\".5\" stop-color=\"#f7c64d\"></stop><stop offset=\"1\" stop-color=\"#ca8a18\"></stop></linearGradient><linearGradient id=\"scene-5-blue\" x2=\"0\" y2=\"1\"><stop stop-color=\"#adddf9\"></stop><stop offset=\"1\" stop-color=\"#4694cc\"></stop></linearGradient><linearGradient id=\"scene-5-red\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffb09e\"></stop><stop offset=\"1\" stop-color=\"#d8584b\"></stop></linearGradient></defs><rect x=\"176.33333333333334\" y=\"35\" width=\"97.33333333333333\" height=\"146\" class=\"scene-shape\"></rect><rect x=\"176.33333333333334\" y=\"35\" width=\"26.28\" height=\"26.28\" fill=\"#f6d495\" stroke=\"#967858\"></rect><text x=\"189.47333333333336\" y=\"53.14\" text-anchor=\"middle\">?</text><text x=\"225\" y=\"206\" text-anchor=\"middle\">长 8 米</text><text x=\"285.6666666666667\" y=\"113\" text-anchor=\"start\">宽 12 米</text></svg>"
+        ]
+      }
+    ]
+  }
+}
