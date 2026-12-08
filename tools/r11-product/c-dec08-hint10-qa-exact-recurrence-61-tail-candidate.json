@@ -1,0 +1,95 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-10",
+  "scope": "Distinct exact QA recurrenceRemainders COMP-BFFFF649, default structured graph n=61, family-quantities terminal target H2 only. Same H2 observed for original misconceptions-0039/0040; not both wrongs independently diagnosed.",
+  "formal": "7468759d3131d1da06767da301d03c9116cbc02b",
+  "candidate": {
+    "sha": "048b1de61d4aa6d2a9410c0a73536338470d76ef",
+    "branch": "codex/r11-c-hint10-exact-recurrence-tail-candidate-20261208",
+    "parent": "7468759d3131d1da06767da301d03c9116cbc02b",
+    "rawSha": "e38f5afce29087868b4b161df416e14c0849c470da5b11db517e7027961c864e",
+    "packetSha": "52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28",
+    "files": [
+      {
+        "path": "qa/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a1d051a7cdbe5bd9dbb1c39bb7ce85cdc25412d4"
+      },
+      {
+        "path": "assets/final-integration/52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb304185a4224e5f75a507a908d7d22f737142f5"
+      }
+    ]
+  },
+  "originalIndependentCurrentH2": "578bc9633c5dd434c28fab78fa0d286bc295f545",
+  "inheritedPreserveWrongEvidence": {
+    "ref": "76c5ace2e008ebba5ede3d0edb57a7a2522758cd",
+    "actualMembers": [
+      "tools/r11-product/d2-dec08-m04-recurrence-exact-chromium.json",
+      "tools/r11-product/d2-dec08-m04-recurrence-exact-webkit.json"
+    ],
+    "notes": "Same multi-file commit also contains unrelated 0051 reload files; only these two recurrence browser raw files support preserved 63/67 wrong controls. Candidate has no input-dependent feedback or grading changes."
+  },
+  "integrity": {
+    "syntax": true,
+    "sourceAndTransportExactInverse": true,
+    "closedForm": "7 complete cycles × verified sum 9, plus verified tail sum 6 inclusive of final term gives 69; proposed H2 adds operations and boundary without any final numeric output. Check old/new compiled actual QA Graph+Extra+Final equals after inverse only the new H2.",
+    "cases": [
+      {
+        "family": "recurrenceRemainders",
+        "config": "default",
+        "terminal": "完整周期和加尾段和，共是多少？",
+        "typedAnswer": "69",
+        "prerequisites": [
+          "whole-cycles",
+          "cycle-sum",
+          "tail-sum"
+        ],
+        "nextHint": "把一个完整周期的余数和乘以刚确认的完整周期个数；再加上已经核对的尾段余数和。尾段从下一个周期的开头算起，题目指定的最后一项也要计入。",
+        "replaced": true
+      },
+      {
+        "family": "recurrenceRemainders",
+        "config": "default",
+        "terminal": "完整周期和加尾段和，共是多少？",
+        "typedAnswer": "67",
+        "prerequisites": [
+          "whole-cycles",
+          "cycle-sum",
+          "tail-sum"
+        ],
+        "nextHint": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "replaced": false
+      },
+      {
+        "family": "recurrenceRemainders",
+        "config": "other",
+        "terminal": "完整周期和加尾段和，共是多少？",
+        "typedAnswer": "69",
+        "prerequisites": [
+          "whole-cycles",
+          "cycle-sum",
+          "tail-sum"
+        ],
+        "nextHint": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "replaced": false
+      },
+      {
+        "family": "bells",
+        "config": "default",
+        "terminal": "两铃的共同周期是多少分钟？",
+        "typedAnswer": "8",
+        "prerequisites": [],
+        "nextHint": "从开始后的正时刻找两只铃各自周期的第一个公倍数。可以分别列出两种周期的倍数，再找第一次相同的时刻；不把两个周期直接相加。",
+        "replaced": false
+      }
+    ]
+  },
+  "status": "Isolated candidate only, D2 independently testing actual exact native control without wrong replay; no registration or release.",
+  "exclusions": [
+    "No broad HINT10, V12, original wrong-cause discrimination, ordinary or held angle change.",
+    "The new H2 is one target clue, not proof of separate feedback for 63 and 67."
+  ]
+}
