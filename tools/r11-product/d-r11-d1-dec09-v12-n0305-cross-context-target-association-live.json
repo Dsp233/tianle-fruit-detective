@@ -1,0 +1,30 @@
+{
+  "contract": "V12-MATH-10 original 385; N03.05 changed-condition dual-material target-association assertion only",
+  "browser": "actual official Chromium through supported visible UI",
+  "url": "https://dsp233.github.io/tianle-fruit-detective/amc8/index.html",
+  "prompt": "甲从1分钟起每3分钟，乙从2分钟起每4分钟，找首次重合；6×9格纸板每格2厘米，求最大方块实际边长。操作两套材料并选各自最小或最大目标。",
+  "expectedByIndependentReasoning": "{1,4,7,10} and {2,6,10} first meet at 10; gcd(6,9)=3 grid units translating to 6cm. The event is a minimum-time goal while tile size is a maximum-feasibility goal.",
+  "observedRing": "甲时刻1、4、7、10；乙时刻2、6、10，单位分钟; 10分 clicked",
+  "sameActualPaperState": "我填的实际边长：6厘米；我选最大边长：3格；已试 3可行、4有余、5有余、6有余。",
+  "cases": [
+    {
+      "utc": "2026-12-08T23:38:33.366Z",
+      "selected": [
+        "响铃目标：最大可行边长",
+        "切纸目标：最小正重合"
+      ],
+      "feedback": "共同要求两边都满足。下一次要排除0和更晚的重合；最大边长要铺满两边并排除所有更大的整数方案。",
+      "passed": false
+    },
+    {
+      "utc": "2026-12-08T23:38:34.231Z",
+      "selected": [
+        "响铃目标：最小正重合",
+        "切纸目标：最大可行边长"
+      ],
+      "feedback": "答对了！事件首次重合10分钟；纸板最大方块3格即6厘米。两故事的目标和基准分别核对。",
+      "passed": true
+    }
+  ],
+  "scope": "The combined two-material target classification is new compared with isolated N03.02/N03.04; paper inputs repeat one prior fixed transfer, so do not claim both materials were unseen or count this diagnostic as independent clean first pass. Neither timer nor signature."
+}
