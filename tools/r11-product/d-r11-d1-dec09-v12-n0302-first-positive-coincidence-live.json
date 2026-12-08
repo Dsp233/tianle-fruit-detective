@@ -1,0 +1,62 @@
+{
+  "contract": "V12-MATH-10 (original 385), one operational exercise assertion only; no whole contract signature",
+  "skill": "N03.02",
+  "stage": "练",
+  "environment": "cloud browser Chromium, actual official public site",
+  "url": "https://dsp233.github.io/tianle-fruit-detective/amc8/index.html",
+  "route": [
+    "进入数学侦探",
+    "家长查看",
+    "知识地图与联系",
+    "公因数与公倍数",
+    "N03.02 最小正重合",
+    "学：看概念",
+    "轮到我动手操作"
+  ],
+  "independentExpected": {
+    "commonTimes": [
+      0,
+      12,
+      24
+    ],
+    "firstPositive": 12,
+    "reason": "LCM(4,6)=12; 0 is origin; 24 is another LCM multiple. The only valid selection for the next chime is [12]."
+  },
+  "timeline": [
+    {
+      "utc": "2026-12-08T21:40:25.824Z",
+      "actions": "native six increments on A and four on B",
+      "observedAX": "甲时刻0、4、8、12、16、20、24；乙时刻0、6、12、18、24，单位分钟"
+    },
+    {
+      "utc": "2026-12-08T21:40:29.409Z",
+      "selected": [
+        24
+      ],
+      "reason": "要找0之后最早的重合，12先于24",
+      "observedAX": "共同要求两边都满足。下一次要排除0和更晚的重合；最大边长要铺满两边并排除所有更大的整数方案。"
+    },
+    {
+      "utc": "2026-12-08T21:40:35.440Z",
+      "selected": [
+        12,
+        24
+      ],
+      "reason": "要找0之后最早的重合，12先于24",
+      "observedAX": "共同要求两边都满足。下一次要排除0和更晚的重合；最大边长要铺满两边并排除所有更大的整数方案。"
+    },
+    {
+      "utc": "2026-12-08T21:40:38.641Z",
+      "selected": [
+        12
+      ],
+      "reason": "要找0之后最早的重合，12先于24",
+      "observedAX": "答对了！最早的正重合是12；0是出发时刻，24虽然重合却更晚。",
+      "continuationControl": "继续 →"
+    }
+  ],
+  "notClaimed": [
+    "No attempt to select 0; feedback explains exclusion.",
+    "No independent or delayed phase, no WebKit, no new signature."
+  ]
+}
