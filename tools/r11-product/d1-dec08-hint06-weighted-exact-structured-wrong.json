@@ -1,0 +1,965 @@
+{
+  "date": "2026-12-08",
+  "group": "D1",
+  "case": "original 0052 rule-weighted-score weighted-total:weighted-score seed1 rev3",
+  "formal": "c4b19548b684c8edb8a7d38ae48522e57d453b75",
+  "finding": "Exact legal same-target final structured `均分到甲的人数份，每人分数是多少？`, valid native prerequisites 55,48,7; original designed wrong 7/4 truly submitted in both Chromium and WebKit and rejected. Existing feedback is only generic quantity/unit and H2 adds no distinction between original combined four shares and A's one share. Independent correct target = 7 per representative share; do not leak the final answer in remediation. No hidden state, product expected-answer read, or main MCQ hacking. Scope only exact observed QA final node and actual generic guidance; no whole HINT06/10 count.",
+  "native": {
+    "chromium": {
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-weighted-score&configuration=weighted-total%3Aweighted-score&seed=1&generatorRevision=3",
+      "status": 200,
+      "entrySHA256": "05580f021491ee6b9caf29e2603cead45c3b5fd4f180603a639c70eeebd4dac8",
+      "after": "c4b19548b684c8edb8a7d38ae48522e57d453b75",
+      "nodes": [
+        {
+          "prompt": "用人数份与平均数还原代表组总分。",
+          "value": "55",
+          "independentDerivation": "(1+3)*55/4=55",
+          "designedWrong": false
+        },
+        {
+          "prompt": "乙代表组总分是多少？",
+          "value": "48",
+          "independentDerivation": "3*16=48",
+          "designedWrong": false
+        },
+        {
+          "prompt": "扣去乙，甲代表组总分是多少？",
+          "value": "7",
+          "independentDerivation": "55−48=7",
+          "designedWrong": false
+        },
+        {
+          "prompt": "均分到甲的人数份，每人分数是多少？",
+          "value": "7/4",
+          "independentDerivation": "Designed wrong (55−48)/4=7/4; correct remaining 7 across one red share",
+          "designedWrong": true
+        }
+      ],
+      "before": "c4b19548b684c8edb8a7d38ae48522e57d453b75",
+      "vis": [
+        {
+          "step": "NATIVE-GRADED-NODE-3",
+          "text": "\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿\n",
+          "controls": [
+            [
+              "topicExit",
+              "← 换主题",
+              false
+            ],
+            [
+              "topicPrevious",
+              "← 上一题",
+              true
+            ],
+            [
+              "competitionRead",
+              "🔊",
+              false
+            ],
+            [
+              "competitionHint",
+              "提示",
+              false
+            ],
+            [
+              "competitionPick",
+              "12",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "5",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "7",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "14",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "6",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionModelToggle",
+              "选择我的工具 / 写数量关系",
+              false
+            ],
+            [
+              "check",
+              "检查答案 ✓",
+              false
+            ],
+            [
+              "learnerSketchOpen",
+              "自己画一张关系草图",
+              false
+            ],
+            [
+              "reasoningCheck",
+              "确认这一步",
+              false
+            ],
+            [
+              "reasoningHint",
+              "给当前步骤一点提示",
+              false
+            ],
+            [
+              "reasoningRead",
+              "🔊 听当前目标",
+              false
+            ],
+            [
+              "competitionPauseSpeech",
+              "暂停 / 继续朗读",
+              false
+            ],
+            [
+              "competitionStopSpeech",
+              "停止",
+              false
+            ],
+            [
+              "reasoningReset",
+              "重新建图",
+              false
+            ],
+            [
+              "reasoningClose",
+              "收起，保留草稿",
+              false
+            ],
+            [
+              "topicSkip",
+              "先跳过，保留草稿",
+              false
+            ],
+            [
+              "competitionShowSolution",
+              "查看解法",
+              false
+            ],
+            [
+              "competitionCompareVariation",
+              "比较条件变化",
+              false
+            ],
+            [
+              "competitionIndependentVariation",
+              "单独做变式",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "NATIVE-HINT-1",
+          "text": "\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n均分到甲的人数份，每人分数是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿\n",
+          "controls": [
+            [
+              "topicExit",
+              "← 换主题",
+              false
+            ],
+            [
+              "topicPrevious",
+              "← 上一题",
+              true
+            ],
+            [
+              "competitionRead",
+              "🔊",
+              false
+            ],
+            [
+              "competitionHint",
+              "提示",
+              false
+            ],
+            [
+              "competitionPick",
+              "12",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "5",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "7",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "14",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "6",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionModelToggle",
+              "选择我的工具 / 写数量关系",
+              false
+            ],
+            [
+              "check",
+              "检查答案 ✓",
+              false
+            ],
+            [
+              "learnerSketchOpen",
+              "自己画一张关系草图",
+              false
+            ],
+            [
+              "reasoningCheck",
+              "确认这一步",
+              false
+            ],
+            [
+              "reasoningHint",
+              "给当前步骤一点提示",
+              false
+            ],
+            [
+              "reasoningRead",
+              "🔊 听当前目标",
+              false
+            ],
+            [
+              "competitionPauseSpeech",
+              "暂停 / 继续朗读",
+              false
+            ],
+            [
+              "competitionStopSpeech",
+              "停止",
+              false
+            ],
+            [
+              "reasoningReset",
+              "重新建图",
+              false
+            ],
+            [
+              "reasoningClose",
+              "收起，保留草稿",
+              false
+            ],
+            [
+              "topicSkip",
+              "先跳过，保留草稿",
+              false
+            ],
+            [
+              "competitionShowSolution",
+              "查看解法",
+              false
+            ],
+            [
+              "competitionCompareVariation",
+              "比较条件变化",
+              false
+            ],
+            [
+              "competitionIndependentVariation",
+              "单独做变式",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "NATIVE-HINT-2",
+          "text": "\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿\n",
+          "controls": [
+            [
+              "topicExit",
+              "← 换主题",
+              false
+            ],
+            [
+              "topicPrevious",
+              "← 上一题",
+              true
+            ],
+            [
+              "competitionRead",
+              "🔊",
+              false
+            ],
+            [
+              "competitionHint",
+              "提示",
+              false
+            ],
+            [
+              "competitionPick",
+              "12",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "5",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "7",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "14",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "6",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionModelToggle",
+              "选择我的工具 / 写数量关系",
+              false
+            ],
+            [
+              "check",
+              "检查答案 ✓",
+              false
+            ],
+            [
+              "learnerSketchOpen",
+              "自己画一张关系草图",
+              false
+            ],
+            [
+              "reasoningCheck",
+              "确认这一步",
+              false
+            ],
+            [
+              "reasoningHint",
+              "提示已用完",
+              false
+            ],
+            [
+              "reasoningRead",
+              "🔊 听当前目标",
+              false
+            ],
+            [
+              "competitionPauseSpeech",
+              "暂停 / 继续朗读",
+              false
+            ],
+            [
+              "competitionStopSpeech",
+              "停止",
+              false
+            ],
+            [
+              "reasoningExample",
+              "看这一步示范",
+              false
+            ],
+            [
+              "reasoningReset",
+              "重新建图",
+              false
+            ],
+            [
+              "reasoningClose",
+              "收起，保留草稿",
+              false
+            ],
+            [
+              "topicSkip",
+              "先跳过，保留草稿",
+              false
+            ],
+            [
+              "competitionShowSolution",
+              "查看解法",
+              false
+            ],
+            [
+              "competitionCompareVariation",
+              "比较条件变化",
+              false
+            ],
+            [
+              "competitionIndependentVariation",
+              "单独做变式",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "webkit": {
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-weighted-score&configuration=weighted-total%3Aweighted-score&seed=1&generatorRevision=3",
+      "status": 200,
+      "entrySHA256": "05580f021491ee6b9caf29e2603cead45c3b5fd4f180603a639c70eeebd4dac8",
+      "after": "c4b19548b684c8edb8a7d38ae48522e57d453b75",
+      "nodes": [
+        {
+          "prompt": "用人数份与平均数还原代表组总分。",
+          "value": "55",
+          "independentDerivation": "(1+3)*55/4=55",
+          "designedWrong": false
+        },
+        {
+          "prompt": "乙代表组总分是多少？",
+          "value": "48",
+          "independentDerivation": "3*16=48",
+          "designedWrong": false
+        },
+        {
+          "prompt": "扣去乙，甲代表组总分是多少？",
+          "value": "7",
+          "independentDerivation": "55−48=7",
+          "designedWrong": false
+        },
+        {
+          "prompt": "均分到甲的人数份，每人分数是多少？",
+          "value": "7/4",
+          "independentDerivation": "Designed wrong (55−48)/4=7/4; correct remaining 7 across one red share",
+          "designedWrong": true
+        }
+      ],
+      "before": "c4b19548b684c8edb8a7d38ae48522e57d453b75",
+      "vis": [
+        {
+          "step": "NATIVE-GRADED-NODE-3",
+          "text": "\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿\n",
+          "controls": [
+            [
+              "topicExit",
+              "← 换主题",
+              false
+            ],
+            [
+              "topicPrevious",
+              "← 上一题",
+              true
+            ],
+            [
+              "competitionRead",
+              "🔊",
+              false
+            ],
+            [
+              "competitionHint",
+              "提示",
+              false
+            ],
+            [
+              "competitionPick",
+              "7",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "5",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "14",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "12",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "6",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionModelToggle",
+              "选择我的工具 / 写数量关系",
+              false
+            ],
+            [
+              "check",
+              "检查答案 ✓",
+              false
+            ],
+            [
+              "learnerSketchOpen",
+              "自己画一张关系草图",
+              false
+            ],
+            [
+              "reasoningCheck",
+              "确认这一步",
+              false
+            ],
+            [
+              "reasoningHint",
+              "给当前步骤一点提示",
+              false
+            ],
+            [
+              "reasoningRead",
+              "🔊 听当前目标",
+              false
+            ],
+            [
+              "competitionPauseSpeech",
+              "暂停 / 继续朗读",
+              false
+            ],
+            [
+              "competitionStopSpeech",
+              "停止",
+              false
+            ],
+            [
+              "reasoningReset",
+              "重新建图",
+              false
+            ],
+            [
+              "reasoningClose",
+              "收起，保留草稿",
+              false
+            ],
+            [
+              "topicSkip",
+              "先跳过，保留草稿",
+              false
+            ],
+            [
+              "competitionShowSolution",
+              "查看解法",
+              false
+            ],
+            [
+              "competitionCompareVariation",
+              "比较条件变化",
+              false
+            ],
+            [
+              "competitionIndependentVariation",
+              "单独做变式",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "NATIVE-HINT-1",
+          "text": "\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n均分到甲的人数份，每人分数是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿\n",
+          "controls": [
+            [
+              "topicExit",
+              "← 换主题",
+              false
+            ],
+            [
+              "topicPrevious",
+              "← 上一题",
+              true
+            ],
+            [
+              "competitionRead",
+              "🔊",
+              false
+            ],
+            [
+              "competitionHint",
+              "提示",
+              false
+            ],
+            [
+              "competitionPick",
+              "7",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "5",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "14",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "12",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "6",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionModelToggle",
+              "选择我的工具 / 写数量关系",
+              false
+            ],
+            [
+              "check",
+              "检查答案 ✓",
+              false
+            ],
+            [
+              "learnerSketchOpen",
+              "自己画一张关系草图",
+              false
+            ],
+            [
+              "reasoningCheck",
+              "确认这一步",
+              false
+            ],
+            [
+              "reasoningHint",
+              "给当前步骤一点提示",
+              false
+            ],
+            [
+              "reasoningRead",
+              "🔊 听当前目标",
+              false
+            ],
+            [
+              "competitionPauseSpeech",
+              "暂停 / 继续朗读",
+              false
+            ],
+            [
+              "competitionStopSpeech",
+              "停止",
+              false
+            ],
+            [
+              "reasoningReset",
+              "重新建图",
+              false
+            ],
+            [
+              "reasoningClose",
+              "收起，保留草稿",
+              false
+            ],
+            [
+              "topicSkip",
+              "先跳过，保留草稿",
+              false
+            ],
+            [
+              "competitionShowSolution",
+              "查看解法",
+              false
+            ],
+            [
+              "competitionCompareVariation",
+              "比较条件变化",
+              false
+            ],
+            [
+              "competitionIndependentVariation",
+              "单独做变式",
+              false
+            ]
+          ]
+        },
+        {
+          "step": "NATIVE-HINT-2",
+          "text": "\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿\n",
+          "controls": [
+            [
+              "topicExit",
+              "← 换主题",
+              false
+            ],
+            [
+              "topicPrevious",
+              "← 上一题",
+              true
+            ],
+            [
+              "competitionRead",
+              "🔊",
+              false
+            ],
+            [
+              "competitionHint",
+              "提示",
+              false
+            ],
+            [
+              "competitionPick",
+              "7",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "5",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "14",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "12",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionPick",
+              "6",
+              false
+            ],
+            [
+              "competitionEliminate",
+              "划掉",
+              false
+            ],
+            [
+              "competitionModelToggle",
+              "选择我的工具 / 写数量关系",
+              false
+            ],
+            [
+              "check",
+              "检查答案 ✓",
+              false
+            ],
+            [
+              "learnerSketchOpen",
+              "自己画一张关系草图",
+              false
+            ],
+            [
+              "reasoningCheck",
+              "确认这一步",
+              false
+            ],
+            [
+              "reasoningHint",
+              "提示已用完",
+              false
+            ],
+            [
+              "reasoningRead",
+              "🔊 听当前目标",
+              false
+            ],
+            [
+              "competitionPauseSpeech",
+              "暂停 / 继续朗读",
+              false
+            ],
+            [
+              "competitionStopSpeech",
+              "停止",
+              false
+            ],
+            [
+              "reasoningExample",
+              "看这一步示范",
+              false
+            ],
+            [
+              "reasoningReset",
+              "重新建图",
+              false
+            ],
+            [
+              "reasoningClose",
+              "收起，保留草稿",
+              false
+            ],
+            [
+              "topicSkip",
+              "先跳过，保留草稿",
+              false
+            ],
+            [
+              "competitionShowSolution",
+              "查看解法",
+              false
+            ],
+            [
+              "competitionCompareVariation",
+              "比较条件变化",
+              false
+            ],
+            [
+              "competitionIndependentVariation",
+              "单独做变式",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
