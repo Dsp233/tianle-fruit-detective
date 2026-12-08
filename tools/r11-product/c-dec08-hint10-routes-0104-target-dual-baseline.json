@@ -1,0 +1,279 @@
+{
+  "contract": "HINT-10 row 467",
+  "scope": "routes-0104 exact final target node only",
+  "records": {
+    "result.json": {
+      "formal": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "entrySHA256": "bc5c4f50ebb0eacb27e9ae68d1c7c0cf13326b91996c402d3be849b2e0b2dacc",
+      "original": {
+        "routeCaseId": "routes-0104",
+        "familyId": "repeatedMachine",
+        "configurationId": "repeatedMachine",
+        "routeId": "family-quantities",
+        "taskId": "COMP-93D38916",
+        "recipe": {
+          "familyId": "repeatedMachine",
+          "configuration": "repeatedMachine",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "nodeId": "target",
+        "nodePrompt": "再逆推第一次操作前，原输入是多少？",
+        "prompt": "机器每次把输入乘 3，再加 6。一个数连续通过机器两次后得到 132。最初输入是多少？ 🔊",
+        "h1": "再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h1IsNodePromptPlusGeneric": true,
+        "fixedCaseKey": false
+      },
+      "observations": {
+        "chromium": {
+          "version": "153.0.8010.0",
+          "actualQA": {
+            "familyId": "repeatedMachine",
+            "configuration": "repeatedMachine",
+            "seed": 1,
+            "generatorRevision": 3,
+            "taskId": "COMP-93D38916"
+          },
+          "actualSupportedPrerequisite": {
+            "node": "undo-final-add",
+            "entered": "126",
+            "oracle": "132 minus 6 = 126",
+            "actualMid": "undo-second",
+            "enteredSecond": "42",
+            "secondOracle": "126 divided by 3 = 42",
+            "targetAfter": "target"
+          },
+          "before": {
+            "id": "COMP-93D38916",
+            "route": "family-quantities",
+            "node": "target",
+            "hints": [
+              "再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n最终输出先移除最后的固定加数，剩多少？（你的确认）\n126\n从最终输出逆推第二次操作前的数。（你的确认）\n42\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n再逆推第一次操作前，原输入是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 "
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH1": {
+            "id": "COMP-93D38916",
+            "route": "family-quantities",
+            "node": "target",
+            "hints": [
+              "再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n最终输出先移除最后的固定加数，剩多少？（你的确认）\n126\n从最终输出逆推第二次操作前的数。（你的确认）\n42\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n再逆推第一次操作前，原输入是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 "
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH2": {
+            "id": "COMP-93D38916",
+            "route": "family-quantities",
+            "node": "target",
+            "hints": [
+              "再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n最终输出先移除最后的固定加数，剩多少？（你的确认）\n126\n从最终输出逆推第二次操作前的数。（你的确认）\n42\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n再逆推第一次操作前，原输入是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 "
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "network": [
+            {
+              "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28.json",
+              "status": 200,
+              "sha256": "52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28"
+            }
+          ],
+          "noOverlays": true
+        }
+      },
+      "identityAfter": {
+        "mode": "release",
+        "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+      },
+      "scope": "actual authorized QA route, exact target, no prior hint replay, no main submission; Chromium exact entry/packet bytes, WebKit actual native HTTP 200"
+    },
+    "webkit.json": {
+      "formal": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4",
+      "entrySHA256": "bc5c4f50ebb0eacb27e9ae68d1c7c0cf13326b91996c402d3be849b2e0b2dacc",
+      "original": {
+        "routeCaseId": "routes-0104",
+        "familyId": "repeatedMachine",
+        "configurationId": "repeatedMachine",
+        "routeId": "family-quantities",
+        "taskId": "COMP-93D38916",
+        "recipe": {
+          "familyId": "repeatedMachine",
+          "configuration": "repeatedMachine",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "nodeId": "target",
+        "nodePrompt": "再逆推第一次操作前，原输入是多少？",
+        "prompt": "机器每次把输入乘 3，再加 6。一个数连续通过机器两次后得到 132。最初输入是多少？ 🔊",
+        "h1": "再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h1IsNodePromptPlusGeneric": true,
+        "fixedCaseKey": false
+      },
+      "observations": {
+        "webkit": {
+          "version": "26.0",
+          "actualQA": {
+            "familyId": "repeatedMachine",
+            "configuration": "repeatedMachine",
+            "seed": 1,
+            "generatorRevision": 3,
+            "taskId": "COMP-93D38916"
+          },
+          "actualSupportedPrerequisite": {
+            "node": "undo-final-add",
+            "entered": "126",
+            "oracle": "132 minus 6 = 126",
+            "actualMid": "undo-second",
+            "enteredSecond": "42",
+            "secondOracle": "126 divided by 3 = 42",
+            "targetAfter": "target"
+          },
+          "before": {
+            "id": "COMP-93D38916",
+            "route": "family-quantities",
+            "node": "target",
+            "hints": [
+              "再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n\n最终输出先移除最后的固定加数，剩多少？（你的确认）\n126\n从最终输出逆推第二次操作前的数。（你的确认）\n42\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n再逆推第一次操作前，原输入是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 "
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH1": {
+            "id": "COMP-93D38916",
+            "route": "family-quantities",
+            "node": "target",
+            "hints": [
+              "再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n\n最终输出先移除最后的固定加数，剩多少？（你的确认）\n126\n从最终输出逆推第二次操作前的数。（你的确认）\n42\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n再逆推第一次操作前，原输入是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 "
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "visibleH2": {
+            "id": "COMP-93D38916",
+            "route": "family-quantities",
+            "node": "target",
+            "hints": [
+              "再逆推第一次操作前，原输入是多少？ 想想题干中哪条条件能帮助你。",
+              "把涉及同一量的条件放在一起；先只核对当前目标。"
+            ],
+            "text": "我的数量关系\n\n\n最终输出先移除最后的固定加数，剩多少？（你的确认）\n126\n从最终输出逆推第二次操作前的数。（你的确认）\n42\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n再逆推第一次操作前，原输入是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+            "figures": [
+              [
+                "figure",
+                null,
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 已确认的量与条件依赖；尚未确认的量留空"
+              ],
+              [
+                "svg",
+                "已确认的量与条件依赖；尚未确认的量留空",
+                "已确认的量与条件依赖；尚未确认的量留空最终输出先移除最后的固定加数，剩多少？（你的确认）126 从最终输出逆推第二次操作前的数。（你的确认）42 "
+              ]
+            ],
+            "inputs": [
+              ""
+            ],
+            "attempts": 0
+          },
+          "network": [
+            {
+              "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28.json",
+              "status": 200,
+              "contentAddressFromURL": "52e2f9e3fbcecb0a44fad434101c29aab2284e4e1abb07e8f3868c5cb8749b28"
+            }
+          ],
+          "noOverlays": true
+        }
+      },
+      "identityAfter": {
+        "mode": "release",
+        "sourceSha": "6c1d5e8fd7a1851ab9ae5956ceb8135bba5f2ef4"
+      },
+      "scope": "actual authorized QA route, exact target, no prior hint replay, no main submission; Chromium exact entry/packet bytes, WebKit actual native HTTP 200"
+    }
+  },
+  "ruling": "Both engines showed generic H2 after native structure-only confirmations of 126 and 42. The remaining step needs starting from the already established intermediate quantity, subtracting the fixed addition, then dividing by the multiplier. No earlier hints displayed, target kept blank, no main submissions, no wider decision."
+}
