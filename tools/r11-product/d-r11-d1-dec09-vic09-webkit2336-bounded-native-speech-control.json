@@ -1,0 +1,40 @@
+{
+  "contract": "VIC09, environment control only, not product replay or signature",
+  "actualExecutable": "Playwright packaged WebKit-2336, reported browser 26.5, Linux GTK runner",
+  "previousControl": "2227 WebKit bare speech control / 0c6822b2",
+  "isolation": "Bounded local synthetic set_content only. No production code/data/network navigation. New touch browser context, no clock changes, no simulated synthesis backend. Standard disposable command runner.",
+  "actual": [
+    {
+      "at": 1796772249.2835124,
+      "phase": "console",
+      "text": "neutral clicked"
+    },
+    {
+      "at": 1796772249.2924986,
+      "phase": "neutral tap",
+      "version": "26.5",
+      "output": "正常",
+      "api": [
+        "object",
+        "function"
+      ]
+    },
+    {
+      "at": 1796772249.326359,
+      "phase": "console",
+      "text": "voice click arrived"
+    },
+    {
+      "at": 1796772249.3265681,
+      "phase": "console",
+      "text": "before speak"
+    }
+  ],
+  "actualError": "Locator.tap: Timeout 7000ms exceeded. Button resolved, visible/enabled/stable, scrolled, performing tap action.",
+  "notObserved": [
+    "returned from speechSynthesis.speak()",
+    "native start/error/end callback",
+    "document after speech"
+  ],
+  "conclusion": "Unlike 2227 failing some browser navigation, 2336 launches and normal touch works. The separately isolated native synth call still hangs; mere API availability is not actual voice capability. Do not repeat the product speech test in this runtime. Does not establish a product defect or sign VIC09."
+}
