@@ -1,0 +1,103 @@
+{
+  "contract": "HINT-10 row467",
+  "scope": "Original routes-0077 parityPermutations first-odd-transfer seed1 rev4, family-quantities gap-selection only, no other hints",
+  "records": {
+    "chromium": {
+      "actualHints": [
+        "给空隙编号，递增列全 4 个不同空隙的选择，有几种？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "figureMeaningBefore": "已确认的量与条件依赖；尚未确认的量留空1到题目上限的奇数有几个？（你的确认）4 第 1 个位置还有多少个不同对象可选？（你的确认）4 第 2 个位置还有多少个不同对象可选？（你的确认）3 第 3 个位置还有多少个不同对象可选？（你的确认）2 第 4 个位置还有多少个不同对象可选？（你的确认）1 把每个位置的合法选择逐层配对，完整顺序有多少种？（你的确认）24 奇数排好后，两端和中间共几个空隙？（你的确认）5 已确认的量与条件依赖；尚未确认的量留空",
+      "beforeHint": "gap-selection",
+      "nativeControl": "5",
+      "prerequisites": [
+        [
+          "odd-count",
+          "4",
+          "odd-choice-1"
+        ],
+        [
+          "odd-choice-1",
+          "4",
+          "odd-choice-2"
+        ],
+        [
+          "odd-choice-2",
+          "3",
+          "odd-choice-3"
+        ],
+        [
+          "odd-choice-3",
+          "2",
+          "odd-choice-4"
+        ],
+        [
+          "odd-choice-4",
+          "1",
+          "odd-orders"
+        ],
+        [
+          "odd-orders",
+          "24",
+          "gaps"
+        ],
+        [
+          "gaps",
+          "5",
+          "gap-selection"
+        ]
+      ],
+      "SHA256Raw": "69db1f90edbc5d1cbb8f572eeaf1d42d0671f0ec23b0f8204638ebb75301e318",
+      "gzipBase64": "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"
+    },
+    "webkit": {
+      "actualHints": [
+        "给空隙编号，递增列全 4 个不同空隙的选择，有几种？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "figureMeaningBefore": "已确认的量与条件依赖；尚未确认的量留空1到题目上限的奇数有几个？（你的确认）4 第 1 个位置还有多少个不同对象可选？（你的确认）4 第 2 个位置还有多少个不同对象可选？（你的确认）3 第 3 个位置还有多少个不同对象可选？（你的确认）2 第 4 个位置还有多少个不同对象可选？（你的确认）1 把每个位置的合法选择逐层配对，完整顺序有多少种？（你的确认）24 奇数排好后，两端和中间共几个空隙？（你的确认）5 已确认的量与条件依赖；尚未确认的量留空",
+      "beforeHint": "gap-selection",
+      "nativeControl": "5",
+      "prerequisites": [
+        [
+          "odd-count",
+          "4",
+          "odd-choice-1"
+        ],
+        [
+          "odd-choice-1",
+          "4",
+          "odd-choice-2"
+        ],
+        [
+          "odd-choice-2",
+          "3",
+          "odd-choice-3"
+        ],
+        [
+          "odd-choice-3",
+          "2",
+          "odd-choice-4"
+        ],
+        [
+          "odd-choice-4",
+          "1",
+          "odd-orders"
+        ],
+        [
+          "odd-orders",
+          "24",
+          "gaps"
+        ],
+        [
+          "gaps",
+          "5",
+          "gap-selection"
+        ]
+      ],
+      "SHA256Raw": "44ad392100a9366e4eb0b94b5e2b0b8bea8a7fbc172b0c5bf677f9479974e3cf",
+      "gzipBase64": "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"
+    }
+  },
+  "ruling": "Formal real Chromium/WebKit accept seven legitimately confirmed prerequisites, preserve figure and blank, show generic H2, then accept independently derived 5 placement subsets and advance to even-ordering phase. Main untouched. The H2 needs a one-to-one rule: every allowed selection is identified by the gap not used, and choosing the positions does not yet count orders of the even numbers. No whole closure, other route or production change."
+}
