@@ -1,0 +1,308 @@
+{
+  "scope": "Current source fingerprint prune + targeted prioritized residual read, not new governance",
+  "formal": "027d75d4c8dae18443cfe7c5593bb0d28a05d740",
+  "qaGraphPacketRawSha": "032098d4fa32bc23933056495774a533613e270d376244a1af2f2402e094a940",
+  "qaPacketSha": "b3f397c1b96ed5e5ec17c34b991ad25bb651af0564e2ba08c1583d0e4791af66",
+  "historical": "1157cfa3259dceab4f23b47a69d81b0f7e79c73e",
+  "classification": {
+    "suppressedFromDuplicateQaRerun": [
+      {
+        "exact": [
+          "routes-0100",
+          "mapScale",
+          "mapScale",
+          "family-quantities",
+          "same-length-factor",
+          "两地图表示同一实际长度，图上长度倍率是多少？",
+          false
+        ],
+        "officialH2": "实际是同一条路，这一步只比两张图上的长度。把甲图上的长度当作基准，乙图上的长度当作比较量，再找题干中从甲图到乙图所用的倍率。",
+        "independentPublic": "d1-dec06-203-hint10-four-node-public-retest.json@28139864"
+      },
+      {
+        "exact": [
+          "routes-0112",
+          "machineOrder",
+          "machineOrder",
+          "input-cancellation",
+          "AB-extra",
+          "先甲后乙时，原输入的共同倍数之外增加多少？",
+          false
+        ],
+        "officialH2": "先只跟踪甲最后加进去的那部分。它进入乙之后也要参加乙的乘法；随后再加上乙最后加进去的量。暂时不用算原输入那一部分。",
+        "independentPublic": "d1-dec06-203-hint10-four-node-public-retest.json@28139864"
+      },
+      {
+        "exact": [
+          "routes-0112",
+          "machineOrder",
+          "machineOrder",
+          "input-cancellation",
+          "BA-extra",
+          "先乙后甲时，原输入的共同倍数之外增加多少？",
+          true
+        ],
+        "officialH2": "先只跟踪乙最后加进去的那部分。它进入甲之后也要参加甲的乘法；随后再加上甲最后加进去的量。暂时不用算原输入那一部分。",
+        "independentPublic": "d1-dec06-203-hint10-four-node-public-retest.json@28139864"
+      },
+      {
+        "exact": [
+          "routes-0184",
+          "rule-join-piece",
+          "joined-length:join-piece",
+          "family-quantities",
+          "overlap-total",
+          "这些连接处合计扣去多少长度？",
+          true
+        ],
+        "officialH2": "从长条的一端数到另一端，相邻接缝每处只数一次。不要把展示板的块数当成接缝数；用接缝数乘每处重叠的长度。",
+        "independentPublic": "d1-dec06-203-hint10-four-node-public-retest.json@28139864"
+      },
+      {
+        "exact": [
+          "routes-0011",
+          "oppositeScale",
+          "oppositeScale",
+          "representative-area",
+          "original-area",
+          "取原长为比例分母，原长方形面积是多少？",
+          false
+        ],
+        "officialH2": "题目给的是原宽。把你刚取作代表的原长乘原宽，得到保持不变的面积；这一步先不用新宽。",
+        "independentPublic": "56dfbe510c42d7b1f824cbbfda50199161af3603 with D1 fb5be6c1 at 027d75d4"
+      },
+      {
+        "exact": [
+          "routes-0021",
+          "fixedPerimeter",
+          "fixedPerimeter",
+          "move-one",
+          "half-perimeter",
+          "保持周长时，长宽和是多少？",
+          false
+        ],
+        "officialH2": "周长包含两条长和两条宽，相当于两组一样的“长加宽”。先把题目给的周长平分成这两组，只取一组。",
+        "independentPublic": "56dfbe510c42d7b1f824cbbfda50199161af3603 with D1 fb5be6c1 at 027d75d4"
+      },
+      {
+        "exact": [
+          "routes-0001",
+          "reverseDigits",
+          "reverseDigits",
+          "family-quantities",
+          "smaller-digit",
+          "结合数字和与数字差，较小的个位数字是多少？",
+          true
+        ],
+        "officialH2": "把题中两个数字的和画成两部分：个位一份，十位比个位多刚才求出的数字差。先从数字和里减去多出的部分，再把余下的两份平分。",
+        "independentPublic": "d1-dec07-bb58391c-five-exact-qa-hint10-public.json@28139864"
+      },
+      {
+        "exact": [
+          "routes-0025",
+          "circleRoute",
+          "circleRoute",
+          "family-quantities",
+          "other-arc",
+          "另一方向的补弧有几个小段？",
+          false
+        ],
+        "officialH2": "顺时针弧和另一方向的补弧正好围成一整圈。先只数小段，用整圈的小段总数减去题目给的顺时针段数，不必先换成米。",
+        "independentPublic": "d1-dec07-bb58391c-five-exact-qa-hint10-public.json@28139864"
+      },
+      {
+        "exact": [
+          "routes-0061",
+          "natural-angleRatio",
+          "natural-angleRatio",
+          "family-quantities",
+          "one-angle-part",
+          "一份多少度？",
+          true
+        ],
+        "officialH2": "把三个比数相加，得到三个内角合起来共有多少份。三角形内角和是 180°，用 180° 除以这个总份数，先求一份。",
+        "independentPublic": "d1-dec07-bb58391c-five-exact-qa-hint10-public.json@28139864"
+      },
+      {
+        "exact": [
+          "routes-0137",
+          "circleRingRatio",
+          "circleRingRatio",
+          "family-quantities",
+          "inner-squared",
+          "小圆面积中的半径平方是多少？",
+          false
+        ],
+        "officialH2": "只看小圆：把题目给的小圆半径乘它自己。两个圆面积里都有同一个 π，这一步先求半径平方，不要误用大圆半径。",
+        "independentPublic": "d1-dec07-bb58391c-five-exact-qa-hint10-public.json@28139864"
+      },
+      {
+        "exact": [
+          "routes-0173",
+          "worstCaseColors",
+          "worstCaseColors",
+          "family-quantities",
+          "maximum-failure",
+          "仍可能失败的最多抽取总数是多少？",
+          true
+        ],
+        "officialH2": "把每种颜色分别看：未达到题设同色目标时，每色最多取到比目标少一个，但也不能超过袋里实有的个数。把各色还能取的数量相加；这一步先不加保证成功的那一个。",
+        "independentPublic": "d1-dec07-bb58391c-five-exact-qa-hint10-public.json@28139864"
+      }
+    ],
+    "sourceMapOnlyNotIndependentPass": [
+      {
+        "exact": [
+          "routes-0012",
+          "balanceCancel",
+          "balanceCancel",
+          "family-quantities",
+          "extra-boxes",
+          "移除相同部分后，两边相差几个盒子？",
+          true
+        ],
+        "officialH2": "从两边各移走与盒子较少的一边同样多的盒子。只看盒子较多的一边还留下几个；砝码的克数不是盒子个数。"
+      },
+      {
+        "exact": [
+          "routes-0072",
+          "overlapProbability",
+          "overlapProbability",
+          "three-regions",
+          "shared-width",
+          "共享区域的宽是多少？",
+          false
+        ],
+        "officialH2": "只看水平方向：第二块方形向右移过的那一段不会重叠。用边长减去水平位移；向上移动的量留给共享高度。"
+      },
+      {
+        "exact": [
+          "routes-0124",
+          "rectangleDiagonalArea",
+          "rectangleDiagonalArea",
+          "family-quantities",
+          "rectangle-area",
+          "整个长方形的面积是多少？",
+          false
+        ],
+        "officialH2": "这一小步先求完整长方形。把长和宽相乘；对角线把面积平分，是下一小步才用的条件。"
+      },
+      {
+        "exact": [
+          "routes-0195",
+          "threeGroupBalance",
+          "main",
+          "reference-B",
+          "unit-B",
+          "同样的一份，也就是乙组，有多少人？",
+          true
+        ],
+        "officialH2": "先用已经去掉多余量、补回不足量的净总人数。把这个净总量平均分到刚才数出的相同份数，每一份就是乙组。"
+      },
+      {
+        "exact": [
+          "routes-0201",
+          "threeGroupBalance",
+          "change-ratio-reference",
+          "reference-B",
+          "unit-B",
+          "同样的一份，也就是乙组，有多少人？",
+          true
+        ],
+        "officialH2": "先用已经去掉多余量、补回不足量的净总人数。把这个净总量平均分到刚才数出的相同份数，每一份就是乙组。"
+      },
+      {
+        "exact": [
+          "routes-0002",
+          "reverseDigits",
+          "reverseDigits",
+          "digit-pairs",
+          "candidate-count",
+          "数字和满足题目且十位大于个位的两位数有几个？",
+          false
+        ],
+        "officialH2": "按十位从小到大列。每选一个十位，就用题目给的数字和减去十位求个位；检验个位是一个数字而且小于十位，然后只数保留下的数。"
+      },
+      {
+        "exact": [
+          "routes-0198",
+          "threeGroupBalance",
+          "change-difference-direction",
+          "reference-B",
+          "unit-B",
+          "同样的一份，也就是乙组，有多少人？",
+          true
+        ],
+        "officialH2": "先用已经去掉多余量、补回不足量的净总人数。把这个净总量平均分到刚才数出的相同份数，每一份就是乙组。"
+      },
+      {
+        "exact": [
+          "routes-0069",
+          "cubeProbability",
+          "cubeProbability",
+          "family-quantities",
+          "one-edge",
+          "每条棱除去两角，还剩多少块？",
+          true
+        ],
+        "officialH2": "沿一条棱从一角数到另一角。两端各是一块角上的小立方体，从这条棱的总块数中各扣去一块，只数中间。"
+      },
+      {
+        "exact": [
+          "routes-0069",
+          "cubeProbability",
+          "cubeProbability",
+          "family-quantities",
+          "all-edges",
+          "有多少条棱？",
+          true
+        ],
+        "officialH2": "把外棱分为上面一圈、下面一圈和连接上下的竖棱。分组数后合计；一条棱只数一次。"
+      },
+      {
+        "exact": [
+          "routes-0203",
+          "threeGroupBalance",
+          "change-goal",
+          "reference-B",
+          "unit-B",
+          "同样的一份，也就是乙组，有多少人？",
+          true
+        ],
+        "officialH2": "先用已经去掉多余量、补回不足量的净总人数。把这个净总量平均分到刚才数出的相同份数，每一份就是乙组。"
+      }
+    ],
+    "doNotMisjoin": [
+      "Separate official ordinary routes-0001 digit-gap/larger-digit/place-value and weighted 0052 are surface-specific; not substituted for QA.",
+      "Separate HINT routes-0003/0006 have recent actual QA defects and pending isolated candidate; do not re-measure same controls. V12 misconceptions-0003/0004 have distinct namespace and are not affected.",
+      "Other QA hint strings can be authored in generator routes outside confirmedH2; not listed in this map is not proof still generic."
+    ]
+  },
+  "rankedSmallBatch": [
+    {
+      "exact": [
+        "routes-0018",
+        "bells",
+        "bells",
+        "family-quantities",
+        "joint-period",
+        "两铃的共同周期是多少分钟？",
+        false
+      ],
+      "reason": "Qualifying modeling relation: common cycle is shared multiple of periods rather than addition, next step actionable but answer not disclosed. No previously verified same target."
+    },
+    {
+      "exact": [
+        "routes-0040",
+        "chartScale",
+        "chartScale",
+        "family-quantities",
+        "unit",
+        "已知人数与柱高对应，每格多少人？",
+        false
+      ],
+      "reason": "Visual-reading priority: known headcount by bar height, exact units people per grid, determine whether real figure or H2 bears mathematical increment; text-only generic signals no proven relation. No previously verified same target."
+    }
+  ],
+  "sizing": "Rank exact node defects by whether H2 has neither visible figure nor mathematical relation, objective next step, and unresolved exact current route. Do not rerun 974 states or interpret 859 as current blockers. Persist this as a one-time evidence join, not a new requirement."
+}
