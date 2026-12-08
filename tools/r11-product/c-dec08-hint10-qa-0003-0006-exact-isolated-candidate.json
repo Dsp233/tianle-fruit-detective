@@ -1,0 +1,119 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-10",
+  "newScope": "Separate QA-only original routes-0003/0006 first-node H2 replacement",
+  "currentBase": "027d75d4c8dae18443cfe7c5593bb0d28a05d740",
+  "candidate": {
+    "sha": "ab960a15a0240ce2c674e04bfb70e414b9f3296f",
+    "branch": "codex/r11-c-hint10-qa-roster-3-6-candidate-20261208",
+    "parent": "027d75d4c8dae18443cfe7c5593bb0d28a05d740",
+    "rawSha": "6e13cf4bf1916d3404354711e606ca964ff3ed5422ab2059eac35b9455b4330c",
+    "packetSha": "e3bce19b9a5015f2ea66bd75fa29e69c651086fb5470cfc0ef132d1658a38159",
+    "files": [
+      {
+        "path": "qa/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6a870393f78e074067bdfdd5cf84cd714eac9d86"
+      },
+      {
+        "path": "assets/final-integration/e3bce19b9a5015f2ea66bd75fa29e69c651086fb5470cfc0ef132d1658a38159.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b2064c5715f2ca83ea0c153cb8239385ea4e74b"
+      }
+    ]
+  },
+  "originalBothEngines": "b7d5dc73b92628f2be1571d0609e310b0aa18811",
+  "sourceIntegrity": {
+    "syntax": "PASS",
+    "exactInverse": "PASS",
+    "authoredUnchangedGraphExtraAndFinal": "shared official blob 0db1ae40798a81c78e5fc0a9f3e10093e6d813577ceae892b98a154e69a8fa6a",
+    "compiledGraphDifferential": "Execute actual graph and shared compiled constructors in browser-mode Node VM with no module resolver; fixed math inputs and dummy source catalog map used for considered graph experiment. Full graph structure/tested answers exactly equivalent after reverting only explicitly expected H2. Keep denominators/typed answers unchanged. This is not independent browser proof.",
+    "eightFixtures": [
+      {
+        "family": "fractionBackwards",
+        "config": "default",
+        "route": "family-quantities",
+        "node": "second-remainder",
+        "typedAnswer": "2/3",
+        "old": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h2": "把第一天结束时剩下的贴纸看作一个整体。第二天用去的是这个整体的一部分；用整个减去第二天用去的那一份，先只求留下的比例。",
+        "applies": true
+      },
+      {
+        "family": "fractionBackwards",
+        "config": "default",
+        "route": "family-quantities",
+        "node": "second-remainder",
+        "typedAnswer": "2/3",
+        "old": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h2": "把第一天结束时剩下的贴纸看作一个整体。第二天用去的是这个整体的一部分；用整个减去第二天用去的那一份，先只求留下的比例。",
+        "applies": true
+      },
+      {
+        "family": "fractionBackwards",
+        "config": "other-variant",
+        "route": "family-quantities",
+        "node": "second-remainder",
+        "typedAnswer": "2/3",
+        "old": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "applies": false
+      },
+      {
+        "family": "squareBorder",
+        "config": "default",
+        "route": "boundary-strips",
+        "node": "outer-side",
+        "typedAnswer": "14",
+        "old": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h2": "先看上边或下边的一整行：沿原来的一边数格，再把左端和右端各新添的一格算进去。此时只数这一行，不数其他两条边。",
+        "applies": true
+      },
+      {
+        "family": "squareBorder",
+        "config": "default",
+        "route": "boundary-strips",
+        "node": "outer-side",
+        "typedAnswer": "7",
+        "old": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h2": "先看上边或下边的一整行：沿原来的一边数格，再把左端和右端各新添的一格算进去。此时只数这一行，不数其他两条边。",
+        "applies": true
+      },
+      {
+        "family": "squareBorder",
+        "config": "other-variant",
+        "route": "boundary-strips",
+        "node": "outer-side",
+        "typedAnswer": "14",
+        "old": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "applies": false
+      },
+      {
+        "family": "oppositeScale",
+        "config": "default",
+        "route": "representative-area",
+        "node": "original-area",
+        "typedAnswer": "60",
+        "old": "题目给的是原宽。把你刚取作代表的原长乘原宽，得到保持不变的面积；这一步先不用新宽。",
+        "h2": "题目给的是原宽。把你刚取作代表的原长乘原宽，得到保持不变的面积；这一步先不用新宽。",
+        "applies": false
+      },
+      {
+        "family": "fixedPerimeter",
+        "config": "default",
+        "route": "move-one",
+        "node": "half-perimeter",
+        "typedAnswer": "15",
+        "old": "周长包含两条长和两条宽，相当于两组一样的“长加宽”。先把题目给的周长平分成这两组，只取一组。",
+        "h2": "周长包含两条长和两条宽，相当于两组一样的“长加宽”。先把题目给的周长平分成这两组，只取一组。",
+        "applies": false
+      }
+    ]
+  },
+  "exclusions": [
+    "Rows11/21 previous exact formal patch retained unchanged; held angle/coordinate/weighted QA not inherited; ordinary untouched; no broader HINT10 acceptance."
+  ],
+  "status": "Exact candidate isolated, no registration or release; D2 independent tester supplied exact narrow interface and URLs, no interruption of their primary work."
+}
