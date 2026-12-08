@@ -1,0 +1,88 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-10",
+  "diagnosis": {
+    "supersededCandidate": "709541a0ba17d5d68c061ff855d5bcf59a4a02ce",
+    "independentActualBothEnginesFailed": "028e010d402c9b2d662f68a940009bcaa0d1939d",
+    "finding": "Friendly loader recipe labels oppositeScale/fixedPerimeter were not runtime configuration keys. The competition recipe omits configurationId; graph normalizes to default, so original candidate guard never executed."
+  },
+  "replacement": {
+    "sha": "9b556ac0701ffc12cd599447bd55d7310712a2b8",
+    "branch": "codex/r11-c-hint10-qa-exact-roster-11-21-normalized-candidate-20261208",
+    "parent": "750911c0e0cab69ea8ba7dc3e1035c82a13b6028",
+    "rawSha": "032098d4fa32bc23933056495774a533613e270d376244a1af2f2402e094a940",
+    "packetSha": "b3f397c1b96ed5e5ec17c34b991ad25bb651af0564e2ba08c1583d0e4791af66",
+    "files": [
+      {
+        "path": "qa/index.html",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e0139beb322640426e2661d894b5b502fe1726fd"
+      },
+      {
+        "path": "assets/final-integration/b3f397c1b96ed5e5ec17c34b991ad25bb651af0564e2ba08c1583d0e4791af66.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0fedd626e04449989b0e8125d1ab5655508c7723"
+      }
+    ]
+  },
+  "provenBaseQaRaw": "4732324197d7fcbf2242649db3cd52442407af40d4ddbb58929b9494998b10af",
+  "sourceVerification": {
+    "nodeSyntax": true,
+    "exactSourceInverse": true,
+    "existingExplicitOtherConfigurationUntouched": true,
+    "compiledGuardHarness": "Execute exact ReasoningGraph logic with fixed-perimeter native graph and a route stub only for external oppositeScale constructor, check full graph equality after reverting the new H2. This is guard/source evidence, not browser product proof.",
+    "cases": [
+      {
+        "family": "oppositeScale",
+        "requestedConfiguration": null,
+        "actualGraphConfig": "default",
+        "route": "representative-area",
+        "node": "original-area",
+        "h2": "题目给的是原宽。把你刚取作代表的原长乘原宽，得到保持不变的面积；这一步先不用新宽。"
+      },
+      {
+        "family": "oppositeScale",
+        "requestedConfiguration": "default",
+        "actualGraphConfig": "default",
+        "route": "representative-area",
+        "node": "original-area",
+        "h2": "题目给的是原宽。把你刚取作代表的原长乘原宽，得到保持不变的面积；这一步先不用新宽。"
+      },
+      {
+        "family": "oppositeScale",
+        "requestedConfiguration": "other-registered-subtype",
+        "actualGraphConfig": "other-registered-subtype",
+        "route": "representative-area",
+        "node": "original-area",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。"
+      },
+      {
+        "family": "fixedPerimeter",
+        "requestedConfiguration": null,
+        "actualGraphConfig": "default",
+        "route": "move-one",
+        "node": "half-perimeter",
+        "h2": "周长包含两条长和两条宽，相当于两组一样的“长加宽”。先把题目给的周长平分成这两组，只取一组。"
+      },
+      {
+        "family": "fixedPerimeter",
+        "requestedConfiguration": "default",
+        "actualGraphConfig": "default",
+        "route": "move-one",
+        "node": "half-perimeter",
+        "h2": "周长包含两条长和两条宽，相当于两组一样的“长加宽”。先把题目给的周长平分成这两组，只取一组。"
+      },
+      {
+        "family": "fixedPerimeter",
+        "requestedConfiguration": "other-registered-subtype",
+        "actualGraphConfig": "other-registered-subtype",
+        "route": "move-one",
+        "node": "half-perimeter",
+        "h2": "把涉及同一量的条件放在一起；先只核对当前目标。"
+      }
+    ]
+  },
+  "scope": "Only original QA routes-0011 representative-area first original-area H2 and routes-0021 move-one first half-perimeter H2, in normalized default config and only when previously generic; no H1, grading, figures, neighboring node, ordinary or held angle changes.",
+  "disposition": "Frozen separate replacement from official 750911c0. Superseded failure is retained; candidate independent browser retry required, no registry or release."
+}
