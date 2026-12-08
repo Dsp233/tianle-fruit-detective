@@ -1,0 +1,218 @@
+{
+  "entrySHA": "ae3f0ce3c19233937521b544624359cd3185744f96141250ebaac0cb8b8a67bb",
+  "startRelease": "62555e4d14aec85378b7300d9c1ebb59984c07c0",
+  "scope": {
+    "formalScope": [
+      "A01",
+      "A02",
+      "C01",
+      "C02"
+    ],
+    "src": [
+      "original"
+    ],
+    "item": "COMP-E3BFBF87",
+    "recipe": {
+      "engine": 3,
+      "familyId": "reverseDigits",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "mainCount": 0,
+    "expectedCandidateSkills": null
+  },
+  "available": [
+    [
+      "family-quantities",
+      "连接本题的数量关系"
+    ],
+    [
+      "digit-pairs",
+      "先列数字对再核对交换差"
+    ]
+  ],
+  "stem": "一个两位数的十位数字比个位数字大，两个数字的和是 11。把两个数字交换后，数比原来小 9。原来的数是多少？ 🔊",
+  "actualNativeHints": [
+    {
+      "H": 1,
+      "input": "",
+      "statuses": [
+        "数字和满足题目且十位大于个位的两位数有几个？ 想想题干中哪条条件能帮助你。"
+      ],
+      "figures": [],
+      "aria": "- heading \"我的数量关系\" [level=2]\n- paragraph: 先保留原题图，再添加你确认的数量关系。\n- group: 选择另一个目标 / 修改已确认关系\n- text: 数字和满足题目且十位大于个位的两位数有几个？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 数字和满足题目且十位大于个位的两位数有几个？ 想想题干中哪条条件能帮助你。\n- button \"重新建图\"\n- button \"收起，保留草稿\""
+    },
+    {
+      "H": 2,
+      "input": "",
+      "statuses": [
+        "按十位从小到大列。每选一个十位，就用题目给的数字和减去十位求个位；检验个位是一个数字而且小于十位，然后只数保留下的数。"
+      ],
+      "figures": [],
+      "aria": "- heading \"我的数量关系\" [level=2]\n- paragraph: 先保留原题图，再添加你确认的数量关系。\n- group: 选择另一个目标 / 修改已确认关系\n- text: 数字和满足题目且十位大于个位的两位数有几个？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 按十位从小到大列。每选一个十位，就用题目给的数字和减去十位求个位；检验个位是一个数字而且小于十位，然后只数保留下的数。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- button \"重新建图\"\n- button \"收起，保留草稿\""
+    }
+  ],
+  "endRelease": "62555e4d14aec85378b7300d9c1ebb59984c07c0",
+  "contract": "HINT-10 exact distinct routes-0002 candidate-count ordinary exposure",
+  "admissionNegative": "b4ef6bd6b3eba429a8666c514e69a5c0e7fbd6fa",
+  "routePrerequisite": {
+    "id": "COMP-E3BFBF87",
+    "profiles": {
+      "profileVersion": 1,
+      "knowledgeStatus": "user-declared",
+      "topicIds": [
+        "A01",
+        "A02",
+        "C02"
+      ],
+      "excludedSkillIds": [],
+      "declaredSkillIds": [
+        "A01.01",
+        "A01.02",
+        "A01.03",
+        "A01.04",
+        "A01.05",
+        "A02.01",
+        "A02.02",
+        "A02.03",
+        "A02.04",
+        "A02.05",
+        "A02.06",
+        "C02.01",
+        "C02.02",
+        "C02.03",
+        "C02.04",
+        "C02.05"
+      ],
+      "sourceIds": [
+        "original"
+      ],
+      "examIds": [],
+      "maxCalculationLoad": null,
+      "maxReadingLoad": null
+    },
+    "routes": [
+      {
+        "id": "family-quantities",
+        "directSkills": [
+          "A01.02",
+          "A02.05",
+          "A02.01",
+          "A01.03",
+          "A02.04"
+        ],
+        "skillUses": [
+          {
+            "skillId": "A01.02",
+            "reason": "Use the decimal place value of each digit"
+          },
+          {
+            "skillId": "A02.05",
+            "reason": "Divide into the stated equal groups"
+          },
+          {
+            "skillId": "A02.01",
+            "reason": "Add or remove the stated quantities"
+          },
+          {
+            "skillId": "A02.05",
+            "reason": "Divide into the stated equal groups"
+          },
+          {
+            "skillId": "A02.01",
+            "reason": "Add or remove the stated quantities"
+          },
+          {
+            "skillId": "A02.05",
+            "reason": "Divide into the stated equal groups"
+          },
+          {
+            "skillId": "A01.03",
+            "reason": "Keep tens and units as ordered positions"
+          },
+          {
+            "skillId": "A02.04",
+            "reason": "Count equal groups by multiplication"
+          },
+          {
+            "skillId": "A02.01",
+            "reason": "Add or remove the stated quantities"
+          }
+        ],
+        "unverifiedKnowledge": [],
+        "contractRevision": 2,
+        "contractStatus": "DEVELOPER_REVIEW_NATIVE_AND_PEDAGOGICAL_ACCEPTANCE_PENDING",
+        "requiredSkills": [
+          "A01.01",
+          "A01.02",
+          "A01.03",
+          "A02.01",
+          "A02.04",
+          "A02.05"
+        ],
+        "missing": [],
+        "missingTopics": []
+      },
+      {
+        "id": "digit-pairs",
+        "directSkills": [
+          "A01.03",
+          "C02.03",
+          "A02.01",
+          "A01.02",
+          "A01.04"
+        ],
+        "skillUses": [
+          {
+            "skillId": "A01.03",
+            "reason": "Keep tens and units as ordered positions"
+          },
+          {
+            "skillId": "C02.03",
+            "reason": "Visit every bounded legal integer candidate"
+          },
+          {
+            "skillId": "A02.01",
+            "reason": "Add or remove the stated quantities"
+          },
+          {
+            "skillId": "A01.02",
+            "reason": "Use the decimal place value of each digit"
+          },
+          {
+            "skillId": "A01.03",
+            "reason": "Keep tens and units as ordered positions"
+          },
+          {
+            "skillId": "A01.04",
+            "reason": "Compare all legal results against the stated objective"
+          }
+        ],
+        "unverifiedKnowledge": [],
+        "contractRevision": 2,
+        "contractStatus": "DEVELOPER_REVIEW_NATIVE_AND_PEDAGOGICAL_ACCEPTANCE_PENDING",
+        "requiredSkills": [
+          "A01.01",
+          "A01.02",
+          "A01.03",
+          "A01.04",
+          "A02.01",
+          "A02.04",
+          "C01.01",
+          "C02.01",
+          "C02.02",
+          "C02.03"
+        ],
+        "missing": [
+          "C01.01"
+        ],
+        "missingTopics": [
+          "C01"
+        ]
+      }
+    ],
+    "live": "62555e4d14aec85378b7300d9c1ebb59984c07c0"
+  },
+  "nativeJoin": "Same exact ungraded synthetic C02 checkpoint under ordinary parent adds only missing C01 and visible normal Continue, avoids newly selected completed first group and no record mutation. New Start with four declarations assigned other COMP-C1682453, not credited.",
+  "result": "PASS bounded Chromium official native H2 information increment (finite enumeration preserves decimal and ordering constraints) without exact count or answer, field untouched, main attempts zero. No visible instructional figure at this node; actual text supports exact incremental operation; no graph or figure emphasis beyond this node, no full HINT10 signature, no new defect."
+}
