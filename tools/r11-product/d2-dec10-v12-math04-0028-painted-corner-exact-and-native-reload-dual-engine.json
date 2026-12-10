@@ -1,0 +1,83 @@
+{
+ "contract": "V12-MATH-04 original 72-case recovery",
+ "case": "misconceptions-0028",
+ "origin": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv",
+ "originCSVRow": 29,
+ "sourceIdentityDecision": "d3c6bdd63defafd5c5a98bebe5cdd1b746864ed9",
+ "formal": "25bc3c6681095f3aa72486d20a696d13cf6eef1d",
+ "verifiedControlledPages": 48476265526,
+ "wholeContractSignoffDelta": 0,
+ "retainedExactD1OriginalPartial": {
+  "disposition": "COMBINED_ACTUAL",
+  "review": "错1/2；反馈避免重复，H1定位两面涂色，H2明确除两角，切中角块分类。",
+  "artifacts": {
+   "chromium": 15338619088,
+   "webkit": 15339146911
+  },
+  "nativeWrongSubmitted": true,
+  "fullOriginalContractPass": false,
+  "substituteReference": null
+ },
+ "oracle": "4³=64 small cubes. Only non-corner edge cubes have exactly 2 painted faces: 12*(4-2)=24 ->3/8; including 8 corner cubes with three painted faces yields erroneous 1/2.",
+ "scope": "Actual official native original 0028 (corner blocks incorrectly included), not original 0027 with a different error. Inherit old H1/H2 evidence; newly verify the immediate exact diagnosis from original wrong1/2 and two native reload states/graphic/AX around actual correction3/8. No other case, no H2-only replay, no prior learner archive claim.",
+ "checks": [
+  {
+   "engine": "chromium",
+   "version": "153.0.8010.0",
+   "sameBrowserPostMarkerReturned": false,
+   "independentPostMarkerRead": {
+    "marker": {
+     "mode": "release",
+     "sourceSha": "25bc3c6681095f3aa72486d20a696d13cf6eef1d"
+    },
+    "capturedUTC": "2026-12-10T05:08:02.263560+00:00",
+    "url": "https://dsp233.github.io/tianle-fruit-detective/amc8-g1-release.json"
+   },
+   "beginUTC": "2026-12-10T05:06:49.824149+00:00",
+   "endUTC": "2026-12-10T05:07:53.370821+00:00",
+   "fixture": "已加载 cubeProbability · cubeProbability · seed 1 · 生成版本 3 · COMP-AA342666",
+   "originalExpectedDiscriminant": "恰好两面能包含三面涂色的角块吗？",
+   "actualFeedback1/2": "这次还没答对。你得到的是 1/2。按层或面逐一核对，区分可见块与被遮住的块；同一块不能重复数。",
+   "exactExcludeThreePaintedFacesObserved": false,
+   "exactWrongStateFeedbackAttemptRetainedAfterReload": true,
+   "correct3/8GradedAndStatePlusBothEventsRetainedAfterReload": true,
+   "graphicsAndAXRetainedThroughBothReloads": [
+    {
+     "visible": true,
+     "text": "每棱 4 个\n六面涂色\n棱上每边 4 个小块；角另分一类",
+     "roleName": "棱上每边 4 个小块；角另分一类；显示三个可见面，其余面按条件说明"
+    }
+   ]
+  },
+  {
+   "engine": "webkit",
+   "version": "26.0",
+   "sameBrowserPostMarkerReturned": true,
+   "independentPostMarkerRead": null,
+   "beginUTC": "2026-12-10T05:07:45.797045+00:00",
+   "endUTC": "2026-12-10T05:08:25.211412+00:00",
+   "fixture": "已加载 cubeProbability · cubeProbability · seed 1 · 生成版本 3 · COMP-AA342666",
+   "originalExpectedDiscriminant": "恰好两面能包含三面涂色的角块吗？",
+   "actualFeedback1/2": "这次还没答对。你得到的是 1/2。按层或面逐一核对，区分可见块与被遮住的块；同一块不能重复数。",
+   "exactExcludeThreePaintedFacesObserved": false,
+   "exactWrongStateFeedbackAttemptRetainedAfterReload": true,
+   "correct3/8GradedAndStatePlusBothEventsRetainedAfterReload": true,
+   "graphicsAndAXRetainedThroughBothReloads": [
+    {
+     "visible": true,
+     "text": "\n每棱 4 个\n六面涂色\n棱上每边 4 个小块；角另分一类\n",
+     "roleName": "棱上每边 4 个小块；角另分一类；显示三个可见面，其余面按条件说明"
+    }
+   ]
+  }
+ ],
+ "transportBoundary": "A WebKit first attempt timed out before any QA interactions; no product verdict from it. Chromium fully completed both actual browser reloads; subsequent marker request in that browser timed out. Logged independent public marker after the run and full raw QA HTML byte match to exact controlled source; no omission of that transport distinction.",
+ "rulingDetail": "The visible diagram itself labels corner blocks as separate, and the prior inherited H2 excludes corners. That supporting evidence does not establish that the actual immediate wrong-1/2 feedback itself identifies three-painted-face corner blocks. Preserve both facts independently; do not claim recent regression.",
+ "verdict": "SCOPED_0028_NATIVE_RELOAD_PASS_AND_EXACT_DIAGNOSTIC_NOT_FULLY_CONFIRMED",
+ "rawEvidence": {
+  "format": "gzip+base64 UTF8 actual UI/AX and read-only isolated QA attempt records with timestamps",
+  "bytes": 45438,
+  "sha256": "209632113de2fe89deb94c1221dec13501f32edfe1e2a8490eda2a234ac0403e",
+  "data": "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"
+ }
+}
