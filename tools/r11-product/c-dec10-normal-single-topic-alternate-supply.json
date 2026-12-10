@@ -1,0 +1,46 @@
+{
+  "scope": [
+    "E2E-04 (427)",
+    "FIX2-P1-04 (583)"
+  ],
+  "product": "209d220a93fc15365e66741b2a4aed199f8c65af",
+  "entryGitBlob": "88ad5cc78a1b257e803487e5c2418004dcca1696",
+  "prior": "7344f90712b3e005a0fbd0e20e21450bb09d98e0",
+  "observed": {
+    "origin": "https://dsp233.github.io/tianle-fruit-detective/",
+    "engine": "Chromium, fresh isolated context; normal math home clicked; HTTP 200",
+    "text": [
+      "双周新题还需 14 天；月度复练还需 30 天。",
+      "双周新题 · 最多10题",
+      "先选择孩子确实已掌握的知识。"
+    ],
+    "priorSingletonAttemptsNotRepeated": true
+  },
+  "newRouteCheck": [
+    {
+      "route": "双周新题",
+      "source": "official decompressed 9b381ef12316… lines 1079–1089, 986–992, 896",
+      "actualBehavior": "After real due date calls topicStart({periodic}); ordinary declared profile and SourceCatalog.eligible still govern. Cannot add knowledge or supply; no clock manipulation, no periodic attempt claimed."
+    },
+    {
+      "route": "static generated examples",
+      "source": "official faf6894c4121… lines 499–509 + COMPETITION_REVIEWED predicate of entry",
+      "counts": {
+        "A03": 28,
+        "R01": 20,
+        "G01": 20,
+        "G02": 20
+      },
+      "keys": [
+        "independent3",
+        "independent4",
+        "delayed7",
+        "delayed21"
+      ],
+      "actualBehavior": "These staged learning cases populate STAGED_TASKS, not the normal competition selector. Existence does not support ten profile-conforming ordinary competition attempts."
+    }
+  ],
+  "newAcceptance": 0,
+  "newProductDefect": 0,
+  "ruling": "Exact requested normal-profile ten positive samples still missing. No synthetic tests, no historical reruns, no external wait or modification."
+}
