@@ -1,0 +1,217 @@
+{
+  "base": "8ef96ac02c570797b69de7dd439784c18238866c",
+  "scope": "FB04 only; collision in rule-packs-exact. C self-verification, not independent/public release nor whole N04 acceptance.",
+  "moduleChecks": {
+    "scope": "C candidate extracted production-module checks; no D independent or public release claim",
+    "runs": [
+      {
+        "module": "2615a222e028-candidate.js",
+        "actual": {
+          "ok": false,
+          "status": "needs_revision",
+          "outcome": "needs_revision",
+          "text": "每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+          "scopeId": "main",
+          "goalId": "target",
+          "modelId": "finite-purchase",
+          "diagnosticRuleId": "rule-packs-exact:main:ruleCollision",
+          "ruleCollision": {
+            "scopeId": "main",
+            "matchedChecks": [
+              "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+              "检查是否存在费用更低的整包与单买组合。"
+            ]
+          },
+          "confidence": "suggested_check",
+          "recordAttempt": true
+        },
+        "original": "检查是否存在费用更低的整包与单买组合。",
+        "reversedOriginal": "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+        "passes": [
+          "collision",
+          "reverse order",
+          "no disclosed answer",
+          "variation isolation",
+          "variation collision",
+          "one match unchanged",
+          "zero matches unchanged",
+          "other family unchanged"
+        ]
+      },
+      {
+        "module": "3bdc5b1046ac-candidate.js",
+        "actual": {
+          "ok": false,
+          "status": "needs_revision",
+          "outcome": "needs_revision",
+          "text": "每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+          "scopeId": "main",
+          "goalId": "target",
+          "modelId": "finite-purchase",
+          "diagnosticRuleId": "rule-packs-exact:main:ruleCollision",
+          "ruleCollision": {
+            "scopeId": "main",
+            "matchedChecks": [
+              "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+              "检查是否存在费用更低的整包与单买组合。"
+            ]
+          },
+          "confidence": "suggested_check",
+          "recordAttempt": true
+        },
+        "original": "检查是否存在费用更低的整包与单买组合。",
+        "reversedOriginal": "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+        "passes": [
+          "collision",
+          "reverse order",
+          "no disclosed answer",
+          "variation isolation",
+          "variation collision",
+          "one match unchanged",
+          "zero matches unchanged",
+          "other family unchanged"
+        ]
+      },
+      {
+        "module": "8d62b89ac725-candidate.js",
+        "actual": {
+          "ok": false,
+          "status": "needs_revision",
+          "outcome": "needs_revision",
+          "text": "每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+          "scopeId": "main",
+          "goalId": "target",
+          "modelId": "finite-purchase",
+          "diagnosticRuleId": "rule-packs-exact:main:ruleCollision",
+          "ruleCollision": {
+            "scopeId": "main",
+            "matchedChecks": [
+              "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+              "检查是否存在费用更低的整包与单买组合。"
+            ]
+          },
+          "confidence": "suggested_check",
+          "recordAttempt": true
+        },
+        "original": "检查是否存在费用更低的整包与单买组合。",
+        "reversedOriginal": "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+        "passes": [
+          "collision",
+          "reverse order",
+          "no disclosed answer",
+          "variation isolation",
+          "variation collision",
+          "one match unchanged",
+          "zero matches unchanged",
+          "other family unchanged"
+        ]
+      }
+    ],
+    "correctOptimum": 34
+  },
+  "browserCheck": {
+    "browser": "153.0.8010.0",
+    "scope": "local candidate overlay on official QA resource loader; not public retest",
+    "task": "COMP-91C94A7E",
+    "prompt": "画笔单支 4 元，3 支装每包 10 元。可以混合买，必须恰好买 10 支。最少花多少元？ 🔊",
+    "wrong40": [
+      "找关键关系，试试更简洁的解法",
+      "这次还没答对。每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+      ""
+    ],
+    "caughtRuleCollision": [
+      {
+        "key": "tianle_amc8_qa_rc79_v1",
+        "fragment": "，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。\",\"ruleCollision\":{\"scopeId\":\"main\",\"matchedChecks\":[\"核对这个整包方案是否满足数量要求，以及是否真的最省。\",\"检查是否存在费用更低的整包与单买组合。\"]},\"diagnosticRuleId\":\"rule-packs-exact:main:ruleCollision\",\"scopeId\":\"main\",\"goalId\":\"rule-packs-exact:main:target\",\"inputRevision\":1},\"las"
+      }
+    ],
+    "correct34": true,
+    "correct34Feedback": [
+      [
+        "correct",
+        "答对了。看看关键推理，再试条件变化。"
+      ]
+    ],
+    "status34": [
+      "答对了，可以比较解法或继续",
+      "答对了。看看关键推理，再试条件变化。",
+      ""
+    ],
+    "candidateAssets": [
+      "qa/index.html",
+      "assets/final-integration/2920d6513da2fdb31b1046333e8e1cc1ed97e48c7728460a15d041b0720feb79.json",
+      "assets/final-integration/6bf7cfbd95918be8a2c99834fd886e9df3f4330a8f0b42b608b297c1373d2c1b.json"
+    ]
+  },
+  "entryModuleSHAs": [
+    [
+      "amc8/index.html",
+      [
+        [
+          "2615a222e028bf693e8c7213ed7e55ac0c3fafe33b17925161141915ffa49cc4",
+          "d92423f16938caee820cc235f5ff71b5c0e4f5a0358a90debc4c1e15e0dcb8b3"
+        ],
+        [
+          "9b381ef1231623d75a6ab0686364fa33547926b34373e698f164813d7967096d",
+          "311d879fb51a637ac03b717632f5622567f746927674c2e1a9b435a983abf9c5"
+        ]
+      ]
+    ],
+    [
+      "index.html",
+      [
+        [
+          "2615a222e028bf693e8c7213ed7e55ac0c3fafe33b17925161141915ffa49cc4",
+          "d92423f16938caee820cc235f5ff71b5c0e4f5a0358a90debc4c1e15e0dcb8b3"
+        ],
+        [
+          "9b381ef1231623d75a6ab0686364fa33547926b34373e698f164813d7967096d",
+          "311d879fb51a637ac03b717632f5622567f746927674c2e1a9b435a983abf9c5"
+        ]
+      ]
+    ],
+    [
+      "qa/index.html",
+      [
+        [
+          "8d62b89ac72546fd86029864107182af50c295d7fe906d5e23e9dbedcdbee836",
+          "300a015e8741843db7289837ad6d2931ce9789a09a4f60a8bb151900207a7476"
+        ],
+        [
+          "226601c46360d7a0fc67347246dd1752c0de60b68b7e676e9fa3a75ecc19776e",
+          "646dddd1f7443747cbd9a998de3d54f6bdaabb5e3ae1ee1fe21d0cc428d99e4b"
+        ]
+      ]
+    ],
+    [
+      "qa/normal/index.html",
+      [
+        [
+          "3bdc5b1046ac45e36ddcc5a62f76911737dc209f6bc87313c4aa261e07cdbc69",
+          "51deb504686978419b03f88149f4d0fbd6c913c038a1f0dfd0a6bb904e71de78"
+        ],
+        [
+          "62f7e6495387c842d8aa708377a428724e224efc38bda709517a8601aad66f8d",
+          "41376191863b290a2fd181e9e303a2d9770ab9e8381f82a1f981dd2765b71389"
+        ],
+        [
+          "a260a06b10dca3a14434f5e66ffbfc429d1fc9fda1459b5fbbbdb8df3f9caa75",
+          "3680070f47219c50a90aa572278fb65481dabee0b044e2d86179a020ee1661d4"
+        ]
+      ]
+    ],
+    [
+      "source/index.html",
+      [
+        [
+          "2615a222e028bf693e8c7213ed7e55ac0c3fafe33b17925161141915ffa49cc4",
+          "d92423f16938caee820cc235f5ff71b5c0e4f5a0358a90debc4c1e15e0dcb8b3"
+        ],
+        [
+          "9b381ef1231623d75a6ab0686364fa33547926b34373e698f164813d7967096d",
+          "311d879fb51a637ac03b717632f5622567f746927674c2e1a9b435a983abf9c5"
+        ]
+      ]
+    ]
+  ]
+}
