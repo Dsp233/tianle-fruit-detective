@@ -1,0 +1,295 @@
+{
+  "contractIds": [
+    "FIX2-P1-04 (ledger 583)",
+    "RC72-CASE-M72-H-E2E-04 (ledger 427, no positive credit)"
+  ],
+  "originMembers": [
+    {
+      "file": "RC79_FIX2_Muse_独立复验_V1.4_完整执行包.zip",
+      "member": "02-追踪与执行/FIX2_V1.4_新增48条定向测试.csv",
+      "hash": "96391c0659d7ec8880fb50f9318107da05433d82863c67043ef7755937c3bb2a"
+    },
+    {
+      "file": "RC72_Muse_完整测试工程包_V1.0.zip",
+      "member": "RC72_Muse_Test_Engineering_V1.0/ledgers/historical-56.csv",
+      "hash": "1163627917f34d9b670457d1c5b7b41e00d343fc60812d67cce33c6284bacdf7"
+    }
+  ],
+  "exactNewAssertion": "Normal Original-only resume must not serve an out-of-declaration cached question or discard its draft when scope is narrowed to R01. A01/A02/A03/R01 are only synthetic setup; original scope is restored through UI to test retention.",
+  "assessment": "PASS for no unauthorized/prerequisite inflation on normal cached original route, and for surviving paused draft once explicitly restored. With only R01 declared the app reports missing prerequisites and 0 available structures. This does not establish any ten eligible distinct tasks or change either contract's disposition.",
+  "avoidRerun": [
+    "073ec2a32119fbb5dce5cab592bc32fe652876c0",
+    "1d6f6491193c7678b5fa57233615eaa99b383b19",
+    "48b5f48623b19190ca8999d7884f07978096bbc1",
+    "bf0257ca6c5bfb2b45857ffd18e4bbcf22415f4d"
+  ],
+  "countDelta": 0,
+  "actual": {
+    "startUTC": "2026-12-10T04:30:48.592938+00:00",
+    "expectedRelease": "2cbb6e0729405b77812503ea6d84abc70e737341",
+    "target": "P1-04 no undeclared prerequisite, specifically normal Original-only resume after withdrawal of prerequisite topics",
+    "scope": "new disposable synthetic profile and UI only; setup permitted independently of contract; no QA session, no request redirect, no local state write, no assessment submission or artificial clock",
+    "pageErrors": [],
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "本题有未提交或尚未确认保存的内容。离开可能丢失草稿。请先取消并导出记录；确定仍要离开吗？"
+      }
+    ],
+    "transportRetries": [
+      "APIRequestContext.get: Timeout 9500ms exceeded.",
+      "APIRequestContext.get: Timeout 9500ms exceeded.",
+      "APIRequestContext.get: Timeout 9500ms exceeded."
+    ],
+    "formalBefore": "2cbb6e0729405b77812503ea6d84abc70e737341",
+    "chromium": "153.0.8010.0",
+    "entrySHA256": "a2c6163f059a78f18c75fc8f3fc81d40990b3bc8f5170c1555f6f1e569b17c66",
+    "setup": {
+      "topics": [
+        "A01",
+        "A02",
+        "A03",
+        "R01"
+      ],
+      "sources": [
+        "original"
+      ],
+      "startEnabled": true,
+      "supply": "当前范围可开始挑战。",
+      "reason": null,
+      "resumeButton": false
+    },
+    "actualBefore": {
+      "head": "交换数字",
+      "prompts": [
+        "一个两位数的十位数字比个位数字大，两个数字的和是 11。把两个数字交换后，数比原来小 9。原来的数是多少？ 🔊"
+      ],
+      "actions": [
+        [
+          "topicExit",
+          "← 换主题"
+        ],
+        [
+          "topicPrevious",
+          "← 上一题"
+        ],
+        [
+          "competitionRead",
+          "🔊"
+        ],
+        [
+          "competitionHint",
+          "提示"
+        ],
+        [
+          "competitionPick",
+          "63"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionPick",
+          "65"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionPick",
+          "66"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionPick",
+          "64"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionPick",
+          "68"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionModelToggle",
+          "选择我的工具 / 写数量关系"
+        ],
+        [
+          "check",
+          "检查答案 ✓"
+        ],
+        [
+          "learnerSketchOpen",
+          "自己画一张关系草图"
+        ],
+        [
+          "reasoningOpen",
+          "整理条件 / 画一画"
+        ],
+        [
+          "topicSkip",
+          "先跳过，保留草稿"
+        ],
+        [
+          "competitionShowSolution",
+          "查看解法"
+        ],
+        [
+          "competitionCompareVariation",
+          "对照解法，比较条件变化"
+        ],
+        [
+          "competitionIndependentVariation",
+          "先独立想，再做变式"
+        ]
+      ]
+    },
+    "controlTaskText": "第 1 / 10 题 · 进阶\n\n交换数字\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n一个两位数的十位数字比个位数字大，两个数字的和是 11。把两个数字交换后，数比原来小 9。原来的数是多少？ 🔊\n提示\n63\n划掉\n65\n划掉\n66\n划掉\n64\n划掉\n68\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n对照解法，比较条件变化\n先独立想，再做变式",
+    "draftChosen": [
+      "63"
+    ],
+    "ordinaryReturn": "nativeExit with actual synthetic navigation confirmation",
+    "narrowed": {
+      "topics": [
+        "R01"
+      ],
+      "sources": [
+        "original"
+      ],
+      "startEnabled": false,
+      "supply": "当前可用结构还需要：数量对应、合并与拿走。只有确实已掌握时才调整范围。",
+      "reason": "missing_prerequisites",
+      "resumeButton": true
+    },
+    "afterResume": {
+      "topics": [
+        "R01"
+      ],
+      "sources": [
+        "original"
+      ],
+      "startEnabled": false,
+      "supply": "当前可用结构还需要：数量对应、合并与拿走。只有确实已掌握时才调整范围。",
+      "reason": "missing_prerequisites",
+      "resumeButton": true
+    },
+    "pausedText": [
+      "上次的原创练习组\n\n数的大小与位值、四则与运算意义、分数、小数与数轴、比、倍与份数 · 已完成 0/10 题\n\n继续前会核验当前选择的知识、来源和负担；不符合时暂停，原记录保留。\n\n继续原创组 →",
+      "当前范围有 0 个可用结构配置。暂无匹配。当前可用结构还需要：数量对应、合并与拿走。只有确实已掌握时才调整范围。",
+      "这道保留题目前不符合家长当前选择的知识、来源或负担范围，已暂停。原首答、提示和草稿都保留；可以调整已掌握范围后继续，或只读回看历史。"
+    ],
+    "restoredTask": {
+      "head": "交换数字",
+      "prompts": [
+        "一个两位数的十位数字比个位数字大，两个数字的和是 11。把两个数字交换后，数比原来小 9。原来的数是多少？ 🔊"
+      ],
+      "actions": [
+        [
+          "topicExit",
+          "← 换主题"
+        ],
+        [
+          "topicPrevious",
+          "← 上一题"
+        ],
+        [
+          "competitionRead",
+          "🔊"
+        ],
+        [
+          "competitionHint",
+          "提示"
+        ],
+        [
+          "competitionPick",
+          "63"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionPick",
+          "65"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionPick",
+          "66"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionPick",
+          "64"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionPick",
+          "68"
+        ],
+        [
+          "competitionEliminate",
+          "划掉"
+        ],
+        [
+          "competitionModelToggle",
+          "选择我的工具 / 写数量关系"
+        ],
+        [
+          "check",
+          "检查答案 ✓"
+        ],
+        [
+          "learnerSketchOpen",
+          "自己画一张关系草图"
+        ],
+        [
+          "reasoningOpen",
+          "整理条件 / 画一画"
+        ],
+        [
+          "topicSkip",
+          "先跳过，保留草稿"
+        ],
+        [
+          "competitionShowSolution",
+          "查看解法"
+        ],
+        [
+          "competitionCompareVariation",
+          "对照解法，比较条件变化"
+        ],
+        [
+          "competitionIndependentVariation",
+          "先独立想，再做变式"
+        ]
+      ]
+    },
+    "restoredDraft": [
+      "63"
+    ],
+    "formalAfter": "2cbb6e0729405b77812503ea6d84abc70e737341",
+    "complete": true,
+    "endUTC": "2026-12-10T04:31:36.196988+00:00"
+  }
+}
