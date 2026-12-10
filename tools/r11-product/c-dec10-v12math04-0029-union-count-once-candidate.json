@@ -1,0 +1,126 @@
+{
+  "contract": "V12-MATH-04",
+  "case": "original RC73 misconceptions-0029, main MCQ",
+  "source": {
+    "originalLedgerZIP": "rc73-muse-acceptance-kit.zip",
+    "member": "ledgers/misconceptions-64.csv",
+    "memberSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "precisePublicPriorDefect": "a9127a6c4eabf742a2b3260563923ace65643f69"
+  },
+  "baseFeedbackPacket": {
+    "id": "538afa1dd3975fc91b712d871bb0d5a47192990587f477fc24b39bc9a320ff00",
+    "kind": "js",
+    "bytes": 180524,
+    "gzipBytes": 63391,
+    "parts": [
+      "assets/final-integration/4d3cb6dddbc08e3e8fb6db9242c0db050401068edf8eb5801787303b70650751.json"
+    ]
+  },
+  "behavior": "Recognized exact wrong 1/18 triggers one specific reminder: use combined covered area for probability denominator, two square areas count their overlap twice, subtract it once so the overlap is counted once. No correct answer, overlap or union area value disclosed.",
+  "unchanged": "Task diagram, correct answer and grading, unrelated wrong options, variations, review history, and same-identity structured 0030 were not changed or re-tested. The unrelated structured packet was kept intact. Reversing exact predicate and ID suffix from each edited packet reproduces original JS bytes.",
+  "build": {
+    "changes": [
+      {
+        "entry": "index.html",
+        "before": "9c7a0e1871a0e1642f53cb206267379bed4276bd629b33be2f3990c5ff32779c",
+        "after": "dbf2abbebd687036db1ce4622a076c67e390b5409111e6afc4706d47ec515c5f",
+        "oldParts": [
+          "assets/final-integration/d07148760142e12acf645501cd35cc6404fb989b76c24205733d869d5a8b5689.json"
+        ],
+        "newParts": [
+          "assets/final-integration/29bfa7590c7ff2b8d5a28966c8eaf747ea0ee0b53999eb5d6ff1d958d3f930e5.json"
+        ]
+      },
+      {
+        "entry": "amc8/index.html",
+        "before": "9c7a0e1871a0e1642f53cb206267379bed4276bd629b33be2f3990c5ff32779c",
+        "after": "dbf2abbebd687036db1ce4622a076c67e390b5409111e6afc4706d47ec515c5f",
+        "oldParts": [
+          "assets/final-integration/d07148760142e12acf645501cd35cc6404fb989b76c24205733d869d5a8b5689.json"
+        ],
+        "newParts": [
+          "assets/final-integration/29bfa7590c7ff2b8d5a28966c8eaf747ea0ee0b53999eb5d6ff1d958d3f930e5.json"
+        ]
+      },
+      {
+        "entry": "source/index.html",
+        "before": "9c7a0e1871a0e1642f53cb206267379bed4276bd629b33be2f3990c5ff32779c",
+        "after": "dbf2abbebd687036db1ce4622a076c67e390b5409111e6afc4706d47ec515c5f",
+        "oldParts": [
+          "assets/final-integration/d07148760142e12acf645501cd35cc6404fb989b76c24205733d869d5a8b5689.json"
+        ],
+        "newParts": [
+          "assets/final-integration/29bfa7590c7ff2b8d5a28966c8eaf747ea0ee0b53999eb5d6ff1d958d3f930e5.json"
+        ]
+      },
+      {
+        "entry": "qa/index.html",
+        "before": "538afa1dd3975fc91b712d871bb0d5a47192990587f477fc24b39bc9a320ff00",
+        "after": "4b1fb37d4f59d73baa4a26ee0d520935fad30c70113745318f50861fdd812308",
+        "oldParts": [
+          "assets/final-integration/4d3cb6dddbc08e3e8fb6db9242c0db050401068edf8eb5801787303b70650751.json"
+        ],
+        "newParts": [
+          "assets/final-integration/4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3.json"
+        ]
+      },
+      {
+        "entry": "qa/normal/index.html",
+        "before": "e90f85174cd3a7348fd6d6649f6556b90ae13ba16eb39d4697484a03d882256d",
+        "after": "f3d77c36c431fb78a5ecbe30614c479d7ab48f3862aebf30174e9f79ef6458db",
+        "oldParts": [
+          "assets/final-integration/ec60c9a49a5ad323ddfd820758da0f26dcb0f59a22450981fc71cd52254e0e1a.json"
+        ],
+        "newParts": [
+          "assets/final-integration/94f62d51b78a384b1da7c923d5d7772027a7dc8a809aa5518756dff41bea68ce.json"
+        ]
+      }
+    ],
+    "entries": 5,
+    "modules": 3,
+    "diagnostic": "先看概率的分母：它是两块正方形合起来覆盖的面积。把两块面积直接相加时，重叠部分算了两次。扣去一份重叠面积，让这部分只算一次，再核对概率。",
+    "base": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79",
+    "originalCSVMemberSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "independentPriorOriginalD2": "a9127a6c4eabf742a2b3260563923ace65643f69"
+  },
+  "actual": {
+    "startUTC": "2026-12-10T04:56:40.311204+00:00",
+    "scope": "Exact original 0029, current actual MCQ main yes; no structured 0030 entry, no history alteration, no original full retest",
+    "base": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79",
+    "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=overlapProbability&configuration=overlapProbability&seed=1&generatorRevision=3",
+    "candidateBytes": [
+      "qa/index.html",
+      "assets/final-integration/4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3.json",
+      "qa/index.html",
+      "assets/final-integration/4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3.json"
+    ],
+    "pageErrors": [],
+    "browser": "153.0.8010.0",
+    "question": "两块边长 6 的正方形边互相平行，第二块比第一块向右 5、向上 2。在两块合起来覆盖的区域中等可能选一点，落在重叠区域的概率是多少？ 🔊",
+    "candidateEntrySHA256": "bf9ec35cf8f0a0da2de042285e6a4f6d873e62c12d8d95af2a4cfe60f8c30bcf",
+    "identity": {
+      "id": "COMP-D23D937A",
+      "recipe": {
+        "engine": 3,
+        "familyId": "overlapProbability",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "math": {
+        "n": 6,
+        "dx": 5,
+        "dy": 2
+      },
+      "misconceptions": null
+    },
+    "exactWrongFeedback": "这次还没答对。先看概率的分母：它是两块正方形合起来覆盖的面积。把两块面积直接相加时，重叠部分算了两次。扣去一份重叠面积，让这部分只算一次，再核对概率。",
+    "sameNewFeedbackAfterReload": true,
+    "keptSelectedAfterReload": true,
+    "otherWrongFeedback": "这次还没答对。你得到的是 3/19。每个基本结果是否等可能？检查满足条件的结果和完整样本空间是否对应。",
+    "correctFeedback": "答对了。可以比较解题路线，再试条件变化。",
+    "pass": true,
+    "endUTC": "2026-12-10T04:56:59.735281+00:00"
+  },
+  "release": "Not released. Independent D2, separate G1 registration, product gate, controlled Pages and exact public scope remain required.",
+  "contractDelta": 0
+}
