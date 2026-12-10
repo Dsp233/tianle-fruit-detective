@@ -1,0 +1,28 @@
+name: N04 bounded native collision evidence
+on:
+  push:
+    branches: [codex/r11-c-dec10-n04-natural-collision-evidence]
+    paths: ['.github/workflows/c-dec10-n04-natural-collision.yml']
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - run: python3 tools/r11-product/c-dec10-n04-natural-collision-evidence.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n04-new-native-collision-${{ matrix.engine }}
+          path: evidence/
