@@ -1,0 +1,62 @@
+name: C composed HINT06 plus exact FB04
+on:
+  push:
+    branches: [codex/r11-c-dec10-n04-natural-collision-evidence]
+    paths: ['.github/workflows/c-dec10-composed-fb04.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      candidate: ${{ steps.build.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - id: build
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "136d35751b4ae80d9262a2df979baaaa2404652e"
+          test "$(git ls-remote origin refs/heads/candidate/c-dec10-hint06-0047-0048-n04-packs-enough | cut -f1)" = "9d4aed088140154ba3aa14f989ad8b6dda519a46"
+          git worktree add --detach "$RUNNER_TEMP/product" 9d4aed088140154ba3aa14f989ad8b6dda519a46
+          python3 tools/r11-product/c-dec10-n04-packs-enough-composed-build.py "$RUNNER_TEMP/product" "$RUNNER_TEMP/composed-manifest.json"
+          cd "$RUNNER_TEMP/product"
+          git add index.html source/index.html amc8/index.html qa/index.html qa/normal/index.html assets/final-integration
+          git diff --cached --check
+          git -c user.name='AMC8 C targeted build' -c user.email='amc8-c@users.noreply.github.com' commit -m 'Compose exact packs-enough FB04 collision fix with frozen HINT06 batch'
+          git push origin "HEAD:refs/heads/candidate/c-dec10-hint06-0047-0048-n04-packs-enough"
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c-composed-fb04-manifest
+          path: ${{ runner.temp }}/composed-manifest.json
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - env:
+          CANDIDATE: ${{ needs.build.outputs.candidate }}
+        run: |
+          git fetch origin "$CANDIDATE"
+          git worktree add --detach "$RUNNER_TEMP/new" "$CANDIDATE"
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+          python3 tools/r11-product/c-dec10-n04-packs-enough-composed-test.py "$RUNNER_TEMP/new" ${{ matrix.engine }} "$CANDIDATE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c-composed-fb04-${{ matrix.engine }}
+          path: candidate-evidence/
