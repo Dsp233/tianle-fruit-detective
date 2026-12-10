@@ -1,0 +1,54 @@
+{
+  "contract": "RC72-ISSUE-N04",
+  "subscope": "FB04 natural collision",
+  "formal": "136d35751b4ae80d9262a2df979baaaa2404652e",
+  "actualRun": 48487741029,
+  "case": {
+    "family": "rule-packs-enough",
+    "configuration": "finite-purchase:packs-enough",
+    "seed": 5,
+    "generatorRevision": 1,
+    "id": "COMP-F201ABD0",
+    "math": {
+      "ruleVersion": 1,
+      "variant": "packs-enough",
+      "context": "brushes",
+      "params": {
+        "size": 3,
+        "single": 4,
+        "pack": 10,
+        "count": 5
+      }
+    },
+    "wrong": "20",
+    "right": "18",
+    "expectedRuleCollision": [
+      "检查是否存在费用更低的整包与单买组合。",
+      "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+    ],
+    "actual": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+    "actualDiagnosticRuleId": "rule-packs-enough:main:authored-misconception"
+  },
+  "artifacts": [
+    {
+      "engine": "chromium",
+      "id": 16373765377,
+      "sha256": "6815178675c0d6c929251e296395b6e42e51274cdc59e6a58d9ae7bd78bbe776",
+      "crc": "PASS",
+      "newConfigurations": 16,
+      "actualDefects": 1
+    },
+    {
+      "engine": "webkit",
+      "id": 16372369529,
+      "sha256": "c54d5d05cf5145ad5cf6adbfade55e548dd1915833e8c0ad5f11ab814c36b87f",
+      "crc": "PASS",
+      "newConfigurations": 16,
+      "actualDefects": 1
+    }
+  ],
+  "decision": "NEW_EXACT_PRODUCT_DEFECT_BOTH_ENGINES",
+  "limits": "No signoff increment. #298 exact case already closed, not retested. Other 15 configurations have no observed natural collision within this check; not blanket feedback acceptance. C-side observation, no independent D1/D2 substitution.",
+  "fix": "Extend existing collision handling to exact observed main packs-enough recipe, neutral quantities at least required + compare legal total costs, record both rules, no numeric answer disclosure. Preserve 0047/0048 frozen candidate and #298.",
+  "signoffDelta": 0
+}
