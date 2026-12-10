@@ -1,0 +1,53 @@
+{
+ "case": "misconceptions-0025",
+ "originalSource": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv",
+ "originalSourceRow": 26,
+ "sourceIdentityReceipt": "d3c6bdd63defafd5c5a98bebe5cdd1b746864ed9",
+ "contract": "V12-MATH-04 original 72-case recovery",
+ "wholeContractSignoffDelta": 0,
+ "formal": "3aed1861cecc171d838eb0ba1a6735ec1a64ac95",
+ "fixture": "COMP-7BA9FB3D routeProbability seed1 rev3",
+ "route": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=routeProbability&configuration=routeProbability&seed=1&generatorRevision=3",
+ "originalExpectedDiagnostic": "题目问经过还是不经过？两类概率如何相加？",
+ "oracle": "C(6,3)=20 total complete shortest paths; C(4,2)*C(2,1)=12 through P; 8 avoid P. Probability avoiding P 2/5 rather than 3/5.",
+ "verdict": "PASS_EXACT_0025_COMPLEMENT_DIAGNOSTIC_AND_NATIVE_RELOAD",
+ "boundary": "New exact originally identified wrong-3/5 and corrected-2/5 public refresh restoration. Not an ordinary first-correct sample, not a repetition of 0026 5/8, not a claim of restoring the old learner archive, and not a whole contract signoff. C candidate and old fault data retained, not used in place of independent public test. Formal browser payload no interception or profile mutation.",
+ "checks": [
+  {
+   "engine": "chromium",
+   "browserVersion": "153.0.8010.0",
+   "startUTC": "2026-12-10T03:53:43.932377+00:00",
+   "endUTC": "2026-12-10T03:54:19.401906+00:00",
+   "exact3/5Diagnostic": "这次还没答对。题目问的是不经过 P。你刚才数的是经过 P，还是不经过 P 的路线？把所有路线分成这两类，再用题目所问的那一类来算。",
+   "nativeWrongChoiceFeedbackAttemptAndFigureRestored": true,
+   "native2/5GradedCorrectAndRestored": true,
+   "bothActualAttemptsRetained": true,
+   "routeFigureSemantics": {
+    "visible": true,
+    "text": "P\nA\nB\n向右 3 段，向上 3 段",
+    "roleName": "题目中的数学示意图"
+   }
+  },
+  {
+   "engine": "webkit",
+   "browserVersion": "26.0",
+   "startUTC": "2026-12-10T03:53:43.929532+00:00",
+   "endUTC": "2026-12-10T03:54:32.104817+00:00",
+   "exact3/5Diagnostic": "这次还没答对。题目问的是不经过 P。你刚才数的是经过 P，还是不经过 P 的路线？把所有路线分成这两类，再用题目所问的那一类来算。",
+   "nativeWrongChoiceFeedbackAttemptAndFigureRestored": true,
+   "native2/5GradedCorrectAndRestored": true,
+   "bothActualAttemptsRetained": true,
+   "routeFigureSemantics": {
+    "visible": true,
+    "text": "\nP\nA\nB\n向右 3 段，向上 3 段\n",
+    "roleName": "题目中的数学示意图"
+   }
+  }
+ ],
+ "rawEvidence": {
+  "format": "gzip+base64 UTF8 actual D2 native browser observations",
+  "bytes": 42814,
+  "sha256": "f560364b36db1126675934bd1e4f7b7cdff45a9b9fa54145de2d6711de33125e",
+  "data": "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"
+ }
+}
