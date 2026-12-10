@@ -1,0 +1,276 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-06",
+  "originalOrdinal": 463,
+  "cases": [
+    "misconceptions-0047",
+    "misconceptions-0048"
+  ],
+  "formal": "136d35751b4ae80d9262a2df979baaaa2404652e",
+  "task": "COMP-251266BC / stepwiseRoute / stepwiseRoute / seed1 rev3",
+  "method": "Four independent clean browser profiles with normal published QA entry, no browser overrides or synthetic app state. Actual marker confirms stable formal baseline before and after. 0047 uses the original normal main choice; 0048 uses native family-quantities numeric target because the original value is absent from ordinary main choice.",
+  "oracle": "Two mutually exclusive two-step prefixes reach P: right then up, or up then right. Each has probability (1/2)^2=1/4; adding both gives 1/2. The whole routes are not equiprobable because reaching a constrained edge changes remaining branch probabilities. Four full routes through P divided by six full routes (2/3) is invalid.",
+  "observed": {
+    "0047": "Both engines reject 2/3 and accept 1/2. Immediate text asks legality/point attendance/missed routes, not why whole-route equiprobability is wrong. H1 asks which object is randomized, a valid partial cue; H2 asks count through P. Across these observed messages there is no actual explanation of the boundary forced step or different weights, so required precise error diagnosis is missing; do not call H1 or grading broken.",
+    "0048": "Both engines complete the actual preliminary object selection, four through-P complete paths, and forced-boundary probability-one decision. Native structured target rejects exact 1/4 and accepts 1/2. Immediate feedback suggests checking units, and H2 remains generic, without asking whether the other order of reaching P was omitted. No main MCQ scope since 1/4 absent."
+  },
+  "candidateScope": [
+    "0047 only: if choosing literal 2/3 on this exact main recipe, distinguish random choices at forks from whole route count, and ask how probability changes when the boundary forces a single direction. Do not modify good H1, answer/graphics or unrelated routes.",
+    "0048 only: when exactly 1/4 is submitted at this same recipe’s native target, prompt to check both orders for reaching P and combine distinct prefix probabilities. Use conditional wording, do not prescribe or display any numeric final or add a main option."
+  ],
+  "signedDelta": 0,
+  "decision": "EXACT_DUAL_ENGINE_0047_MAIN_AND_0048_STRUCTURED_DIAGNOSTIC_GAPS",
+  "runs": [
+    {
+      "engine": "webkit",
+      "originalCase": "0047",
+      "started": "2026-12-10T05:41:56.235077+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=stepwiseRoute&configuration=stepwiseRoute&seed=1&generatorRevision=3",
+      "version": "26.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "QAEntrySHA256": "44f1e7e2a16b92fadb654f7ca84d5ef447b4e058296d69e77bcd47534a74a5c1",
+      "stem": "第 1 / 1 题 · 挑战\n方格中的行走\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n从方格点A(0,0)走到B(2,2)，每步只能向右或向上1格，不能走出长方形。两个方向都能走时，各以1/2概率选择；只剩一个合法方向时必须走它。经过点P(1,1)的概率是多少？ 🔊\n\n提示\n1/6\n划掉\n0\n划掉\n1/2\n划掉\n2/3\n划掉\n1\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+      "identity": {
+        "taskId": "COMP-251266BC",
+        "recipe": {
+          "engine": 3,
+          "familyId": "stepwiseRoute",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "w": 2,
+          "h": 2,
+          "x": 1,
+          "y": 1
+        }
+      },
+      "mainOptions": [
+        "1/6",
+        "0",
+        "1/2",
+        "2/3",
+        "1"
+      ],
+      "mainNumericFields": 0,
+      "testedScope": "public ordinary main existing option",
+      "wrong": {
+        "input": "2/3",
+        "text": "这次还没答对。你得到的是 2/3。逐段检查完整路线：分支是否合法、限制点有没有经过、是否漏数或重复？"
+      },
+      "H1": "题目随机的是哪个对象？",
+      "H2": "经过指定点的完整路线有几条？",
+      "right": {
+        "input": "1/2",
+        "text": "答对了。看看关键推理，再试条件变化。"
+      },
+      "actualMainAttempts": 2,
+      "after": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "stable": true,
+      "ended": "2026-12-10T05:43:05.298861+00:00"
+    },
+    {
+      "engine": "webkit",
+      "originalCase": "0048",
+      "started": "2026-12-10T05:41:56.217169+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=stepwiseRoute&configuration=stepwiseRoute&seed=1&generatorRevision=3",
+      "version": "26.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "QAEntrySHA256": "44f1e7e2a16b92fadb654f7ca84d5ef447b4e058296d69e77bcd47534a74a5c1",
+      "stem": "第 1 / 1 题 · 挑战\n方格中的行走\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n从方格点A(0,0)走到B(2,2)，每步只能向右或向上1格，不能走出长方形。两个方向都能走时，各以1/2概率选择；只剩一个合法方向时必须走它。经过点P(1,1)的概率是多少？ 🔊\n\n提示\n1\n划掉\n0\n划掉\n1/2\n划掉\n1/6\n划掉\n2/3\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+      "identity": {
+        "taskId": "COMP-251266BC",
+        "recipe": {
+          "engine": 3,
+          "familyId": "stepwiseRoute",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "w": 2,
+          "h": 2,
+          "x": 1,
+          "y": 1
+        }
+      },
+      "mainOptions": [
+        "1",
+        "0",
+        "1/2",
+        "1/6",
+        "2/3"
+      ],
+      "mainNumericFields": 0,
+      "testedScope": "public native structured numeric target; not ordinary main",
+      "prereq": [
+        {
+          "stage": "decision-1",
+          "label": "题目随机的是哪个对象？",
+          "input": "每个岔口的合法方向"
+        },
+        {
+          "stage": "route-count",
+          "label": "经过指定点的完整路线有几条？",
+          "input": "4"
+        },
+        {
+          "stage": "decision-2",
+          "label": "边界只剩一个方向时，概率应怎样分配？",
+          "input": "沿唯一方向的概率为1"
+        }
+      ],
+      "target": "逐条相乘再合并经过指定点的事件，概率是多少？",
+      "wrong": {
+        "input": "1/4",
+        "text": "我的数量关系\n\n\n题目随机的是哪个对象？（你的确认）\n每个岔口的合法方向\n经过指定点的完整路线有几条？（你的确认）\n4\n边界只剩一个方向时，概率应怎样分配？（你的确认）\n沿唯一方向的概率为1\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n逐条相乘再合并经过指定点的事件，概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿"
+      },
+      "H1": "我的数量关系\n\n\n题目随机的是哪个对象？（你的确认）\n每个岔口的合法方向\n经过指定点的完整路线有几条？（你的确认）\n4\n边界只剩一个方向时，概率应怎样分配？（你的确认）\n沿唯一方向的概率为1\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n逐条相乘再合并经过指定点的事件，概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n逐条相乘再合并经过指定点的事件，概率是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "H2": "我的数量关系\n\n\n题目随机的是哪个对象？（你的确认）\n每个岔口的合法方向\n经过指定点的完整路线有几条？（你的确认）\n4\n边界只剩一个方向时，概率应怎样分配？（你的确认）\n沿唯一方向的概率为1\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n逐条相乘再合并经过指定点的事件，概率是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "right": {
+        "input": "1/2",
+        "text": "我的数量关系\n\n\n题目随机的是哪个对象？（你的确认）\n每个岔口的合法方向\n经过指定点的完整路线有几条？（你的确认）\n4\n边界只剩一个方向时，概率应怎样分配？（你的确认）\n沿唯一方向的概率为1\n逐条相乘再合并经过指定点的事件，概率是多少？（你的\n确认）\n1/2\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿"
+      },
+      "actualMainAttempts": 0,
+      "after": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "stable": true,
+      "ended": "2026-12-10T05:43:05.298512+00:00"
+    },
+    {
+      "engine": "chromium",
+      "originalCase": "0047",
+      "started": "2026-12-10T05:41:56.235169+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=stepwiseRoute&configuration=stepwiseRoute&seed=1&generatorRevision=3",
+      "version": "153.0.8010.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "QAEntrySHA256": "44f1e7e2a16b92fadb654f7ca84d5ef447b4e058296d69e77bcd47534a74a5c1",
+      "stem": "第 1 / 1 题 · 挑战\n\n方格中的行走\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n从方格点A(0,0)走到B(2,2)，每步只能向右或向上1格，不能走出长方形。两个方向都能走时，各以1/2概率选择；只剩一个合法方向时必须走它。经过点P(1,1)的概率是多少？ 🔊\n提示\n1\n划掉\n1/6\n划掉\n0\n划掉\n2/3\n划掉\n1/2\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "identity": {
+        "taskId": "COMP-251266BC",
+        "recipe": {
+          "engine": 3,
+          "familyId": "stepwiseRoute",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "w": 2,
+          "h": 2,
+          "x": 1,
+          "y": 1
+        }
+      },
+      "mainOptions": [
+        "1",
+        "1/6",
+        "0",
+        "2/3",
+        "1/2"
+      ],
+      "mainNumericFields": 0,
+      "testedScope": "public ordinary main existing option",
+      "wrong": {
+        "input": "2/3",
+        "text": "这次还没答对。你得到的是 2/3。逐段检查完整路线：分支是否合法、限制点有没有经过、是否漏数或重复？"
+      },
+      "H1": "题目随机的是哪个对象？",
+      "H2": "经过指定点的完整路线有几条？",
+      "right": {
+        "input": "1/2",
+        "text": "答对了。看看关键推理，再试条件变化。"
+      },
+      "actualMainAttempts": 2,
+      "after": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "stable": true,
+      "ended": "2026-12-10T05:43:05.380559+00:00"
+    },
+    {
+      "engine": "chromium",
+      "originalCase": "0048",
+      "started": "2026-12-10T05:41:56.222465+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=stepwiseRoute&configuration=stepwiseRoute&seed=1&generatorRevision=3",
+      "version": "153.0.8010.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "QAEntrySHA256": "44f1e7e2a16b92fadb654f7ca84d5ef447b4e058296d69e77bcd47534a74a5c1",
+      "stem": "第 1 / 1 题 · 挑战\n\n方格中的行走\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n从方格点A(0,0)走到B(2,2)，每步只能向右或向上1格，不能走出长方形。两个方向都能走时，各以1/2概率选择；只剩一个合法方向时必须走它。经过点P(1,1)的概率是多少？ 🔊\n提示\n0\n划掉\n1/2\n划掉\n1\n划掉\n1/6\n划掉\n2/3\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "identity": {
+        "taskId": "COMP-251266BC",
+        "recipe": {
+          "engine": 3,
+          "familyId": "stepwiseRoute",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "w": 2,
+          "h": 2,
+          "x": 1,
+          "y": 1
+        }
+      },
+      "mainOptions": [
+        "0",
+        "1/2",
+        "1",
+        "1/6",
+        "2/3"
+      ],
+      "mainNumericFields": 0,
+      "testedScope": "public native structured numeric target; not ordinary main",
+      "prereq": [
+        {
+          "stage": "decision-1",
+          "label": "题目随机的是哪个对象？",
+          "input": "每个岔口的合法方向"
+        },
+        {
+          "stage": "route-count",
+          "label": "经过指定点的完整路线有几条？",
+          "input": "4"
+        },
+        {
+          "stage": "decision-2",
+          "label": "边界只剩一个方向时，概率应怎样分配？",
+          "input": "沿唯一方向的概率为1"
+        }
+      ],
+      "target": "逐条相乘再合并经过指定点的事件，概率是多少？",
+      "wrong": {
+        "input": "1/4",
+        "text": "我的数量关系\n题目随机的是哪个对象？（你的确认）\n每个岔口的合法方向\n经过指定点的完整路线有几条？（你的确认）\n4\n边界只剩一个方向时，概率应怎样分配？（你的确认）\n沿唯一方向的概率为1\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n逐条相乘再合并经过指定点的事件，概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿"
+      },
+      "H1": "我的数量关系\n题目随机的是哪个对象？（你的确认）\n每个岔口的合法方向\n经过指定点的完整路线有几条？（你的确认）\n4\n边界只剩一个方向时，概率应怎样分配？（你的确认）\n沿唯一方向的概率为1\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n逐条相乘再合并经过指定点的事件，概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n逐条相乘再合并经过指定点的事件，概率是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "H2": "我的数量关系\n题目随机的是哪个对象？（你的确认）\n每个岔口的合法方向\n经过指定点的完整路线有几条？（你的确认）\n4\n边界只剩一个方向时，概率应怎样分配？（你的确认）\n沿唯一方向的概率为1\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n逐条相乘再合并经过指定点的事件，概率是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "right": {
+        "input": "1/2",
+        "text": "我的数量关系\n题目随机的是哪个对象？（你的确认）\n每个岔口的合法方向\n经过指定点的完整路线有几条？（你的确认）\n4\n边界只剩一个方向时，概率应怎样分配？（你的确认）\n沿唯一方向的概率为1\n逐条相乘再合并经过指定点的事件，概率是多少？（你的\n确认）\n1/2\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿"
+      },
+      "actualMainAttempts": 0,
+      "after": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "stable": true,
+      "ended": "2026-12-10T05:43:05.382297+00:00"
+    }
+  ]
+}
