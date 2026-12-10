@@ -1,0 +1,102 @@
+{
+ "contract": "V12-MATH-04 72-case original recovery",
+ "wholeContractSignoffDelta": 0,
+ "formal": "2cbb6e0729405b77812503ea6d84abc70e737341",
+ "scope": "Remaining original integrated 0001 and 0005 (not similarly named ordinary cases). Exact original wrong inputs; actual released QA; normal externally exposed user interaction only and read-only independent observation. Fresh record preservation not identity recovery of a historical archive or whole contract signoff. Related graph/AX proofs for 0002/0006 inherited without requesting new hint-only checks here.",
+ "originalLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/integrated-misconceptions-8.csv",
+ "originalRows1Based": {
+  "integrated_misconceptions-0001": 2,
+  "integrated_misconceptions-0005": 6
+ },
+ "checks": [
+  {
+   "case": "integrated_misconceptions-0001",
+   "engine": "chromium",
+   "engineVersion": "153.0.8010.0",
+   "startUTC": "2026-12-10T04:32:45.202116+00:00",
+   "endUTC": "2026-12-10T04:33:06.662652+00:00",
+   "anchoredFixture": "已加载 integratedWeightedPlan · mean-admission · seed 1 · 生成版本 5 · COMP-I-integratedWeightedPlan-mean-admission-1",
+   "wrong": "360",
+   "actualWrongFeedback": "这次还没答对。你得到的是 360。这个数表示总量、每人量还是位置？先核对参与的人数或项数。",
+   "correct": "324",
+   "oracle": "weighted 12*60 +18*80=2160; with new member score90, need n>=6 for75; materials (30+6)*4=144, 18 packs at18 =324",
+   "originalExpectedSpecificDiagnostic": "新成员人数应建立在人数加权的原总分上，哪一队有18人？",
+   "specificDiagnosticConfirmed": false,
+   "diagnosticInterpretation": "Plain quantities, not explicitly weighted original total",
+   "nativeWrongInputFeedbackAndEventRestored": true,
+   "nativeValueCorrectAfterCorrectionAndRestored": true,
+   "bothNativeAttemptsRetained": true
+  },
+  {
+   "case": "integrated_misconceptions-0005",
+   "engine": "chromium",
+   "engineVersion": "153.0.8010.0",
+   "startUTC": "2026-12-10T04:33:06.704273+00:00",
+   "endUTC": "2026-12-10T04:33:37.089780+00:00",
+   "anchoredFixture": "已加载 integratedRatioPlan · length-border · seed 1 · 生成版本 5 · COMP-I-integratedRatioPlan-length-border-1",
+   "wrong": "400",
+   "actualWrongFeedback": "这次还没答对。你得到的是 400。当前求的是边界长度还是覆盖面积？检查转角、重叠和被移除的部分。",
+   "correct": "375",
+   "oracle": "dimensions12x8; inside10x6; border 96-60=36 sq m; 144 tiles, 15 full packs at25 = 375. Treating four edge bands as disjoint counts four corner units twice (40 sq m, 400 yuan).",
+   "originalExpectedSpecificDiagnostic": "四个角在四条边带中是否重叠？能用外减内复核吗？",
+   "specificDiagnosticConfirmed": false,
+   "diagnosticInterpretation": "Mentions corners/overlap broadly; no explicit four edge bands sharing corner areas or outer minus inner verification",
+   "nativeWrongInputFeedbackAndEventRestored": true,
+   "nativeValueCorrectAfterCorrectionAndRestored": true,
+   "bothNativeAttemptsRetained": true
+  },
+  {
+   "case": "integrated_misconceptions-0001",
+   "engine": "webkit",
+   "engineVersion": "26.0",
+   "startUTC": "2026-12-10T04:32:45.787211+00:00",
+   "endUTC": "2026-12-10T04:33:17.334007+00:00",
+   "anchoredFixture": "已加载 integratedWeightedPlan · mean-admission · seed 1 · 生成版本 5 · COMP-I-integratedWeightedPlan-mean-admission-1",
+   "wrong": "360",
+   "actualWrongFeedback": "这次还没答对。你得到的是 360。这个数表示总量、每人量还是位置？先核对参与的人数或项数。",
+   "correct": "324",
+   "oracle": "weighted 12*60 +18*80=2160; with new member score90, need n>=6 for75; materials (30+6)*4=144, 18 packs at18 =324",
+   "originalExpectedSpecificDiagnostic": "新成员人数应建立在人数加权的原总分上，哪一队有18人？",
+   "specificDiagnosticConfirmed": false,
+   "diagnosticInterpretation": "Plain quantities, not explicitly weighted original total",
+   "nativeWrongInputFeedbackAndEventRestored": true,
+   "nativeValueCorrectAfterCorrectionAndRestored": true,
+   "bothNativeAttemptsRetained": true
+  },
+  {
+   "case": "integrated_misconceptions-0005",
+   "engine": "webkit",
+   "engineVersion": "26.0",
+   "startUTC": "2026-12-10T04:33:17.561489+00:00",
+   "endUTC": "2026-12-10T04:34:02.791376+00:00",
+   "anchoredFixture": "已加载 integratedRatioPlan · length-border · seed 1 · 生成版本 5 · COMP-I-integratedRatioPlan-length-border-1",
+   "wrong": "400",
+   "actualWrongFeedback": "这次还没答对。你得到的是 400。当前求的是边界长度还是覆盖面积？检查转角、重叠和被移除的部分。",
+   "correct": "375",
+   "oracle": "dimensions12x8; inside10x6; border 96-60=36 sq m; 144 tiles, 15 full packs at25 = 375. Treating four edge bands as disjoint counts four corner units twice (40 sq m, 400 yuan).",
+   "originalExpectedSpecificDiagnostic": "四个角在四条边带中是否重叠？能用外减内复核吗？",
+   "specificDiagnosticConfirmed": false,
+   "diagnosticInterpretation": "Mentions corners/overlap broadly; no explicit four edge bands sharing corner areas or outer minus inner verification",
+   "nativeWrongInputFeedbackAndEventRestored": true,
+   "nativeValueCorrectAfterCorrectionAndRestored": true,
+   "bothNativeAttemptsRetained": true
+  }
+ ],
+ "integratedGroupScopeRuling": {
+  "validatedCurrentRestorationAllEightCasesWithScopeDifferences": false,
+  "note": "Every original integrated identity now has a real linked attempt/restoration receipt of at least some scope. 0006 existing proof is wrong-state only; others with post-correction where explicitly asserted. Precise diagnostics not satisfied where actual target is absent; no exact behavior is extrapolated or signed.",
+  "retainedEvidence": {
+   "0002": "bf0257ca6c5bfb2b45857ffd18e4bbcf22415f4d official exact added-member diagnostic and native state",
+   "0003/0004": "e78f619c71f498ad5d95d8718a76f4bcdd5e720b targeted training state, native clues missing mixing rules / 2-group cap constraints",
+   "0006": "0ca9f60bca92d3b309ebf850fe9e2e5a45d53309 native 350 record, figure and pack-shortfall feedback; not a corrected-state proof",
+   "0007/0008": "16732f2c8b5db5c5ce988a19bc7460843e0ed394 targeted fence state, native clues missing combined package alternatives / angle-post cost"
+  }
+ },
+ "verdict": "SCOPED_REFRESH_ASSERTIONS_PASS;_ORIGINAL_DIAGNOSTIC_COVERAGE_SEPARATELY_ADJUDICATED",
+ "raw": {
+  "format": "UTF-8 JSON gzip+base64 with actual browser UI, AX and read-only QA attempt events",
+  "bytes": 51150,
+  "sha256": "af001fe677d3b25a3a3bceaf76ffbaa71cc3f28ae949a85f0e5cc887232ef021",
+  "data": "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"
+ }
+}
