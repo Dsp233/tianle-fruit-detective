@@ -1,0 +1,66 @@
+{
+ "contract": "V12-MATH-04 original 72 misconception recovery",
+ "wholeContractSignoffDelta": 0,
+ "case": "integrated_misconceptions-0002; not ordinary 0002",
+ "originalLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/integrated-misconceptions-8.csv",
+ "originalRow": 3,
+ "formal": "f177a8a306fa699337b9910674cd5f1f5252aae3",
+ "route": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=integratedWeightedPlan&configuration=mean-admission&seed=1&generatorRevision=5",
+ "oracle": "12*60+18*80=2160, 2160+90n>=75(30+n) requires at least6 new members. 36*4=144 portions, 18 whole packs at 18 yuan = 324; 270 author design omits six added members (30*4/8*18).",
+ "exactWrong": "270 (not counting added members among material recipients)",
+ "expectedOriginalDiagnostic": "为达到目标加入的人是否也参加活动并需要材料？",
+ "boundary": "New official browser retest keeps historic first-sweep outcome as reference only. Actual restoration in a fresh normal QA record; not restoration of previous real archived profile. Test only originally tracked unresolved restoration/diagnostic, not ordinary first-correct or other cases. No storage writes/interception. No whole-contract signoff.",
+ "checks": [
+  {
+   "engine": "chromium",
+   "browserVersion": "153.0.8010.0",
+   "beginUTC": "2026-12-10T04:07:04.035621+00:00",
+   "endUTC": "2026-12-10T04:07:43.783888+00:00",
+   "actualWrong270Feedback": "这次还没答对。你得到的是 270。这个数表示总量、每人量还是位置？先核对参与的人数或项数。",
+   "exactAddedRecipientsDiagnosticObserved": false,
+   "stateAndFeedbackFor270Restored": true,
+   "324GradedAndRestored": true,
+   "twoActualAttemptRecordsRestored": true,
+   "originalGraphicAndAXRestored": {
+    "dom": [
+     [
+      "红队\n2 人数份\n每人\n× 60\n分\n蓝队\n3 人数份\n每人\n× 80\n分\n\n全体平均：? 分\n\n比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。",
+      null
+     ]
+    ],
+    "accessible": [
+     "- figure \"比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。\":"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "browserVersion": "26.0",
+   "beginUTC": "2026-12-10T04:07:04.507540+00:00",
+   "endUTC": "2026-12-10T04:07:43.782563+00:00",
+   "actualWrong270Feedback": "这次还没答对。你得到的是 270。这个数表示总量、每人量还是位置？先核对参与的人数或项数。",
+   "exactAddedRecipientsDiagnosticObserved": false,
+   "stateAndFeedbackFor270Restored": true,
+   "324GradedAndRestored": true,
+   "twoActualAttemptRecordsRestored": true,
+   "originalGraphicAndAXRestored": {
+    "dom": [
+     [
+      "红队\n2 人数份\n每人\n× 60\n分\n蓝队\n3 人数份\n每人\n× 80\n分\n全体平均：? 分\n\n比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。\n",
+      null
+     ]
+    ],
+    "accessible": [
+     "- figure \"比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。\":"
+    ]
+   }
+  }
+ ],
+ "verdict": "ACTUAL_RESTORE_PASSES_ORIGINAL_0002_EXACT_FEEDBACK_NOT_PROVEN",
+ "rawEvidence": {
+  "format": "gzip+base64 UTF8 actual D2 browser observations",
+  "bytes": 37178,
+  "sha256": "cdd38582a467e1e0fcb10a512480a3ec3c4484f64a2277ce405ceb156f1fa23d",
+  "data": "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"
+ }
+}
