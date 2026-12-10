@@ -1,4 +1,4 @@
-name: C targeted HINT06 0047 0048 packet inspection
+name: C HINT06 0047 0048 combined exact candidate
 on:
   push:
     branches: [codex/r11-c-dec10-hint06-0047-0048-validation]
@@ -6,31 +6,63 @@ on:
 permissions:
   contents: read
 jobs:
-  inspect:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      candidate: ${{ steps.build.outputs.candidate }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Locate exact existing diagnostics insertion and native route
+        with:
+          fetch-depth: 0
+      - id: build
+        name: Compile exact two diagnostics into isolated candidate
         run: |
-          python3 - <<'PY'
-          import sys
-          from pathlib import Path
-          sys.path.insert(0,"tools")
-          from g1_reading_packets import config,unpack
-          r=Path(".")
-          cfg=config((r/"qa/index.html").read_text())
-          for row in cfg["math"]["scripts"]:
-              s=unpack(row,lambda p:(r/p).read_bytes()).decode()
-              for needle in ("stepwiseRoute","exactErrorDiagnostic","三组","如果把","exactMain","mainErrorDiagnostic","数量关系"):
-                  i=s.find(needle)
-                  if i>=0:
-                      print("C_SOURCE",row["id"],needle,repr(s[max(0,i-600):i+1800]))
-              if "想象沿围栏走一圈" in s or "stepwiseRoute" in s:
-                  Path("c-packets").mkdir(exist_ok=True)
-                  (Path("c-packets")/(row["id"]+".js")).write_text(s)
-          PY
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "136d35751b4ae80d9262a2df979baaaa2404652e"
+          test "$(git ls-remote origin refs/heads/candidate/c-dec10-hint06-original-0047-0048-stepwise | cut -f1)" = "136d35751b4ae80d9262a2df979baaaa2404652e"
+          git worktree add --detach "$RUNNER_TEMP/product" 136d35751b4ae80d9262a2df979baaaa2404652e
+          python3 tools/r11-product/c-dec10-hint06-0047-0048-build.py "$RUNNER_TEMP/product" "$RUNNER_TEMP/candidate-manifest.json"
+          cd "$RUNNER_TEMP/product"
+          git add index.html source/index.html amc8/index.html qa/index.html qa/normal/index.html assets/final-integration
+          git diff --cached --check
+          git -c user.name='AMC8 C targeted build' -c user.email='amc8-c@users.noreply.github.com' commit -m 'Fix exact HINT06 0047 and 0048 stepwise-route diagnostics together'
+          git push origin "HEAD:refs/heads/candidate/c-dec10-hint06-original-0047-0048-stepwise"
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: c0047-0048-frozen-code
-          path: c-packets/
+          name: c0047-0048-candidate-manifest
+          path: ${{ runner.temp }}/candidate-manifest.json
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage exact frozen base and candidate
+        env:
+          CANDIDATE: ${{ needs.build.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$CANDIDATE"
+          git worktree add --detach "$RUNNER_TEMP/old" 136d35751b4ae80d9262a2df979baaaa2404652e
+          git worktree add --detach "$RUNNER_TEMP/new" "$CANDIDATE"
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          CANDIDATE: ${{ needs.build.outputs.candidate }}
+        run: python3 tools/r11-product/c-dec10-hint06-0047-0048-test.py --baseline "$RUNNER_TEMP/old" --candidate "$RUNNER_TEMP/new" --out c-evidence --engine ${{ matrix.engine }} --sha "$CANDIDATE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c0047-0048-${{ matrix.engine }}
+          path: c-evidence/
