@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-10T01:46:51.133248+00:00",
+  "formal": {
+    "mode": "release",
+    "sourceSha": "8ef96ac02c570797b69de7dd439784c18238866c"
+  },
+  "scope": "N05, current E4 structured evidence and fallback only; no N04 taxonomy repeat",
+  "route": "baseline-difference",
+  "before": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n蓝队每人比红队每人多多少分？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+  "oracleBeforeInput": "Red baseline 3, blue 6: difference =3. A response 9 equals sum, not difference; other reasoning can coincide. A response 11 has no among-given relations. Expect conditionally phrased check to subtract blue/red or reverse the relation, not attribute intent or disclose 3.",
+  "wrong9": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n蓝队每人比红队每人多多少分？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+  "wrong11": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n蓝队每人比红队每人多多少分？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+  "h1": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n蓝队每人比红队每人多多少分？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n蓝队每人比红队每人多多少分？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+  "h2": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n蓝队每人比红队每人多多少分？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+  "positive": "我的数量关系\n蓝队每人比红队每人多多少分？（你的确认）\n3 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n蓝队人数份合计多出多少分？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+  "endedAt": "2026-12-10T01:46:59.307186+00:00",
+  "formalAfter": {
+    "mode": "release",
+    "sourceSha": "8ef96ac02c570797b69de7dd439784c18238866c"
+  },
+  "entry": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-fractionWeighted&configuration=natural-fractionWeighted&seed=17&generatorRevision=3",
+  "engine": "Chromium 153.0.8010.0",
+  "scopeSource": {
+    "original": "RC73 muse/rc73/rc73-muse-acceptance-kit.zip : provenance/issues.csv / issues-0023 N05 : E4 结构证据与兜底 / FB-01–02",
+    "reviewRubric": "provenance/RC72_原测试方案.md line 288: 不能凭数字猜心思；说明矛盾的量/关系/单位/约束并给下一步. RC73 V1.1 plan line 744: only assert a specific error when reliable; otherwise do not invent."
+  },
+  "adjudication": {
+    "numericGrading": "PASS: wrong 9 and unrelated 11 rejected; first correct 3 accepted. Only actual DOM operations.",
+    "nonattribution": "PASS on this bounded ambiguity: both use cautious text; no claim of learner intent. Both inputs are numbers in the same fresh structured node. No repeated old main MCQ.",
+    "actionability": "NOT ESTABLISHED: after two distinct wrong numbers, feedback asks only what quantity and check units; H1 repeats the question; H2 says group same-quantity conditions. Neither says compare the two individual per-player scores rather than team totals or checks the signed difference. Correct submission 3 advances to group surplus. Partial only, not N05 full PASS, not a new assertion about original F1 ten identities.",
+    "differenceFromHINT06": "Different chosen route baseline-difference, first node rather than family-quantities terminal node. Only the factual observations can be inherited; no double-counting."
+  }
+}
