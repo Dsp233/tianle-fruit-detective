@@ -1,0 +1,56 @@
+{
+  "formal": "136d35751b4ae80d9262a2df979baaaa2404652e",
+  "frozenHintCandidate": "9d4aed088140154ba3aa14f989ad8b6dda519a46",
+  "candidate": "76e07752db1ee7d06eae3169072d31e9da8a1c9b",
+  "candidateBranch": "candidate/c-dec10-hint06-0047-0048-n04-packs-enough",
+  "originalHintHandoff": "946af590be3f4daa14273b41f34f65edde718cac",
+  "newFB04FormalDefect": "589076773eea358550947270d7895733070ccdbb",
+  "selfVerification": {
+    "scope": "C only; newly observed FB04 UI check, not D2 independent",
+    "run": 48489980342,
+    "build": "PASS",
+    "chromium": "PASS",
+    "webkit": "PASS",
+    "artifacts": [
+      {
+        "id": 16374371644,
+        "kind": "manifest",
+        "sha256": "6d978f29273f44f779c61762c5e66b1001a51319d63699bba74fc6095d1923ef"
+      },
+      {
+        "id": 16373999252,
+        "kind": "webkit",
+        "sha256": "1a9764f82bed9c1bb00b180511fdd40a742d8b0d5b539585daec7ebb37743203"
+      },
+      {
+        "id": 16373763144,
+        "kind": "chromium",
+        "sha256": "2a18d9b48d593b8310238ed0921cae631aa83554ba237eeea90856e2ae1c552e"
+      }
+    ],
+    "crcAndShaVerified": true,
+    "actual": {
+      "id": "COMP-F201ABD0",
+      "wrong20": "needs_revision",
+      "right18": "correct",
+      "feedback": "每包3支，题目要求至少买够5支。核对整包和单买组合是否满足数量要求，再比较各个可行方案的总费用。",
+      "matchedRules": 2,
+      "diagnosticRuleId": "rule-packs-enough:main:ruleCollision"
+    }
+  },
+  "composition": {
+    "parentCompareAhead": 1,
+    "changedEntries": 5,
+    "addedFeedbackPackets": 3,
+    "eachEntryOnlyOneFeedbackPacketChanged": true,
+    "otherConfigAndOuterHtmlIdentical": true,
+    "frozenHintPacketsUnchanged": true
+  },
+  "independentHandoff": {
+    "D1": "Independently verify exact combined SHA HINT06 0047/0048 only against original D1 evidence; inherit frozen C tests, do not repeat them as C. Verify no cross-scope interference.",
+    "D2": "Independently verify new FB04 exact natural main wrong20 and correct18 in actual Chromium/WebKit, both matched rules, visible neutral quantity and cost hint, no answer leak; preserve original prompt/grade/history and prior #298 evidence. Do not broaden to N04 whole-contract PASS.",
+    "release": "Once independent evidence for exact composed candidate is available, use existing separate G1 policy review and normal product G1/Pages; then targeted independent public retest of three affected nodes. If original candidate independently already active do not displace it; recompose only if needed."
+  },
+  "status": "C_COMPOSED_SELF_TEST_PASS_AWAITING_INDEPENDENT_D1_D2",
+  "signoffDelta": 0
+}
