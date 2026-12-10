@@ -1,0 +1,76 @@
+{
+ "contract": "D2 independent FB04 targeted official release verification; N04 is not signed by this isolated case",
+ "contractSignoffDelta": 0,
+ "releaseSHA": "a75c06430bdb2615dbfed3b0cd2805c581a54939",
+ "candidate": "9b2851903127267d26f99b1209ca5ec4fc475418",
+ "candidateIndependentReceipt": "3d3e47acf9c79d69eafb86a555e2d0c0adc987c0",
+ "scope": "Exactly one targeted case on official Pages in each browser, no C results reuse, interception, repeat baseline or synthetic private state. Each engine used fresh real QA with 40 as initial observed wrong option, then 34 as correction. No broader regression verdict.",
+ "case": "COMP-91C94A7E / QA rule-packs-exact, seed1 revision1",
+ "runLinks": {
+  "pr": 298,
+  "candidateG1": 48464252199,
+  "controlledPages": 48464346816
+ },
+ "identity": {
+  "qaPageSHA256": "9d62ce98d55d074ecc02acc2e679947126db6ca7692f9e6b25a72c0b3c4306e7",
+  "matchedOfficialFrozenQAEntry": true,
+  "assets": {
+   "2920d6513da2fdb31b1046333e8e1cc1ed97e48c7728460a15d041b0720feb79.json": "2920d6513da2fdb31b1046333e8e1cc1ed97e48c7728460a15d041b0720feb79",
+   "6bf7cfbd95918be8a2c99834fd886e9df3f4330a8f0b42b608b297c1373d2c1b.json": "6bf7cfbd95918be8a2c99834fd886e9df3f4330a8f0b42b608b297c1373d2c1b"
+  },
+  "browserVerifiedReleaseMarkerBeforeAndAfter": true
+ },
+ "verdict": "PASS_PUBLIC_TARGETED_DUAL_ENGINE",
+ "browsers": [
+  {
+   "engine": "chromium",
+   "browserVersion": "153.0.8010.0",
+   "startedUTC": "2026-12-10T03:28:48.455162+00:00",
+   "endedUTC": "2026-12-10T03:29:12.402332+00:00",
+   "wrong40ActualFeedback": "这次还没答对。每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+   "matchedCheckCount": 2,
+   "matchedChecks": [
+    "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+    "检查是否存在费用更低的整包与单买组合。"
+   ],
+   "34NotInWrongFeedback": true,
+   "correct34ActualStatus": "correct"
+  },
+  {
+   "engine": "webkit",
+   "browserVersion": "26.0",
+   "startedUTC": "2026-12-10T03:28:48.452151+00:00",
+   "endedUTC": "2026-12-10T03:29:22.850350+00:00",
+   "wrong40ActualFeedback": "这次还没答对。每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+   "matchedCheckCount": 2,
+   "matchedChecks": [
+    "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+    "检查是否存在费用更低的整包与单买组合。"
+   ],
+   "34NotInWrongFeedback": true,
+   "correct34ActualStatus": "correct"
+  }
+ ],
+ "rawEvidence": {
+  "encoding": "gzip+base64 UTF-8 JSON with UI and accessibility results and read-only QA diagnostic trace by browser",
+  "bytes": 14138,
+  "sha256": "e580495392045c5bd329ddfe5cf22a3c1ca1a7dc63065e4fea8a377ae8ff53a7",
+  "data": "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"
+ },
+ "verifiedControlledDelivery": {
+  "checkedUTC": "2026-12-10T03:28:48.367363+00:00",
+  "actions": {
+   "head_sha": "a75c06430bdb2615dbfed3b0cd2805c581a54939",
+   "id": 48464346816,
+   "name": "AMC8 controlled Pages delivery",
+   "status": "completed",
+   "conclusion": "success",
+   "html_url": "https://github.com/Dsp233/tianle-fruit-detective/actions/runs/48464346816",
+   "updated_at": "2026-12-10T03:28:31Z"
+  },
+  "publicMarker": {
+   "mode": "release",
+   "sourceSha": "a75c06430bdb2615dbfed3b0cd2805c581a54939"
+  }
+ }
+}
