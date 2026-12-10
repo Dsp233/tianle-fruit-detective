@@ -1,0 +1,152 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-06",
+  "originalOrdinal": 463,
+  "case": "misconceptions-0053",
+  "task": "COMP-C5D8ED6B / rule-ratio-length / ratio-perimeter:ratio-length / seed1 rev3",
+  "release": "25bc3c6681095f3aa72486d20a696d13cf6eef1d",
+  "source": {
+    "caseId": "misconceptions-0053",
+    "familyId": "rule-ratio-length",
+    "configurationId": "ratio-perimeter:ratio-length",
+    "seed": "1",
+    "generatorRevision": "3",
+    "scopeId": "main",
+    "qaUrl": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-ratio-length&configuration=ratio-perimeter%3Aratio-length&seed=1&generatorRevision=3",
+    "questionForDesign": "长方形围栏的宽与长之比是 1:3，一周长 64 米。长是多少米？",
+    "misconception": "忘记周长先减半",
+    "wrongDerivation": "64*3/4",
+    "designedWrongAnswer": "48",
+    "predictedDiagnostic": "一周包含几条长和宽？长宽和是多少？",
+    "inputRoute": "existing_option"
+  },
+  "ledgerSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+  "oracle": "长宽和为半周长32；比例1:3共4份，一份8米，长3份=24。把整周长直接乘3/4误得48。",
+  "newExactEvidence": "Dual independent clean-profile actual main submissions; exact available 48 is rejected with reason '比例中的长加宽对应半周长。' H1 asks for one length and one width, H2 asks the number of shares. No answer leakage in feedback/hints; 24 accepted in both. Normal UI only, no injected state, stable official marker before/after.",
+  "siblings": {
+    "case": "misconceptions-0054",
+    "newCredit": false,
+    "existingFormalEvidence": "tools/r11-product/d-r11-d1-dec08-272-four-qa-independent-public-retest.json",
+    "existingOriginalWrong": "4aa3ad5dfa81fc44ce77f9c9424c0b0a332879cb",
+    "interpretation": "Original exact 8 is absent from normal main options, not a false claim of main coverage. Prior dual-engine original structured H2 and exact wrong receipt inherited. Current source/browser cross-check matches it: earlier generic error remains, existing H2 instructs how to choose long-side rather than short-side shares and target numeric grading is unchanged. Do not open a new defect for covered structured H2 or sign whole HINT-06. No new credit for re-observed structured path."
+  },
+  "decision": "PASS_EXACT_0053_MAIN_WITH_0054_STRUCTURED_EVIDENCE_INHERITED",
+  "signedDelta": 0,
+  "runs": [
+    {
+      "engine": "webkit",
+      "attemptCase": "0053",
+      "start": "2026-12-10T05:08:57.364850+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-ratio-length&configuration=ratio-perimeter%3Aratio-length&seed=1&generatorRevision=3",
+      "engineVersion": "26.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "25bc3c6681095f3aa72486d20a696d13cf6eef1d"
+      },
+      "QAEntrySHA256": "bf9ec35cf8f0a0da2de042285e6a4f6d873e62c12d8d95af2a4cfe60f8c30bcf",
+      "stem": "第 1 / 1 题 · 进阶\n长方形围栏\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n长方形围栏的宽与长之比是 1:3，一周长 64 米。长是多少米？ 🔊\n\n提示\n26\n划掉\n22\n划掉\n48\n划掉\n24\n划掉\n25\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+      "identity": {
+        "taskId": "COMP-C5D8ED6B",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-ratio-length",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "ruleVersion": 1,
+          "variant": "ratio-length",
+          "context": "enclosure",
+          "params": {
+            "a": 1,
+            "b": 3,
+            "perimeter": 64
+          }
+        }
+      },
+      "actualMainOptions": [
+        "26",
+        "22",
+        "48",
+        "24",
+        "25"
+      ],
+      "actualMainFieldCount": 0,
+      "path": "normal main option",
+      "wrong": {
+        "input": "48",
+        "text": "这次还没答对。比例中的长加宽对应半周长。"
+      },
+      "H1": "一长加一宽对应多少米？",
+      "H2": "长加宽共有几份？",
+      "correct": {
+        "input": "24",
+        "text": "答对了。看看关键推理，再试条件变化。"
+      },
+      "attemptCount": 2,
+      "after": {
+        "mode": "release",
+        "sourceSha": "25bc3c6681095f3aa72486d20a696d13cf6eef1d"
+      },
+      "stable": true,
+      "finish": "2026-12-10T05:09:45.074233+00:00"
+    },
+    {
+      "engine": "chromium",
+      "attemptCase": "0053",
+      "start": "2026-12-10T05:08:57.368500+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-ratio-length&configuration=ratio-perimeter%3Aratio-length&seed=1&generatorRevision=3",
+      "engineVersion": "153.0.8010.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "25bc3c6681095f3aa72486d20a696d13cf6eef1d"
+      },
+      "QAEntrySHA256": "bf9ec35cf8f0a0da2de042285e6a4f6d873e62c12d8d95af2a4cfe60f8c30bcf",
+      "stem": "第 1 / 1 题 · 进阶\n\n长方形围栏\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n长方形围栏的宽与长之比是 1:3，一周长 64 米。长是多少米？ 🔊\n提示\n25\n划掉\n24\n划掉\n26\n划掉\n48\n划掉\n22\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "identity": {
+        "taskId": "COMP-C5D8ED6B",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-ratio-length",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "ruleVersion": 1,
+          "variant": "ratio-length",
+          "context": "enclosure",
+          "params": {
+            "a": 1,
+            "b": 3,
+            "perimeter": 64
+          }
+        }
+      },
+      "actualMainOptions": [
+        "25",
+        "24",
+        "26",
+        "48",
+        "22"
+      ],
+      "actualMainFieldCount": 0,
+      "path": "normal main option",
+      "wrong": {
+        "input": "48",
+        "text": "这次还没答对。比例中的长加宽对应半周长。"
+      },
+      "H1": "一长加一宽对应多少米？",
+      "H2": "长加宽共有几份？",
+      "correct": {
+        "input": "24",
+        "text": "答对了。看看关键推理，再试条件变化。"
+      },
+      "attemptCount": 2,
+      "after": {
+        "mode": "release",
+        "sourceSha": "25bc3c6681095f3aa72486d20a696d13cf6eef1d"
+      },
+      "stable": true,
+      "finish": "2026-12-10T05:09:45.116827+00:00"
+    }
+  ]
+}
