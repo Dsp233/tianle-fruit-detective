@@ -23,8 +23,9 @@ def put(path,body):
 for entry in (*ENTRIES,"qa/index.html","qa/normal/index.html"):
  html=(root/entry).read_text();cfg=config(html);before=copy.deepcopy(cfg);count=0
  for i,row in enumerate(cfg["math"]["scripts"]):
+  if row["id"] not in {"b7d8dcc65318a45ad720ddcd4d7b1a6addbf4672c31626b95fdc265d85f1acb5","b816c43c2d1fb74431ee0ce7fa67333c602f5f94e7db1db407f274ff33afad19","177dbe28df00f8bf4c65d09077e134cf54b608fc051790627fa64692f102b65f"}:continue
   raw=unpack(row,lambda p:(root/p).read_bytes());s=raw.decode()
-  if b not in s:continue
+  assert b in s
   new=patch(s).encode();subprocess.run(["node","--check","-"],input=new,check=True)
   replacement=pack(new,"final-integration",put,kind="js")
   assert unpack(replacement,lambda p:(root/p).read_bytes())==new
