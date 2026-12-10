@@ -1,0 +1,49 @@
+{
+ "contract": "V12-MATH-04 original 0029 scoped public verification",
+ "case": "misconceptions-0029, exact COMP-D23D937A, overlapProbability seed1 rev3",
+ "formal": "25bc3c6681095f3aa72486d20a696d13cf6eef1d",
+ "candidate": "672409abb144c004d2bc8e2afe8bd5bcbdb39ab3",
+ "controlledPagesRun": 48476265526,
+ "controlledPagesIndependentlyVerifiedSuccessBeforeTest": true,
+ "candidateDualEngineEvidenceInherited": "79606601f59a1ce59c78d9bf7563847511939e1d",
+ "oldRealGapAndHistoricalFigureEvidence": "a9127a6c4eabf742a2b3260563923ace65643f69",
+ "wholeContractSignoffDelta": 0,
+ "verdict": "PASS_EXACT_0029_OFFICIAL_DUAL_ENGINE",
+ "scope": "Actual public native Chromium and WebKit, one legitimate attempt path each on exact official SHA, live byte comparison for QA entry and changed payload. Original wrong1/18 accurate no-value diagnostic; correct1/17 passed. Do not rerun controls 3/19, candidate refresh, old diagram/AX, 0030/0052, or broader archive. No simulated browser state.",
+ "checks": [
+  {
+   "browser": "chromium",
+   "version": "153.0.8010.0",
+   "startUTC": "2026-12-10T05:04:02.833615+00:00",
+   "endUTC": "2026-12-10T05:04:40.511887+00:00",
+   "qaHTMLSHA256": "bf9ec35cf8f0a0da2de042285e6a4f6d873e62c12d8d95af2a4cfe60f8c30bcf",
+   "publicChangedPayloadSHA256": {
+    "4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3.json": "4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3"
+   },
+   "exactWrong1/18VisibleFeedback": "这次还没答对。先看概率的分母：它是两块正方形合起来覆盖的面积。把两块面积直接相加时，重叠部分算了两次。扣去一份重叠面积，让这部分只算一次，再核对概率。",
+   "specificUnionDenominatorAndOverlapDeduplicationPrompt": true,
+   "correctAnswerOrIntermediateNumericValuesNotDisclosed": true,
+   "native1/17Correct": true
+  },
+  {
+   "browser": "webkit",
+   "version": "26.0",
+   "startUTC": "2026-12-10T05:04:02.867627+00:00",
+   "endUTC": "2026-12-10T05:04:57.476877+00:00",
+   "qaHTMLSHA256": "bf9ec35cf8f0a0da2de042285e6a4f6d873e62c12d8d95af2a4cfe60f8c30bcf",
+   "publicChangedPayloadSHA256": {
+    "4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3.json": "4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3"
+   },
+   "exactWrong1/18VisibleFeedback": "这次还没答对。先看概率的分母：它是两块正方形合起来覆盖的面积。把两块面积直接相加时，重叠部分算了两次。扣去一份重叠面积，让这部分只算一次，再核对概率。",
+   "specificUnionDenominatorAndOverlapDeduplicationPrompt": true,
+   "correctAnswerOrIntermediateNumericValuesNotDisclosed": true,
+   "native1/17Correct": true
+  }
+ ],
+ "rawEvidence": {
+  "format": "gzip+base64 UTF-8 actual browser UI and AX, exact live release marker and observed QA events",
+  "bytes": 17396,
+  "sha256": "55b7cb14101202c6bb2b6bff3678ca958d00a0606d7d8fbbb17ec705a253b5a2",
+  "data": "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"
+ }
+}
