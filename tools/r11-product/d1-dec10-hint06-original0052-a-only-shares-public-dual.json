@@ -1,0 +1,196 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-06",
+  "originalOrdinal": 463,
+  "formal": "2cbb6e0729405b77812503ea6d84abc70e737341",
+  "exact": "Original RC73 misconceptions-0052 / rule-weighted-score / weighted-total:weighted-score / COMP-39824743 / seed1 rev3 family-quantities target",
+  "source": {
+    "originalKit": "muse/rc73/rc73-muse-acceptance-kit.zip",
+    "originalLedgerSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "originalQuestion": "甲、乙两队人数之比是 1:3。甲队每人得分相同，乙队每人得 16 分，所有队员的平均分为 55/4。甲队每人得多少分？",
+    "designedWrong": "7/4",
+    "designedDiagnostic": "扣除乙队后剩下的是哪队总分，应分给几份人？"
+  },
+  "oracle": "Scale to 1 share A and 3 shares B. Total 4×55/4=55. Team B subtotal 3×16=48. Remaining 7 is A subtotal alone. Divide only by the A-share count (1), not both teams’ four shares. Original designed erroneous result 7/4; correct 7.",
+  "scope": "Same public formal live marker before/after both browsers, actual frozen QA selection and actual structured process UI. No direct state change, mocks, security probes, ordinary MCQ edits or forced invalid input. Current ordinary MCQ list has no 7/4, so only actual structured target feedback is claimed. Prior sample 0004/HINT-06 weighted allocation case not rerun.",
+  "decision": "EXACT_STRUCTURED_DIAGNOSTIC_MISSING_BOTH_PUBLIC_NATIVE_ENGINES",
+  "result": "Wrong 7/4 is scored incorrect, but feedback and H2 are generic. Neither states that subtracting B leaves A-only score to divide by A-only population shares. H1 repeats the step; it is not a new contextual correction after input. The already confirmed A subtotal 7 appears in prerequisite panel and equals the final answer when A has one share; it is a prior independently answered intermediate, not an explicit new disclosure in feedback. Correct 7 passed, so this is a diagnostic teaching omission, not a scoring or syntax defect.",
+  "minimalCRemediation": "When exact design 7/4 is submitted, conditionally ask whether the remaining score is being divided across both teams. Point to A-only shares after B has already been removed; do not reveal a computed final value or change grading/other variants.",
+  "signedDelta": 0,
+  "limits": "No claim of actual student intention, full HINT-06 scope, F1 historical identities, or ordinary final feedback. No product writes, test overlap with D2 perimeter scopes, or R09 review.",
+  "engines": {
+    "chromium": {
+      "engine": "chromium",
+      "start": "2026-12-10T04:37:37.555737+00:00",
+      "scope": "HINT-06 original row 463, RC73 misconceptions-0052 exact target. Native structured input of denominator design not supported by current official MCQ.",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-weighted-score&configuration=weighted-total%3Aweighted-score&seed=1&generatorRevision=3",
+      "version": "153.0.8010.0",
+      "formal": {
+        "mode": "release",
+        "sourceSha": "2cbb6e0729405b77812503ea6d84abc70e737341"
+      },
+      "qaEntrySHA256": "fe8fd4543b97e223fa5e433fc7d7841e9d614ceb09722effc8359213baf81c46",
+      "presented": "第 1 / 1 题 · 进阶\n\n两队的积分\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n甲、乙两队人数之比是 1:3。甲队每人得分相同，乙队每人得 16 分，所有队员的平均分为 55/4。甲队每人得多少分？ 🔊\n提示\n7\n划掉\n5\n划掉\n12\n划掉\n6\n划掉\n14\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "exact": {
+        "taskId": "COMP-39824743",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-weighted-score",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "ruleVersion": 1,
+          "variant": "weighted-score",
+          "context": "teams",
+          "params": {
+            "a": 1,
+            "b": 3,
+            "high": 16,
+            "mean": "55/4"
+          }
+        }
+      },
+      "mainOptions": [
+        "7",
+        "5",
+        "12",
+        "6",
+        "14"
+      ],
+      "mainInputs": 0,
+      "prerequisites": [
+        {
+          "stage": "total-score",
+          "label": "用人数份与平均数还原代表组总分。",
+          "input": "55"
+        },
+        {
+          "stage": "B-score",
+          "label": "乙代表组总分是多少？",
+          "input": "48"
+        },
+        {
+          "stage": "A-total",
+          "label": "扣去乙，甲代表组总分是多少？",
+          "input": "7"
+        }
+      ],
+      "target": {
+        "visible": "我的数量关系\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "actual": [
+          {
+            "input": "7/4",
+            "meaning": "designedMainOriginButNativeStructuredInput",
+            "dom": "我的数量关系\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+            "feedback": [
+              "这个数代表哪个量？把它代回当前使用的条件，再核对单位。"
+            ]
+          }
+        ],
+        "H1": "我的数量关系\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n均分到甲的人数份，每人分数是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "H2": "我的数量关系\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "positive": {
+          "input": "7",
+          "verified": true,
+          "dom": "我的数量关系\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n均分到甲的人数份，每人分数是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿"
+        }
+      },
+      "mainFinalWasSubmitted": false,
+      "actualMainAttempts": 0,
+      "after": {
+        "mode": "release",
+        "sourceSha": "2cbb6e0729405b77812503ea6d84abc70e737341"
+      },
+      "stable": true,
+      "end": "2026-12-10T04:38:18.962929+00:00",
+      "actualRawCaptureSHA256": "19e78cda6014dc4e2c064902292985bd40d34aa77309ff4d28994853f6ee3c35"
+    },
+    "webkit": {
+      "engine": "webkit",
+      "start": "2026-12-10T04:37:37.561840+00:00",
+      "scope": "HINT-06 original row 463, RC73 misconceptions-0052 exact target. Native structured input of denominator design not supported by current official MCQ.",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-weighted-score&configuration=weighted-total%3Aweighted-score&seed=1&generatorRevision=3",
+      "version": "26.0",
+      "formal": {
+        "mode": "release",
+        "sourceSha": "2cbb6e0729405b77812503ea6d84abc70e737341"
+      },
+      "qaEntrySHA256": "fe8fd4543b97e223fa5e433fc7d7841e9d614ceb09722effc8359213baf81c46",
+      "presented": "第 1 / 1 题 · 进阶\n两队的积分\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n甲、乙两队人数之比是 1:3。甲队每人得分相同，乙队每人得 16 分，所有队员的平均分为 55/4。甲队每人得多少分？ 🔊\n\n提示\n7\n划掉\n12\n划掉\n14\n划掉\n5\n划掉\n6\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+      "exact": {
+        "taskId": "COMP-39824743",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-weighted-score",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "ruleVersion": 1,
+          "variant": "weighted-score",
+          "context": "teams",
+          "params": {
+            "a": 1,
+            "b": 3,
+            "high": 16,
+            "mean": "55/4"
+          }
+        }
+      },
+      "mainOptions": [
+        "7",
+        "12",
+        "14",
+        "5",
+        "6"
+      ],
+      "mainInputs": 0,
+      "prerequisites": [
+        {
+          "stage": "total-score",
+          "label": "用人数份与平均数还原代表组总分。",
+          "input": "55"
+        },
+        {
+          "stage": "B-score",
+          "label": "乙代表组总分是多少？",
+          "input": "48"
+        },
+        {
+          "stage": "A-total",
+          "label": "扣去乙，甲代表组总分是多少？",
+          "input": "7"
+        }
+      ],
+      "target": {
+        "visible": "我的数量关系\n\n\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "actual": [
+          {
+            "input": "7/4",
+            "meaning": "designedMainOriginButNativeStructuredInput",
+            "dom": "我的数量关系\n\n\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+            "feedback": [
+              "这个数代表哪个量？把它代回当前使用的条件，再核对单位。"
+            ]
+          }
+        ],
+        "H1": "我的数量关系\n\n\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n均分到甲的人数份，每人分数是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "H2": "我的数量关系\n\n\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n均分到甲的人数份，每人分数是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "positive": {
+          "input": "7",
+          "verified": true,
+          "dom": "我的数量关系\n\n\n用人数份与平均数还原代表组总分。（你的确认）\n55 分\n乙代表组总分是多少？（你的确认）\n48 分\n扣去乙，甲代表组总分是多少？（你的确认）\n7 分\n均分到甲的人数份，每人分数是多少？（你的确认）\n7 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿"
+        }
+      },
+      "mainFinalWasSubmitted": false,
+      "actualMainAttempts": 0,
+      "after": {
+        "mode": "release",
+        "sourceSha": "2cbb6e0729405b77812503ea6d84abc70e737341"
+      },
+      "stable": true,
+      "end": "2026-12-10T04:38:18.961878+00:00",
+      "actualRawCaptureSHA256": "3f1e8e74310473b94b6c467b62fe392c5f5be88f654028a5eef55aad664b27d6"
+    }
+  }
+}
