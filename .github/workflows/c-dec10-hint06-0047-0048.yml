@@ -22,8 +22,15 @@ jobs:
           cfg=config((r/"qa/index.html").read_text())
           for row in cfg["math"]["scripts"]:
               s=unpack(row,lambda p:(r/p).read_bytes()).decode()
-              for needle in ("COMP-BEA96194","COMP-251266BC","function exactErrorDiagnostic","function stepwiseRoute","function directedFeedback","想象沿围栏走一圈","如果用了长乘宽","在原来的"):
+              for needle in ("stepwiseRoute","exactErrorDiagnostic","三组","如果把","exactMain","mainErrorDiagnostic","数量关系"):
                   i=s.find(needle)
                   if i>=0:
                       print("C_SOURCE",row["id"],needle,repr(s[max(0,i-600):i+1800]))
+              if "想象沿围栏走一圈" in s or "stepwiseRoute" in s:
+                  Path("c-packets").mkdir(exist_ok=True)
+                  (Path("c-packets")/(row["id"]+".js")).write_text(s)
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c0047-0048-frozen-code
+          path: c-packets/
