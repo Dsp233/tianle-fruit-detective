@@ -1,0 +1,32 @@
+{
+  "engine": "chromium",
+  "expectedFormal": "8ef96ac02c570797b69de7dd439784c18238866c",
+  "startedAt": "2026-12-10T02:37:38.705750+00:00",
+  "scope": "FB04 public configured same-number diagnostic collision, same main scope, public QA UI with isolated fresh pages",
+  "errors": [],
+  "browserVersion": "153.0.8010.0",
+  "versionBefore": "8ef96ac02c570797b69de7dd439784c18238866c",
+  "qaEntry": {
+    "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-packs-exact&seed=1&generatorRevision=1",
+    "status": 200,
+    "sha256": "6db1c89eba3432abd2a82e86170a55c7e66423c9af5b2535020af2cef434c8c5"
+  },
+  "fixtureMessage": "已加载 rule-packs-exact · finite-purchase:packs-exact · seed 1 · 生成版本 1 · COMP-91C94A7E",
+  "fixtureLink": "?familyId=rule-packs-exact&configuration=finite-purchase%3Apacks-exact&seed=1&generatorRevision=1",
+  "cases": [
+    {
+      "value": "40",
+      "expected": "检查是否存在费用更低的整包与单买组合。",
+      "independentJudgment": "0/1/2/3 packs cost 40/38/36/34; 40 is legal but nonoptimal. Both authored messages match 40 at seed 1.",
+      "passed": true,
+      "actualSnapshot": "- main:\n  - paragraph: 第 1 / 1 题 · 进阶\n  - heading \"买画笔\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"画笔单支 4 元，3 支装每包 10 元。可以混合买，必须恰好买 10 支。最少花多少元？ 朗读题目及图表条件\" [level=2]:\n      - text: 画笔单支 4 元，3 支装每包 10 元。可以混合买，必须恰好买 10 支。最少花多少元？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"34\"\n      - button \"划掉选项 34\": 划掉\n      - button \"33\"\n      - button \"划掉选项 33\": 划掉\n      - button \"40\" [pressed]\n      - button \"划掉选项 40\": 划掉\n      - button \"35\"\n      - button \"划掉选项 35\": 划掉\n      - button \"41\"\n      - button \"划掉选项 41\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - status: 这次还没答对。检查是否存在费用更低的整包与单买组合。\n    - button \"自己画一张关系草图\"\n    - button \"整理条件 / 画一画\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"比较条件变化\"\n    - button \"单独做变式\"\n  - heading \"这次卡在哪里？\" [level=3]\n  - paragraph: 读题和数学想法可以分别记录。\n  - button \"有字不认识\"\n  - button \"没有找清条件\"\n  - button \"读懂了，还在想解法\""
+    }
+  ],
+  "versionAfter": "8ef96ac02c570797b69de7dd439784c18238866c",
+  "visibleObservationMatched": true,
+  "contractVerdict": "OPEN; no proof that authored tie is resolved independently of ordering or that specific misconception is identified. Actual configured collision observed on production, independent of earlier manipulated order fixture.",
+  "authoredMessagesFromReleaseSource": [
+    "检查是否存在费用更低的整包与单买组合。",
+    "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+  ]
+}
