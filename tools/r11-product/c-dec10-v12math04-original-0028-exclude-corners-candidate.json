@@ -1,0 +1,128 @@
+{
+  "contract": "V12-MATH-04",
+  "case": "original RC73 misconceptions-0028, main existing option only",
+  "source": {
+    "originalKit": "muse/rc73/rc73-muse-acceptance-kit.zip",
+    "member": "ledgers/misconceptions-64.csv",
+    "memberSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "publicD2BothEngines": "80c30ef6d54f8bc21b24bbcc2175b62e68a983ca"
+  },
+  "verifiedFormalBase": {
+    "base": "649b523da056fff5a2b5f37641fcddcd660ccd34",
+    "entryGitBlob": "0457beb40597b46ffd7f26dfb9a2a84c029ab543",
+    "packet": {
+      "id": "4b1fb37d4f59d73baa4a26ee0d520935fad30c70113745318f50861fdd812308",
+      "kind": "js",
+      "bytes": 181028,
+      "gzipBytes": 63576,
+      "parts": [
+        "assets/final-integration/4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3.json"
+      ]
+    }
+  },
+  "change": "Exact original COMP-AA342666 seed1 rev3 n=4 main identified wrong 1/2 prompts classification: only non-corner edge cubes have exactly two painted faces; corner cubes have three, do not count. No computed value or amount is revealed.",
+  "unchanged": "Question, recipe, image, choice options, grading, H1/H2, generic other feedback, history, and original 0027. Original 0029 and 0057/0058 retained and not retested. Reversing single exact feedback predicate and ID suffix matches prior packets byte-for-byte.",
+  "build": {
+    "changes": [
+      {
+        "entry": "index.html",
+        "before": "dbf2abbebd687036db1ce4622a076c67e390b5409111e6afc4706d47ec515c5f",
+        "after": "34ac1594c2bbd846fc20d022ae42ab5a7bd35a8541c1837c70ed24d6b24ce489",
+        "oldParts": [
+          "assets/final-integration/29bfa7590c7ff2b8d5a28966c8eaf747ea0ee0b53999eb5d6ff1d958d3f930e5.json"
+        ],
+        "newParts": [
+          "assets/final-integration/33a8aac37e09539210d888f647405319b6deeb282245eb7e7f076be84b3294af.json"
+        ]
+      },
+      {
+        "entry": "amc8/index.html",
+        "before": "dbf2abbebd687036db1ce4622a076c67e390b5409111e6afc4706d47ec515c5f",
+        "after": "34ac1594c2bbd846fc20d022ae42ab5a7bd35a8541c1837c70ed24d6b24ce489",
+        "oldParts": [
+          "assets/final-integration/29bfa7590c7ff2b8d5a28966c8eaf747ea0ee0b53999eb5d6ff1d958d3f930e5.json"
+        ],
+        "newParts": [
+          "assets/final-integration/33a8aac37e09539210d888f647405319b6deeb282245eb7e7f076be84b3294af.json"
+        ]
+      },
+      {
+        "entry": "source/index.html",
+        "before": "dbf2abbebd687036db1ce4622a076c67e390b5409111e6afc4706d47ec515c5f",
+        "after": "34ac1594c2bbd846fc20d022ae42ab5a7bd35a8541c1837c70ed24d6b24ce489",
+        "oldParts": [
+          "assets/final-integration/29bfa7590c7ff2b8d5a28966c8eaf747ea0ee0b53999eb5d6ff1d958d3f930e5.json"
+        ],
+        "newParts": [
+          "assets/final-integration/33a8aac37e09539210d888f647405319b6deeb282245eb7e7f076be84b3294af.json"
+        ]
+      },
+      {
+        "entry": "qa/index.html",
+        "before": "4b1fb37d4f59d73baa4a26ee0d520935fad30c70113745318f50861fdd812308",
+        "after": "a36de9439ef219fa5406e17408a1f20ace3f174c5dab05c2d55207b7c433222d",
+        "oldParts": [
+          "assets/final-integration/4b8f7d63b705b1d8cf6c6fdcf73265d29930bf7b7f33c8b3ab54f7e28a5791c3.json"
+        ],
+        "newParts": [
+          "assets/final-integration/85a1eff077890420143ac41f86d44499e909e01d29bc751eacebe26a751e8101.json"
+        ]
+      },
+      {
+        "entry": "qa/normal/index.html",
+        "before": "f3d77c36c431fb78a5ecbe30614c479d7ab48f3862aebf30174e9f79ef6458db",
+        "after": "d9c242520b730cd8c140dc0f6f81c7db0730822d1b12e3877d4ff6ffe2934a9e",
+        "oldParts": [
+          "assets/final-integration/94f62d51b78a384b1da7c923d5d7772027a7dc8a809aa5518756dff41bea68ce.json"
+        ],
+        "newParts": [
+          "assets/final-integration/9b1dbc36f15da54517801ae971cc98be4ea78aef73e4b88d6f7676e3bc6cdb6a.json"
+        ]
+      }
+    ],
+    "entries": 5,
+    "modules": 3,
+    "diagnostic": "看一下有没有把角上的小块也算进去。棱中间的小块恰好有两个面涂色，角上的小块却有三个面涂色。按题目要求，把角块另列，只数棱上不在端点的小块。",
+    "base": "649b523da056fff5a2b5f37641fcddcd660ccd34",
+    "originalCSVMemberSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "independentPriorOriginalD2": "80c30ef6d54f8bc21b24bbcc2175b62e68a983ca"
+  },
+  "actual": {
+    "startUTC": "2026-12-10T05:15:53.088884+00:00",
+    "scope": "Exact original 0028 only, actual MCQ main. No original 0027, other scope or old H1/H2 repeat.",
+    "base": "649b523da056fff5a2b5f37641fcddcd660ccd34",
+    "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=cubeProbability&configuration=cubeProbability&seed=1&generatorRevision=3",
+    "candidateBytes": [
+      "qa/index.html",
+      "assets/final-integration/85a1eff077890420143ac41f86d44499e909e01d29bc751eacebe26a751e8101.json",
+      "qa/index.html",
+      "assets/final-integration/85a1eff077890420143ac41f86d44499e909e01d29bc751eacebe26a751e8101.json"
+    ],
+    "pageErrors": [],
+    "browser": "153.0.8010.0",
+    "question": "大正方体的六面都涂色，再切成每条棱 4 个的小正方体，把所有小块打散。等可能随机取一块，恰好两个面涂色的概率是多少？ 🔊",
+    "candidateEntrySHA256": "e8953f48ab30e42f90eb16631a56580f9d5472a07b1d8355de9693e8d62d26df",
+    "identity": {
+      "id": "COMP-AA342666",
+      "recipe": {
+        "engine": 3,
+        "familyId": "cubeProbability",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "math": {
+        "n": 4
+      },
+      "misconceptions": null
+    },
+    "exactWrongFeedback": "这次还没答对。看一下有没有把角上的小块也算进去。棱中间的小块恰好有两个面涂色，角上的小块却有三个面涂色。按题目要求，把角块另列，只数棱上不在端点的小块。",
+    "sameNewFeedbackAfterReload": true,
+    "keptSelectedAfterReload": true,
+    "otherWrongFeedback": "这次还没答对。你得到的是 1/4。按层或面逐一核对，区分可见块与被遮住的块；同一块不能重复数。",
+    "correctFeedback": "答对了。可以比较解题路线，再试条件变化。",
+    "pass": true,
+    "endUTC": "2026-12-10T05:16:14.686559+00:00"
+  },
+  "release": "not released; independent D2, separate policy review, product G1 and Pages, then scoped public validation required",
+  "contractDelta": 0
+}
