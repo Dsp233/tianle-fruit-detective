@@ -1,0 +1,39 @@
+{
+  "engine": "chromium",
+  "expectedFormal": "8ef96ac02c570797b69de7dd439784c18238866c",
+  "startedAt": "2026-12-10T02:08:42.672090+00:00",
+  "scope": "FB01 two distinct configured authored misconceptions, same main scope, public QA UI with isolated fresh pages",
+  "errors": [],
+  "browserVersion": "153.0.8010.0",
+  "versionBefore": "8ef96ac02c570797b69de7dd439784c18238866c",
+  "qaEntry": {
+    "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=digitInsert&seed=1&generatorRevision=6",
+    "status": 200,
+    "sha256": "6db1c89eba3432abd2a82e86170a55c7e66423c9af5b2535020af2cef434c8c5"
+  },
+  "fixtureMessage": "已加载 digitInsert · digitInsert · seed 1 · 生成版本 6 · COMP-BB6E9C1B",
+  "fixtureLink": "?familyId=digitInsert&configuration=digitInsert&seed=1&generatorRevision=6",
+  "cases": [
+    {
+      "value": "342",
+      "expected": "这次插入保留了原数字顺序。再从最高位开始比较，哪一个位置能得到更大的数？",
+      "independentJudgment": "The digit 4 inserted between 3 and 2 is legal, but lower than 432 because the hundreds place is smaller.",
+      "passed": true,
+      "actualSnapshot": "- main:\n  - paragraph: 第 1 / 1 题 · 起步\n  - heading \"数字卡\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"在两位数 32 中插入数字 4，原来的两个数字先后不变。能得到的最大三位数是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 在两位数 32 中插入数字 4，原来的两个数字先后不变。能得到的最大三位数是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"432\"\n      - button \"划掉选项 432\": 划掉\n      - button \"324\"\n      - button \"划掉选项 324\": 划掉\n      - button \"234\"\n      - button \"划掉选项 234\": 划掉\n      - button \"342\" [pressed]\n      - button \"划掉选项 342\": 划掉\n      - button \"423\"\n      - button \"划掉选项 423\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - status: 这次还没答对。这次插入保留了原数字顺序。再从最高位开始比较，哪一个位置能得到更大的数？\n    - button \"自己画一张关系草图\"\n    - button \"整理条件 / 画一画\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"比较条件变化\"\n    - button \"单独做变式\"\n  - heading \"这次卡在哪里？\" [level=3]\n  - paragraph: 读题和数学想法可以分别记录。\n  - button \"有字不认识\"\n  - button \"没有找清条件\"\n  - button \"读懂了，还在想解法\""
+    },
+    {
+      "value": "324",
+      "expected": "末尾插入是合法位置。最大值要把各个合法位置都比较一次。",
+      "independentJudgment": "Appending 4 is legal, but all positions must be compared; 432 has higher hundreds place.",
+      "passed": true,
+      "actualSnapshot": "- main:\n  - paragraph: 第 1 / 1 题 · 起步\n  - heading \"数字卡\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"在两位数 32 中插入数字 4，原来的两个数字先后不变。能得到的最大三位数是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 在两位数 32 中插入数字 4，原来的两个数字先后不变。能得到的最大三位数是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"432\"\n      - button \"划掉选项 432\": 划掉\n      - button \"324\" [pressed]\n      - button \"划掉选项 324\": 划掉\n      - button \"234\"\n      - button \"划掉选项 234\": 划掉\n      - button \"342\"\n      - button \"划掉选项 342\": 划掉\n      - button \"423\"\n      - button \"划掉选项 423\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - status: 这次还没答对。末尾插入是合法位置。最大值要把各个合法位置都比较一次。\n    - button \"自己画一张关系草图\"\n    - button \"整理条件 / 画一画\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"比较条件变化\"\n    - button \"单独做变式\"\n  - heading \"这次卡在哪里？\" [level=3]\n  - paragraph: 读题和数学想法可以分别记录。\n  - button \"有字不认识\"\n  - button \"没有找清条件\"\n  - button \"读懂了，还在想解法\""
+    }
+  ],
+  "result": "PASS",
+  "versionAfter": "8ef96ac02c570797b69de7dd439784c18238866c",
+  "inherited": {
+    "FB03": "9e263fef",
+    "FB04": "4950f9e0 controlled fixture only"
+  },
+  "contract": "FB01 targeted same-scope proof; no N04 signoff or release."
+}
