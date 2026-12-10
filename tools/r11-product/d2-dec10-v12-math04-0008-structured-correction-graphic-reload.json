@@ -1,0 +1,57 @@
+{
+ "wholeContract": "V12-MATH-04 72个误区历史恢复; no original global criterion is inferred from one row",
+ "case": "misconceptions-0008, source row9, RC72 misconceptions-64.csv",
+ "contractSignedDelta": 0,
+ "startUTC": "2026-12-10T02:56:52.513206+00:00",
+ "endUTC": "2026-12-10T02:57:29.216111+00:00",
+ "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-tiles&configuration=natural-tiles&seed=1&generatorRevision=3",
+ "releaseBefore": "8ef96ac02c570797b69de7dd439784c18238866c",
+ "releaseAfter": "8ef96ac02c570797b69de7dd439784c18238866c",
+ "rawMethod": "isolated clean Chromium; realistic QA controls only; storage observed read-only, no state injection/intercept; distinct from 0007 with 5/2",
+ "oracle": "4x10 floor; gcd=2 m; each tile 4 square metres; 40/4=10; designed wrong 40/2=20",
+ "wrongWasSubmittedInReasoningTargetNotMainMC": true,
+ "expectedSpecificDiagnostic": "一块砖覆盖的是边长还是面积？单位是什么？",
+ "actualWrongFeedback": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+ "doesNotProveExpectedSpecificAreaFeedback": true,
+ "acceptedStructuredTerminalBeforeMainSubmit": {
+  "largest-side": {
+   "input": "2",
+   "providedBy": "student",
+   "at": 1796871434355
+  },
+  "along-width": {
+   "input": "2",
+   "providedBy": "student",
+   "at": 1796871434436
+  },
+  "along-height": {
+   "input": "5",
+   "providedBy": "student",
+   "at": 1796871434502
+  },
+  "target": {
+   "input": "10",
+   "providedBy": "student",
+   "at": 1796871434669
+  }
+ },
+ "rawResults": {
+  "mainCorrectBefore": true,
+  "mainCorrectAfter": true,
+  "bothReasoningStoresRetainOriginal20AndAccepted10": true,
+  "allFourAcceptedNodesByteEquivalentBothStores": true,
+  "graphicMarkupExact": false,
+  "graphicText": "?\n长 4 米\n宽 10 米\n同规格正方形砖铺满，不切砖；先找最大整数边长",
+  "graphicAX": "同规格正方形砖铺满，不切砖；先找最大整数边长；标出未知正方形规格，示意不按比例",
+  "wholeReasoningStateExact": false,
+  "whyNotExact": "topicPractice directed-feedback event input missing before vs empty after; workingMathDrafts not to be conflated with visible rendered state."
+ },
+ "scopeLimit": "No whole-contract or diagnostic signoff, no history-wide conclusion, no claim that the wrong answer was submitted in the main multiple-choice field. QA fixture on official release, not an old user account.",
+ "attemptNote": "First run got named wrong feedback/accepted correction, but stopped at a harness assumption about pre-reload literal success status. Second clean run recorded actual live statuses and finished without product changes.",
+ "rawEvidence": {
+  "format": "gzip+base64 JSON incl actual UI, AX, figure markup, read-only reasoning data; UTF8",
+  "sha256": "bb41d26952f47e690aa549d06d93c7b2cc847898acafe02a20bac3b61167716b",
+  "bytes": 45686,
+  "value": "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"
+ }
+}
