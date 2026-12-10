@@ -1,0 +1,153 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-06",
+  "originalOrdinal": 463,
+  "case": "RC73 misconceptions-0056",
+  "scope": "COMP-BEA96194 / rule-ratio-perimeter / ratio-perimeter:ratio-perimeter / seed1 rev3 / family-quantities target",
+  "release": "136d35751b4ae80d9262a2df979baaaa2404652e",
+  "pullRequest": 318,
+  "candidate": "017aff0788aaa57803a741973bdb79269d47b41c",
+  "independentCandidate": "2d0df93faad5ad4de1996b2bddebb49d79ac6ea3",
+  "originalDefect": "09fe0d107fe02e831a618cad3dbdb228d533a9fd",
+  "method": "Actual normal published QA route, two independent clean browser engines. Real prerequisite entry 8 then 24, exact wrong 192, request H2, correct 64. No overlays, route interceptions, mock clock/state, main or alternate case submissions. Public QA shell and downloaded JS contents match the candidate hashes exactly; live release marker stable before and after.",
+  "findings": [
+    "Immediate feedback and requested H2 distinguish area obtained by multiplying (square metres) from enclosing perimeter obtained by adding two long and two short sides (metres). 192 remains incorrect; neither message adds any calculated result.",
+    "64 actually accepted in both engines. Nonmatching 60, refresh and H1 inherited from byte-identical independent candidate; main 0055 evidence inherited without repeat."
+  ],
+  "runtimeNote": "An earlier attempt lost its tool return when the executor detached, so no results from that attempt are used; two complete fresh captures were produced after native cloud reconnect.",
+  "decision": "PASS_INDEPENDENT_FORMAL_PUBLIC_DUAL_ENGINE_0056_EXACT_ONLY",
+  "signedDelta": 0,
+  "runs": [
+    {
+      "engine": "webkit",
+      "originalCase": "0056",
+      "started": "2026-12-10T05:40:07.179214+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-ratio-perimeter&configuration=ratio-perimeter%3Aratio-perimeter&seed=1&generatorRevision=3",
+      "version": "26.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "QAEntrySHA256": "44f1e7e2a16b92fadb654f7ca84d5ef447b4e058296d69e77bcd47534a74a5c1",
+      "browserDownloadedJS": {
+        "path": "assets/final-integration/49fc09e9864c441c585ae190c7f05ad4f16cd372bb077ce15da6c828dc3a0410.json",
+        "packetSHA256": "49fc09e9864c441c585ae190c7f05ad4f16cd372bb077ce15da6c828dc3a0410",
+        "unpackedSHA256": "b816c43c2d1fb74431ee0ce7fa67333c602f5f94e7db1db407f274ff33afad19"
+      },
+      "stem": "第 1 / 1 题 · 进阶\n长方形围栏\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n长方形围栏的宽与长之比是 1:3，宽是 8 米。围栏一周长多少米？ 🔊\n\n提示\n66\n划掉\n64\n划掉\n65\n划掉\n62\n划掉\n32\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+      "identity": {
+        "taskId": "COMP-BEA96194",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-ratio-perimeter",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "ruleVersion": 1,
+          "variant": "ratio-perimeter",
+          "context": "enclosure",
+          "params": {
+            "a": 1,
+            "b": 3,
+            "width": 8
+          }
+        }
+      },
+      "prereq": [
+        {
+          "stage": "one",
+          "label": "已知宽对应的单位份是多少米？",
+          "input": "8"
+        },
+        {
+          "stage": "length",
+          "label": "长是多少米？",
+          "input": "24"
+        }
+      ],
+      "targetBefore": "我的数量关系\n\n\n已知宽对应的单位份是多少米？（你的确认）\n8 米\n长是多少米？（你的确认）\n24 米\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n按两长两宽合计一周，周长是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "wrong": {
+        "input": "192",
+        "observedFeedback": "如果用了长乘宽，算出的是围栏里面的面积，单位是平方米。题目问的是围栏一周的长度，单位是米；请把两条长和两条宽相加。"
+      },
+      "H2": "想象沿围栏走一圈：经过两条长边和两条宽边，把这些边的长度相加，结果用米表示。长乘宽求的是围栏里面的面积，用平方米。",
+      "right": {
+        "input": "64",
+        "observedFeedback": "这一步与条件一致。"
+      },
+      "actualMainAttempts": 0,
+      "after": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "stable": true,
+      "ended": "2026-12-10T05:41:05.421406+00:00"
+    },
+    {
+      "engine": "chromium",
+      "originalCase": "0056",
+      "started": "2026-12-10T05:40:07.179638+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=rule-ratio-perimeter&configuration=ratio-perimeter%3Aratio-perimeter&seed=1&generatorRevision=3",
+      "version": "153.0.8010.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "QAEntrySHA256": "44f1e7e2a16b92fadb654f7ca84d5ef447b4e058296d69e77bcd47534a74a5c1",
+      "browserDownloadedJS": {
+        "path": "assets/final-integration/49fc09e9864c441c585ae190c7f05ad4f16cd372bb077ce15da6c828dc3a0410.json",
+        "packetSHA256": "49fc09e9864c441c585ae190c7f05ad4f16cd372bb077ce15da6c828dc3a0410",
+        "unpackedSHA256": "b816c43c2d1fb74431ee0ce7fa67333c602f5f94e7db1db407f274ff33afad19"
+      },
+      "stem": "第 1 / 1 题 · 进阶\n\n长方形围栏\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n长方形围栏的宽与长之比是 1:3，宽是 8 米。围栏一周长多少米？ 🔊\n提示\n66\n划掉\n32\n划掉\n65\n划掉\n64\n划掉\n62\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "identity": {
+        "taskId": "COMP-BEA96194",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-ratio-perimeter",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "ruleVersion": 1,
+          "variant": "ratio-perimeter",
+          "context": "enclosure",
+          "params": {
+            "a": 1,
+            "b": 3,
+            "width": 8
+          }
+        }
+      },
+      "prereq": [
+        {
+          "stage": "one",
+          "label": "已知宽对应的单位份是多少米？",
+          "input": "8"
+        },
+        {
+          "stage": "length",
+          "label": "长是多少米？",
+          "input": "24"
+        }
+      ],
+      "targetBefore": "我的数量关系\n已知宽对应的单位份是多少米？（你的确认）\n8 米\n长是多少米？（你的确认）\n24 米\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n按两长两宽合计一周，周长是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "wrong": {
+        "input": "192",
+        "observedFeedback": "如果用了长乘宽，算出的是围栏里面的面积，单位是平方米。题目问的是围栏一周的长度，单位是米；请把两条长和两条宽相加。"
+      },
+      "H2": "想象沿围栏走一圈：经过两条长边和两条宽边，把这些边的长度相加，结果用米表示。长乘宽求的是围栏里面的面积，用平方米。",
+      "right": {
+        "input": "64",
+        "observedFeedback": "这一步与条件一致。"
+      },
+      "actualMainAttempts": 0,
+      "after": {
+        "mode": "release",
+        "sourceSha": "136d35751b4ae80d9262a2df979baaaa2404652e"
+      },
+      "stable": true,
+      "ended": "2026-12-10T05:41:05.604171+00:00"
+    }
+  ]
+}
