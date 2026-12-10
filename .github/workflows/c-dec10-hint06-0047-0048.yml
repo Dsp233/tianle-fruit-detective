@@ -1,0 +1,29 @@
+name: C targeted HINT06 0047 0048 packet inspection
+on:
+  push:
+    branches: [codex/r11-c-dec10-hint06-0047-0048-validation]
+    paths: ['.github/workflows/c-dec10-hint06-0047-0048.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Locate exact existing diagnostics insertion and native route
+        run: |
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,"tools")
+          from g1_reading_packets import config,unpack
+          r=Path(".")
+          cfg=config((r/"qa/index.html").read_text())
+          for row in cfg["math"]["scripts"]:
+              s=unpack(row,lambda p:(r/p).read_bytes()).decode()
+              for needle in ("COMP-BEA96194","COMP-251266BC","function exactErrorDiagnostic","function stepwiseRoute","function directedFeedback","想象沿围栏走一圈","如果用了长乘宽","在原来的"):
+                  i=s.find(needle)
+                  if i>=0:
+                      print("C_SOURCE",row["id"],needle,repr(s[max(0,i-600):i+1800]))
+          PY
