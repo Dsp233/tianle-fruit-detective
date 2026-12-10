@@ -1,0 +1,44 @@
+{
+  "audit": "N05 E4 structured/fallback, not main MCQ; original FB-01/02",
+  "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=exactlyOneSet&configuration=exactlyOneSet&seed=1&generatorRevision=3",
+  "started": "2026-12-10T02:55:26.435619+00:00",
+  "observations": [
+    {
+      "input": "15",
+      "dom": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "at": "2026-12-10T02:56:09.627248+00:00"
+    },
+    {
+      "input": "47",
+      "dom": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "at": "2026-12-10T02:56:10.605822+00:00"
+    },
+    {
+      "hint": 1,
+      "dom": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n只在甲组的人数是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "at": "2026-12-10T02:56:10.803103+00:00"
+    },
+    {
+      "hint": 2,
+      "dom": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "at": "2026-12-10T02:56:11.221311+00:00"
+    }
+  ],
+  "initial": "第 1 / 1 题 · 进阶\n\n两个活动组\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n参加棋类组的有 15 人，参加球类组的有 18 人，其中 14 人两组都参加。恰好参加一个组的有多少人？ 🔊\n提示\n6\n划掉\n7\n划掉\n5\n划掉\n4\n划掉\n3\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图\n我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n只在甲组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+  "browser": "153.0.8010.0",
+  "beforeInputOracle": {
+    "firstGoal": "only A",
+    "derivation": "15 in A including 14 common -> only A = 1",
+    "structuredProbe": "15 equals all A including shared; numerical coincidence alone cannot establish student intent",
+    "unmatchedProbe": "47 is above A total and union; a truthful upper bound check is available without ascribing intent",
+    "expected": "identify concrete violated set/count relation and a corrective action without revealing solved result; rejecting a number alone is not full N05"
+  },
+  "correctControl": {
+    "input": "1",
+    "dom": "我的数量关系\n只在甲组的人数是多少？（你的确认）\n1 人\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n只在乙组的人数是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+    "at": "2026-12-10T02:56:11.590762+00:00"
+  },
+  "end": "2026-12-10T02:56:11.591046+00:00",
+  "scopeSource": "RC73 issues-0023 / N05 E4 结构证据与兜底 FB-01/02; RC72 原测试方案 line 288 / RC73 V1.1 line 744, inherited from verified D1 156169ce, not retested.",
+  "conclusion": "HOLD. Both visible wrong responses rejected without invented learner intent and correct 1 advances. No wrong-answer feedback or H1/H2 narrows the quantity to removing the shared subgroup, or identifies bound only-A ≤ A even for 47 > 15. This is narrower than a claim no later worked example can teach it. Independent family exactlyOneSet, disjoint/only-A; no rerun of weighted baseline. Request C route product handling; no contract or display-count increment."
+}
