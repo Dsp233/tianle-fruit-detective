@@ -1,0 +1,107 @@
+{
+ "scope": "FB04 independent D2 candidate validation; approved authorized normal browser testing only. Not official deployment, not publicly rerun, not a whole-contract acceptance.",
+ "reviewedCandidate": "9b2851903127267d26f99b1209ca5ec4fc475418",
+ "case": "COMP-91C94A7E / rule-packs-exact / seed 1 / generator revision 1",
+ "verdict": "PASS_TARGETED_CANDIDATE_CHROMIUM_AND_WEBKIT",
+ "how": "D2 independently fetched 55 used or defined assets from exact reviewed GitHub commit for whole local QA delivery, did not use C patch overlays or C test artifacts. Tested standard shipped QA entry and controls in isolated sessions; read-only observation of local test storage. The shipped candidate UI and two observed candidate assets match byte-identically in both engines.",
+ "qaEntrySHA256": "9d62ce98d55d074ecc02acc2e679947126db6ca7692f9e6b25a72c0b3c4306e7",
+ "candidateAssets": {
+  "2920d6513da2fdb31b1046333e8e1cc1ed97e48c7728460a15d041b0720feb79.json": "2920d6513da2fdb31b1046333e8e1cc1ed97e48c7728460a15d041b0720feb79",
+  "6bf7cfbd95918be8a2c99834fd886e9df3f4330a8f0b42b608b297c1373d2c1b.json": "6bf7cfbd95918be8a2c99834fd886e9df3f4330a8f0b42b608b297c1373d2c1b"
+ },
+ "beforeCorrectNoLeak": "The two diagnostic alternatives are persisted internally, not presented as a chosen cause or answer. No 34 or winning combination appears in actual wrong-answer UI feedback text; 34 is naturally one of the rendered selectable options.",
+ "expectedAnswerIndependentOracle": {
+  "case": "COMP-91C94A7E",
+  "formula": "10*p + 4*(10-3*p), p in {0,1,2,3}; values 40,38,36,34; minimum 34"
+ },
+ "browsers": [
+  {
+   "engine": "chromium",
+   "browserVersion": "153.0.8010.0",
+   "startUTC": "2026-12-10T03:19:45.932402+00:00",
+   "endUTC": "2026-12-10T03:19:48.933669+00:00",
+   "wrong40": "这次还没答对。每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+   "matchedChecks": [
+    "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+    "检查是否存在费用更低的整包与单买组合。"
+   ],
+   "correct34": "correct"
+  },
+  {
+   "engine": "webkit",
+   "browserVersion": "26.0",
+   "startUTC": "2026-12-10T03:21:33.419913+00:00",
+   "endUTC": "2026-12-10T03:21:39.930363+00:00",
+   "wrong40": "这次还没答对。每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+   "matchedChecks": [
+    "核对这个整包方案是否满足数量要求，以及是否真的最省。",
+    "检查是否存在费用更低的整包与单买组合。"
+   ],
+   "correct34": "correct"
+  }
+ ],
+ "targetedControlsChromiumOnly": [
+  {
+   "seed": 1,
+   "prompt": "画笔单支 4 元，3 支装每包 10 元。可以混合买，必须恰好买 10 支。最少花多少元？ 🔊",
+   "choices": [
+    40,
+    34,
+    41,
+    33,
+    35
+   ],
+   "chosen": 41,
+   "expected": "condition-check",
+   "math": {
+    "allSingles": 40,
+    "allPacks": 40,
+    "correct": 34
+   },
+   "feedback": "这次还没答对。每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+   "trace": {
+    "ok": false,
+    "status": "needs_revision",
+    "text": "每包3件，需求10件。检查整包与单买的总数量是否恰好符合条件，再比较费用。",
+    "scopeId": "main",
+    "goalId": "rule-packs-exact:main:target",
+    "inputRevision": 1
+   }
+  },
+  {
+   "seed": 2,
+   "prompt": "树苗单棵 3 元，3 棵装每包 6 元。必须恰好买 12 棵。最少花多少元？ 🔊",
+   "choices": [
+    25,
+    36,
+    26,
+    27,
+    24
+   ],
+   "chosen": 36,
+   "expected": "authored-misconception",
+   "math": {
+    "allSingles": 36,
+    "allPacks": 24,
+    "correct": 24
+   },
+   "feedback": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+   "trace": {
+    "ok": false,
+    "status": "needs_revision",
+    "text": "检查是否存在费用更低的整包与单买组合。",
+    "scopeId": "main",
+    "goalId": "rule-packs-exact:main:target",
+    "inputRevision": 1
+   }
+  }
+ ],
+ "webkitEnvironment": "The later Playwright runtime launched the existing WPE binary but stalled creating a controllable page; no verdict assigned to that attempt. Matched used Playwright 1.57 and WPE WebKit 26.0 permitted actual completion. dconf/cache warnings were nonblocking on the passing attempt.",
+ "contractDelta": 0,
+ "rawEvidence": {
+  "encoding": "gzip+base64 UTF-8 JSON with each actual visible result, accessibility snapshots, and read-only tracked candidate metadata",
+  "bytes": 15252,
+  "sha256": "ab4c4208e15b0671adf58c6d29b15769c01b3426b3c96a90b9c94816531560a0",
+  "data": "H4sIAAAAAAACA+0b23LTSPY9X9Hlp13G9upm2TK1D6nAslTNABWofZlQlCy1Ey2y5JXkBJaiKsDkwiUEmAQCmIIMl8myIYENQ8IYSNV+CmvJztPOJ8xptWQ7tgkQSMjOuiqJWt2nT58+96NTOdWFIg62nd6CYUfS6NsuhE7BL4pgo18zMExFlAHLzGmFXCTqL1h4UMNDWO2RDVVTZceHkTJcKsFKDM9ySU5MqpyYlaQMyzGSIiewImQVIZkQ2FSAw3ZkyyH7OIYTYywXY5kjDJ9mpbSQiEs8JzDcVwyTZpgAPoedAVMlG/ZwSDNUnMfwx3DSKIsdZQCryLQ0oFfWUdYy/44NpITUocN/7kZZTcc2UjULK45+cjcyhwwENDiagnRTkfUB03aQja1BbCHYiDTb1GGvijKWOQTzu5EBwIMYGYUctmCXjXVApZlGFFlYVmOmoZ8EjKYl92OUNa2G84F2GQYy4DBR3jIJLShXIKeT7TBpmQVHM/rhYg62FJyvLWRkOAekAGdYBQPuCIOCjZGZRT0wtAu6Y8cDFmHLMi1fhEfpRED6X7BlAz7COzbBx5l4imGZeMjYv8l7Dcc6CTziEqIvSFXkFCyl1ERCZZICVhSGkxWFw2JSkoQky4lqRlTkpChxWQmLGS4hJzmFyfCKwDMiTgZ44Z65vC/hylSpMj/lTkx7U4tIQO7Iuf++usQjeKveH/EWJ91LI4hlyPx/hs+6k4vl0kNvedm9Ml5++RQg3dWRtdmSd+ap+/A1zBBQ2AqgXnHYfXq1euGZ++AWDHy8d9Evd6cuBCQoA6am4FCpYYLn6QqMEuFIYGsjprYqRMggYKNuyipWu20bOwTXKQrDSRyjigmWV2Uuq2Z4NsMygsjzPE5hVlFYrEpJLKSUZJJLCSIjs8BNgc0wSY7J4kxSiv/VpjL5VEQh0WImm1SyGVVKSGwqg1Myp0hSiheyaiolYknN8lmB5xk5lWUyApcRmVSGk5IKyyd5lVPYTI2gT0Xk8+405R2Yg6LjOtcU0GdyRs/Bbw7FJLZHErqTe8MbgNXkCrrsKyqzK4++QsKu37FMjN+V/30U5cE60Ckmyka5KH96NxqU9QKYtMBE+VSUF6O8sBvlNEPLFXIoEGBAxJBlGv0g3RoVxPALRJYRA2PVPkYcmm8iASHkLaPjP8FiRlaOE8Dq6k1vfra6OuP9a7byZMpdfEk00Fdevlx6AXq6Vhz2np1lGXgjS/eHvbsPvennAFBeuQzaD7pbufWdN1zypp+ujU16M4vulUdUrSvzj0DdvTuzFJM7OuEtTlXfnKs+f1mZmgNsTYR9I2u+pCrz84hFf4DftR9m0L+XUXX19trMiz6jzyCn+XbXZ7wdvYK8iR/KKyWAoq/llQvllWH/1Tv/xh1ZWptagL+VpRIcX12chh/v9vPKwrD3/AwQXf3xvrc03WdsvyUDfZNXKg9+7jN4vs9wx695l8/DOFEfC2zDmGmAEerjteHz3sV/eONX4S7u8kN3ZBmY5o7epJKgF4eTfJGBcL3ZcfS2+D1h45cVu0/B2GN3+RlwHgTmvrpHia1OnHdvv4FjKldG6X64EIWBv7Bp4Wl55SK9sDd8p7q8CMwYGa8uL1VXx+Co8uqdyvRNwFKZW4WLw62LF0MhUxooVndyxr10HfZOTFcuzrtnbpGJV5MhX9yJWbc4537/eG3sEkjMJ3eRaJl77RJc133yyDu3BEipKrjjo+74P4E09/V0cDmveN59cqO8MlFdeFBdHAUmwwxopLcyQgkAdN7Y2fLPo0QvV2fgNMBIKQ1tQj5BTCGGcmAU6T4DoRjKyxCFLTk/kEbvNBECNwCBm4TdvkjdXCLoWx0PYv2P7FEKlCk4jmkAzHo7irRZrZsVYFE1WwZbVQM01Oek0cfYG9kHaZIGLtS/2Xqat9caveINKtvK7QV38gKoX3V2jgqpzjPuaEAnodTBJyA921Yq64fX5LIh3enAyTTvoT4nEi70Q36Wh3nwI9Q9wM42R4GLirSZpl4I9q7NvkQEJo1Cx9SKIvEBKBIbogCH+F4UBGYjFAwRaR7ySzvQ3w2RMRtfSfiAKwnNKBogP8h7R1qF2OzOayChKX5p595E8Aaevt313uX812st3LJNLGjkQwvmdwaKNkQ0Ro42y62hpBWoObZEmn1z+1hT8zn80Ran/zFBqMlZrItHLU6+NUC1gGwQsfoiYczKW9ogVIZHoOzugYy4F+56EOrHI5At41q5EmSrBFx2BkiQc8y8phwCIAgJOG6DeULSGtccnLOhrFMtOevEh0zreNxWzDy24yQkxrNhFhsN0ama3G9AvaspvQUd7/eragtGsTyA2TF8Ag5I++GUzPaYut6YHb8/fwYIJ7hJeAXYQ0iiZxHUNVDy6hfwPQMYTq/fnix591bAKkEByiuPqd1511+CPQeGVpqtvliipld9dAYslWgsyHjyAgWoFO8SpS8OV4pn6lk0xUxt2QdznxAxUcOEMFx+fZnsajLz0ndgzgRJiONoMDhNn6ejn1NoFpahGgP9j4OOG1DjM1shPqOg6x2RtYpMMXN57GjkK0yH/1vI/67aZFCpK6ZFPtBB+d6mVg8Wa18LGqpzGr3B6cJpEJDgh+bY3uU5CJI0/JIcuyESNVTVW11BNCDzivMkFZ2ac8chu71FGPV6onJ5LGDa6wkoMCoLN7ak8qgxifCDJto0I/GDkzd+vVL6sVJ60ik7OmXHlys7PkOx8eGVy5cpOzbnrDZXLmy2BgBo6k/Q29Fr25X4N36zrbv9Q92HDx870t27b++RvXuO9Rz8+uv9h/cfPHCs+8CeY/t6u/fsP7AvbIAYavuOUiou8bwoSkFHqSs4pbnNNYQzxzVn65tcHJvm+bjAShLLd5pcn73JxYn/n80toda+atfmYhoaXp3mVqe59b/b3PrNtLYamlsNzap3NrqY9k2vzTa3Oq2tHdva6jM6za1OlbnDqsxNtXF2YqH6OZtbm6t6O82tTnOr09zqNLc6za1Oc6XT3Oo0tzrNrU5zq1N2vLPs+JSGzg4tQH6zZUenubWdzS3SSZLiEs/wIt/Q3Oryv+5HHNnqxw6JpPTft3pMw7FMff1/edkQaWCC3bGNDYGhkYwX6FNgg3c+eCYa2hmw2cbk83EAFcEn8hBW/StCjDVUP++JKSS3CJtuNC8KIrKs64chFOg+AeHRZPaQTLOR2lwYsdNAWYNsszvsu3pT6hUxCWVZWbdx9MP6BSTkkNVt7we0zxAj/aasb5SXUq0PoTUjX3B6wyuBnncFuVlDBzgwAa7ZBLx7V6sXbxATuP8T4usmcP+nugmIoQU06ztH4Daj71wi0GuRPrnwmQyeQjt9D6DX6btccAZMC6uxnAa8NIKW6/vVPjy5Ue05oUXtuY9T+00n2J9ZjT+Nji1XS/DdXad/BSL5FeOUOwAA"
+ }
+}
