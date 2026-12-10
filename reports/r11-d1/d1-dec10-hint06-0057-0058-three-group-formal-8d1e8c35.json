@@ -1,0 +1,268 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-06",
+  "originalOrdinal": 463,
+  "referenceKit": "muse/rc73/rc73-muse-acceptance-kit.zip",
+  "ledgerFile": "ledgers/misconceptions-64.csv",
+  "source": {
+    "sha": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "rows": [
+      {
+        "caseId": "misconceptions-0057",
+        "familyId": "threeGroupBalance",
+        "configurationId": "main",
+        "seed": "1",
+        "generatorRevision": "4",
+        "scopeId": "main",
+        "qaUrl": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=threeGroupBalance&configuration=main&seed=1&generatorRevision=4",
+        "questionForDesign": "甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。丙组有多少人？",
+        "misconception": "差额方向写反",
+        "wrongDerivation": "(54+6)/4*2",
+        "designedWrongAnswer": "30",
+        "predictedDiagnostic": "甲比乙多6还是少6？统一成乙的份数时应怎样处理？",
+        "inputRoute": "free_input"
+      },
+      {
+        "caseId": "misconceptions-0058",
+        "familyId": "threeGroupBalance",
+        "configurationId": "main",
+        "seed": "1",
+        "generatorRevision": "4",
+        "scopeId": "main",
+        "qaUrl": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=threeGroupBalance&configuration=main&seed=1&generatorRevision=4",
+        "questionForDesign": "甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。丙组有多少人？",
+        "misconception": "三组当相等",
+        "wrongDerivation": "54/3",
+        "designedWrongAnswer": "18",
+        "predictedDiagnostic": "三组真的同样多吗？哪个条件被忽略了？",
+        "inputRoute": "free_input"
+      }
+    ]
+  },
+  "publicRelease": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79",
+  "task": "COMP-86C7F712 / threeGroupBalance / main / seed1 rev4 / actual main free-input",
+  "method": "Actual published official QA app. Four independent browser profiles, same original question; separate exact wrong 30 and 18 in both Chromium and WebKit. Actual normal main submission, H1/H2 opened via UI, followed by correct 24 in each. Stable public marker before/after; no prior 0052 or structured path retest. No state injection, external accounts or production edit.",
+  "oracle": {
+    "relation": "乙=x；甲=x+6；丙=2x；三组合计 4x+6=54；x=12；丙=24。",
+    "wrong30": "把多出的6反向处理为加6后再以4份求乙，乘2得到30。",
+    "wrong18": "按三组相等会得到54/3=18；18也等于实际甲组人数，单凭数值不能推断采取了哪个错误解法。"
+  },
+  "actual": "两个原错值均正确判错，24在两引擎均判对；错误即时反馈和两个提示对30与18完全相同。H1给甲乙建关系，H2给丙与参照组建关系，但未将相应错误的数学来源指向必要条件：30未得到先拿开多出的6或核对增减方向的提示；18的“代表哪组”对误答甲组有用，但未明确排查将三组等分及遗漏组间关系，也不能据此认定学员采用了其中某一种。",
+  "recommendedCorrection": [
+    "30：精确错值触发问句，提醒先看甲比乙多，统一为乙的等份时，拿开多出的部分会增还是减。",
+    "18：保留该数可能代表甲组的原有提醒；同时问若直接按三组等分，能否同时满足甲乙差额及丙对乙倍数关系。",
+    "不揭计算最终数值，不改题面、判分、其他配置、未匹配错误及原有存档行为。"
+  ],
+  "disposition": "EXACT_MAIN_0057_0058_WRONG_ANSWER_CAUSAL_DIAGNOSTIC_MISSING_BOTH_ENGINES",
+  "signedDelta": 0,
+  "limits": "Exact subset only; no whole HINT-06 signature. No assumption that specific numerical input proves actual learner reasoning.",
+  "runs": [
+    {
+      "engine": "chromium",
+      "attemptCase": "0057",
+      "start": "2026-12-10T04:57:22.953439+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=threeGroupBalance&configuration=main&seed=1&generatorRevision=4",
+      "engineVersion": "153.0.8010.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79"
+      },
+      "QAEntrySHA256": "baaab9b06b9b584acab693406454331057c874584ce5b6600b37461be6582abd",
+      "stem": "第 1 / 1 题 · 挑战\n\n三个小组\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。丙组有多少人？ 🔊\n提示\n最终答案\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "identity": {
+        "taskId": "COMP-86C7F712",
+        "recipe": {
+          "engine": 3,
+          "familyId": "threeGroupBalance",
+          "seed": 1,
+          "generatorRevision": 4,
+          "configurationId": "main"
+        },
+        "math": {
+          "T": 54,
+          "d": 6,
+          "k": 2,
+          "direction": 1,
+          "ref": "B",
+          "goal": "C",
+          "A": 18,
+          "B": 12,
+          "C": 24,
+          "configurationId": "main"
+        }
+      },
+      "wrong": {
+        "input": "30",
+        "text": "这次还没答对。这个数代表哪一组？请选择使用的两条条件，先检查它们能否同时成立。"
+      },
+      "H1": "把甲组与乙组的关系画出来或写出来。",
+      "H2": "把丙组与参照组的关系画出来或写出来。",
+      "correct": {
+        "input": "24",
+        "text": "答对了。可以比较解题路线，再试条件变化。"
+      },
+      "attemptCount": 2,
+      "after": {
+        "mode": "release",
+        "sourceSha": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79"
+      },
+      "stable": true,
+      "finish": "2026-12-10T04:58:15.713124+00:00"
+    },
+    {
+      "engine": "chromium",
+      "attemptCase": "0058",
+      "start": "2026-12-10T04:57:22.934959+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=threeGroupBalance&configuration=main&seed=1&generatorRevision=4",
+      "engineVersion": "153.0.8010.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79"
+      },
+      "QAEntrySHA256": "baaab9b06b9b584acab693406454331057c874584ce5b6600b37461be6582abd",
+      "stem": "第 1 / 1 题 · 挑战\n\n三个小组\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。丙组有多少人？ 🔊\n提示\n最终答案\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "identity": {
+        "taskId": "COMP-86C7F712",
+        "recipe": {
+          "engine": 3,
+          "familyId": "threeGroupBalance",
+          "seed": 1,
+          "generatorRevision": 4,
+          "configurationId": "main"
+        },
+        "math": {
+          "T": 54,
+          "d": 6,
+          "k": 2,
+          "direction": 1,
+          "ref": "B",
+          "goal": "C",
+          "A": 18,
+          "B": 12,
+          "C": 24,
+          "configurationId": "main"
+        }
+      },
+      "wrong": {
+        "input": "18",
+        "text": "这次还没答对。这个数代表哪一组？请选择使用的两条条件，先检查它们能否同时成立。"
+      },
+      "H1": "把甲组与乙组的关系画出来或写出来。",
+      "H2": "把丙组与参照组的关系画出来或写出来。",
+      "correct": {
+        "input": "24",
+        "text": "答对了。可以比较解题路线，再试条件变化。"
+      },
+      "attemptCount": 2,
+      "after": {
+        "mode": "release",
+        "sourceSha": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79"
+      },
+      "stable": true,
+      "finish": "2026-12-10T04:58:15.713311+00:00"
+    },
+    {
+      "engine": "webkit",
+      "attemptCase": "0058",
+      "start": "2026-12-10T04:57:22.932486+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=threeGroupBalance&configuration=main&seed=1&generatorRevision=4",
+      "engineVersion": "26.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79"
+      },
+      "QAEntrySHA256": "baaab9b06b9b584acab693406454331057c874584ce5b6600b37461be6582abd",
+      "stem": "第 1 / 1 题 · 挑战\n三个小组\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。丙组有多少人？ 🔊\n\n提示\n最终答案 \n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+      "identity": {
+        "taskId": "COMP-86C7F712",
+        "recipe": {
+          "engine": 3,
+          "familyId": "threeGroupBalance",
+          "seed": 1,
+          "generatorRevision": 4,
+          "configurationId": "main"
+        },
+        "math": {
+          "T": 54,
+          "d": 6,
+          "k": 2,
+          "direction": 1,
+          "ref": "B",
+          "goal": "C",
+          "A": 18,
+          "B": 12,
+          "C": 24,
+          "configurationId": "main"
+        }
+      },
+      "wrong": {
+        "input": "18",
+        "text": "这次还没答对。这个数代表哪一组？请选择使用的两条条件，先检查它们能否同时成立。"
+      },
+      "H1": "把甲组与乙组的关系画出来或写出来。",
+      "H2": "把丙组与参照组的关系画出来或写出来。",
+      "correct": {
+        "input": "24",
+        "text": "答对了。可以比较解题路线，再试条件变化。"
+      },
+      "attemptCount": 2,
+      "after": {
+        "mode": "release",
+        "sourceSha": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79"
+      },
+      "stable": true,
+      "finish": "2026-12-10T04:58:15.712384+00:00"
+    },
+    {
+      "engine": "webkit",
+      "attemptCase": "0057",
+      "start": "2026-12-10T04:57:22.934959+00:00",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=threeGroupBalance&configuration=main&seed=1&generatorRevision=4",
+      "engineVersion": "26.0",
+      "before": {
+        "mode": "release",
+        "sourceSha": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79"
+      },
+      "QAEntrySHA256": "baaab9b06b9b584acab693406454331057c874584ce5b6600b37461be6582abd",
+      "stem": "第 1 / 1 题 · 挑战\n三个小组\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。丙组有多少人？ 🔊\n\n提示\n最终答案 \n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+      "identity": {
+        "taskId": "COMP-86C7F712",
+        "recipe": {
+          "engine": 3,
+          "familyId": "threeGroupBalance",
+          "seed": 1,
+          "generatorRevision": 4,
+          "configurationId": "main"
+        },
+        "math": {
+          "T": 54,
+          "d": 6,
+          "k": 2,
+          "direction": 1,
+          "ref": "B",
+          "goal": "C",
+          "A": 18,
+          "B": 12,
+          "C": 24,
+          "configurationId": "main"
+        }
+      },
+      "wrong": {
+        "input": "30",
+        "text": "这次还没答对。这个数代表哪一组？请选择使用的两条条件，先检查它们能否同时成立。"
+      },
+      "H1": "把甲组与乙组的关系画出来或写出来。",
+      "H2": "把丙组与参照组的关系画出来或写出来。",
+      "correct": {
+        "input": "24",
+        "text": "答对了。可以比较解题路线，再试条件变化。"
+      },
+      "attemptCount": 2,
+      "after": {
+        "mode": "release",
+        "sourceSha": "8d1e8c35da0574d0fc35a50b30a135bc8b8ffd79"
+      },
+      "stable": true,
+      "finish": "2026-12-10T04:58:15.713377+00:00"
+    }
+  ]
+}
