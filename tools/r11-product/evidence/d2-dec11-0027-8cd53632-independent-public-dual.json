@@ -1,0 +1,178 @@
+{
+  "schema": "amc8-r11-d2-independent-original-exact-public/v1",
+  "contract": "V12-MATH-04",
+  "assertion": "RC72 §16 actualFeedback and hintFollowup, original case 0027 only",
+  "originalCSVRow": 28,
+  "disposition": "EXACT_PUBLIC_FIX_INDEPENDENT_PASS_NOT_WHOLE_CONTRACT",
+  "officialPR": 340,
+  "strategyPR": 339,
+  "formalRelease": "8cd53632143131264cf6f3a36c05d1dd1648d793",
+  "wholeContractSignature": false,
+  "signedDelta": 0,
+  "mainPolicy": "Original 3/4 is absent from unchanged main options. Observed through legitimate native same-quantity terminal only; not main-choice execution or recovery of original history.",
+  "oracle": "Each of 12 edges contributes its non-endpoint 4−2 cubes. All 4³ little cubes are equally likely. Formula gives 3/8. The teaching feedback does not disclose these values.",
+  "exclusions": [
+    "0028",
+    "other families",
+    "whole V12-MATH-04 adjudication"
+  ],
+  "browserRecovery": "An empty fresh Chromium home properly rejected the environment proxy TLS certificate before controls. The already-configured environment trust profile fixed it; TLS verification remained on. Successful WebKit was inherited and not repeated.",
+  "runners": [
+    {
+      "engine": "chromium",
+      "originalCase": "misconceptions-0027",
+      "candidate": "761ec7db7667f8cce6402f351a2c5722f0b38459",
+      "parent": "6ba89eeef4ad70c508a522f8efe50891c90b895a",
+      "originalPublicPreFixReceipt": "092b5aaa87186a144ee75f0593350359b0cf8e88",
+      "CChromiumReceipt": "c37e49a78f97baf47c8fc4a066694e9a3b7332b4",
+      "scope": "Freshly isolated normal learner controls on the official public QA runtime. Independent public verification from normal page; no state overrides or whole-contract disposition. Exact candidate archive only used as byte comparison, not as the test server.",
+      "formalRelease": "8cd53632143131264cf6f3a36c05d1dd1648d793",
+      "G1": "48729488740",
+      "controlledPages": "48729560353",
+      "publicSmokeJob": "149796325523",
+      "independentCandidateReceipt": "6a52acaa81e5ca29b3181a0484f0ca383a532ef2",
+      "route": "/qa/?familyId=cubeProbability&configuration=cubeProbability&seed=1&generatorRevision=3",
+      "startedUTC": "2026-12-11T06:39:54.760083+00:00",
+      "archiveComment": "761ec7db7667f8cce6402f351a2c5722f0b38459",
+      "qaGitBlobVerified": "75db90c6676cc41d2e72ceaf98e25fa3a55bb37d",
+      "archiveQA256": "a4850c1f1fb9708f9a0288d269912d59d6e0f33342daeb905231be4283c56e74",
+      "archiveModule256": "3a8da44d48b19fb70956791b5e7adc864477c52072cda679cb76f39ec93017cb",
+      "version": "153.0.8010.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "8cd53632143131264cf6f3a36c05d1dd1648d793"
+      },
+      "questionIdentity": "已加载 cubeProbability · cubeProbability · seed 1 · 生成版本 3 · COMP-AA342666",
+      "actualBrowserQASHA256": "a4850c1f1fb9708f9a0288d269912d59d6e0f33342daeb905231be4283c56e74",
+      "actualBrowserModuleSHA256": "3a8da44d48b19fb70956791b5e7adc864477c52072cda679cb76f39ec93017cb",
+      "actualDecodedScriptSHA256": "ef41cf6f2132e069a6b007f7466e5cf7c091b482348b42adae47a01ad1f5c916",
+      "stem": "大正方体的六面都涂色，再切成每条棱 4 个的小正方体，把所有小块打散。等可能随机取一块，恰好两个面涂色的概率是多少？ 🔊",
+      "mainOptions": [
+        "1/4",
+        "1/2",
+        "3/8",
+        "1/3",
+        "2/5"
+      ],
+      "acceptedPrerequisites": [
+        [
+          "每条棱除去两角，还剩多少块？",
+          "2"
+        ],
+        [
+          "有多少条棱？",
+          "12"
+        ],
+        [
+          "恰好两面涂色共有多少块？",
+          "24"
+        ]
+      ],
+      "naturalTarget": "恰好两面涂色占全体小块的概率是多少？",
+      "wrongInput": "3/4",
+      "first": [
+        "如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。"
+      ],
+      "wrongAX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色占全体小块的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 3/4\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "H1": [
+        "恰好两面涂色占全体小块的概率是多少？ 想想题干中哪条条件能帮助你。",
+        "如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。"
+      ],
+      "H2": [
+        "每条棱只数去掉两端后中间的小块，让每块只计一次。把这样的块数作分子，把全部小方块的个数作分母。",
+        "如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。"
+      ],
+      "H2AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色占全体小块的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 3/4\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 每条棱只数去掉两端后中间的小块，让每块只计一次。把这样的块数作分子，把全部小方块的个数作分母。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- status: 如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "correctStatus": [
+        "这一步与条件一致。",
+        "数量关系已核验。请回到题目提交最终答案。"
+      ],
+      "correctAX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24 恰好两面涂色占全体小块的概率是多少？（你的确认） 3/8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- status: 这一步与条件一致。\n- status: 数量关系已核验。请回到题目提交最终答案。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "pageErrors": [],
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "8cd53632143131264cf6f3a36c05d1dd1648d793"
+      },
+      "result": "PASS_EXACT_PUBLIC_0027",
+      "endedUTC": "2026-12-11T06:40:40.250822+00:00"
+    },
+    {
+      "engine": "webkit",
+      "originalCase": "misconceptions-0027",
+      "candidate": "761ec7db7667f8cce6402f351a2c5722f0b38459",
+      "parent": "6ba89eeef4ad70c508a522f8efe50891c90b895a",
+      "originalPublicPreFixReceipt": "092b5aaa87186a144ee75f0593350359b0cf8e88",
+      "CChromiumReceipt": "c37e49a78f97baf47c8fc4a066694e9a3b7332b4",
+      "scope": "Freshly isolated normal learner controls on the official public QA runtime. Independent public verification from normal page; no state overrides or whole-contract disposition. Exact candidate archive only used as byte comparison, not as the test server.",
+      "formalRelease": "8cd53632143131264cf6f3a36c05d1dd1648d793",
+      "G1": "48729488740",
+      "controlledPages": "48729560353",
+      "publicSmokeJob": "149796325523",
+      "independentCandidateReceipt": "6a52acaa81e5ca29b3181a0484f0ca383a532ef2",
+      "route": "/qa/?familyId=cubeProbability&configuration=cubeProbability&seed=1&generatorRevision=3",
+      "startedUTC": "2026-12-11T06:39:18.160650+00:00",
+      "archiveComment": "761ec7db7667f8cce6402f351a2c5722f0b38459",
+      "qaGitBlobVerified": "75db90c6676cc41d2e72ceaf98e25fa3a55bb37d",
+      "archiveQA256": "a4850c1f1fb9708f9a0288d269912d59d6e0f33342daeb905231be4283c56e74",
+      "archiveModule256": "3a8da44d48b19fb70956791b5e7adc864477c52072cda679cb76f39ec93017cb",
+      "version": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "8cd53632143131264cf6f3a36c05d1dd1648d793"
+      },
+      "questionIdentity": "已加载 cubeProbability · cubeProbability · seed 1 · 生成版本 3 · COMP-AA342666",
+      "actualBrowserQASHA256": "a4850c1f1fb9708f9a0288d269912d59d6e0f33342daeb905231be4283c56e74",
+      "actualBrowserModuleSHA256": "3a8da44d48b19fb70956791b5e7adc864477c52072cda679cb76f39ec93017cb",
+      "actualDecodedScriptSHA256": "ef41cf6f2132e069a6b007f7466e5cf7c091b482348b42adae47a01ad1f5c916",
+      "stem": "大正方体的六面都涂色，再切成每条棱 4 个的小正方体，把所有小块打散。等可能随机取一块，恰好两个面涂色的概率是多少？ 🔊",
+      "mainOptions": [
+        "1/2",
+        "2/5",
+        "3/8",
+        "1/3",
+        "1/4"
+      ],
+      "acceptedPrerequisites": [
+        [
+          "每条棱除去两角，还剩多少块？",
+          "2"
+        ],
+        [
+          "有多少条棱？",
+          "12"
+        ],
+        [
+          "恰好两面涂色共有多少块？",
+          "24"
+        ]
+      ],
+      "naturalTarget": "恰好两面涂色占全体小块的概率是多少？",
+      "wrongInput": "3/4",
+      "first": [
+        "如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。"
+      ],
+      "wrongAX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色占全体小块的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 3/4\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "H1": [
+        "恰好两面涂色占全体小块的概率是多少？ 想想题干中哪条条件能帮助你。",
+        "如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。"
+      ],
+      "H2": [
+        "每条棱只数去掉两端后中间的小块，让每块只计一次。把这样的块数作分子，把全部小方块的个数作分母。",
+        "如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。"
+      ],
+      "H2AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色占全体小块的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 3/4\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 每条棱只数去掉两端后中间的小块，让每块只计一次。把这样的块数作分子，把全部小方块的个数作分母。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- status: 如果把每条棱从头到尾都数了，请看两个端点：它们是角块，各有三个面涂色，不符合恰好两个面。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "correctStatus": [
+        "这一步与条件一致。",
+        "数量关系已核验。请回到题目提交最终答案。"
+      ],
+      "correctAX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24 恰好两面涂色占全体小块的概率是多少？（你的确认） 3/8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- status: 这一步与条件一致。\n- status: 数量关系已核验。请回到题目提交最终答案。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "pageErrors": [],
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "8cd53632143131264cf6f3a36c05d1dd1648d793"
+      },
+      "result": "PASS_EXACT_PUBLIC_0027",
+      "endedUTC": "2026-12-11T06:40:07.218959+00:00"
+    }
+  ]
+}
