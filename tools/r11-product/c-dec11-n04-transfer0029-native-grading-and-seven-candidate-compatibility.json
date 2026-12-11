@@ -1,0 +1,389 @@
+{
+  "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "source": "RC72 N04 FB03 exact transfer-0029 chartScale; COMP-DB1CDB74 seed1/rev3; new scoring only",
+  "existingGraph": "9201b8851c2b1c807a834107be0fa9b324d00d92",
+  "grading": {
+    "native": {
+      "chromium": {
+        "engine": "chromium",
+        "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+        "target": "N04 FB03 transfer-0029 new scoring and separate condition feedback only",
+        "previousGraph": "9201b8851c2b1c807a834107be0fa9b324d00d92",
+        "rowSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+        "recipe": {
+          "familyId": "chartScale",
+          "configuration": "chartScale",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "scope": "actual normal candidate-profile browser with pinned formal #346 bytes local HTTP, not live WAN",
+        "start": "2026-12-11T13:53:58.020774+00:00",
+        "errors": [],
+        "version": "153.0.8010.0",
+        "actualQASHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+        "actualModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+        "startState": {
+          "id": "COMP-DB1CDB74",
+          "recipe": {
+            "engine": 3,
+            "familyId": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "main": {
+            "state": "editing",
+            "choice": "",
+            "key": null,
+            "nHints": 0
+          },
+          "mainAttempts": [],
+          "mode": null,
+          "variation": {
+            "scope": "variation:condition-transfer",
+            "state": "editing",
+            "nHints": 0,
+            "key": null,
+            "input": "",
+            "result": null
+          }
+        },
+        "mainStem": "下面的柱状图从 0 起，每一横格代表相同人数。甲柱高 3 格，表示 9 人；乙柱高 3 格，丙柱高 5 格。乙、丙两组共有多少人？ 🔊",
+        "mainAfter": {
+          "id": "COMP-DB1CDB74",
+          "recipe": {
+            "engine": 3,
+            "familyId": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "main": {
+            "state": "correct",
+            "choice": "24",
+            "key": "[\"qa-1796997239432:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+            "nHints": 0
+          },
+          "mainAttempts": [
+            {
+              "ok": true,
+              "key": "[\"qa-1796997239432:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+              "scope": "main",
+              "goal": "chartScale:main:target"
+            }
+          ],
+          "mode": null,
+          "variation": {
+            "scope": "variation:condition-transfer",
+            "state": "editing",
+            "nHints": 0,
+            "key": null,
+            "input": "",
+            "result": null
+          }
+        },
+        "variationStem": "三组柱高各增加一格，但刻度不变。合计人数增加多少？ 🔊",
+        "derivedFromVisibleConditions": {
+          "unit": 3,
+          "mainPopulationTotal": "24",
+          "variationPopulationIncrease": "9"
+        },
+        "wrongText": "这次还没答对。条件已经改变。先核对刻度起点和每格的单位，再把柱高或累计值还原成所求量。",
+        "wrongState": {
+          "id": "COMP-DB1CDB74",
+          "recipe": {
+            "engine": 3,
+            "familyId": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "main": {
+            "state": "correct",
+            "choice": "24",
+            "key": "[\"qa-1796997239432:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+            "nHints": 0
+          },
+          "mainAttempts": [
+            {
+              "ok": true,
+              "key": "[\"qa-1796997239432:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+              "scope": "main",
+              "goal": "chartScale:main:target"
+            }
+          ],
+          "mode": "independent",
+          "variation": {
+            "scope": "variation:condition-transfer",
+            "state": "incorrect",
+            "nHints": 0,
+            "key": "[\"qa-1796997239432:COMP-DB1CDB74\",\"variation:condition-transfer\",1,\"24\",0]",
+            "input": "24",
+            "result": {
+              "ok": false,
+              "input": "24",
+              "scope": "variation:condition-transfer",
+              "goal": "chartScale:variation:population-increase",
+              "status": "needs_revision"
+            }
+          }
+        },
+        "rightText": "✓ 变式答案正确。",
+        "rightState": {
+          "id": "COMP-DB1CDB74",
+          "recipe": {
+            "engine": 3,
+            "familyId": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "main": {
+            "state": "correct",
+            "choice": "24",
+            "key": "[\"qa-1796997239432:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+            "nHints": 0
+          },
+          "mainAttempts": [
+            {
+              "ok": true,
+              "key": "[\"qa-1796997239432:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+              "scope": "main",
+              "goal": "chartScale:main:target"
+            }
+          ],
+          "mode": "independent",
+          "variation": {
+            "scope": "variation:condition-transfer",
+            "state": "correct",
+            "nHints": 0,
+            "key": "[\"qa-1796997239432:COMP-DB1CDB74\",\"variation:condition-transfer\",2,\"9\",0]",
+            "input": "9",
+            "result": {
+              "ok": true,
+              "input": "9",
+              "scope": "variation:condition-transfer",
+              "goal": "chartScale:variation:population-increase",
+              "status": "correct"
+            }
+          }
+        },
+        "verdict": "REAL_SEPARATE_MAIN_24_AND_VARIATION_24_REJECT_9_ACCEPT_MAIN_RECORD_PRESERVED",
+        "end": "2026-12-11T13:54:01.227685+00:00"
+      },
+      "webkit": {
+        "engine": "webkit",
+        "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+        "target": "N04 FB03 transfer-0029 new scoring and separate condition feedback only",
+        "previousGraph": "9201b8851c2b1c807a834107be0fa9b324d00d92",
+        "rowSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+        "recipe": {
+          "familyId": "chartScale",
+          "configuration": "chartScale",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "scope": "actual normal candidate-profile browser with pinned formal #346 bytes local HTTP, not live WAN",
+        "start": "2026-12-11T13:54:01.414917+00:00",
+        "errors": [],
+        "version": "26.0",
+        "actualQASHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+        "actualModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+        "startState": {
+          "id": "COMP-DB1CDB74",
+          "recipe": {
+            "engine": 3,
+            "familyId": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "main": {
+            "state": "editing",
+            "choice": "",
+            "key": null,
+            "nHints": 0
+          },
+          "mainAttempts": [],
+          "mode": null,
+          "variation": {
+            "scope": "variation:condition-transfer",
+            "state": "editing",
+            "nHints": 0,
+            "key": null,
+            "input": "",
+            "result": null
+          }
+        },
+        "mainStem": "下面的柱状图从 0 起，每一横格代表相同人数。甲柱高 3 格，表示 9 人；乙柱高 3 格，丙柱高 5 格。乙、丙两组共有多少人？ 🔊",
+        "mainAfter": {
+          "id": "COMP-DB1CDB74",
+          "recipe": {
+            "engine": 3,
+            "familyId": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "main": {
+            "state": "correct",
+            "choice": "24",
+            "key": "[\"qa-1796997244463:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+            "nHints": 0
+          },
+          "mainAttempts": [
+            {
+              "ok": true,
+              "key": "[\"qa-1796997244463:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+              "scope": "main",
+              "goal": "chartScale:main:target"
+            }
+          ],
+          "mode": null,
+          "variation": {
+            "scope": "variation:condition-transfer",
+            "state": "editing",
+            "nHints": 0,
+            "key": null,
+            "input": "",
+            "result": null
+          }
+        },
+        "variationStem": "三组柱高各增加一格，但刻度不变。合计人数增加多少？ 🔊",
+        "derivedFromVisibleConditions": {
+          "unit": 3,
+          "mainPopulationTotal": "24",
+          "variationPopulationIncrease": "9"
+        },
+        "wrongText": "这次还没答对。条件已经改变。先核对刻度起点和每格的单位，再把柱高或累计值还原成所求量。",
+        "wrongState": {
+          "id": "COMP-DB1CDB74",
+          "recipe": {
+            "engine": 3,
+            "familyId": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "main": {
+            "state": "correct",
+            "choice": "24",
+            "key": "[\"qa-1796997244463:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+            "nHints": 0
+          },
+          "mainAttempts": [
+            {
+              "ok": true,
+              "key": "[\"qa-1796997244463:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+              "scope": "main",
+              "goal": "chartScale:main:target"
+            }
+          ],
+          "mode": "independent",
+          "variation": {
+            "scope": "variation:condition-transfer",
+            "state": "incorrect",
+            "nHints": 0,
+            "key": "[\"qa-1796997244463:COMP-DB1CDB74\",\"variation:condition-transfer\",1,\"24\",0]",
+            "input": "24",
+            "result": {
+              "ok": false,
+              "input": "24",
+              "scope": "variation:condition-transfer",
+              "goal": "chartScale:variation:population-increase",
+              "status": "needs_revision"
+            }
+          }
+        },
+        "rightText": "✓ 变式答案正确。",
+        "rightState": {
+          "id": "COMP-DB1CDB74",
+          "recipe": {
+            "engine": 3,
+            "familyId": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "main": {
+            "state": "correct",
+            "choice": "24",
+            "key": "[\"qa-1796997244463:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+            "nHints": 0
+          },
+          "mainAttempts": [
+            {
+              "ok": true,
+              "key": "[\"qa-1796997244463:COMP-DB1CDB74\",\"main\",1,\"24\",0]",
+              "scope": "main",
+              "goal": "chartScale:main:target"
+            }
+          ],
+          "mode": "independent",
+          "variation": {
+            "scope": "variation:condition-transfer",
+            "state": "correct",
+            "nHints": 0,
+            "key": "[\"qa-1796997244463:COMP-DB1CDB74\",\"variation:condition-transfer\",2,\"9\",0]",
+            "input": "9",
+            "result": {
+              "ok": true,
+              "input": "9",
+              "scope": "variation:condition-transfer",
+              "goal": "chartScale:variation:population-increase",
+              "status": "correct"
+            }
+          }
+        },
+        "verdict": "REAL_SEPARATE_MAIN_24_AND_VARIATION_24_REJECT_9_ACCEPT_MAIN_RECORD_PRESERVED",
+        "end": "2026-12-11T13:54:05.302556+00:00"
+      }
+    },
+    "sourceProbe": "from pathlib import Path\nfrom playwright.sync_api import sync_playwright\nimport datetime,hashlib,sys,json,urllib.parse,os,re\nR=Path('/tmp/amc-c-0054-public-dec11')\nfrom zipfile import ZipFile\nfrom http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler\nfrom pathlib import PurePosixPath\nfrom threading import Thread\nA=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip')\nP=Z.namelist()[0]\nassert Z.comment.decode()=='ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads((R/'verified-formal.json').read_text())\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor k,h in pin['blobs'].items():assert blob((A/'output'/k).read_bytes())==h\ndef raw(k):\n for p in (A/'output'/k,A/'formal'/k):\n  if p.is_file():return p.read_bytes()\n return Z.read(P+k)\nclass Site(SimpleHTTPRequestHandler):\n def do_GET(self):\n  k=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')\n  if not k or k.endswith('/'):k+='index.html'\n  if '..' in PurePosixPath(k).parts:return self.send_error(404)\n  try:b=raw(k)\n  except KeyError:return self.send_error(404)\n  self.send_response(200);self.send_header('Content-Type',self.guess_type(k));self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*a):pass\nweb=ThreadingHTTPServer(('127.0.0.1',0),Site)\nThread(target=web.serve_forever,daemon=True).start()\nroot=f'http://127.0.0.1:{web.server_port}/'\n\nexpected='efc1a47bd5c0f91a04b776162b3ef10e954c5f2e'\nqaHash='97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf'\nmodule='b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4'\nsha=lambda b:hashlib.sha256(b).hexdigest()\nR=Path('/tmp/amc-c-n04-fb03-transfer0029-score-dec11')\nengine=sys.argv[1]\nqid='COMP-DB1CDB74'\nqaRule=dict(familyId='chartScale',configuration='chartScale',seed=1,generatorRevision=3)\nquery=root+'qa/?'+urllib.parse.urlencode(qaRule)\nd=dict(engine=engine,formal=expected,formalTree=pin['tree'],target='N04 FB03 transfer-0029 new scoring and separate condition feedback only',previousGraph='9201b8851c2b1c807a834107be0fa9b324d00d92',rowSHA256='3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d',recipe=qaRule,scope='actual normal candidate-profile browser with pinned formal #346 bytes local HTTP, not live WAN',start=datetime.datetime.now(datetime.timezone.utc).isoformat(),errors=[])\ndef save():(R/(engine+'.json')).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nwith sync_playwright() as w:\n f={'chromium':'v341-e2e/Editorial_Chromium_Runtime/bin/chromium','webkit':'amc8-test-runtime/browsers/webkit-2227/minibrowser-wpe/MiniBrowser'}[engine]\n opts=dict(executable_path=os.path.abspath(f),headless=True)\n if engine=='chromium':opts.update(ignore_default_args=['--disable-dev-shm-usage'],args=['--no-sandbox','--disable-gpu','--disable-software-rasterizer','--no-zygote'])\n b=getattr(w,engine).launch(timeout=45000,**opts);d['version']=b.version\n ctx=b.new_context(viewport={'width':1024,'height':768},has_touch=True);g=ctx.new_page();g.set_default_timeout(16500)\n try:\n  obs={}\n  g.on('response',lambda x:obs.update({x.url:x}) if x.ok else d['errors'].append([x.status,x.url]))\n  g.on('pageerror',lambda e:d['errors'].append(str(e)))\n  a=g.goto(query,wait_until='domcontentloaded',timeout=62000)\n  assert a.ok and blob(a.body())==pin['blobs']['qa/index.html'] and sha(a.body())==qaHash\n  d['actualQASHA256']=sha(a.body())\n  g.wait_for_function(\"\"\"()=>document.body.innerText.includes('已加载 chartScale · chartScale · seed 1 · 生成版本 3 · COMP-DB1CDB74')&&Boolean(document.querySelector('main form[data-competition-form=main] button[data-action=competitionPick]'))\"\"\",timeout=65000,polling=200)\n  z=next((x for k,x in obs.items() if module in k),None);assert z and sha(z.body())==module\n  d['actualModuleSHA256']=module\n  guide=g.get_by_role('button',name='知道了，开始学习',exact=True)\n  if guide.count() and guide.first.is_visible():guide.first.press('Enter')\n  def readState():\n   return g.evaluate(\"\"\"()=>{const t=playerTask(),s=competitionState(),k=CompetitionWork.variationId(t),x=s.scopes[k],m=s.scopes.main;return {id:t.id,recipe:t.competition.recipe,main:{state:m.answerState,choice:m.input.raw,key:m.lastSubmissionKey,nHints:m.help.revealedHintIds.length},mainAttempts:saved.competition.attempts.filter(a=>a.signature===t.competition.signature&&a.scopeId==='main').map(a=>({ok:a.correct,key:a.submissionKey,scope:a.scopeId,goal:a.goalId})),mode:s.variationMode,variation:{scope:k,state:x.answerState,nHints:x.help.revealedHintIds.length,key:x.lastSubmissionKey,input:s.extensionInput,result:s.extensionResult?{ok:s.extensionResult.ok,input:s.extensionResult.input,scope:s.extensionResult.scopeId,goal:s.extensionResult.goalId,status:s.extensionResult.status}:null}}}\"\"\")\n  d['startState']=readState()\n  assert d['startState']['id']==qid and d['startState']['mainAttempts']==[] and d['startState']['main']['nHints']==d['startState']['variation']['nHints']==0\n  d['mainStem']=g.locator('main article h2').inner_text()\n  m=re.search(r'甲柱高\\s*(\\d+)\\s*格，表示\\s*(\\d+)\\s*人；乙柱高\\s*(\\d+)\\s*格，丙柱高\\s*(\\d+)\\s*格',d['mainStem'])\n  assert m,d['mainStem']\n  a,p,c,e=map(int,m.groups());assert p%a==0\n  unit=p//a;main=str((c+e)*unit);assert main=='24'\n  form=g.locator('main form[data-competition-form=main]')\n  opt=form.locator('button[data-action=competitionPick]').filter(has_text=re.compile('^'+main+'$'))\n  assert opt.count()==1;opt.press('Enter');form.locator('button[data-action=check]').press('Enter')\n  d['mainAfter']=readState()\n  assert d['mainAfter']['main']['state']=='correct' and d['mainAfter']['main']['choice']==main and len(d['mainAfter']['mainAttempts'])==1 and d['mainAfter']['mainAttempts'][0]['ok']\n  g.get_by_role('button',name='单独做变式',exact=True).press('Enter')\n  v=g.locator('details.competition-extension');v.wait_for(state='visible')\n  d['variationStem']=v.locator('[data-variation-prompt]').inner_text()\n  assert '三组柱高各增加一格' in d['variationStem'] and '刻度不变' in d['variationStem'] and '合计人数增加' in d['variationStem']\n  right=str(3*unit);assert right=='9' and right!=main\n  d['derivedFromVisibleConditions']={'unit':unit,'mainPopulationTotal':main,'variationPopulationIncrease':right}\n  entry=v.locator('input[data-competition-input=extension]')\n  assert entry.input_value()=='' and readState()['mode']=='independent'\n  click=v.get_by_role('button',name='检查变式',exact=True)\n  entry.fill(main);assert entry.input_value()==main;click.press('Enter')\n  fc=v.locator('.variation-feedback');fc.wait_for(state='visible')\n  d['wrongText']=fc.inner_text();d['wrongState']=readState();save()\n  assert d['wrongState']['variation']['state']=='incorrect' and d['wrongState']['variation']['result']['input']==main and '条件已经改变' in d['wrongText'] and '还没答对' in d['wrongText']\n  entry.fill(right);assert entry.input_value()==right;click.press('Enter')\n  d['rightText']=fc.inner_text();d['rightState']=readState()\n  assert d['rightState']['variation']['state']=='correct' and d['rightState']['variation']['result']['input']==right and fc.get_attribute('data-answer-status')=='correct' and '变式答案正确' in d['rightText']\n  for state in (d['wrongState'],d['rightState']):\n   assert state['main']==d['mainAfter']['main'] and state['mainAttempts']==d['mainAfter']['mainAttempts'] and state['variation']['scope']!=state['mainAttempts'][0]['scope']\n   assert state['mode']=='independent' and state['variation']['nHints']==0 and state['main']['nHints']==0\n  assert d['wrongState']['variation']['key']!=d['rightState']['variation']['key']\n  d['verdict']='REAL_SEPARATE_MAIN_24_AND_VARIATION_24_REJECT_9_ACCEPT_MAIN_RECORD_PRESERVED'\n except Exception as e:\n  d['error']=repr(e)\n  try:d['lastVisible']=g.evaluate(\"()=>document.body.innerText.slice(-3900)\")\n  except Exception:pass\n finally:d['end']=datetime.datetime.now(datetime.timezone.utc).isoformat();save();ctx.close();b.close()\nprint(json.dumps({k:d.get(k) for k in ['engine','verdict','derivedFromVisibleConditions','wrongText','rightText','error','lastVisible']},ensure_ascii=False),flush=True)\nassert 'verdict' in d\n\n",
+    "adjudication": "True normal UI: first scored 24 in main; same value in the newly asked population-increase variation rejected, 9 approved. Both kept original accepted main attempt and did not open hints. Not a repeat of prior plot, nor proof of entire N04 matrix, nor public release verification."
+  },
+  "readOnlyEngineering": {
+    "candidates": [
+      {
+        "sha": "d4aaf18551015dee9fe8c37a683e824a89f28c8f",
+        "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "objects": 8
+      },
+      {
+        "sha": "6dfb71ba976084ed189288b7193aedf2d92cfd14",
+        "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "objects": 8
+      },
+      {
+        "sha": "d42c0bfcdd398111e4aa524c2bbc7e810ead65af",
+        "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "objects": 8
+      },
+      {
+        "sha": "0d32131736fadc968672e2c1210305bd09b187ee",
+        "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "objects": 9
+      },
+      {
+        "sha": "bbdfff50efc5322b0337c0329012f9c0f410ac12",
+        "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "objects": 8
+      },
+      {
+        "sha": "093d30b66a3eb5e09aaafe4d0d4b9ed6d88d99db",
+        "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "objects": 8
+      },
+      {
+        "sha": "f3ce2ba1eac4368b8c62548d10c922d7bc089763",
+        "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+        "objects": 8
+      }
+    ],
+    "priorFiveOnly": "b3f01d980f185d8b934d0ffa3995ba6609ea6fcc",
+    "newConflict": "Both 0045 and 0023 add competitionExactChoiceSecondHint and the same visual and spoken H2 callsite redirects. One wrapper with two independent exact question/answer guards and original integrated fallback preserves both. 0003/0152 restore still uses 0003 exact-match priority and 0152 work-aware fallback only in appropriate case; qa/normal remains split module 9 and 10.",
+    "approach": "Verified both new Git identity object sets and reconstituted all seven candidates each; hypothetical merged JavaScript created only in memory; six modules Node syntax and reversible bytes. No candidate, assets, branch-policy or release touched.",
+    "hypotheticalPayload46Hashes": {
+      "entryA": "c54a6c9418f05796ea569a2e2a833ff82adf2f474e52856f10e3f6842cb17f9c",
+      "qa": "b4d50667a97a3b0973275c3efab6d6cebe16156188500eda3cc4c155a5b71ec9",
+      "qaNormal9": "0a18a65b68d04044f8aa40e6cbcd688de3353cb32237d1b64284e5835cba8e49",
+      "qaNormal10": "95136e5a00a3ab5e553c1876a8bb00f6ae193b449dc5fa5b0c9db59250b41517"
+    },
+    "readonlySource": "import sys,hashlib,subprocess,json\nfrom pathlib import Path\nfrom zipfile import ZipFile\nsys.path.insert(0,'amc8-c-repair/tools')\nfrom g1_reading_packets import config,unpack\nT=Path('/tmp');r=T/'amc-c-integrated-rebase-03-07-08';z=ZipFile(T/'amc-c-ce0-exact-restore-dec11/candidate.zip')\ndirs=['amc-c-integrated0003-restore-dec11','amc-c-hint10-0110-dec11','amc-c-n04-fb01-candidate-dec11','amc-c-n04-fb02-structure-guidance-dec11','amc-c-hint10-0119-dec11','amc-c-hint06-0045-dec11','amc-c-hint06-0023-dec11']\nD=[json.loads((T/f/'static.json').read_text()) for f in dirs]\nsha=lambda b:hashlib.sha256(b).hexdigest()\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor i,d in enumerate(D):\n assert d['base']==A[i]['base']\n for k,h in A[i]['files']:assert blob((T/dirs[i]/'out'/k).read_bytes())==h\ndef read(k):\n for q in (r/'output'/k,r/'formal'/k):\n  if q.is_file():return q.read_bytes()\n return z.read(z.namelist()[0]+k)\nentries=[x['entry'] for x in D[0]['entries']]\ndef edit(old,a,b):\n a,b=a.encode(),b.encode()\n assert old.count(a)==1 and b not in old\n new=old.replace(a,b,1);assert new.count(b)==1\n return new,lambda x:x.replace(b,a,1)\ndef js(entry,folder,meta):\n getter=read if folder is None else lambda p:(T/folder/'out'/p).read_bytes()\n c=config(getter(entry).decode())\n raw=unpack(c['math']['scripts'][meta['index']],getter)\n assert sha(raw)==meta['oldPayloadSHA256' if folder is None else 'newPayloadSHA256']\n return raw\nanchor='  const confirmedH2={\\n'\nfbAnchor=\"   const defaultDiagnostic=(n,answer)=>n&&math.equal(n.answer,answer)&&n.hints[1]==='把涉及同一量的条件放在一起；先只核对当前目标。'&&n.errorCheck==='这个数代表哪个量？把它代回当前使用的条件，再核对单位。';\\n\"\nF,N=D[0],D[3]\ncombinedRestore=F['newBlock'].replace('||competitionDirectedFeedback(task,input,restoredFeedback);','||competitionDirectedFeedback(task,input,restoredFeedback,restoredDraft.work,true);')\nassert combinedRestore!=F['newBlock']\n\nR,C=D[5],D[6]\nassert R['edits'][1:]==C['edits'][1:]\nfa=R['edits'][0][1].splitlines(True);fb=C['edits'][0][1].splitlines(True)\nassert len(fa)==len(fb) and [a for a,(x,y) in enumerate(zip(fa,fb)) if x!=y]==[2]\nassert \"task?.id==='COMP-3C31976D'\" in fa[2] and \"scope.input?.raw==='10'\" in fa[2] and \"task?.id==='COMP-F955DDAA'\" in fb[2] and \"scope.input?.raw==='7'\" in fb[2]\nassert R['edits'][0][0]==C['edits'][0][0]\nchoices=[(R['edits'][0][0],''.join(fa[:3]+[fb[2]]+fa[3:])),*R['edits'][1:]]\nfor e in entries:\n rows=[next(row for row in d['entries'] if row['entry']==e) for d in D]\n polys=rows[3]['modules']\n plan=[[(F['oldBlock'],F['newBlock'])],[(anchor,anchor+D[1]['introduced'])],[(fbAnchor,fbAnchor+D[2]['introduced'])],[(N['oldBlock'],N['patch']),*N['calls']],[(anchor,anchor+D[4]['introduced'])],R['edits'],C['edits']]\n catalog={}\n for i,group in enumerate([[(rows[0],[0])],[(rows[1],[0])],[(rows[2],[0])],[(d,d['anchoredEdits']) for d in polys],[(rows[4],[0])],[(rows[5],[0,1,2])],[(rows[6],[0,1,2])]]):\n  for metadata, edits in group:\n   original=js(e,None,metadata);changed=original\n   for k in edits:changed,_=edit(changed,*plan[i][k])\n   assert changed==js(e,dirs[i],metadata)\n   n=metadata['index'];v=catalog.setdefault(n,{'old':original,'touches':set()})\n   assert v['old']==original\n   v['touches'].update((i,k) for k in edits)\n for n,v in sorted(catalog.items()):\n  seen=v['touches'];x=v['old'];reverse=[]\n  ops=[]\n  if (1,0) in seen or (4,0) in seen:ops.append((anchor,anchor+''.join(D[i]['introduced'] for i in [1,4] if (i,0) in seen)))\n  if (2,0) in seen:ops.extend(plan[2])\n  if (3,0) in seen:ops.append(plan[3][0])\n  if (3,1) in seen:ops.append(plan[3][1])\n  if (0,0) in seen:ops.append((F['oldBlock'],combinedRestore if (3,2) in seen else F['newBlock']))\n  elif (3,2) in seen:ops.append(plan[3][2])\n  if (5,0) in seen or (6,0) in seen:\n   assert {(i,k) for i in (5,6) for k in range(3)}.issubset(seen)\n   ops.extend(choices)\n  for op in ops:\n   x,f=edit(x,*op);reverse.append(f)\n  b=x\n  for f in reversed(reverse):b=f(b)\n  assert b==v['old']\n  subprocess.run(['node','--check','-'],input=x,check=True)\n  print(e,n,sha(v['old']),sha(x),'reverse and syntax passed',sorted(seen))\nprint('Seven individual frozen byte reconstructions matched all five entry paths. No write.')"
+  },
+  "wholeContractDelta": 0
+}
