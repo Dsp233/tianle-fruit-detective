@@ -1,0 +1,58 @@
+{
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0032",
+  "originalLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 33",
+  "dateUTC": "2026-12-11",
+  "priorEvidence": "Original restoration mapping labels 0032 HISTORICAL_ACTUAL_MECHANISM_EQUIVALENT (#139 reference, not actual original wrong16 under present fixture). No duplicate 0031 or actual previously closed 0042/0005/0033.",
+  "sourceURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=ratioUnion&configuration=ratioUnion&seed=1&generatorRevision=3",
+  "verifiedReleaseMarkerAfter": {
+    "mode": "release",
+    "sourceSha": "825a9e114aa5e1c390978b8260f2114997432645"
+  },
+  "native": "Real cloud Chromium, actual public QA interaction through existing buttons/textbox; no DOM/state injection. Scope separate from normal learner data.",
+  "fixture": "ratioUnion seed1 rev3 COMP-D5A16F69",
+  "stem": "每个小朋友至少参加棋类组或球类组之一，两组人数比是 3:4。共有 20 个不同的小朋友，其中 8 人两组都参加。只参加球类组的有多少人？",
+  "mainOptions": [
+    "6",
+    "8",
+    "7",
+    "13",
+    "15"
+  ],
+  "mainWrongSelectable": false,
+  "route": "整理条件 / 画一画 → 连接本题的数量关系 → same-quantity structured terminal",
+  "acceptedPrerequisites": [
+    [
+      "把不同人数还原成两组参加次数，合计多少？",
+      28
+    ],
+    [
+      "组人数比例共有几份？",
+      7
+    ],
+    [
+      "每份实际对应多少人？",
+      4
+    ],
+    [
+      "球类组全部有多少人？",
+      16
+    ]
+  ],
+  "target": "从球类组移除同时参加棋类组的人，只参加球类组的有多少人？",
+  "actualWrong": {
+    "entered": 16,
+    "graded": "rejected; same target remained",
+    "initialFeedback": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+    "H1": "从球类组移除同时参加棋类组的人，只参加球类组的有多少人？ 想想题干中哪条条件能帮助你。",
+    "H2": "把涉及同一量的条件放在一起；先只核对当前目标。"
+  },
+  "actualCorrection": {
+    "entered": 8,
+    "feedback": "这一步与条件一致。 数量关系已核验。请回到题目提交最终答案。"
+  },
+  "oracle": "Group sum counts the 8 overlapping children one extra time: 20+8=28. Ball group total is 28×4/7=16; exclude the 8 overlap children, giving 8 only-ball participants. Entering 16 is exact original all-ball vs only-ball misconception.",
+  "disposition": "New exact value 16 was actually graded against the original same-quantity terminal (unlike inherited historical equivalence) and corrected to 8. At the terminal and in H1, the learner is explicitly instructed to remove the overlap from the ball group. Immediate feedback and H2 do not independently identify the entered 16 as the total of the ball group, so record generic diagnosis; do not claim an error-specific H2 or infer a material product blocker solely from that when the required next operation is already explicit. Original primary option remains unavailable; no simulated, substitute, or full original main run.",
+  "wholeContractSignoffDelta": 0,
+  "residual": "72-row historical-recovery scope remains open: distinct directly observed original main entries, same-quantity supplemental observations and missing main/archival evidence must not be merged into one PASS. 0031 distinct original 24/7 (wrong union denominator) was not rerun or credited."
+}
