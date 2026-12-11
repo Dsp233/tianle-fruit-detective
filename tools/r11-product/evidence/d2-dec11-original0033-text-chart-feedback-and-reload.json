@@ -1,0 +1,45 @@
+{
+  "case": "misconceptions-0033",
+  "originalRow": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 34",
+  "contract": "V12-MATH-04",
+  "dateUTC": "2026-12-11",
+  "newWholeSignoffs": 0,
+  "environment": "real Chrome cloud browser; published QA; synthetic QA namespace; controls only; no state injection",
+  "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=chartAverage&configuration=chartAverage&seed=1&generatorRevision=3",
+  "observations": [
+    {
+      "step": "target ready",
+      "status": "已加载 chartAverage · chartAverage · seed 1 · 生成版本 3 · COMP-7874A589",
+      "stem": "所有人的得分分为 2 分、4 分、6 分，人数条件如下。所有人的平均分是多少？",
+      "condition": "题中人数：得 2 分的有 5 人；得 4 分的有 5 人；得 6 分的有 2 人。",
+      "choices": [
+        "4",
+        "9/4",
+        "3",
+        "7/2",
+        "7/3"
+      ]
+    },
+    {
+      "step": "selected 4; clicked 检查答案",
+      "pressed": "4",
+      "status": "这次还没答对。你得到的是 4。先核对刻度起点和每格的单位，再把柱高或累计值还原成所求量。"
+    },
+    {
+      "step": "selected 7/2; clicked 检查答案",
+      "pressed": "7/2",
+      "status": "答对了。可以比较解题路线，再试条件变化。",
+      "independentArithmetic": "(2*5+4*5+6*2)/(5+5+2) = 42/12 = 7/2"
+    },
+    {
+      "step": "actual reload, waited exact QA identity",
+      "unchangedCondition": true,
+      "pressed": "7/2",
+      "status": "这题已经答对，可以比较解法或继续。",
+      "visibleFigureElementsInArticle": [],
+      "checked": "img,svg,canvas,table,figure,[role=img]; none visible; accessible and rendered text contain only the three score counts"
+    }
+  ],
+  "assessment": "Actual first wrong diagnostic instructs use of a non-existent chart/scale, and does not address unequal group sizes. Grade and visible restored selection/status pass. The diagnostic is not teaching-valid for this text fixture. This is not verification of persisted complete raw per-event history or the full original 72.",
+  "handoff": "C: bind original wrong 4 to a count-weighted non-answer-leaking diagnostic, without referring to an absent plot. Preserve passed correct-answer/reload behavior. D2 only independently retests impacted assertion when published."
+}
