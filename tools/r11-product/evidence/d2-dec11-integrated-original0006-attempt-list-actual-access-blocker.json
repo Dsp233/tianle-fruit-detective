@@ -1,0 +1,42 @@
+{
+  "schema": "amc8-r11-d2-integrated-attempt-list-access/v1",
+  "contract": "V12-MATH-04",
+  "originalCase": "integrated_misconceptions-0006",
+  "originalCSVRow": 7,
+  "scope": "Supplement only the actual persisted attempt-list evidence from the same normal test profile. Did not enter either 350 or 375 again, did not rerun corrected answer/graphic/AX checks, did not alter system state except navigate normal menus.",
+  "inheritedWrongStateProof": "0ca9f60bca92d3b309ebf850fe9e2e5a45d53309",
+  "inheritedCorrectedStateProof": "eae8945bc919dbce6a6e3cd6f1da74965175a165",
+  "observations": [
+    {
+      "stage": "normal isolated QA route returned with existing same-case profile",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=integratedRatioPlan&configuration=length-border&seed=1&generatorRevision=5",
+      "visibleFixture": "已加载 integratedRatioPlan · length-border · seed 1 · 生成版本 5 · COMP-I-integratedRatioPlan-length-border-1",
+      "visibleExistingProfileIdentifier": "375 and existing already-correct result were present before entering navigation. Used only to confirm same training profile, not repeated scope evidence."
+    },
+    {
+      "stage": "normal visible navigation",
+      "reached": [
+        "回到学习首页",
+        "进入数学侦探",
+        "家长查看"
+      ],
+      "blocked": "The renderer crashed during the parent menu/record interaction before actual attempt rows were obtained; browser reload timed out. A new tab in the same browser also reached loading then actually reported renderer crash."
+    },
+    {
+      "stage": "existing compatibility link ruled out by its actual repository source",
+      "url": "https://github.com/Dsp233/tianle-fruit-detective/blob/7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c/qa/history/index.html",
+      "blob": "5bbf9fc49c875a9a1547ac7d9beb6da3f0dea557",
+      "finding": "RC64 synthetic old records, independent fixtures, not the same exam profile. No fixture controls were used."
+    },
+    {
+      "stage": "guide for next legitimate continuation",
+      "route": "same QA browser profile → math detective → 家长查看 → 竞赛练习记录 (or 查看全部学习记录); UI source indicates existing standardized full export, but neither actual attempt list nor export obtained."
+    }
+  ],
+  "requiredActualResult": "For this case, recover the persistent 350 incorrect then 375 correct attempt entries from the same existing normal QA profile, with identities/order; do not manufacture a second profile or count visible answer field as history.",
+  "result": "ACTUAL_BROWSER_BLOCKED_BEFORE_PERSISTED_ATTEMPT_LIST",
+  "newVerifiedHistoryRows": 0,
+  "newWebKitEvidence": false,
+  "wholeContractSignature": false,
+  "signedDelta": 0
+}
