@@ -1,0 +1,150 @@
+{
+  "scope": "HINT06 original 0009 only, exact no-replacement native structured target",
+  "candidate": "a759274a569d6af1c420027ab768c069403f8ade",
+  "base": "07347c42eb499db3d4e318ed6658c3a5a98b64e6",
+  "priorIndependentDefect": "8cac4518544134bb834481c1a02091cf8cf3f750",
+  "cSelfTestNotIndependent": "0267865492cb2208ad5f475fb967b3b66f1b1b56",
+  "method": "Independent full exact Git codeload archive. Verified git SHA in ZIP and hash of real locally served candidate entry and browser-delivered content-addressed packet. Separate actual ordinary Chromium and WebKit learner contexts, legitimate keyboard actions, real prerequisite and wrong/correct values. No state, clock, network or scoring overrides.",
+  "verdict": "PASS 1/1 per engine. Actual wrong1/4 rejects, trigger says both red count and total fall after the first red; H2 says use the updated proportions then multiply, no final 1/5 leakage. Actual 1/5 remains accepted, H1 and full normal choice set unchanged. Static actual candidate script vs content-addressed base verifies only five added lines for same target wrong1/4; no 0010 ordinary 2/5 path change or retest. Candidate not released; no whole signoff.",
+  "noRepeat0010Static": [
+    {
+      "entry": "index.html",
+      "baseScriptSHA256": "70a4d2ccce278c02e9df36ab3a87872bfc642ecf9c2becc2c720cd87160478e5",
+      "candidateScriptSHA256": "5b08cb5657d554f29e87d88d92309daac224d1e5a0802bdf4517ec3eebc5a98c",
+      "onlyExactDiagnosticInsertion": true
+    },
+    {
+      "entry": "qa/index.html",
+      "baseScriptSHA256": "49dd5c7c37faeb143fd5dfa03c43fb6ea5de8c2ad253bd50f5b6c815af34c455",
+      "candidateScriptSHA256": "94f74cd0f5821d2305f1fb53f7a0b9bb37d834ae11ce6bcd9d7c6dbf6698cb49",
+      "onlyExactDiagnosticInsertion": true
+    },
+    {
+      "entry": "qa/normal/index.html",
+      "baseScriptSHA256": "48aadea23ac56643a5d8d8477d369bc9b931302bcbcfb3d2b717c0127a7b2d74",
+      "candidateScriptSHA256": "c48c69ddd0d8c27c9b3f7b592947a24d33627e3092ad0ec1b1f54d56fe4cbdeb",
+      "onlyExactDiagnosticInsertion": true
+    }
+  ],
+  "wholeContractDelta": 0,
+  "engines": {
+    "chromium": {
+      "case": "0009",
+      "engine": "chromium",
+      "engineVersion": "153.0.8010.0",
+      "candidate": "a759274a569d6af1c420027ab768c069403f8ade",
+      "start": "2026-12-11T05:46:16.172484+00:00",
+      "entrySHA256": "2a15ae28bf1a7295956b45be2bce6b4495ee72ffe6ab9c5126d3f73bca38c5e2",
+      "actualScriptPacketSHA256": "41cd8a5bc34a4be78cea3122d8bb7afd5b5f8988dc3bc700388c761fa79c1ec4",
+      "question": "第 1 / 1 题 · 进阶\n\n袋中的球\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊\n提示\n3/7\n划掉\n0\n划掉\n1/5\n划掉\n1/6\n划掉\n2/5\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "identity": {
+        "id": "COMP-84783FDD",
+        "recipe": {
+          "engine": 3,
+          "familyId": "natural-pairChance",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "red": 3,
+          "blue": 3
+        }
+      },
+      "mainOptions": [
+        "3/7",
+        "0",
+        "1/5",
+        "1/6",
+        "2/5"
+      ],
+      "prerequisites": [
+        {
+          "stage": "all-pairs",
+          "input": "15",
+          "label": "所有具体球对共有多少？"
+        },
+        {
+          "stage": "red-pairs",
+          "input": "3",
+          "label": "两球都是红色有多少对？"
+        }
+      ],
+      "target": "我的数量关系\n所有具体球对共有多少？（你的确认）\n15\n两球都是红色有多少对？（你的确认）\n3\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n两球都是红色的概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "wrong": {
+        "typed": "1/4",
+        "response": "如果第二次还用了第一次的比例，回到“不放回”这条条件。第一个红球拿走后，红球数和总球数都少一个，第二次抽到红球的比例要重算。"
+      },
+      "H1": "我的数量关系\n所有具体球对共有多少？（你的确认）\n15\n两球都是红色有多少对？（你的确认）\n3\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n两球都是红色的概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n两球都是红色的概率是多少？ 想想题干中哪条条件能帮助你。\n\n如果第二次还用了第一次的比例，回到“不放回”这条条件。第一个红球拿走后，红球数和总球数都少一个，第二次抽到红球的比例要重算。\n\n重新建图收起，保留草稿",
+      "H2": "我的数量关系\n所有具体球对共有多少？（你的确认）\n15\n两球都是红色有多少对？（你的确认）\n3\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n两球都是红色的概率是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n先看第一次抽红球的比例。假设第一个红球已拿走，用更新后的红球数除以更新后的总球数，得到第二次的比例；再把两次的比例相乘。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n如果第二次还用了第一次的比例，回到“不放回”这条条件。第一个红球拿走后，红球数和总球数都少一个，第二次抽到红球的比例要重算。\n\n重新建图收起，保留草稿",
+      "right": {
+        "typed": "1/5",
+        "response": "这一步与条件一致。"
+      },
+      "mainAttempts": 0,
+      "pass": true,
+      "end": "2026-12-11T05:46:21.056239+00:00",
+      "mainSetUnchanged": true,
+      "actualH1TextUnchanged": "两球都是红色的概率是多少？ 想想题干中哪条条件能帮助你。",
+      "rawSHA256": "2d032bba0e2fe22ce6d257de5e3f0d3df947a4cb9ed6193a9780f67e5bd7dae2"
+    },
+    "webkit": {
+      "case": "0009",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "candidate": "a759274a569d6af1c420027ab768c069403f8ade",
+      "start": "2026-12-11T05:46:21.590803+00:00",
+      "entrySHA256": "2a15ae28bf1a7295956b45be2bce6b4495ee72ffe6ab9c5126d3f73bca38c5e2",
+      "actualScriptPacketSHA256": "41cd8a5bc34a4be78cea3122d8bb7afd5b5f8988dc3bc700388c761fa79c1ec4",
+      "question": "第 1 / 1 题 · 进阶\n袋中的球\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊\n\n提示\n3/7\n划掉\n2/5\n划掉\n1/5\n划掉\n1/6\n划掉\n0\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+      "identity": {
+        "id": "COMP-84783FDD",
+        "recipe": {
+          "engine": 3,
+          "familyId": "natural-pairChance",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "red": 3,
+          "blue": 3
+        }
+      },
+      "mainOptions": [
+        "3/7",
+        "2/5",
+        "1/5",
+        "1/6",
+        "0"
+      ],
+      "prerequisites": [
+        {
+          "stage": "all-pairs",
+          "input": "15",
+          "label": "所有具体球对共有多少？"
+        },
+        {
+          "stage": "red-pairs",
+          "input": "3",
+          "label": "两球都是红色有多少对？"
+        }
+      ],
+      "target": "我的数量关系\n\n\n所有具体球对共有多少？（你的确认）\n15\n两球都是红色有多少对？（你的确认）\n3\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n两球都是红色的概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "wrong": {
+        "typed": "1/4",
+        "response": "如果第二次还用了第一次的比例，回到“不放回”这条条件。第一个红球拿走后，红球数和总球数都少一个，第二次抽到红球的比例要重算。"
+      },
+      "H1": "我的数量关系\n\n\n所有具体球对共有多少？（你的确认）\n15\n两球都是红色有多少对？（你的确认）\n3\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n两球都是红色的概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n两球都是红色的概率是多少？ 想想题干中哪条条件能帮助你。\n\n如果第二次还用了第一次的比例，回到“不放回”这条条件。第一个红球拿走后，红球数和总球数都少一个，第二次抽到红球的比例要重算。\n\n重新建图收起，保留草稿",
+      "H2": "我的数量关系\n\n\n所有具体球对共有多少？（你的确认）\n15\n两球都是红色有多少对？（你的确认）\n3\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n两球都是红色的概率是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n先看第一次抽红球的比例。假设第一个红球已拿走，用更新后的红球数除以更新后的总球数，得到第二次的比例；再把两次的比例相乘。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n如果第二次还用了第一次的比例，回到“不放回”这条条件。第一个红球拿走后，红球数和总球数都少一个，第二次抽到红球的比例要重算。\n\n重新建图收起，保留草稿",
+      "right": {
+        "typed": "1/5",
+        "response": "这一步与条件一致。"
+      },
+      "mainAttempts": 0,
+      "pass": true,
+      "end": "2026-12-11T05:46:23.808982+00:00",
+      "mainSetUnchanged": true,
+      "actualH1TextUnchanged": "两球都是红色的概率是多少？ 想想题干中哪条条件能帮助你。",
+      "rawSHA256": "5665889a2105b1c94205e7579b4aa52bad75d138690ad425745799e9eed64e2b"
+    }
+  }
+}
