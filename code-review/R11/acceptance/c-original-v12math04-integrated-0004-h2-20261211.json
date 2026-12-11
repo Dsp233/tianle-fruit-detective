@@ -1,0 +1,273 @@
+{
+  "candidate": {
+    "candidate": "f09738191263dd5868ad62cdb58ff9d5045955e1",
+    "tree": "3a5e0e10764f6e4a3da6422be8e078435772061e",
+    "branch": "codex/r11-c-v12math04-integrated-original-0004-h2-dec11",
+    "blobs": [
+      {
+        "path": "amc8/index.html",
+        "n": 18882,
+        "sha": "1f8260af512b67f6fb76f9791025c729947569b8"
+      },
+      {
+        "path": "assets/final-integration/4b53d8c94d824f7cf2f5401fe4295a307a46cedf8a296c4d37b7dcd91866b9bd.json",
+        "n": 88153,
+        "sha": "ae0fe2d31dd0703e6489dbe33e4ee6b219e55f96"
+      },
+      {
+        "path": "assets/final-integration/5e65abae73c9cdf50992901fb83b1092accda312d757c3e16b0b19618325431d.json",
+        "n": 89209,
+        "sha": "76583fd6319ad34bc43e18b6c517bba9026a442b"
+      },
+      {
+        "path": "assets/final-integration/6ef7648cc46b2fd1033cd8133dd4c228cf7413c11407a9bf9de468d62d4098c5.json",
+        "n": 81169,
+        "sha": "668ecfaa11c3e48e96edaf92fdeafaaf08f7c324"
+      },
+      {
+        "path": "index.html",
+        "n": 19011,
+        "sha": "5ab83d423c28129689dfa6042df8cb55e9d209c2"
+      },
+      {
+        "path": "qa/index.html",
+        "n": 17957,
+        "sha": "3c8df11210cce12ca5f06ec342ebb37451136df5"
+      },
+      {
+        "path": "qa/normal/index.html",
+        "n": 17528,
+        "sha": "109ffd83f1726e2cbcd7f0faf864bcf6c91e19cd"
+      },
+      {
+        "path": "source/index.html",
+        "n": 18882,
+        "sha": "1f8260af512b67f6fb76f9791025c729947569b8"
+      }
+    ],
+    "base": "7b15286c42cf0c10ad31835c2fba74a7f749c25a",
+    "url": "https://github.com/Dsp233/tianle-fruit-detective/commit/f09738191263dd5868ad62cdb58ff9d5045955e1"
+  },
+  "static": {
+    "base": "7b15286c42cf0c10ad31835c2fba74a7f749c25a",
+    "formalTree": "f609ac1267d03b002d644fc68ad5835b9c78f4f1",
+    "source": "d168a668834075ccbcbaea0882d7724f85b364d4",
+    "priorDualGradingAndRefresh": "e78f619c71f498ad5d95d8718a76f4bcdd5e720b",
+    "scope": "V12-MATH-04 exact integrated original 0004; main H2 only when the latest real current-input submission was wrong and numerically 48. Immediate feedback, H1, options, grading, routes, 0003/0007/0008 and #344 unchanged. Two resolver wiring replacements make rendered and spoken hint consistent.",
+    "helper": "function competitionScoreTrainingGroupCapHints(task,c,state,scopeId,hints){\n const recipe=task?.competition?.recipe,m=task?.competition?.math;\n if(scopeId!=='main'||task?.id!=='COMP-I-integratedWeightedPlan-score-training-1'||c?.integrated!==true||c.scopeBlocked||recipe?.engine!==3||recipe.familyId!=='integratedWeightedPlan'||recipe.configurationId!=='score-training'||recipe.seed!==1||recipe.generatorRevision!==5||c.configurationId!=='score-training'||c.problemState?.goal?.id!=='score-training-cost'||!m||m.N!==30||m.red!==12||m.blue!==18||m.high!==80||m.mean!==72||m.target!==75||hints[1]!==\"比较可行性、整体和整包限制，保留合法方案后再判断最少。\")return hints;\n const scope=state.scopes[scopeId],input=state.reasoning?.finalInput?.trim();\n if(scope?.answerState!=='incorrect'||!input||scope.lastSubmissionKey!==CompetitionWork.submissionKey(state,scopeId,input)||!ProblemState.equal(input,'48'))return hints;\n return [hints[0],\"比较费用前，先排除不合法的报名方案：三人班最多两组，同一个人不能既报个人班又报三人班，也不能在三人班重复报名。只比较合规且达到目标的方案。\",...hints.slice(2)];\n}\n",
+    "hint": "比较费用前，先排除不合法的报名方案：三人班最多两组，同一个人不能既报个人班又报三人班，也不能在三人班重复报名。只比较合规且达到目标的方案。",
+    "oldH2": "比较可行性、整体和整包限制，保留合法方案后再判断最少。",
+    "entries": [
+      {
+        "entry": "amc8/index.html",
+        "entrySHA256": "6b2be5956c2883ec57bdfd77557bd6e78849d0016b808b464b4fd3ebac002416",
+        "oldEntrySHA256": "d7e8fef4d73287a57901c4d94b541716baa1a4bbeb399893dd04702692806fcd",
+        "index": 10,
+        "oldPayloadSHA256": "5681aefbd665b706912cfadc0a83dd728b095d331b04e2cddf6ae6ac822b35be",
+        "newPayloadSHA256": "fdf6719d079072d957b02a30346d0349efb42a826b57e7dfe8236044a7342927",
+        "oldParts": [
+          "assets/final-integration/2b9fe1a3148c2311dee61969eed1bfceeaa1b2d670064f1cecc1a3db77ddb668.json"
+        ],
+        "newParts": [
+          "assets/final-integration/4b53d8c94d824f7cf2f5401fe4295a307a46cedf8a296c4d37b7dcd91866b9bd.json"
+        ]
+      },
+      {
+        "entry": "index.html",
+        "entrySHA256": "9fbd3e050ad8682e8946a5b575e80d09a568122744b0293a8a5ec2ac105b8fde",
+        "oldEntrySHA256": "a20a1ccbb6f4d85962207f1226c80d3f51fe2f5ccd96d745330d399da6fb8c28",
+        "index": 10,
+        "oldPayloadSHA256": "5681aefbd665b706912cfadc0a83dd728b095d331b04e2cddf6ae6ac822b35be",
+        "newPayloadSHA256": "fdf6719d079072d957b02a30346d0349efb42a826b57e7dfe8236044a7342927",
+        "oldParts": [
+          "assets/final-integration/2b9fe1a3148c2311dee61969eed1bfceeaa1b2d670064f1cecc1a3db77ddb668.json"
+        ],
+        "newParts": [
+          "assets/final-integration/4b53d8c94d824f7cf2f5401fe4295a307a46cedf8a296c4d37b7dcd91866b9bd.json"
+        ]
+      },
+      {
+        "entry": "qa/index.html",
+        "entrySHA256": "dcd249c894177fc596e9d012c6fc138f40864030ea898d5861242b29d595d998",
+        "oldEntrySHA256": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f",
+        "index": 10,
+        "oldPayloadSHA256": "e9fbc0063c9b90a5b44094b34c7aa62eef0b823fe0f39852ce80d02b9fa3e957",
+        "newPayloadSHA256": "160852b5f3bca98b320b8b3d9f99b1e13bf622ec19cd8bf8fad73ae979720c7e",
+        "oldParts": [
+          "assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json"
+        ],
+        "newParts": [
+          "assets/final-integration/5e65abae73c9cdf50992901fb83b1092accda312d757c3e16b0b19618325431d.json"
+        ]
+      },
+      {
+        "entry": "qa/normal/index.html",
+        "entrySHA256": "304d41e5245ef48ba4a2e93bf3ca76ad2ab51d100299a6e5e9f4fd5357ddf743",
+        "oldEntrySHA256": "cff9baee1a527fba121bb8517b4e608757f9f6fcf13503a5b851e974bcad7635",
+        "index": 10,
+        "oldPayloadSHA256": "3680070f47219c50a90aa572278fb65481dabee0b044e2d86179a020ee1661d4",
+        "newPayloadSHA256": "90a1b8de89cd36329682a5731cb672f0150bce27e0a5775f7688519c2a718b51",
+        "oldParts": [
+          "assets/final-integration/882badd010be4d60367e77b8759fbb122e0ad54b5632de6b85f448366393fc37.json"
+        ],
+        "newParts": [
+          "assets/final-integration/6ef7648cc46b2fd1033cd8133dd4c228cf7413c11407a9bf9de468d62d4098c5.json"
+        ]
+      },
+      {
+        "entry": "source/index.html",
+        "entrySHA256": "6b2be5956c2883ec57bdfd77557bd6e78849d0016b808b464b4fd3ebac002416",
+        "oldEntrySHA256": "d7e8fef4d73287a57901c4d94b541716baa1a4bbeb399893dd04702692806fcd",
+        "index": 10,
+        "oldPayloadSHA256": "5681aefbd665b706912cfadc0a83dd728b095d331b04e2cddf6ae6ac822b35be",
+        "newPayloadSHA256": "fdf6719d079072d957b02a30346d0349efb42a826b57e7dfe8236044a7342927",
+        "oldParts": [
+          "assets/final-integration/2b9fe1a3148c2311dee61969eed1bfceeaa1b2d670064f1cecc1a3db77ddb668.json"
+        ],
+        "newParts": [
+          "assets/final-integration/4b53d8c94d824f7cf2f5401fe4295a307a46cedf8a296c4d37b7dcd91866b9bd.json"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "amc8/index.html",
+        "n": 18882,
+        "sha": "1f8260af512b67f6fb76f9791025c729947569b8"
+      },
+      {
+        "path": "assets/final-integration/4b53d8c94d824f7cf2f5401fe4295a307a46cedf8a296c4d37b7dcd91866b9bd.json",
+        "n": 88153,
+        "sha": "ae0fe2d31dd0703e6489dbe33e4ee6b219e55f96"
+      },
+      {
+        "path": "assets/final-integration/5e65abae73c9cdf50992901fb83b1092accda312d757c3e16b0b19618325431d.json",
+        "n": 89209,
+        "sha": "76583fd6319ad34bc43e18b6c517bba9026a442b"
+      },
+      {
+        "path": "assets/final-integration/6ef7648cc46b2fd1033cd8133dd4c228cf7413c11407a9bf9de468d62d4098c5.json",
+        "n": 81169,
+        "sha": "668ecfaa11c3e48e96edaf92fdeafaaf08f7c324"
+      },
+      {
+        "path": "index.html",
+        "n": 19011,
+        "sha": "5ab83d423c28129689dfa6042df8cb55e9d209c2"
+      },
+      {
+        "path": "qa/index.html",
+        "n": 17957,
+        "sha": "3c8df11210cce12ca5f06ec342ebb37451136df5"
+      },
+      {
+        "path": "qa/normal/index.html",
+        "n": 17528,
+        "sha": "109ffd83f1726e2cbcd7f0faf864bcf6c91e19cd"
+      },
+      {
+        "path": "source/index.html",
+        "n": 18882,
+        "sha": "1f8260af512b67f6fb76f9791025c729947569b8"
+      }
+    ],
+    "noProductGateOrPolicyChanges": true,
+    "wholeContractDelta": 0
+  },
+  "actual": [
+    {
+      "case": "0004",
+      "nativeEngine": "chromium",
+      "browserVersion": "153.0.8010.0",
+      "candidate": "f09738191263dd5868ad62cdb58ff9d5045955e1",
+      "candidateParent": "7b15286c42cf0c10ad31835c2fba74a7f749c25a",
+      "startedUTC": "2026-12-11T09:54:09.462129+00:00",
+      "httpErrors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "qaSHA256": "dcd249c894177fc596e9d012c6fc138f40864030ea898d5861242b29d595d998",
+      "loadedCandidateAsset": "assets/final-integration/5e65abae73c9cdf50992901fb83b1092accda312d757c3e16b0b19618325431d.json",
+      "loadedCandidateAssetSHA256": "5e65abae73c9cdf50992901fb83b1092accda312d757c3e16b0b19618325431d",
+      "actualIdentity": {
+        "id": "COMP-I-integratedWeightedPlan-score-training-1",
+        "recipe": {
+          "engine": 3,
+          "familyId": "integratedWeightedPlan",
+          "configurationId": "score-training",
+          "generatorRevision": 5,
+          "seed": 1
+        },
+        "math": {
+          "N": 30,
+          "red": 12,
+          "blue": 18,
+          "low": 60,
+          "high": 80,
+          "total": 2160,
+          "mean": 72,
+          "target": 75,
+          "deficit": 90
+        },
+        "answer": "52"
+      },
+      "question": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+      "actualImmediate": "这次还没答对。你得到的是 48。这个数表示总量、每人量还是位置？先核对参与的人数或项数。",
+      "wrongRejected": "48",
+      "actualH1": "先选择已学工具，把题给条件与最终目标连接起来；不急着计算所有数字。",
+      "actualH2": "比较费用前，先排除不合法的报名方案：三人班最多两组，同一个人不能既报个人班又报三人班，也不能在三人班重复报名。只比较合规且达到目标的方案。",
+      "preservedAnswerReadOnly": "52",
+      "correctAnswerSource": "Read-only exact task identity and inherited actual grading via e78f619c; not submitted again.",
+      "h2AX": "- paragraph: 比较费用前，先排除不合法的报名方案：三人班最多两组，同一个人不能既报个人班又报三人班，也不能在三人班重复报名。只比较合规且达到目标的方案。\n- button \"朗读第2条提示\": 🔊 朗读提示 2",
+      "passed": true,
+      "endedUTC": "2026-12-11T09:54:11.829786+00:00"
+    },
+    {
+      "case": "0004",
+      "nativeEngine": "webkit",
+      "browserVersion": "26.0",
+      "candidate": "f09738191263dd5868ad62cdb58ff9d5045955e1",
+      "candidateParent": "7b15286c42cf0c10ad31835c2fba74a7f749c25a",
+      "startedUTC": "2026-12-11T09:54:12.902769+00:00",
+      "httpErrors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "qaSHA256": "dcd249c894177fc596e9d012c6fc138f40864030ea898d5861242b29d595d998",
+      "loadedCandidateAsset": "assets/final-integration/5e65abae73c9cdf50992901fb83b1092accda312d757c3e16b0b19618325431d.json",
+      "loadedCandidateAssetSHA256": "5e65abae73c9cdf50992901fb83b1092accda312d757c3e16b0b19618325431d",
+      "actualIdentity": {
+        "id": "COMP-I-integratedWeightedPlan-score-training-1",
+        "recipe": {
+          "engine": 3,
+          "familyId": "integratedWeightedPlan",
+          "configurationId": "score-training",
+          "generatorRevision": 5,
+          "seed": 1
+        },
+        "math": {
+          "N": 30,
+          "red": 12,
+          "blue": 18,
+          "low": 60,
+          "high": 80,
+          "total": 2160,
+          "mean": 72,
+          "target": 75,
+          "deficit": 90
+        },
+        "answer": "52"
+      },
+      "question": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+      "actualImmediate": "这次还没答对。你得到的是 48。这个数表示总量、每人量还是位置？先核对参与的人数或项数。",
+      "wrongRejected": "48",
+      "actualH1": "先选择已学工具，把题给条件与最终目标连接起来；不急着计算所有数字。",
+      "actualH2": "比较费用前，先排除不合法的报名方案：三人班最多两组，同一个人不能既报个人班又报三人班，也不能在三人班重复报名。只比较合规且达到目标的方案。",
+      "preservedAnswerReadOnly": "52",
+      "correctAnswerSource": "Read-only exact task identity and inherited actual grading via e78f619c; not submitted again.",
+      "h2AX": "- paragraph: 比较费用前，先排除不合法的报名方案：三人班最多两组，同一个人不能既报个人班又报三人班，也不能在三人班重复报名。只比较合规且达到目标的方案。\n- button \"朗读第2条提示\": 🔊 朗读提示 2",
+      "passed": true,
+      "endedUTC": "2026-12-11T09:54:14.800780+00:00"
+    }
+  ],
+  "semantics": "Both normal learner flows submit only the original wrong value. Existing immediate feedback and H1 literally preserved. The actual second hint and AX name specify at most two three-person groups and no overlapping participants; no optimum or correct number. Correct answer not resubmitted; previous dual grading and refresh evidence inherited. No unrelated candidate assets added.",
+  "disposition": "C self-test Chromium+WebKit 2/2; no independent, policy registration, release, or whole contract signature."
+}
