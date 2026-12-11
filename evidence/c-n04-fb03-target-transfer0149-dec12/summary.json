@@ -1,0 +1,72 @@
+{
+  "scope": "RC70 §8.3 three-group/goal-reference-mismatch, RC72 FB03 transfer-0149 (M72-I0741)",
+  "originalWorksheet": "transfer:0149:teaching_review",
+  "originalWorksheetSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+  "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+  "math": {
+    "A": 18,
+    "B": 12,
+    "C": 24,
+    "oldTargetShown": "乙",
+    "oldCorrectWrongInVariation": 12,
+    "newTargetShown": "丙",
+    "variationCorrect": 24
+  },
+  "bounds": "Only original standalone variant switches from requested group B to C; no main score, candidate work, different configuration, direct history modification, or WAN. Actual numerical response is a check possibility, not proof of learner reasoning.",
+  "conclusion": "Both real browsers switch goal from B to C and handle old value 12 and new correct24 correctly in isolation. Feedback is the model-level 'check the requested group'; it does not specifically name C or diagnose using B from the bare input. H2 asks re-solve and answer target without hardcoding old group. Figure shows original actual three quantities unchanged and all group counts unknown; actual variant prompt and content goal C are separate and correct. No wrong-template or scoring regression was observed in this numeric-only branch. Not a structural proof.",
+  "scriptBoundary": "The probe's conservative provisional flag only tests whether feedback literally names the newly requested C, not an automatic product-failure classifier. On source contract review RC70 §8.2 requires a suggestion only for bare numeric input. Native CompetitionModelWorkspace.contract returns null outside integrated main, including this variation: no legitimate model AST here that proves the learner bound B as C. Do not call this a verified binding or add a false causal statement.",
+  "next": "Would need an existing legal authoritative expression/binding witness to prove verified specific B-as-C diagnosis. Broader FB01/02/03/04 full configuration coverage, pending published reruns elsewhere and original historical 13-family provenance remain separate. No whole N04 signoff.",
+  "observed": [
+    {
+      "engine": "chromium",
+      "version": "153.0.8010.0",
+      "mainGoal": {
+        "quantityId": "threeGroupBalance:B",
+        "object": "乙组",
+        "unit": "人",
+        "id": "threeGroupBalance:main:threeGroupBalance:B",
+        "questionText": "甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。乙组有多少人？"
+      },
+      "variantGoal": {
+        "id": "threeGroupBalance:variation:group-C",
+        "name": "group-C",
+        "unit": "人",
+        "quantityId": "target",
+        "questionText": "三组仍共 54 人，甲比乙多 6 人，丙是乙 2 倍。丙有多少人？"
+      },
+      "currentModel": "three-group-reference",
+      "wrong12": "这次还没答对。条件已经改变。将人数代回三组总量、差额与倍数关系，核对所求组别。",
+      "right24": "✓ 变式答案正确。",
+      "H1": "把三个组的差额、倍数关系画成线段，找出共同参照的那一组。",
+      "H2": "设共同参照组人数为x，按变式的实际差额方向及倍数写另外两组人数；三组相加等于总人数，再求目标组。",
+      "figure": "- figure:\n  - text: 甲组 ? 乙组 ? 丙组 ?\n  - paragraph: 总共 54 人；甲比乙多 6 人；丙是乙 2 倍",
+      "mainAttempts": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "mainGoal": {
+        "quantityId": "threeGroupBalance:B",
+        "object": "乙组",
+        "unit": "人",
+        "id": "threeGroupBalance:main:threeGroupBalance:B",
+        "questionText": "甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。乙组有多少人？"
+      },
+      "variantGoal": {
+        "id": "threeGroupBalance:variation:group-C",
+        "name": "group-C",
+        "unit": "人",
+        "quantityId": "target",
+        "questionText": "三组仍共 54 人，甲比乙多 6 人，丙是乙 2 倍。丙有多少人？"
+      },
+      "currentModel": "three-group-reference",
+      "wrong12": "这次还没答对。条件已经改变。将人数代回三组总量、差额与倍数关系，核对所求组别。",
+      "right24": "✓ 变式答案正确。",
+      "H1": "把三个组的差额、倍数关系画成线段，找出共同参照的那一组。",
+      "H2": "设共同参照组人数为x，按变式的实际差额方向及倍数写另外两组人数；三组相加等于总人数，再求目标组。",
+      "figure": "- figure:\n  - text: 甲组 ? 乙组 ? 丙组 ?\n  - paragraph: 总共 54 人；甲比乙多 6 人；丙是乙 2 倍",
+      "mainAttempts": 0
+    }
+  ]
+}

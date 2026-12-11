@@ -1,0 +1,253 @@
+{
+  "engine": "chromium",
+  "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+  "target": "RC70 §8.3 three-group/goal-reference-mismatch, RC72 FB03 transfer-0149 (M72-I0741)",
+  "worksheet": "transfer:0149:teaching_review",
+  "worksheetSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+  "boundary": "Only original standalone variant switches from requested group B to C; no main score, candidate work, different configuration, direct history modification, or WAN. Actual numerical response is a check possibility, not proof of learner reasoning.",
+  "started": "2026-12-11T16:39:44.801522+00:00",
+  "errors": [],
+  "version": "153.0.8010.0",
+  "QAEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+  "actuallyLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+  "mainStem": "甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。乙组有多少人？ 🔊",
+  "oracleFromActualQuestion": {
+    "A": 18,
+    "B": 12,
+    "C": 24,
+    "oldTargetShown": "乙",
+    "oldCorrectWrongInVariation": 12,
+    "newTargetShown": "丙",
+    "variationCorrect": 24
+  },
+  "variationStem": "三组仍共 54 人，甲比乙多 6 人，丙是乙 2 倍。丙有多少人？ 🔊",
+  "variationColdAx": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 三组仍共 54 人，甲比乙多 6 人，丙是乙 2 倍。丙有多少人？\n    - button \"朗读变式\": 🔊\n  - button \"提示\"\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+  "before": {
+    "taskId": "COMP-DB01C844",
+    "recipe": {
+      "engine": 3,
+      "familyId": "threeGroupBalance",
+      "seed": 1,
+      "generatorRevision": 4,
+      "configurationId": "change-goal"
+    },
+    "mode": "independent",
+    "variation": {
+      "scope": "variation:main",
+      "goal": {
+        "id": "threeGroupBalance:variation:group-C",
+        "name": "group-C",
+        "unit": "人",
+        "quantityId": "target",
+        "questionText": "三组仍共 54 人，甲比乙多 6 人，丙是乙 2 倍。丙有多少人？"
+      },
+      "raw": "",
+      "status": "editing",
+      "model": "three-group-reference",
+      "dMath": {
+        "T": 54,
+        "d": 6,
+        "k": 2,
+        "direction": 1,
+        "reference": "B",
+        "targetGroup": "C"
+      },
+      "result": null,
+      "reveals": []
+    },
+    "main": {
+      "scope": "main",
+      "goal": {
+        "quantityId": "threeGroupBalance:B",
+        "object": "乙组",
+        "unit": "人",
+        "id": "threeGroupBalance:main:threeGroupBalance:B",
+        "questionText": "甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。乙组有多少人？"
+      },
+      "raw": "",
+      "status": "editing",
+      "hints": [],
+      "attempts": 0
+    },
+    "attempts": []
+  },
+  "priorValueWrong": {
+    "input": 12,
+    "feedback": "这次还没答对。条件已经改变。将人数代回三组总量、差额与倍数关系，核对所求组别。",
+    "status": "needs_revision",
+    "ax": "- status: 这次还没答对。条件已经改变。将人数代回三组总量、差额与倍数关系，核对所求组别。",
+    "state": {
+      "taskId": "COMP-DB01C844",
+      "recipe": {
+        "engine": 3,
+        "familyId": "threeGroupBalance",
+        "seed": 1,
+        "generatorRevision": 4,
+        "configurationId": "change-goal"
+      },
+      "mode": "independent",
+      "variation": {
+        "scope": "variation:main",
+        "goal": {
+          "id": "threeGroupBalance:variation:group-C",
+          "name": "group-C",
+          "unit": "人",
+          "quantityId": "target",
+          "questionText": "三组仍共 54 人，甲比乙多 6 人，丙是乙 2 倍。丙有多少人？"
+        },
+        "raw": "12",
+        "status": "incorrect",
+        "model": "three-group-reference",
+        "dMath": {
+          "T": 54,
+          "d": 6,
+          "k": 2,
+          "direction": 1,
+          "reference": "B",
+          "targetGroup": "C"
+        },
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "条件已经改变。将人数代回三组总量、差额与倍数关系，核对所求组别。",
+          "scopeId": "variation:main",
+          "goalId": "threeGroupBalance:variation:group-C",
+          "input": "12",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A02\\\",\\\"R01\\\",\\\"L01\\\"],\\\"family\\\":\\\"threeGroupBalance\\\",\\\"math\\\":{\\\"T\\\":54,\\\"d\\\":6,\\\"k\\\":2,\\\"direction\\\":1,\\\"ref\\\":\\\"B\\\",\\\"goal\\\":\\\"B\\\",\\\"A\\\":18,\\\"B\\\":12,\\\"C\\\":24,\\\"configurationId\\\":\\\"change-goal\\\"}}\",\"variation\":\"main\"}"
+        },
+        "reveals": []
+      },
+      "main": {
+        "scope": "main",
+        "goal": {
+          "quantityId": "threeGroupBalance:B",
+          "object": "乙组",
+          "unit": "人",
+          "id": "threeGroupBalance:main:threeGroupBalance:B",
+          "questionText": "甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。乙组有多少人？"
+        },
+        "raw": "",
+        "status": "editing",
+        "hints": [],
+        "attempts": 0
+      },
+      "attempts": [
+        {
+          "input": "12",
+          "scope": "variation:main",
+          "goal": "threeGroupBalance:variation:group-C",
+          "correct": false,
+          "independent": true,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797007186229:COMP-DB01C844\",\"variation:main\",1,\"12\",0]"
+        }
+      ]
+    }
+  },
+  "H1": "把三个组的差额、倍数关系画成线段，找出共同参照的那一组。",
+  "actualVariantFigures": [
+    {
+      "innerText": "甲组\n?\n乙组\n?\n丙组\n?\n\n总共 54 人；甲比乙多 6 人；丙是乙 2 倍",
+      "ax": "- figure:\n  - text: 甲组 ? 乙组 ? 丙组 ?\n  - paragraph: 总共 54 人；甲比乙多 6 人；丙是乙 2 倍"
+    }
+  ],
+  "H2": "设共同参照组人数为x，按变式的实际差额方向及倍数写另外两组人数；三组相加等于总人数，再求目标组。",
+  "correctNewTarget": {
+    "input": 24,
+    "feedback": "✓ 变式答案正确。",
+    "status": "correct",
+    "ax": "- status: ✓ 变式答案正确。",
+    "state": {
+      "taskId": "COMP-DB01C844",
+      "recipe": {
+        "engine": 3,
+        "familyId": "threeGroupBalance",
+        "seed": 1,
+        "generatorRevision": 4,
+        "configurationId": "change-goal"
+      },
+      "mode": "independent",
+      "variation": {
+        "scope": "variation:main",
+        "goal": {
+          "id": "threeGroupBalance:variation:group-C",
+          "name": "group-C",
+          "unit": "人",
+          "quantityId": "target",
+          "questionText": "三组仍共 54 人，甲比乙多 6 人，丙是乙 2 倍。丙有多少人？"
+        },
+        "raw": "24",
+        "status": "correct",
+        "model": "three-group-reference",
+        "dMath": {
+          "T": 54,
+          "d": 6,
+          "k": 2,
+          "direction": 1,
+          "reference": "B",
+          "targetGroup": "C"
+        },
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:main",
+          "goalId": "threeGroupBalance:variation:group-C",
+          "input": "24",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A02\\\",\\\"R01\\\",\\\"L01\\\"],\\\"family\\\":\\\"threeGroupBalance\\\",\\\"math\\\":{\\\"T\\\":54,\\\"d\\\":6,\\\"k\\\":2,\\\"direction\\\":1,\\\"ref\\\":\\\"B\\\",\\\"goal\\\":\\\"B\\\",\\\"A\\\":18,\\\"B\\\":12,\\\"C\\\":24,\\\"configurationId\\\":\\\"change-goal\\\"}}\",\"variation\":\"main\"}"
+        },
+        "reveals": [
+          "variation-h1",
+          "variation-h2"
+        ]
+      },
+      "main": {
+        "scope": "main",
+        "goal": {
+          "quantityId": "threeGroupBalance:B",
+          "object": "乙组",
+          "unit": "人",
+          "id": "threeGroupBalance:main:threeGroupBalance:B",
+          "questionText": "甲、乙、丙三个小组共有 54 人。甲组比乙组多 6 人，丙组人数是乙组的 2 倍。乙组有多少人？"
+        },
+        "raw": "",
+        "status": "editing",
+        "hints": [],
+        "attempts": 0
+      },
+      "attempts": [
+        {
+          "input": "12",
+          "scope": "variation:main",
+          "goal": "threeGroupBalance:variation:group-C",
+          "correct": false,
+          "independent": true,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797007186229:COMP-DB01C844\",\"variation:main\",1,\"12\",0]"
+        },
+        {
+          "input": "24",
+          "scope": "variation:main",
+          "goal": "threeGroupBalance:variation:group-C",
+          "correct": true,
+          "independent": false,
+          "hinted": true,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797007186229:COMP-DB01C844\",\"variation:main\",2,\"24\",0]"
+        }
+      ]
+    }
+  },
+  "observedChecks": {
+    "distinctGoals": true,
+    "firstFeedbackExplicitGoal": false,
+    "H2MentionsActualRequestedGroup": false,
+    "noWrongIdenticalCausation": true,
+    "noNumericFinalLeak": true
+  },
+  "verdict": "VARIATION_SCORE_SCOPE_OBSERVED_CHECK_FEEDBACK_FOR_MISMATCH",
+  "end": "2026-12-11T16:39:46.876934+00:00"
+}
