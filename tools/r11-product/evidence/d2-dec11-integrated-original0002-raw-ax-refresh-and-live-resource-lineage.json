@@ -1,0 +1,259 @@
+{
+  "schema": "amc8-r11-d2-original-integrated-evidence-association/v1",
+  "contract": "V12-MATH-04",
+  "case": "integrated_misconceptions-0002",
+  "originalSource": {
+    "sourceLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/integrated-misconceptions-8.csv",
+    "csvRow1Based": 3,
+    "caseId": "integrated_misconceptions-0002",
+    "executionId": "integrated_misconceptions:0002:teaching_review",
+    "familyId": "integratedWeightedPlan",
+    "configurationId": "mean-admission",
+    "seed": "1",
+    "generatorRevision": "5",
+    "scopeId": "main",
+    "pathNumber": "2",
+    "questionForDesign": "红蓝两队共30人，人数比2:3，每人平均得分分别为60、80。最多增加10名平均得分90的新成员，使全体平均分至少75。活动给每人4份材料，每包8份、18元，只能整包买。最少材料费多少元？",
+    "misconception": "新增人数未进入材料数",
+    "wrongDerivation": "仍按30人，30*4/8*18",
+    "designedWrongAnswer": "270",
+    "predictedDiagnostic": "为达到目标加入的人是否也参加活动并需要材料？",
+    "inputRoute": "free_input",
+    "status": "NOT_RUN",
+    "currentExactEvidence": "NOT_LOCATED: exact integrated ID/input and feedback exposure required; design NOT_RUN is not proof of later absence or current product state.",
+    "frozenSourceSHA": "d949f58fa97e74808f351dd9b2c5deb45e0c14782efb7fb08fb71fd0b34a5681"
+  },
+  "disposition": "ORIGINAL_CASE_AX_AND_RESTORE_EVIDENCE_LINKED_WITH_EXACT_LIVE_PUBLISHED_BYTE_PROVENANCE",
+  "signedDelta": 0,
+  "roleOfEvidence": {
+    "baselineHistoricalActualBrowser": {
+      "version": "f177a8a306fa699337b9910674cd5f1f5252aae3",
+      "commit": "05c752c72bd2a83f9a976d9c02551ba87f9af100",
+      "gitBlob": "0d56fd505ab713004d94b7d1c4955963728d5fd4",
+      "rawSHA256": "cdd38582a467e1e0fcb10a512480a3ec3c4484f64a2277ce405ceb156f1fa23d",
+      "rawBytes": 37178,
+      "details": "Real Chromium and WebKit before and after wrong-state and corrected-state refresh. Both have the same figure content, accessible figure/name and effective original-case attempt identities. Older wrong-270 feedback was generic, not the precise instructional pass.",
+      "figureEvidence": [
+        "- figure \"比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。\":",
+        "- text: 比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。"
+      ]
+    },
+    "fixedFormalActualBrowser": {
+      "version": "2cbb6e0729405b77812503ea6d84abc70e737341",
+      "commit": "bf0257ca6c5bfb2b45857ffd18e4bbcf22415f4d",
+      "gitBlob": "c35816ccc82010171ab8d0f9b97c4db423dfe19c",
+      "rawSHA256": "b2f341ae794b53f71b2db1b12b3046ae5a6472539333f6d6ae6417a4e437ed9c",
+      "rawBytes": 35393,
+      "details": "Real public exact controlled deployment. Precise new-member/material diagnostic, two native actual attempts (270 wrong then 324 correct), answer and persisted attempt identities unchanged after the corresponding respective refreshes, no numeric answer leakage. All actual raw figure and visual-name sets are empty at this release. Do not conflate with an in-run AX test."
+    },
+    "currentFormalStaticOnly": {
+      "version": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+      "independentReachablePublicMarkerBeforeAfter": {
+        "before": {
+          "mode": "release",
+          "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+        },
+        "matching": [
+          {
+            "p": "qa/index.html",
+            "hash": "f81f1851bdc5a13b832d91fa0155a7ef9bce559771bc5ed292828a8e24b7a217",
+            "actual": "f81f1851bdc5a13b832d91fa0155a7ef9bce559771bc5ed292828a8e24b7a217",
+            "bytes": 17957
+          },
+          {
+            "p": "assets/final-integration/9417a814ab323fa906cda86fd095ea48c74a83949653391083bd87ca6b01d184.json",
+            "hash": "9417a814ab323fa906cda86fd095ea48c74a83949653391083bd87ca6b01d184",
+            "actual": "9417a814ab323fa906cda86fd095ea48c74a83949653391083bd87ca6b01d184",
+            "bytes": 17097
+          },
+          {
+            "p": "assets/final-integration/2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de.json",
+            "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de",
+            "actual": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de",
+            "bytes": 85233
+          }
+        ],
+        "after": {
+          "mode": "release",
+          "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+        }
+      },
+      "qaDataEntryManifestEquality": "All math data and optional data manifest entries, including the source-figure entry, are byte-identical in the baseline, fixed, and current releases. Script entries 7 and 10 differ in the current release; no claim renderer/runtime across them is identical.",
+      "preciseFeedbackClauseByteIdenticalBetweenFixedAndLive": "  const addedMaterialsCheck=!v&&family==='integratedWeightedPlan'&&task.id==='COMP-I-integratedWeightedPlan-mean-admission-1'&&c.recipe.configurationId==='mean-admission'&&c.recipe.seed===1&&c.recipe.generatorRevision===5&&p.N===30&&p.low===60&&p.high===80&&p.score===90&&p.target===75&&p.cap===10&&P.equal(input,'270')\n    ?\"如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。\":'';",
+      "ancestry": {
+        "fixedReleaseIsAncestor": true,
+        "mergeBase": "2cbb6e0729405b77812503ea6d84abc70e737341"
+      }
+    }
+  },
+  "axisFacts": {
+    "sourceIdentityLinked": true,
+    "oldWrongCorrectFigureAndAXAfterReloadBothEngines": true,
+    "officialAfterFixWrongAndCorrectionAttemptsRestoredBothEngines": true,
+    "officialAfterFixExplicitFigureOrAXReobserved": false,
+    "currentFormalExactFeedbackGuardSameBytes": true,
+    "currentFormalPublishedAssetsMatched": true,
+    "currentNewBrowserInteractionPerformed": false,
+    "noClaimOfHistoricLearnerFile": true,
+    "noWholeContractSignature": true
+  },
+  "rawSnapshotFinding": {
+    "0": [
+      {
+        "engine": "chromium",
+        "actualSnapshotSHA256": {
+          "wrongBefore": "79e395b1b313d937bc6359a2bde4524a03bae9cdb4d9f53d22b3a1625f8c2f4f",
+          "wrongAfter": "79e395b1b313d937bc6359a2bde4524a03bae9cdb4d9f53d22b3a1625f8c2f4f",
+          "correctBefore": "edabc3d8519ebf6c8444ad5de0a810784cb3f7ea8be24b88bdd879c630b5c506",
+          "correctAfter": "6fe3b9be319e5af4ca8daaf382327e4dd555901af1be48d58e97e662ded38f42"
+        },
+        "actualAttemptExpectedSequence": [
+          [
+            "270",
+            false
+          ],
+          [
+            "324",
+            true
+          ]
+        ],
+        "actualRetainedAttemptIdentityPerRefresh": true,
+        "observedFigureAndAXCountsByStage": {
+          "wrongBefore": {
+            "figures": 1,
+            "AXLines": 2
+          },
+          "wrongAfter": {
+            "figures": 1,
+            "AXLines": 2
+          },
+          "correctBefore": {
+            "figures": 1,
+            "AXLines": 2
+          },
+          "correctAfter": {
+            "figures": 1,
+            "AXLines": 2
+          }
+        }
+      },
+      {
+        "engine": "webkit",
+        "actualSnapshotSHA256": {
+          "wrongBefore": "70d5e73497d9fe769f443e0c7dcf6df726b8e6e872baa4f19dbb570715c044a9",
+          "wrongAfter": "70d5e73497d9fe769f443e0c7dcf6df726b8e6e872baa4f19dbb570715c044a9",
+          "correctBefore": "19973059ceb257346aa06ed2c722e3863d544c27d7031fc03bcd9f0060301bc8",
+          "correctAfter": "99e607021073e927324c7c76ec52b1316a528413c97fb204cd3efd7951bae6f3"
+        },
+        "actualAttemptExpectedSequence": [
+          [
+            "270",
+            false
+          ],
+          [
+            "324",
+            true
+          ]
+        ],
+        "actualRetainedAttemptIdentityPerRefresh": true,
+        "observedFigureAndAXCountsByStage": {
+          "wrongBefore": {
+            "figures": 1,
+            "AXLines": 2
+          },
+          "wrongAfter": {
+            "figures": 1,
+            "AXLines": 2
+          },
+          "correctBefore": {
+            "figures": 1,
+            "AXLines": 2
+          },
+          "correctAfter": {
+            "figures": 1,
+            "AXLines": 2
+          }
+        }
+      }
+    ],
+    "1": [
+      {
+        "engine": "chromium",
+        "actualSnapshotSHA256": {
+          "wrongBefore": "047d73572f6578ab6338f9a9a16068da066677451696067ca4422fc1a5bb05a9",
+          "wrongAfter": "047d73572f6578ab6338f9a9a16068da066677451696067ca4422fc1a5bb05a9",
+          "correctBefore": "b9ae81b0eb3c6ecf84da705390111bf2514b0f89696afefa89a09487bd8c3ddd",
+          "correctAfter": "4bb54bd7c597a14c938eb9b95554b0c937cefcfb06b84dc373a2b0921c080a62"
+        },
+        "actualAttemptExpectedSequence": [
+          [
+            "270",
+            false
+          ],
+          [
+            "324",
+            true
+          ]
+        ],
+        "actualRetainedAttemptIdentityPerRefresh": true,
+        "observedFigureAndAXCountsByStage": {
+          "wrongBefore": {
+            "figures": 0,
+            "AXLines": 0
+          },
+          "wrongAfter": {
+            "figures": 0,
+            "AXLines": 0
+          },
+          "correctBefore": {
+            "figures": 0,
+            "AXLines": 0
+          },
+          "correctAfter": {
+            "figures": 0,
+            "AXLines": 0
+          }
+        }
+      },
+      {
+        "engine": "webkit",
+        "actualSnapshotSHA256": {
+          "wrongBefore": "fa3eae60b0a59e28d77a855433d85e8be21fc770148396e516afc08d92e15f2b",
+          "wrongAfter": "fa3eae60b0a59e28d77a855433d85e8be21fc770148396e516afc08d92e15f2b",
+          "correctBefore": "11c9e3ec9d346b2997874101c5861879c3364ee4eeca7eda70caa14643c69ba5",
+          "correctAfter": "84cfd3c5f02408db5518a2da4f161906f7c54033847619217cf4b2bd30468b59"
+        },
+        "actualAttemptExpectedSequence": [
+          [
+            "270",
+            false
+          ],
+          [
+            "324",
+            true
+          ]
+        ],
+        "actualRetainedAttemptIdentityPerRefresh": true,
+        "observedFigureAndAXCountsByStage": {
+          "wrongBefore": {
+            "figures": 0,
+            "AXLines": 0
+          },
+          "wrongAfter": {
+            "figures": 0,
+            "AXLines": 0
+          },
+          "correctBefore": {
+            "figures": 0,
+            "AXLines": 0
+          },
+          "correctAfter": {
+            "figures": 0,
+            "AXLines": 0
+          }
+        }
+      }
+    ]
+  },
+  "boundary": "This corrects the evidence join for one distinct frozen design row with real native artifacts and published bytes. It does not require or perform repeat browser interaction, claim latest-version visual reproduction, cover unrelated scope, or replace a missing historical learning archive. Installed environment instabilities elsewhere do not invalidate the recorded dual-native snapshots."
+}
