@@ -1,0 +1,133 @@
+{
+  "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "baseTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+  "source": "6c364d065bb751afc0295d4ac6b09f1d464016de",
+  "case": "integrated 0007 COMP-I-integratedRatioPlan-perimeter-fence-1 seed1 rev5 perimeter-fence main wrong304; restore same stored exact attempt only",
+  "oldBlock": "  if(row.feedback?.ok===false){if(checked.recordAttempt&&!checked.ok){restoredFeedback={ok:false,status:'needs_revision'};restoredFeedback.text=competitionDirectedFeedback(task,input,restoredFeedback)}else if(!checked.recordAttempt&&row.feedback.status===checked.status)restoredFeedback=checked;}",
+  "newBlock": "  if(row.feedback?.ok===false){\n   if(checked.recordAttempt&&!checked.ok){\n    restoredFeedback={ok:false,status:'needs_revision'};\n    // Reuse the existing exact diagnosis only for the matching saved perimeter mixed-purchase attempt; do not trust stored prose.\n    const main=restoredDraft.work?.scopes?.main;\n    const linkedPerimeterMixedPurchaseMiss=task.id==='COMP-I-integratedRatioPlan-perimeter-fence-1'&&ProblemState.equal(input,'304')&&row.feedback.status==='needs_revision'&&typeof main?.lastSubmissionKey==='string'\n     &&saved.competition.attempts.some(a=>a.taskId===task.id&&a.signature===c.signature&&a.sessionId===source.id&&a.at>=row.openedAt&&a.scopeId==='main'&&a.goalId==='perimeter-fence-cost'&&a.inputMode==='free'&&a.correct===false&&a.submissionKey===main.lastSubmissionKey&&ProblemState.equal(a.freeInput,input));\n    restoredFeedback.text=(linkedPerimeterMixedPurchaseMiss?competitionExactIntegratedMiss(task,input)?.text:null)||competitionDirectedFeedback(task,input,restoredFeedback);\n   }else if(!checked.recordAttempt&&row.feedback.status===checked.status)restoredFeedback=checked;\n  }",
+  "knownFeedback": "如果只比较了整包买法，试试先买一些整包，再把缺的围栏板用单块补足，比较费用。",
+  "entries": [
+    {
+      "entry": "amc8/index.html",
+      "entrySHA256": "32a44725cb066d7548d4daf16b7118546c26dfcc13013de1da00c5f0cd8055b5",
+      "oldEntrySHA256": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+      "index": 10,
+      "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+      "newPayloadSHA256": "2f6a1a303ea167667144effd44c51d1c7beb06bd85d7dfa5699c658a01dc5f1d",
+      "oldParts": [
+        "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+      ],
+      "newParts": [
+        "assets/final-integration/9b31f150088244220c47f10805da844de8b6d207ebd158c74d8268da85342e30.json"
+      ]
+    },
+    {
+      "entry": "index.html",
+      "entrySHA256": "94b8ce89fde68f0b06e0ecf054c5c81cdb8825a29bde5765df02a606e0e4e76a",
+      "oldEntrySHA256": "e76873c4741a8007e480e9ac89ac023d47c42b512f1afb99969c2c59622c9e17",
+      "index": 10,
+      "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+      "newPayloadSHA256": "2f6a1a303ea167667144effd44c51d1c7beb06bd85d7dfa5699c658a01dc5f1d",
+      "oldParts": [
+        "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+      ],
+      "newParts": [
+        "assets/final-integration/9b31f150088244220c47f10805da844de8b6d207ebd158c74d8268da85342e30.json"
+      ]
+    },
+    {
+      "entry": "qa/index.html",
+      "entrySHA256": "304dfe66bd5e1b5530a0e7132b400679a0bc71bc94d9494342584dbdc1d5c121",
+      "oldEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "index": 10,
+      "oldPayloadSHA256": "49afad2c6b034109378102bf3ead6155b859739a8e700e1bdacd63bf9fca381e",
+      "newPayloadSHA256": "e97a1286e4cdf12cda8fa38293cdc28c64d899fc4fbd6bc391d75eab22d0dcb6",
+      "oldParts": [
+        "assets/final-integration/b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4.json"
+      ],
+      "newParts": [
+        "assets/final-integration/f4484ee6232ec4aa88f0248b773fc42c81817941c56c5fda81ec036f77686c13.json"
+      ]
+    },
+    {
+      "entry": "qa/normal/index.html",
+      "entrySHA256": "4a9598107b09cb91ace733adb770b67c6b47d85455127cad21e671ef5e8eea40",
+      "oldEntrySHA256": "14dbb05752262e18376c204e40645f58ff693915bc4b621bf15ee6a073d596a6",
+      "index": 10,
+      "oldPayloadSHA256": "cd6e4cb0378398dc40bc5964bc705e9d9c43b1a9fc228d25b6874d66e516f2e7",
+      "newPayloadSHA256": "4172ce5761ef0ce0f7de201a1a156880a2406b7324b0f440b5032b6318225e4a",
+      "oldParts": [
+        "assets/final-integration/2cadafa86e1349205ffb7543c69a37378a8ec9afeb4ef8eaa5896ea95842e86d.json"
+      ],
+      "newParts": [
+        "assets/final-integration/2407a6c55494b43d4f822618868dc1da31dc08981b9950480104beeb8ae86156.json"
+      ]
+    },
+    {
+      "entry": "source/index.html",
+      "entrySHA256": "32a44725cb066d7548d4daf16b7118546c26dfcc13013de1da00c5f0cd8055b5",
+      "oldEntrySHA256": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+      "index": 10,
+      "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+      "newPayloadSHA256": "2f6a1a303ea167667144effd44c51d1c7beb06bd85d7dfa5699c658a01dc5f1d",
+      "oldParts": [
+        "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+      ],
+      "newParts": [
+        "assets/final-integration/9b31f150088244220c47f10805da844de8b6d207ebd158c74d8268da85342e30.json"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "amc8/index.html",
+      "n": 18882,
+      "sha": "603b284de690f3c6b3081a42753342b8c9a78d59",
+      "fileSHA256": "32a44725cb066d7548d4daf16b7118546c26dfcc13013de1da00c5f0cd8055b5"
+    },
+    {
+      "path": "assets/final-integration/2407a6c55494b43d4f822618868dc1da31dc08981b9950480104beeb8ae86156.json",
+      "n": 82281,
+      "sha": "c6d80e30622418cc789c4615c2247d6c7e0a5086",
+      "fileSHA256": "2407a6c55494b43d4f822618868dc1da31dc08981b9950480104beeb8ae86156"
+    },
+    {
+      "path": "assets/final-integration/9b31f150088244220c47f10805da844de8b6d207ebd158c74d8268da85342e30.json",
+      "n": 89285,
+      "sha": "23fbb1d978674b116ab02feced5bf137d4b47ff8",
+      "fileSHA256": "9b31f150088244220c47f10805da844de8b6d207ebd158c74d8268da85342e30"
+    },
+    {
+      "path": "assets/final-integration/f4484ee6232ec4aa88f0248b773fc42c81817941c56c5fda81ec036f77686c13.json",
+      "n": 90297,
+      "sha": "a0a3289868eb6abe68891109ed68c0c6d86c2970",
+      "fileSHA256": "f4484ee6232ec4aa88f0248b773fc42c81817941c56c5fda81ec036f77686c13"
+    },
+    {
+      "path": "index.html",
+      "n": 19011,
+      "sha": "96f34461f2e8f28d03981326bd506d249256ca1b",
+      "fileSHA256": "94b8ce89fde68f0b06e0ecf054c5c81cdb8825a29bde5765df02a606e0e4e76a"
+    },
+    {
+      "path": "qa/index.html",
+      "n": 17957,
+      "sha": "3a0ed2e735c80a91095374e4a75dd6ce58329a71",
+      "fileSHA256": "304dfe66bd5e1b5530a0e7132b400679a0bc71bc94d9494342584dbdc1d5c121"
+    },
+    {
+      "path": "qa/normal/index.html",
+      "n": 17528,
+      "sha": "5c5e8976f4f758f302e831f8f5c2323fe94233f7",
+      "fileSHA256": "4a9598107b09cb91ace733adb770b67c6b47d85455127cad21e671ef5e8eea40"
+    },
+    {
+      "path": "source/index.html",
+      "n": 18882,
+      "sha": "603b284de690f3c6b3081a42753342b8c9a78d59",
+      "fileSHA256": "32a44725cb066d7548d4daf16b7118546c26dfcc13013de1da00c5f0cd8055b5"
+    }
+  ],
+  "scopeProof": "Only replace topicRestoreState wrong rendering branch; reuses existing exact diagnostic under same identity/session/wrong value/submission key. Reverse reconstructs old module and every other statement. Only perimeter-fence seed 1 wrong 304 is recognized through the existing exact diagnostic. Integrated 0003, 0008/270, generic and empty/correct feedback paths remain unchanged. No new data fields, no regrading, no H1/H2 change, no write to formal or gating.",
+  "wholeDelta": 0
+}
