@@ -1,0 +1,291 @@
+{
+  "contract": "RC72-ISSUE-N04 / FB-02 current single main scope",
+  "verdict": "PASS_ACTUAL_SCOPED_NO_MODEL_NUMERIC_AMBIGUITY_NOT_WHOLE",
+  "frozenCase": "RC72 transfer-0145, exact rule-packs-enough / finite-purchase:packs-enough, seed1 rev3, COMP-DCE92297",
+  "oracle": "56 can come from 14 singles for exactly 14 pens or seven full packs for 21 pens. Both legal but not minimum. 4 packs+2 singles or 5 packs cost 40, and every <=3 or >=6 pack plan satisfying the demand costs more.",
+  "interpretation": "Both approved real browsers show rejected 56 and only suggest checking whether a cheaper mixture exists, without stating either path was used; actual opposite control 40 accepted. This is the no-structure half of FB02 only, not its structured AST confidence rule or FB04 formal two matching diagnostics.",
+  "workingJoin": {
+    "sha256TemporaryNotPublished": "7cf62f1ff541d5a1dd322a587e275429904b1b43fabf8d9a1c63cd4131a00316",
+    "configurations": 153,
+    "logicalScopeSlots": 306,
+    "policyBlockConfigurations": [
+      "transfer-0064",
+      "transfer-0065"
+    ],
+    "originalDesignRowsWithKeyJoin": 72,
+    "withExactSeedAndRevisionFromCorpora": 52,
+    "exactConfigurationCount": 26,
+    "retainedD1ActualWrongRowsNotCurrentFullProof": 20,
+    "allMappedDesignCasesInMain": true,
+    "fullCurrentQualificationRows": 0,
+    "sourceTransferCSV": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d"
+  },
+  "relatedReceipts": {
+    "sameRecipeVariantFB03PreviouslyCapturedDontRerun": "2996910b8b01f7a80040c8e8341588118e23ef9a",
+    "#298ExactPackSiblingFB04OldRevision1DontRerunOrTransferByName": "a75c06430bdb2615dbfed3b0cd2805c581a54939",
+    "#298IndependentCandidateBrowserBoth": "3d3e47ac",
+    "normativePlanLineRanges": "RC70 v2.0 §15 line 989, validation table 754–757, coverage mapping 1096"
+  },
+  "open": "This specific current pair still lacks FB01 independently calculated two typical errors and unmatched input with model/goal/scope alignment; its structured-input ambiguity permission was not exercised. Only known supported matching-rule collision is in rule-packs-exact sibling; without two rules actually matching on this scope no invented collision PASS. Entire 153 menu remains incomplete. Historical 13 mismatch member IDs remain unknown and do not block collecting current evidence. No approval, deployment, signature, or change in total.",
+  "countDelta": 0,
+  "runs": {
+    "chromium": {
+      "engine": "chromium",
+      "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+      "recipe": {
+        "familyId": "rule-packs-enough",
+        "configuration": "finite-purchase:packs-enough",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "case": "RC72 transfer-0145 active main / N04 FB-02 distinct single item only",
+      "scopeId": "main",
+      "provenance": "pinned release bytes via local HTTP, not WAN",
+      "intent": "No open tool, no model proof, no hint or variant; submit two plans’ common wrong monetary total as actual native main option, then confirmed correct control.",
+      "oracle": {
+        "first": {
+          "packs": 0,
+          "singles": 14,
+          "pens": 14,
+          "total": 56,
+          "validButNotOptimal": "miss the pack saving"
+        },
+        "second": {
+          "packs": 7,
+          "singles": 0,
+          "pens": 21,
+          "total": 56,
+          "validButNotOptimal": "unnecessary overpurchase"
+        },
+        "correctOptions": {
+          "4 packs and 2 singles": "14 pens for 40 yuan",
+          "5 packs and no singles": "15 pens for 40 yuan"
+        },
+        "proof": "<=3 packs with necessary singles costs >=44; >=6 packs costs >=48"
+      },
+      "pageErrors": [],
+      "assetErrors": [],
+      "version": "153.0.8010.0",
+      "QASHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "assetSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+      "identity": {
+        "taskId": "COMP-DCE92297",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-enough",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "scopeId": "main",
+        "goalId": "rule-packs-enough:main:target",
+        "modelId": "finite-purchase"
+      },
+      "beforeDOM": {
+        "text": "第 1 / 1 题 · 进阶\n\n买画笔\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n画笔单支 4 元，3 支装每包 8 元。可以混合买，至少要买够 14 支，允许多买。最少花多少元？ 🔊\n提示\n56\n划掉\n41\n划掉\n47\n划掉\n40\n划掉\n39\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+        "initialFeedback": null,
+        "reasoningPanel": false,
+        "visibleRelationEditor": false,
+        "activeVariation": false,
+        "chosenCount": 0
+      },
+      "actualInputControls": [
+        [
+          [
+            "56",
+            "true",
+            "primary"
+          ],
+          [
+            "41",
+            "false",
+            "secondary"
+          ],
+          [
+            "47",
+            "false",
+            "secondary"
+          ],
+          [
+            "40",
+            "false",
+            "secondary"
+          ],
+          [
+            "39",
+            "false",
+            "secondary"
+          ]
+        ],
+        [
+          [
+            "56",
+            "false",
+            "secondary"
+          ],
+          [
+            "41",
+            "false",
+            "secondary"
+          ],
+          [
+            "47",
+            "false",
+            "secondary"
+          ],
+          [
+            "40",
+            "true",
+            "primary"
+          ],
+          [
+            "39",
+            "false",
+            "secondary"
+          ]
+        ]
+      ],
+      "wrong": {
+        "n": "56",
+        "status": "needs_revision",
+        "actual": "这次还没答对。检查是否存在费用更低的整包与单买组合。"
+      },
+      "correct": {
+        "n": "40",
+        "status": "correct",
+        "actual": "答对了。看看关键推理，再试条件变化。"
+      },
+      "verdict": "ACTUAL_NO_MODEL_NUMERIC_WRONG_AND_CORRECT_OBSERVED",
+      "finishedUTC": "2026-12-11T11:39:17.596912+00:00"
+    },
+    "webkit": {
+      "engine": "webkit",
+      "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+      "recipe": {
+        "familyId": "rule-packs-enough",
+        "configuration": "finite-purchase:packs-enough",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "case": "RC72 transfer-0145 active main / N04 FB-02 distinct single item only",
+      "scopeId": "main",
+      "provenance": "pinned release bytes via local HTTP, not WAN",
+      "intent": "No open tool, no model proof, no hint or variant; submit two plans’ common wrong monetary total as actual native main option, then confirmed correct control.",
+      "oracle": {
+        "first": {
+          "packs": 0,
+          "singles": 14,
+          "pens": 14,
+          "total": 56,
+          "validButNotOptimal": "miss the pack saving"
+        },
+        "second": {
+          "packs": 7,
+          "singles": 0,
+          "pens": 21,
+          "total": 56,
+          "validButNotOptimal": "unnecessary overpurchase"
+        },
+        "correctOptions": {
+          "4 packs and 2 singles": "14 pens for 40 yuan",
+          "5 packs and no singles": "15 pens for 40 yuan"
+        },
+        "proof": "<=3 packs with necessary singles costs >=44; >=6 packs costs >=48"
+      },
+      "pageErrors": [],
+      "assetErrors": [],
+      "version": "26.0",
+      "QASHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "assetSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+      "identity": {
+        "taskId": "COMP-DCE92297",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-enough",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "scopeId": "main",
+        "goalId": "rule-packs-enough:main:target",
+        "modelId": "finite-purchase"
+      },
+      "beforeDOM": {
+        "text": "第 1 / 1 题 · 进阶\n买画笔\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n画笔单支 4 元，3 支装每包 8 元。可以混合买，至少要买够 14 支，允许多买。最少花多少元？ 🔊\n\n提示\n47\n划掉\n41\n划掉\n39\n划掉\n56\n划掉\n40\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+        "initialFeedback": null,
+        "reasoningPanel": false,
+        "visibleRelationEditor": false,
+        "activeVariation": false,
+        "chosenCount": 0
+      },
+      "actualInputControls": [
+        [
+          [
+            "47",
+            "false",
+            "secondary"
+          ],
+          [
+            "41",
+            "false",
+            "secondary"
+          ],
+          [
+            "39",
+            "false",
+            "secondary"
+          ],
+          [
+            "56",
+            "true",
+            "primary"
+          ],
+          [
+            "40",
+            "false",
+            "secondary"
+          ]
+        ],
+        [
+          [
+            "47",
+            "false",
+            "secondary"
+          ],
+          [
+            "41",
+            "false",
+            "secondary"
+          ],
+          [
+            "39",
+            "false",
+            "secondary"
+          ],
+          [
+            "56",
+            "false",
+            "secondary"
+          ],
+          [
+            "40",
+            "true",
+            "primary"
+          ]
+        ]
+      ],
+      "wrong": {
+        "n": "56",
+        "status": "needs_revision",
+        "actual": "这次还没答对。检查是否存在费用更低的整包与单买组合。"
+      },
+      "correct": {
+        "n": "40",
+        "status": "correct",
+        "actual": "答对了。看看关键推理，再试条件变化。"
+      },
+      "verdict": "ACTUAL_NO_MODEL_NUMERIC_WRONG_AND_CORRECT_OBSERVED",
+      "finishedUTC": "2026-12-11T11:39:54.887544+00:00"
+    }
+  }
+}
