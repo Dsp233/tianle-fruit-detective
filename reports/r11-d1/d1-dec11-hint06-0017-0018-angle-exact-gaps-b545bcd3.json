@@ -1,0 +1,268 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-06 row 463",
+  "official": "b545bcd347403653606a37b8d2b5a3201c9967ed",
+  "scope": [
+    "misconceptions-0017",
+    "misconceptions-0018"
+  ],
+  "method": "Normal public QA, independent clean synthetic learners on Chromium and WebKit. Values 60 and 180 absent from main choices, no regular main numeric field; family-quantities native target permits them after confirming 6 shares and 30 degrees per share. Screenshot-free text captures from real browser. No app/backend instrumentation beyond ordinary UI reads and manual input; no changes to product or official counts.",
+  "verdicts": {
+    "0017": "Actual 60 rejected; generic quantity/unit feedback, generic H2, no instruction to distinguish three unequal angles from six ratio shares and use the largest share count. Correct 90 accepted.",
+    "0018": "Actual 180 rejected; generic quantity/unit feedback and H2 do not contrast full triangle angle sum with chosen maximum or prompt checking a 360-degree total. Correct 90 accepted."
+  },
+  "oracle": "Largest share = 3/(1+2+3); use the triangle total of 180, resulting in 90. 60 is the equal-angle shortcut; 180 is the 360-degree total shortcut and can also be confused with the triangle total, so never infer the learner’s thought from numeric value alone.",
+  "status": "EXACT_NATIVE_WRONG_VALUES_REJECTED_BUT_REQUIRED_CONTEXTUAL_GUIDANCE_MISSING",
+  "wholeSignoffDelta": 0,
+  "runs": {
+    "0017": [
+      {
+        "engine": "chromium",
+        "originalCase": "0017-0018-approach",
+        "started": "2026-12-11T03:31:56.150655+00:00",
+        "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-angleRatio&configuration=natural-angleRatio&seed=1&generatorRevision=3",
+        "version": "153.0.8010.0",
+        "before": {
+          "mode": "release",
+          "sourceSha": "b545bcd347403653606a37b8d2b5a3201c9967ed"
+        },
+        "QAEntrySHA256": "e7b4c45893e43e9380cf3f87e5bce3ebb814c74377dd3e0b46327b6e6ead80ad",
+        "controlsInitial": "第 1 / 1 题 · 起步\n\n三角形的三个角\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n三角形的三个内角之比为 1:2:3。最大的角是多少度？ 🔊\n提示\n89\n划掉\n92\n划掉\n90\n划掉\n88\n划掉\n91\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+        "mainOptions": [
+          "89",
+          "92",
+          "90",
+          "88",
+          "91"
+        ],
+        "numericMain": 0,
+        "wrong": {
+          "input": "60",
+          "feedback": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿"
+        },
+        "H1": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n最大的内角是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "H2": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "correct": {
+          "input": "90",
+          "proof": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n最大的内角是多少？（你的确认）\n90 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿"
+        },
+        "after": {
+          "mode": "release",
+          "sourceSha": "b545bcd347403653606a37b8d2b5a3201c9967ed"
+        },
+        "stable": true,
+        "ended": "2026-12-11T03:33:07.017388+00:00",
+        "specificH2": false,
+        "rawSHA256": "66f6456720606ced2a9ebca99533e9370227244daf627a51cb71a892ced169c1"
+      },
+      {
+        "engine": "webkit",
+        "originalCase": "0017",
+        "started": "2026-12-11T03:33:15.504708+00:00",
+        "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-angleRatio&configuration=natural-angleRatio&seed=1&generatorRevision=3",
+        "version": "26.0",
+        "before": {
+          "mode": "release",
+          "sourceSha": "b545bcd347403653606a37b8d2b5a3201c9967ed"
+        },
+        "QAEntrySHA256": "e7b4c45893e43e9380cf3f87e5bce3ebb814c74377dd3e0b46327b6e6ead80ad",
+        "controlsInitial": "第 1 / 1 题 · 起步\n三角形的三个角\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n三角形的三个内角之比为 1:2:3。最大的角是多少度？ 🔊\n\n提示\n90\n划掉\n89\n划掉\n92\n划掉\n88\n划掉\n91\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+        "mainOptions": [
+          "90",
+          "89",
+          "92",
+          "88",
+          "91"
+        ],
+        "numericMain": 0,
+        "identity": {
+          "taskId": "COMP-045F44A7",
+          "recipe": {
+            "engine": 3,
+            "familyId": "natural-angleRatio",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "math": {
+            "ratios": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "prerequisites": [
+          {
+            "stage": "parts",
+            "value": "6",
+            "display": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n三角形内角比例共几份？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿"
+          },
+          {
+            "stage": "one-angle-part",
+            "value": "30",
+            "display": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n一份多少度？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿"
+          }
+        ],
+        "targetBefore": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "wrong": {
+          "input": "60",
+          "feedback": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿"
+        },
+        "H1": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n最大的内角是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "H2": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "correct": {
+          "input": "90",
+          "proof": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n最大的内角是多少？（你的确认）\n90 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿"
+        },
+        "mainAttempts": 0,
+        "after": {
+          "mode": "release",
+          "sourceSha": "b545bcd347403653606a37b8d2b5a3201c9967ed"
+        },
+        "stable": true,
+        "ended": "2026-12-11T03:34:04.755884+00:00",
+        "specificH2": false,
+        "rawSHA256": "786011bc458639ef216e35a9d8a1a09b33d0f06390f0706765f17d37a835dde8"
+      }
+    ],
+    "0018": [
+      {
+        "engine": "chromium",
+        "originalCase": "0018",
+        "started": "2026-12-11T03:33:15.507313+00:00",
+        "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-angleRatio&configuration=natural-angleRatio&seed=1&generatorRevision=3",
+        "version": "153.0.8010.0",
+        "before": {
+          "mode": "release",
+          "sourceSha": "b545bcd347403653606a37b8d2b5a3201c9967ed"
+        },
+        "QAEntrySHA256": "e7b4c45893e43e9380cf3f87e5bce3ebb814c74377dd3e0b46327b6e6ead80ad",
+        "controlsInitial": "第 1 / 1 题 · 起步\n\n三角形的三个角\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n三角形的三个内角之比为 1:2:3。最大的角是多少度？ 🔊\n提示\n90\n划掉\n88\n划掉\n92\n划掉\n89\n划掉\n91\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+        "mainOptions": [
+          "90",
+          "88",
+          "92",
+          "89",
+          "91"
+        ],
+        "numericMain": 0,
+        "identity": {
+          "taskId": "COMP-045F44A7",
+          "recipe": {
+            "engine": 3,
+            "familyId": "natural-angleRatio",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "math": {
+            "ratios": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "prerequisites": [
+          {
+            "stage": "parts",
+            "value": "6",
+            "display": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n三角形内角比例共几份？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿"
+          },
+          {
+            "stage": "one-angle-part",
+            "value": "30",
+            "display": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n一份多少度？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿"
+          }
+        ],
+        "targetBefore": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "wrong": {
+          "input": "180",
+          "feedback": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿"
+        },
+        "H1": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n最大的内角是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "H2": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "correct": {
+          "input": "90",
+          "proof": "我的数量关系\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n最大的内角是多少？（你的确认）\n90 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿"
+        },
+        "mainAttempts": 0,
+        "after": {
+          "mode": "release",
+          "sourceSha": "b545bcd347403653606a37b8d2b5a3201c9967ed"
+        },
+        "stable": true,
+        "ended": "2026-12-11T03:34:04.754477+00:00",
+        "specificH2": false,
+        "rawSHA256": "b9f3f3b0e6ad6002e95ef4edb24cde02d8ba9ee8ce3d4fdf722e5b6abc9c4dd3"
+      },
+      {
+        "engine": "webkit",
+        "originalCase": "0018",
+        "started": "2026-12-11T03:33:15.502903+00:00",
+        "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-angleRatio&configuration=natural-angleRatio&seed=1&generatorRevision=3",
+        "version": "26.0",
+        "before": {
+          "mode": "release",
+          "sourceSha": "b545bcd347403653606a37b8d2b5a3201c9967ed"
+        },
+        "QAEntrySHA256": "e7b4c45893e43e9380cf3f87e5bce3ebb814c74377dd3e0b46327b6e6ead80ad",
+        "controlsInitial": "第 1 / 1 题 · 起步\n三角形的三个角\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n三角形的三个内角之比为 1:2:3。最大的角是多少度？ 🔊\n\n提示\n88\n划掉\n89\n划掉\n92\n划掉\n91\n划掉\n90\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式\n",
+        "mainOptions": [
+          "88",
+          "89",
+          "92",
+          "91",
+          "90"
+        ],
+        "numericMain": 0,
+        "identity": {
+          "taskId": "COMP-045F44A7",
+          "recipe": {
+            "engine": 3,
+            "familyId": "natural-angleRatio",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "math": {
+            "ratios": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "prerequisites": [
+          {
+            "stage": "parts",
+            "value": "6",
+            "display": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n三角形内角比例共几份？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿"
+          },
+          {
+            "stage": "one-angle-part",
+            "value": "30",
+            "display": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n一份多少度？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿"
+          }
+        ],
+        "targetBefore": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "wrong": {
+          "input": "180",
+          "feedback": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿"
+        },
+        "H1": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n最大的内角是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "H2": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n最大的内角是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "correct": {
+          "input": "90",
+          "proof": "我的数量关系\n\n\n三角形内角比例共几份？（你的确认）\n6\n一份多少度？（你的确认）\n30 度\n最大的内角是多少？（你的确认）\n90 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿"
+        },
+        "mainAttempts": 0,
+        "after": {
+          "mode": "release",
+          "sourceSha": "b545bcd347403653606a37b8d2b5a3201c9967ed"
+        },
+        "stable": true,
+        "ended": "2026-12-11T03:34:04.755252+00:00",
+        "specificH2": false,
+        "rawSHA256": "7ca2eb06fdd1779f8213efeb0bef04765f866166bfe9f874e4049a30d88ff60d"
+      }
+    ]
+  }
+}
