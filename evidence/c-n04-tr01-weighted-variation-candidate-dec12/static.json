@@ -1,0 +1,209 @@
+{
+  "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "baseTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+  "source": "475ab78c4c3f5328d456127c6a5b855fb41cccd5",
+  "scope": "RC72 transfer-0034 natural-weighted COMP-30D489A8 rev5 seed1 independent remove-high-to-target-v2",
+  "immutable": "Same generator, complete math, task and contentVersion, variation key, scope/goal, signature, native score2 and old score-validation. QA normalization, historic exact-instance separate, other seeds/recipes, main and hints preserved.",
+  "updated": "Question presentation publishes only two existing counts in question text/narration. Model identity follows existing authored normalization only for this exact math/task/scope. Wrong answer gets suggested_check explicitly for the new denominator and total; no causation claim or answer leakage.",
+  "anchors": [
+    [
+      " function presentation(task,variation){\n",
+      " function scopedWeightedRemovalCounts(task,variation){\n  const c=task.competition,r=c?.recipe,e=c?.extension,p=e?.problemState?.math;\n  return variation&&task.id==='COMP-30D489A8'&&r?.engine===3&&r.familyId==='natural-weighted'&&r.configurationId==null&&r.seed===1&&r.generatorRevision===5&&e?.key==='remove-high-to-target-v2'&&e.problemState?.goal?.id==='remove-high-to-target-v2'&&e.problemState?.normalizedModel==='population-removal'&&p?.red===1&&p.blue===3&&p.redScore===3&&p.blueScore===11&&p.target===7&&p.count===4&&p.total===36?p:null;\n }\n function presentation(task,variation){\n"
+    ],
+    [
+      "  let promptText=variation?source.prompt:task.prompt,conditions=givenText(source,promptText);\n",
+      "  let promptText=variation?source.prompt:task.prompt,conditions=givenText(source,promptText);\n  const counts=scopedWeightedRemovalCounts(task,variation);\n  if(counts)promptText=`变式开始前，红队有 ${counts.red} 人，蓝队有 ${counts.blue} 人。`+promptText;\n"
+    ],
+    [
+      "scopeId,modelId:c.quality?.modelId||c.quality?.model||c.modelId||'structure-and-domain',goal",
+      "scopeId,modelId:scopedWeightedRemovalCounts(task,v)?'population-removal':(c.quality?.modelId||c.quality?.model||c.modelId||'structure-and-domain'),goal"
+    ],
+    [
+      "  const candidates=v?c.extension.misconceptions:c.misconceptions;\n  // In the pack model the same cost can represent incompatible quantities. A numeric response alone cannot pick a cause.",
+      "  if(v&&descriptor.modelId==='population-removal'&&descriptor.goal.id==='remove-high-to-target-v2')return {ok:false,status:'needs_revision',outcome:'needs_revision',text:'先核对离开的人会同时减少总分和总人数。用留下的人数作分母，再检查新的平均分是否超过题给上限。',scopeId,goalId:descriptor.goal.id,modelId:descriptor.modelId,diagnosticRuleId:'natural-weighted:variation:population-removal-condition-check',confidence:'suggested_check',recordAttempt:true};\n  const candidates=v?c.extension.misconceptions:c.misconceptions;\n  // In the pack model the same cost can represent incompatible quantities. A numeric response alone cannot pick a cause."
+    ]
+  ],
+  "entries": [
+    {
+      "entry": "amc8/index.html",
+      "entrySHA256": "7510bf3b04a2e3091c153ca9376489194e9e568a30341db7215295be10ef1465",
+      "originalEntry": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+      "modules": [
+        {
+          "index": 7,
+          "oldPayload": "b9bba6d163233fe58934dc528ac62975ec7df91cfbe3680bde4081b0e2f8c585",
+          "newPayload": "d0f13c0e192b6d12b7a982f71cf6696144b3ea9665bf0d412f7a95e3a4ce213e",
+          "oldParts": [
+            "assets/final-integration/dbfcc6706528ff3c8d96345b35948daa78eb611d8c57253915ca0eadadf06f6b.json"
+          ],
+          "newParts": [
+            "assets/final-integration/f23973122334ce4579532272a53177d3b3fe042029027b9b88e3c945028769a4.json"
+          ],
+          "allowlistedAnchors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "reverseExact": true
+        }
+      ],
+      "reversedEntry": true
+    },
+    {
+      "entry": "index.html",
+      "entrySHA256": "e37ae9e1585fc9dc2691a6ecbcdb5820076bbb24a34616c68e45f0b3b9eb5337",
+      "originalEntry": "e76873c4741a8007e480e9ac89ac023d47c42b512f1afb99969c2c59622c9e17",
+      "modules": [
+        {
+          "index": 7,
+          "oldPayload": "b9bba6d163233fe58934dc528ac62975ec7df91cfbe3680bde4081b0e2f8c585",
+          "newPayload": "d0f13c0e192b6d12b7a982f71cf6696144b3ea9665bf0d412f7a95e3a4ce213e",
+          "oldParts": [
+            "assets/final-integration/dbfcc6706528ff3c8d96345b35948daa78eb611d8c57253915ca0eadadf06f6b.json"
+          ],
+          "newParts": [
+            "assets/final-integration/f23973122334ce4579532272a53177d3b3fe042029027b9b88e3c945028769a4.json"
+          ],
+          "allowlistedAnchors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "reverseExact": true
+        }
+      ],
+      "reversedEntry": true
+    },
+    {
+      "entry": "qa/index.html",
+      "entrySHA256": "cf51c6e0f98ff980b8c874e419ade62b6ad08418a0346d5a66c98529ea05908d",
+      "originalEntry": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "modules": [
+        {
+          "index": 7,
+          "oldPayload": "8dc2e82f81c8e8116780d10e042bffc72b3d64793d825d46225ece78aebf8869",
+          "newPayload": "0e4c0c9bf00954c01bbf7410c6f04f4c5841cb4d2d32f5195be3cd6ae0aed844",
+          "oldParts": [
+            "assets/final-integration/2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de.json"
+          ],
+          "newParts": [
+            "assets/final-integration/b118d581f52200c943a848c3a1f77101762c936c46d6107e2f4a7dd432633f7e.json"
+          ],
+          "allowlistedAnchors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "reverseExact": true
+        }
+      ],
+      "reversedEntry": true
+    },
+    {
+      "entry": "qa/normal/index.html",
+      "entrySHA256": "dec0cbfeb9e83a6380f0a7f1701184a6dbe2cc94d041b24c62d5dcf5ee57a7f0",
+      "originalEntry": "14dbb05752262e18376c204e40645f58ff693915bc4b621bf15ee6a073d596a6",
+      "modules": [
+        {
+          "index": 7,
+          "oldPayload": "8defc202528a473a485f245578a8df8e45cdf85f5caa74bec5d0f90ffa4947d9",
+          "newPayload": "3dda3f537be0ab6030fdff6ae2e9981bd19c433669542ae85b682223d90346c5",
+          "oldParts": [
+            "assets/final-integration/646be9fd22df3abaa79c2ac28011bcd039ee5efc8148c97d5ec787540a25947b.json"
+          ],
+          "newParts": [
+            "assets/final-integration/7f3436e5784a4795c7e8a9796504b63291980543d4939b0f32c10048dc1d6dde.json"
+          ],
+          "allowlistedAnchors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "reverseExact": true
+        }
+      ],
+      "reversedEntry": true
+    },
+    {
+      "entry": "source/index.html",
+      "entrySHA256": "7510bf3b04a2e3091c153ca9376489194e9e568a30341db7215295be10ef1465",
+      "originalEntry": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+      "modules": [
+        {
+          "index": 7,
+          "oldPayload": "b9bba6d163233fe58934dc528ac62975ec7df91cfbe3680bde4081b0e2f8c585",
+          "newPayload": "d0f13c0e192b6d12b7a982f71cf6696144b3ea9665bf0d412f7a95e3a4ce213e",
+          "oldParts": [
+            "assets/final-integration/dbfcc6706528ff3c8d96345b35948daa78eb611d8c57253915ca0eadadf06f6b.json"
+          ],
+          "newParts": [
+            "assets/final-integration/f23973122334ce4579532272a53177d3b3fe042029027b9b88e3c945028769a4.json"
+          ],
+          "allowlistedAnchors": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "reverseExact": true
+        }
+      ],
+      "reversedEntry": true
+    }
+  ],
+  "files": [
+    {
+      "path": "amc8/index.html",
+      "n": 18882,
+      "sha": "ee33a433a4c623b50a470bae6ffb025038e0e8d0",
+      "fileSHA256": "7510bf3b04a2e3091c153ca9376489194e9e568a30341db7215295be10ef1465"
+    },
+    {
+      "path": "assets/final-integration/7f3436e5784a4795c7e8a9796504b63291980543d4939b0f32c10048dc1d6dde.json",
+      "n": 98453,
+      "sha": "cbbe16d12fe72ab15c91dce18348176d34f4a8bc",
+      "fileSHA256": "7f3436e5784a4795c7e8a9796504b63291980543d4939b0f32c10048dc1d6dde"
+    },
+    {
+      "path": "assets/final-integration/b118d581f52200c943a848c3a1f77101762c936c46d6107e2f4a7dd432633f7e.json",
+      "n": 85661,
+      "sha": "9dd003451ae6fd71b3b28ef859da564ee70a343a",
+      "fileSHA256": "b118d581f52200c943a848c3a1f77101762c936c46d6107e2f4a7dd432633f7e"
+    },
+    {
+      "path": "assets/final-integration/f23973122334ce4579532272a53177d3b3fe042029027b9b88e3c945028769a4.json",
+      "n": 75861,
+      "sha": "8379b1012b611c2f26247905aedd226ff7d05c7d",
+      "fileSHA256": "f23973122334ce4579532272a53177d3b3fe042029027b9b88e3c945028769a4"
+    },
+    {
+      "path": "index.html",
+      "n": 19011,
+      "sha": "b4a6fd3c1a43184e40c7b616902144858d3e8b3f",
+      "fileSHA256": "e37ae9e1585fc9dc2691a6ecbcdb5820076bbb24a34616c68e45f0b3b9eb5337"
+    },
+    {
+      "path": "qa/index.html",
+      "n": 17957,
+      "sha": "9194348252d840f97f1a440486b1d12116be165e",
+      "fileSHA256": "cf51c6e0f98ff980b8c874e419ade62b6ad08418a0346d5a66c98529ea05908d"
+    },
+    {
+      "path": "qa/normal/index.html",
+      "n": 17528,
+      "sha": "e35c1e3c6ad6ebe1ba3eb22843a02ac1f61a7e3f",
+      "fileSHA256": "dec0cbfeb9e83a6380f0a7f1701184a6dbe2cc94d041b24c62d5dcf5ee57a7f0"
+    },
+    {
+      "path": "source/index.html",
+      "n": 18882,
+      "sha": "ee33a433a4c623b50a470bae6ffb025038e0e8d0",
+      "fileSHA256": "7510bf3b04a2e3091c153ca9376489194e9e568a30341db7215295be10ef1465"
+    }
+  ],
+  "wholeDelta": 0
+}
