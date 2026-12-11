@@ -1,0 +1,1162 @@
+{
+  "exact": {
+    "candidate": "7b7bbc5f9ff6cc43ade423404248d49e7844eab7",
+    "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+    "tree": "0d7ab2a29f4609c145e01ab792ec8fb1633fa2b4",
+    "branch": "codex/r11-c-n04-transfer0150-model-guidance-dec11",
+    "blobs": [
+      {
+        "path": "amc8/index.html",
+        "n": 18882,
+        "sha": "e42c791e9932523f27e7837509b1f725e331ed44",
+        "fileSHA256": "66517d0f15044b38fb3694383ddcf3e87c80d5dc70616a7c2c24fa78f57a8a22"
+      },
+      {
+        "path": "assets/final-integration/9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc.json",
+        "n": 90349,
+        "sha": "39f28c712699ec5a8435d38d03b52a4c4ed5227c",
+        "fileSHA256": "9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc"
+      },
+      {
+        "path": "assets/final-integration/b934ee779b9de0005c30223243f126cd33f447752ce949423968fd77aeb33e02.json",
+        "n": 89357,
+        "sha": "5af6042761df50456ebbdf95b2911dfa56be25d4",
+        "fileSHA256": "b934ee779b9de0005c30223243f126cd33f447752ce949423968fd77aeb33e02"
+      },
+      {
+        "path": "assets/final-integration/d60cbd3f8517eae6f54553020c1d36a3366d46e6b5232f80fd058f92497d801f.json",
+        "n": 82357,
+        "sha": "37dfda09a713be7ad0f1bdeb62bd711a27dce8ef",
+        "fileSHA256": "d60cbd3f8517eae6f54553020c1d36a3366d46e6b5232f80fd058f92497d801f"
+      },
+      {
+        "path": "index.html",
+        "n": 19011,
+        "sha": "4fd8836a0235fff7630c1205199300578b03dbcd",
+        "fileSHA256": "dbd8e8fc258f976c8448fc90b218f7869165ba19c707f796a6b0e9be69f4287a"
+      },
+      {
+        "path": "qa/index.html",
+        "n": 17957,
+        "sha": "19d9c486e29b8e14d935663b96984b1103c13359",
+        "fileSHA256": "5865f90017486102990dc8719de162685413b31cc744710f37a7204a8cfe7abd"
+      },
+      {
+        "path": "qa/normal/index.html",
+        "n": 17528,
+        "sha": "e70516befee0e16bd314bb9200df91e959a11afd",
+        "fileSHA256": "cb2bae294b8d465a58c5f17e36115efc01d455027fb93ecf1689f48829f9dfcd"
+      },
+      {
+        "path": "source/index.html",
+        "n": 18882,
+        "sha": "e42c791e9932523f27e7837509b1f725e331ed44",
+        "fileSHA256": "66517d0f15044b38fb3694383ddcf3e87c80d5dc70616a7c2c24fa78f57a8a22"
+      }
+    ]
+  },
+  "static": {
+    "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+    "baseTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+    "source": "8cf122e6569df932c4f45a723bfd22ea5afdc6f8",
+    "case": "RC72 N04 transfer-0150 same wrong cost270, prioritize material-to-packs only using verified model and original candidate table; main immediate only",
+    "edits": [
+      [
+        "function competitionSubmit(){\n",
+        "function competitionMeanAdmissionModelFeedback(task,input,work){\n const c=task?.competition,r=c?.recipe,m=c?.math,scope=work?.scopes?.main;\n if(!scope?.model||task.id!=='COMP-I-integratedWeightedPlan-mean-admission-1'||c.integrated!==true||r?.engine!==3||r.familyId!=='integratedWeightedPlan'||r.configurationId!=='mean-admission'||c.configurationId!==r.configurationId||r.seed!==1||r.generatorRevision!==5||c.problemState?.goal?.id!=='mean-admission-cost'||m.N!==30||m.red!==12||m.blue!==18||m.low!==60||m.high!==80||m.target!==75||m.score!==90||m.cap!==10||!ProblemState.equal(input,'270'))return null;\n const backed=CompetitionModelWorkspace.facts(task,scope,'main').relations;\n if(!['new-mean','people','materials'].every(k=>backed[k]?.status==='verified')||!CompetitionModelWorkspace.candidateProofCurrent(task,work,'main'))return null;\n return '活动人数和材料份数的关系已核对。先把你选的整包数量换算成材料份数，再与需要的份数比较；如果不够，调整整包数后再核对总费用。';\n}\nfunction competitionSubmit(){\n"
+      ],
+      [
+        "feedback.text=competitionExactIntegratedMiss(task,input)?.text||competitionDirectedFeedback(task,input,feedback);",
+        "feedback.text=competitionMeanAdmissionModelFeedback(task,input,state)||competitionExactIntegratedMiss(task,input)?.text||competitionDirectedFeedback(task,input,feedback);"
+      ]
+    ],
+    "scopeProof": "Original native candidate proof revalidated (same work, scope, task signature, submitted candidate table and verified decisions). Required current dependency-linked relationships are verified; a learner draft is not interpreted as true. Immediate feedback only, exact config and answer; no state, storage, scoring, hint, rendering, reload or rule changes. Original source and five entries reverse exactly.",
+    "newB": "活动人数和材料份数的关系已核对。先把你选的整包数量换算成材料份数，再与需要的份数比较；如果不够，调整整包数后再核对总费用。",
+    "entries": [
+      {
+        "entry": "amc8/index.html",
+        "index": 10,
+        "entrySHA256": "66517d0f15044b38fb3694383ddcf3e87c80d5dc70616a7c2c24fa78f57a8a22",
+        "oldEntrySHA256": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "57281193601b14023821cafe06d726dab33cae0b05d82acd12848273322f0201",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/b934ee779b9de0005c30223243f126cd33f447752ce949423968fd77aeb33e02.json"
+        ]
+      },
+      {
+        "entry": "index.html",
+        "index": 10,
+        "entrySHA256": "dbd8e8fc258f976c8448fc90b218f7869165ba19c707f796a6b0e9be69f4287a",
+        "oldEntrySHA256": "e76873c4741a8007e480e9ac89ac023d47c42b512f1afb99969c2c59622c9e17",
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "57281193601b14023821cafe06d726dab33cae0b05d82acd12848273322f0201",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/b934ee779b9de0005c30223243f126cd33f447752ce949423968fd77aeb33e02.json"
+        ]
+      },
+      {
+        "entry": "qa/index.html",
+        "index": 10,
+        "entrySHA256": "5865f90017486102990dc8719de162685413b31cc744710f37a7204a8cfe7abd",
+        "oldEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+        "oldPayloadSHA256": "49afad2c6b034109378102bf3ead6155b859739a8e700e1bdacd63bf9fca381e",
+        "newPayloadSHA256": "5e070b867a07086262fe728036eb7ab6b59a3c063597478decb2ac4c88044ad2",
+        "oldParts": [
+          "assets/final-integration/b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4.json"
+        ],
+        "newParts": [
+          "assets/final-integration/9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc.json"
+        ]
+      },
+      {
+        "entry": "qa/normal/index.html",
+        "index": 10,
+        "entrySHA256": "cb2bae294b8d465a58c5f17e36115efc01d455027fb93ecf1689f48829f9dfcd",
+        "oldEntrySHA256": "14dbb05752262e18376c204e40645f58ff693915bc4b621bf15ee6a073d596a6",
+        "oldPayloadSHA256": "cd6e4cb0378398dc40bc5964bc705e9d9c43b1a9fc228d25b6874d66e516f2e7",
+        "newPayloadSHA256": "7fad17f848e779005aa95956ca3930d84a07a09de6ae50adb7cc51496168b781",
+        "oldParts": [
+          "assets/final-integration/2cadafa86e1349205ffb7543c69a37378a8ec9afeb4ef8eaa5896ea95842e86d.json"
+        ],
+        "newParts": [
+          "assets/final-integration/d60cbd3f8517eae6f54553020c1d36a3366d46e6b5232f80fd058f92497d801f.json"
+        ]
+      },
+      {
+        "entry": "source/index.html",
+        "index": 10,
+        "entrySHA256": "66517d0f15044b38fb3694383ddcf3e87c80d5dc70616a7c2c24fa78f57a8a22",
+        "oldEntrySHA256": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "57281193601b14023821cafe06d726dab33cae0b05d82acd12848273322f0201",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/b934ee779b9de0005c30223243f126cd33f447752ce949423968fd77aeb33e02.json"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "amc8/index.html",
+        "n": 18882,
+        "sha": "e42c791e9932523f27e7837509b1f725e331ed44",
+        "fileSHA256": "66517d0f15044b38fb3694383ddcf3e87c80d5dc70616a7c2c24fa78f57a8a22"
+      },
+      {
+        "path": "assets/final-integration/9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc.json",
+        "n": 90349,
+        "sha": "39f28c712699ec5a8435d38d03b52a4c4ed5227c",
+        "fileSHA256": "9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc"
+      },
+      {
+        "path": "assets/final-integration/b934ee779b9de0005c30223243f126cd33f447752ce949423968fd77aeb33e02.json",
+        "n": 89357,
+        "sha": "5af6042761df50456ebbdf95b2911dfa56be25d4",
+        "fileSHA256": "b934ee779b9de0005c30223243f126cd33f447752ce949423968fd77aeb33e02"
+      },
+      {
+        "path": "assets/final-integration/d60cbd3f8517eae6f54553020c1d36a3366d46e6b5232f80fd058f92497d801f.json",
+        "n": 82357,
+        "sha": "37dfda09a713be7ad0f1bdeb62bd711a27dce8ef",
+        "fileSHA256": "d60cbd3f8517eae6f54553020c1d36a3366d46e6b5232f80fd058f92497d801f"
+      },
+      {
+        "path": "index.html",
+        "n": 19011,
+        "sha": "4fd8836a0235fff7630c1205199300578b03dbcd",
+        "fileSHA256": "dbd8e8fc258f976c8448fc90b218f7869165ba19c707f796a6b0e9be69f4287a"
+      },
+      {
+        "path": "qa/index.html",
+        "n": 17957,
+        "sha": "19d9c486e29b8e14d935663b96984b1103c13359",
+        "fileSHA256": "5865f90017486102990dc8719de162685413b31cc744710f37a7204a8cfe7abd"
+      },
+      {
+        "path": "qa/normal/index.html",
+        "n": 17528,
+        "sha": "e70516befee0e16bd314bb9200df91e959a11afd",
+        "fileSHA256": "cb2bae294b8d465a58c5f17e36115efc01d455027fb93ecf1689f48829f9dfcd"
+      },
+      {
+        "path": "source/index.html",
+        "n": 18882,
+        "sha": "e42c791e9932523f27e7837509b1f725e331ed44",
+        "fileSHA256": "66517d0f15044b38fb3694383ddcf3e87c80d5dc70616a7c2c24fa78f57a8a22"
+      }
+    ],
+    "wholeDelta": 0
+  },
+  "formalNegative": "8cf122e6569df932c4f45a723bfd22ea5afdc6f8",
+  "native": {
+    "chromium": {
+      "engine": "chromium",
+      "case": "RC72 N04 FB02 / transfer-0150 same 270 after different partial model verification",
+      "candidate": "7b7bbc5f9ff6cc43ade423404248d49e7844eab7",
+      "candidateTree": "0d7ab2a29f4609c145e01ab792ec8fb1633fa2b4",
+      "rowSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+      "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "tree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+      "boundary": "normal represented source via exact frozen candidate layered over #346 Git bytes loopback; actual independent contexts, no injected model/answers, no historical family identity claim",
+      "started": "2026-12-11T14:27:09.694740+00:00",
+      "profiles": [
+        {
+          "which": "A_materials_unverified",
+          "errors": [],
+          "realRelations": [
+            {
+              "rule": "counts",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              }
+            },
+            {
+              "rule": "blue-count",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              }
+            },
+            {
+              "rule": "total",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              }
+            }
+          ],
+          "actualQASHA256": "5865f90017486102990dc8719de162685413b31cc744710f37a7204a8cfe7abd",
+          "actualModuleSHA256": "9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc",
+          "stem": "红蓝两队共30人，人数比2:3，每人平均得分分别为60、80。最多增加10名平均得分90的新成员，使全体平均分至少75。活动给每人4份材料，每包8份、18元，只能整包买。最少材料费多少元？ 🔊",
+          "actualRejectedFormulaMessage": "这段数量关系已保留，暂未核验量的对应、整体与单位。",
+          "before": {
+            "taskId": "COMP-I-integratedWeightedPlan-mean-admission-1",
+            "sessionId": "qa-1796999231411",
+            "recipe": {
+              "engine": 3,
+              "familyId": "integratedWeightedPlan",
+              "configurationId": "mean-admission",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "goalId": "mean-admission-cost",
+            "modelId": "total-and-position",
+            "scope": "main",
+            "answer": "editing",
+            "formulaDraft": "材料份数=总人数*4",
+            "relations": {
+              "counts": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              },
+              "blue-count": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              },
+              "total": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              }
+            },
+            "candidateTable": "",
+            "candidateProof": null,
+            "processVerified": false,
+            "submissionKey": null,
+            "attempts": []
+          },
+          "after": {
+            "taskId": "COMP-I-integratedWeightedPlan-mean-admission-1",
+            "sessionId": "qa-1796999231411",
+            "recipe": {
+              "engine": 3,
+              "familyId": "integratedWeightedPlan",
+              "configurationId": "mean-admission",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "goalId": "mean-admission-cost",
+            "modelId": "total-and-position",
+            "scope": "main",
+            "answer": "incorrect",
+            "formulaDraft": "材料份数=总人数*4",
+            "relations": {
+              "counts": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              },
+              "blue-count": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              },
+              "total": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              }
+            },
+            "candidateTable": "",
+            "candidateProof": null,
+            "processVerified": false,
+            "submissionKey": "[\"qa-1796999231411:COMP-I-integratedWeightedPlan-mean-admission-1\",\"main\",1,\"270\",7]",
+            "attempts": [
+              {
+                "correct": false,
+                "input": "270",
+                "key": "[\"qa-1796999231411:COMP-I-integratedWeightedPlan-mean-admission-1\",\"main\",1,\"270\",7]",
+                "modelId": null,
+                "goal": "mean-admission-cost"
+              }
+            ]
+          },
+          "realMainFeedback": {
+            "status": "needs_revision",
+            "text": "这次还没答对。如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。",
+            "ax": "- status: 这次还没答对。如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。"
+          },
+          "baselineFeedback": "这次还没答对。如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。",
+          "verdict": "CANDIDATE_ACTUAL_PARTIAL_STRUCTURES_WRONG_270_ONLY_VERIFIED_STATE_SHIFTS"
+        },
+        {
+          "which": "B_materials_and_feasible_admission_verified",
+          "errors": [],
+          "realRelations": [
+            {
+              "rule": "counts",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              }
+            },
+            {
+              "rule": "blue-count",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              }
+            },
+            {
+              "rule": "total",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              }
+            },
+            {
+              "rule": "new-mean",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(+(*(quantity:新增人数,quantity:新增均分),quantity:原总分),+(quantity:总人数,quantity:新增人数))"
+              }
+            },
+            {
+              "rule": "people",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "活动人数=总人数+新增人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(quantity:总人数,quantity:新增人数)"
+              }
+            },
+            {
+              "rule": "materials",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "材料份数=活动人数*4",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "*(number:4,quantity:活动人数)"
+              }
+            }
+          ],
+          "actualQASHA256": "5865f90017486102990dc8719de162685413b31cc744710f37a7204a8cfe7abd",
+          "actualModuleSHA256": "9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc",
+          "stem": "红蓝两队共30人，人数比2:3，每人平均得分分别为60、80。最多增加10名平均得分90的新成员，使全体平均分至少75。活动给每人4份材料，每包8份、18元，只能整包买。最少材料费多少元？ 🔊",
+          "candidateMessage": "候选范围完整；仍需结合已建立的关系与最终答案核对可行性和最优性。",
+          "actualRejectedFormulaMessage": "这段数量关系已保留，暂未核验量的对应、整体与单位。",
+          "before": {
+            "taskId": "COMP-I-integratedWeightedPlan-mean-admission-1",
+            "sessionId": "qa-1796999235832",
+            "recipe": {
+              "engine": 3,
+              "familyId": "integratedWeightedPlan",
+              "configurationId": "mean-admission",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "goalId": "mean-admission-cost",
+            "modelId": "total-and-position",
+            "scope": "main",
+            "answer": "editing",
+            "formulaDraft": "整包条件=15*8>=材料份数",
+            "relations": {
+              "counts": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              },
+              "blue-count": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              },
+              "total": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              },
+              "new-mean": {
+                "input": "新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(+(*(quantity:新增人数,quantity:新增均分),quantity:原总分),+(quantity:总人数,quantity:新增人数))"
+              },
+              "people": {
+                "input": "活动人数=总人数+新增人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(quantity:总人数,quantity:新增人数)"
+              },
+              "materials": {
+                "input": "材料份数=活动人数*4",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "*(number:4,quantity:活动人数)"
+              }
+            },
+            "candidateTable": "0:否;1:否;2:否;3:否;4:否;5:否;6:是",
+            "candidateProof": {
+              "contractVersion": 3,
+              "workId": "qa-1796999235832:COMP-I-integratedWeightedPlan-mean-admission-1",
+              "scopeId": "main",
+              "taskSignature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"mean-admission\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"target\":75,\"score\":90,\"cap\":10}}",
+              "input": "0:否;1:否;2:否;3:否;4:否;5:否;6:是",
+              "decisions": [
+                {
+                  "candidate": 0,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 1,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 2,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 3,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 4,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 5,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 6,
+                  "result": "是",
+                  "providedBy": "student"
+                }
+              ],
+              "candidates": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "coverage": "complete",
+              "providedBy": "student",
+              "usedSkillIds": [
+                "C02.03",
+                "A01.04",
+                "N01.02"
+              ],
+              "at": 1796999239779
+            },
+            "processVerified": false,
+            "submissionKey": null,
+            "attempts": []
+          },
+          "after": {
+            "taskId": "COMP-I-integratedWeightedPlan-mean-admission-1",
+            "sessionId": "qa-1796999235832",
+            "recipe": {
+              "engine": 3,
+              "familyId": "integratedWeightedPlan",
+              "configurationId": "mean-admission",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "goalId": "mean-admission-cost",
+            "modelId": "total-and-position",
+            "scope": "main",
+            "answer": "incorrect",
+            "formulaDraft": "整包条件=15*8>=材料份数",
+            "relations": {
+              "counts": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              },
+              "blue-count": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              },
+              "total": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              },
+              "new-mean": {
+                "input": "新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(+(*(quantity:新增人数,quantity:新增均分),quantity:原总分),+(quantity:总人数,quantity:新增人数))"
+              },
+              "people": {
+                "input": "活动人数=总人数+新增人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(quantity:总人数,quantity:新增人数)"
+              },
+              "materials": {
+                "input": "材料份数=活动人数*4",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "*(number:4,quantity:活动人数)"
+              }
+            },
+            "candidateTable": "0:否;1:否;2:否;3:否;4:否;5:否;6:是",
+            "candidateProof": {
+              "contractVersion": 3,
+              "workId": "qa-1796999235832:COMP-I-integratedWeightedPlan-mean-admission-1",
+              "scopeId": "main",
+              "taskSignature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"mean-admission\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"target\":75,\"score\":90,\"cap\":10}}",
+              "input": "0:否;1:否;2:否;3:否;4:否;5:否;6:是",
+              "decisions": [
+                {
+                  "candidate": 0,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 1,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 2,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 3,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 4,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 5,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 6,
+                  "result": "是",
+                  "providedBy": "student"
+                }
+              ],
+              "candidates": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "coverage": "complete",
+              "providedBy": "student",
+              "usedSkillIds": [
+                "C02.03",
+                "A01.04",
+                "N01.02"
+              ],
+              "at": 1796999239779
+            },
+            "processVerified": false,
+            "submissionKey": "[\"qa-1796999235832:COMP-I-integratedWeightedPlan-mean-admission-1\",\"main\",1,\"270\",15]",
+            "attempts": [
+              {
+                "correct": false,
+                "input": "270",
+                "key": "[\"qa-1796999235832:COMP-I-integratedWeightedPlan-mean-admission-1\",\"main\",1,\"270\",15]",
+                "modelId": null,
+                "goal": "mean-admission-cost"
+              }
+            ]
+          },
+          "realMainFeedback": {
+            "status": "needs_revision",
+            "text": "这次还没答对。活动人数和材料份数的关系已核对。先把你选的整包数量换算成材料份数，再与需要的份数比较；如果不够，调整整包数后再核对总费用。",
+            "ax": "- status: 这次还没答对。活动人数和材料份数的关系已核对。先把你选的整包数量换算成材料份数，再与需要的份数比较；如果不够，调整整包数后再核对总费用。"
+          },
+          "baselineFeedback": "这次还没答对。如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。",
+          "verdict": "CANDIDATE_ACTUAL_PARTIAL_STRUCTURES_WRONG_270_ONLY_VERIFIED_STATE_SHIFTS"
+        }
+      ],
+      "version": "153.0.8010.0",
+      "end": "2026-12-11T14:27:20.970950+00:00",
+      "passes": 2
+    },
+    "webkit": {
+      "engine": "webkit",
+      "case": "RC72 N04 FB02 / transfer-0150 same 270 after different partial model verification",
+      "candidate": "7b7bbc5f9ff6cc43ade423404248d49e7844eab7",
+      "candidateTree": "0d7ab2a29f4609c145e01ab792ec8fb1633fa2b4",
+      "rowSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+      "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "tree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+      "boundary": "normal represented source via exact frozen candidate layered over #346 Git bytes loopback; actual independent contexts, no injected model/answers, no historical family identity claim",
+      "started": "2026-12-11T14:27:21.115556+00:00",
+      "profiles": [
+        {
+          "which": "A_materials_unverified",
+          "errors": [],
+          "realRelations": [
+            {
+              "rule": "counts",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              }
+            },
+            {
+              "rule": "blue-count",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              }
+            },
+            {
+              "rule": "total",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              }
+            }
+          ],
+          "actualQASHA256": "5865f90017486102990dc8719de162685413b31cc744710f37a7204a8cfe7abd",
+          "actualModuleSHA256": "9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc",
+          "stem": "红蓝两队共30人，人数比2:3，每人平均得分分别为60、80。最多增加10名平均得分90的新成员，使全体平均分至少75。活动给每人4份材料，每包8份、18元，只能整包买。最少材料费多少元？ 🔊",
+          "actualRejectedFormulaMessage": "这段数量关系已保留，暂未核验量的对应、整体与单位。",
+          "before": {
+            "taskId": "COMP-I-integratedWeightedPlan-mean-admission-1",
+            "sessionId": "qa-1796999242967",
+            "recipe": {
+              "engine": 3,
+              "familyId": "integratedWeightedPlan",
+              "configurationId": "mean-admission",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "goalId": "mean-admission-cost",
+            "modelId": "total-and-position",
+            "scope": "main",
+            "answer": "editing",
+            "formulaDraft": "材料份数=总人数*4",
+            "relations": {
+              "counts": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              },
+              "blue-count": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              },
+              "total": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              }
+            },
+            "candidateTable": "",
+            "candidateProof": null,
+            "processVerified": false,
+            "submissionKey": null,
+            "attempts": []
+          },
+          "after": {
+            "taskId": "COMP-I-integratedWeightedPlan-mean-admission-1",
+            "sessionId": "qa-1796999242967",
+            "recipe": {
+              "engine": 3,
+              "familyId": "integratedWeightedPlan",
+              "configurationId": "mean-admission",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "goalId": "mean-admission-cost",
+            "modelId": "total-and-position",
+            "scope": "main",
+            "answer": "incorrect",
+            "formulaDraft": "材料份数=总人数*4",
+            "relations": {
+              "counts": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              },
+              "blue-count": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              },
+              "total": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              }
+            },
+            "candidateTable": "",
+            "candidateProof": null,
+            "processVerified": false,
+            "submissionKey": "[\"qa-1796999242967:COMP-I-integratedWeightedPlan-mean-admission-1\",\"main\",1,\"270\",7]",
+            "attempts": [
+              {
+                "correct": false,
+                "input": "270",
+                "key": "[\"qa-1796999242967:COMP-I-integratedWeightedPlan-mean-admission-1\",\"main\",1,\"270\",7]",
+                "modelId": null,
+                "goal": "mean-admission-cost"
+              }
+            ]
+          },
+          "realMainFeedback": {
+            "status": "needs_revision",
+            "text": "这次还没答对。如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。",
+            "ax": "- status: 这次还没答对。如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。"
+          },
+          "baselineFeedback": "这次还没答对。如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。",
+          "verdict": "CANDIDATE_ACTUAL_PARTIAL_STRUCTURES_WRONG_270_ONLY_VERIFIED_STATE_SHIFTS"
+        },
+        {
+          "which": "B_materials_and_feasible_admission_verified",
+          "errors": [],
+          "realRelations": [
+            {
+              "rule": "counts",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              }
+            },
+            {
+              "rule": "blue-count",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              }
+            },
+            {
+              "rule": "total",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              }
+            },
+            {
+              "rule": "new-mean",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(+(*(quantity:新增人数,quantity:新增均分),quantity:原总分),+(quantity:总人数,quantity:新增人数))"
+              }
+            },
+            {
+              "rule": "people",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "活动人数=总人数+新增人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(quantity:总人数,quantity:新增人数)"
+              }
+            },
+            {
+              "rule": "materials",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerified": {
+                "input": "材料份数=活动人数*4",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "*(number:4,quantity:活动人数)"
+              }
+            }
+          ],
+          "actualQASHA256": "5865f90017486102990dc8719de162685413b31cc744710f37a7204a8cfe7abd",
+          "actualModuleSHA256": "9afb2e69f1e84f3e5e8b948eaf1b1ae24deffd16b50e066282b4073b141b16dc",
+          "stem": "红蓝两队共30人，人数比2:3，每人平均得分分别为60、80。最多增加10名平均得分90的新成员，使全体平均分至少75。活动给每人4份材料，每包8份、18元，只能整包买。最少材料费多少元？ 🔊",
+          "candidateMessage": "候选范围完整；仍需结合已建立的关系与最终答案核对可行性和最优性。",
+          "actualRejectedFormulaMessage": "这段数量关系已保留，暂未核验量的对应、整体与单位。",
+          "before": {
+            "taskId": "COMP-I-integratedWeightedPlan-mean-admission-1",
+            "sessionId": "qa-1796999244847",
+            "recipe": {
+              "engine": 3,
+              "familyId": "integratedWeightedPlan",
+              "configurationId": "mean-admission",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "goalId": "mean-admission-cost",
+            "modelId": "total-and-position",
+            "scope": "main",
+            "answer": "editing",
+            "formulaDraft": "整包条件=15*8>=材料份数",
+            "relations": {
+              "counts": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              },
+              "blue-count": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              },
+              "total": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              },
+              "new-mean": {
+                "input": "新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(+(*(quantity:新增人数,quantity:新增均分),quantity:原总分),+(quantity:总人数,quantity:新增人数))"
+              },
+              "people": {
+                "input": "活动人数=总人数+新增人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(quantity:总人数,quantity:新增人数)"
+              },
+              "materials": {
+                "input": "材料份数=活动人数*4",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "*(number:4,quantity:活动人数)"
+              }
+            },
+            "candidateTable": "0:否;1:否;2:否;3:否;4:否;5:否;6:是",
+            "candidateProof": {
+              "contractVersion": 3,
+              "workId": "qa-1796999244847:COMP-I-integratedWeightedPlan-mean-admission-1",
+              "scopeId": "main",
+              "taskSignature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"mean-admission\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"target\":75,\"score\":90,\"cap\":10}}",
+              "input": "0:否;1:否;2:否;3:否;4:否;5:否;6:是",
+              "decisions": [
+                {
+                  "candidate": 0,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 1,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 2,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 3,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 4,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 5,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 6,
+                  "result": "是",
+                  "providedBy": "student"
+                }
+              ],
+              "candidates": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "coverage": "complete",
+              "providedBy": "student",
+              "usedSkillIds": [
+                "C02.03",
+                "A01.04",
+                "N01.02"
+              ],
+              "at": 1796999245604
+            },
+            "processVerified": false,
+            "submissionKey": null,
+            "attempts": []
+          },
+          "after": {
+            "taskId": "COMP-I-integratedWeightedPlan-mean-admission-1",
+            "sessionId": "qa-1796999244847",
+            "recipe": {
+              "engine": 3,
+              "familyId": "integratedWeightedPlan",
+              "configurationId": "mean-admission",
+              "generatorRevision": 5,
+              "seed": 1
+            },
+            "goalId": "mean-admission-cost",
+            "modelId": "total-and-position",
+            "scope": "main",
+            "answer": "incorrect",
+            "formulaDraft": "整包条件=15*8>=材料份数",
+            "relations": {
+              "counts": {
+                "input": "红队人数=总人数*2/5",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(*(number:2,quantity:总人数),number:5)"
+              },
+              "blue-count": {
+                "input": "蓝队人数=总人数-红队人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "-(quantity:总人数,quantity:红队人数)"
+              },
+              "total": {
+                "input": "原总分=红队人数*红队均分+蓝队人数*蓝队均分",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(*(quantity:红队人数,quantity:红队均分),*(quantity:蓝队人数,quantity:蓝队均分))"
+              },
+              "new-mean": {
+                "input": "新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "/(+(*(quantity:新增人数,quantity:新增均分),quantity:原总分),+(quantity:总人数,quantity:新增人数))"
+              },
+              "people": {
+                "input": "活动人数=总人数+新增人数",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "+(quantity:总人数,quantity:新增人数)"
+              },
+              "materials": {
+                "input": "材料份数=活动人数*4",
+                "status": "verified",
+                "providedBy": "student",
+                "semanticDigest": "*(number:4,quantity:活动人数)"
+              }
+            },
+            "candidateTable": "0:否;1:否;2:否;3:否;4:否;5:否;6:是",
+            "candidateProof": {
+              "contractVersion": 3,
+              "workId": "qa-1796999244847:COMP-I-integratedWeightedPlan-mean-admission-1",
+              "scopeId": "main",
+              "taskSignature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"mean-admission\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"target\":75,\"score\":90,\"cap\":10}}",
+              "input": "0:否;1:否;2:否;3:否;4:否;5:否;6:是",
+              "decisions": [
+                {
+                  "candidate": 0,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 1,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 2,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 3,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 4,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 5,
+                  "result": "否",
+                  "providedBy": "student"
+                },
+                {
+                  "candidate": 6,
+                  "result": "是",
+                  "providedBy": "student"
+                }
+              ],
+              "candidates": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "coverage": "complete",
+              "providedBy": "student",
+              "usedSkillIds": [
+                "C02.03",
+                "A01.04",
+                "N01.02"
+              ],
+              "at": 1796999245604
+            },
+            "processVerified": false,
+            "submissionKey": "[\"qa-1796999244847:COMP-I-integratedWeightedPlan-mean-admission-1\",\"main\",1,\"270\",15]",
+            "attempts": [
+              {
+                "correct": false,
+                "input": "270",
+                "key": "[\"qa-1796999244847:COMP-I-integratedWeightedPlan-mean-admission-1\",\"main\",1,\"270\",15]",
+                "modelId": null,
+                "goal": "mean-admission-cost"
+              }
+            ]
+          },
+          "realMainFeedback": {
+            "status": "needs_revision",
+            "text": "这次还没答对。活动人数和材料份数的关系已核对。先把你选的整包数量换算成材料份数，再与需要的份数比较；如果不够，调整整包数后再核对总费用。",
+            "ax": "- status: 这次还没答对。活动人数和材料份数的关系已核对。先把你选的整包数量换算成材料份数，再与需要的份数比较；如果不够，调整整包数后再核对总费用。"
+          },
+          "baselineFeedback": "这次还没答对。如果只按原来的人数准备材料，再想想为达到平均分要求而加入的新成员：他们也参加活动，同样需要每人规定的材料。先按加入后的总人数算材料份数，再核对整包购买。",
+          "verdict": "CANDIDATE_ACTUAL_PARTIAL_STRUCTURES_WRONG_270_ONLY_VERIFIED_STATE_SHIFTS"
+        }
+      ],
+      "version": "26.0",
+      "end": "2026-12-11T14:27:25.831139+00:00",
+      "passes": 2
+    }
+  },
+  "scripts": {
+    "build": "HELPER=\"function competitionMeanAdmissionModelFeedback(task,input,work){\\n const c=task?.competition,r=c?.recipe,m=c?.math,scope=work?.scopes?.main;\\n if(!scope?.model||task.id!=='COMP-I-integratedWeightedPlan-mean-admission-1'||c.integrated!==true||r?.engine!==3||r.familyId!=='integratedWeightedPlan'||r.configurationId!=='mean-admission'||c.configurationId!==r.configurationId||r.seed!==1||r.generatorRevision!==5||c.problemState?.goal?.id!=='mean-admission-cost'||m.N!==30||m.red!==12||m.blue!==18||m.low!==60||m.high!==80||m.target!==75||m.score!==90||m.cap!==10||!ProblemState.equal(input,'270'))return null;\\n const backed=CompetitionModelWorkspace.facts(task,scope,'main').relations;\\n if(!['new-mean','people','materials'].every(k=>backed[k]?.status==='verified')||!CompetitionModelWorkspace.candidateProofCurrent(task,work,'main'))return null;\\n return '活动人数和材料份数的关系已核对。先把你选的整包数量换算成材料份数，再与需要的份数比较；如果不够，调整整包数后再核对总费用。';\\n}\\n\"\nfrom pathlib import Path\nfrom zipfile import ZipFile\nfrom copy import deepcopy\nimport hashlib,json,re,sys,subprocess,gzip,base64\nsys.path.insert(0,'amc8-c-repair/tools')\nfrom g1_reading_packets import config,unpack,pack,replace_config\nB=Path('/tmp/amc-c-n04-fb02-transfer0150-candidate-dec11');O=B/'out'\nR=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip');P=Z.namelist()[0]\nassert Z.comment.decode()=='ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads((B/'pins.json').read_text())\nsha=lambda b:hashlib.sha256(b).hexdigest()\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor k,v in pin['blobs'].items():assert blob((R/'output'/k).read_bytes())==v\ndef read(k):\n for r in (R/'output',R/'formal'):\n  f=r/k\n  if f.is_file():return f.read_bytes()\n return Z.read(P+k)\ndef write(k,b):\n f=O/k;f.parent.mkdir(exist_ok=True,parents=True);f.write_bytes(b)\nanchor=b'function competitionSubmit(){\\n'\nneedle=b'feedback.text=competitionExactIntegratedMiss(task,input)?.text||competitionDirectedFeedback(task,input,feedback);'\nedits=[(anchor,HELPER.encode()+anchor),(needle,b'feedback.text=competitionMeanAdmissionModelFeedback(task,input,state)||competitionExactIntegratedMiss(task,input)?.text||competitionDirectedFeedback(task,input,feedback);')]\nexpected='活动人数和材料份数的关系已核对。先把你选的整包数量换算成材料份数，再与需要的份数比较；如果不够，调整整包数后再核对总费用。'\nassert expected in HELPER and not re.search(r'\\d',expected)\nout=[]\nfor e in [k for k in pin['blobs'] if k.endswith('index.html')]:\n h=read(e).decode();cfg=config(h);rep=[]\n for i,m in enumerate(cfg['math']['scripts']):\n  try:old=unpack(m,read)\n  except ValueError:\n   b=gzip.decompress(b''.join(base64.b64decode(json.loads(read(q))['gz']) for q in m['parts']))\n   assert anchor not in b\n   continue\n  if anchor in old:rep.append((i,m,old))\n assert len(rep)==1,e\n i,m,old=rep[0]\n assert sha(old)==m['id'] and all(sha(read(k))==Path(k).stem for k in m['parts'])\n new=old\n for a,b in edits:\n  assert new.count(a)==1 and b not in new\n  new=new.replace(a,b,1)\n raw=new\n for a,b in reversed(edits):\n  assert raw.count(b)==1\n  raw=raw.replace(b,a,1)\n assert raw==old\n subprocess.run(['node','--check','-'],input=new,check=True)\n part=pack(new,'final-integration',write,kind='js')\n assert unpack(part,lambda q:(O/q).read_bytes())==new\n d=deepcopy(cfg);d['math']['scripts'][i].update(part)\n newh=replace_config(h,d);assert replace_config(newh,cfg)==h\n recheck=config(newh);recheck['math']['scripts'][i]=m;assert recheck==cfg\n write(e,newh.encode());out.append(dict(entry=e,index=i,entrySHA256=sha(newh.encode()),oldEntrySHA256=sha(h.encode()),oldPayloadSHA256=sha(old),newPayloadSHA256=sha(new),oldParts=m['parts'],newParts=part['parts']))\nfiles=[dict(path=str(q.relative_to(O)),n=q.stat().st_size,sha=blob(q.read_bytes()),fileSHA256=sha(q.read_bytes())) for q in sorted(O.rglob('*')) if q.is_file()]\nassert len(out)==5 and len(files)==8\nD=dict(base=pin['base'],baseTree=pin['tree'],source='8cf122e6569df932c4f45a723bfd22ea5afdc6f8',case='RC72 N04 transfer-0150 same wrong cost270, prioritize material-to-packs only using verified model and original candidate table; main immediate only',edits=[[a.decode(),b.decode()] for a,b in edits],scopeProof='Original native candidate proof revalidated (same work, scope, task signature, submitted candidate table and verified decisions). Required current dependency-linked relationships are verified; a learner draft is not interpreted as true. Immediate feedback only, exact config and answer; no state, storage, scoring, hint, rendering, reload or rule changes. Original source and five entries reverse exactly.',newB=expected,entries=out,files=files,wholeDelta=0)\n(B/'static.json').write_text(json.dumps(D,ensure_ascii=False,indent=2)+'\\n')\nprint(json.dumps({'files':files,'qa':next(x for x in out if x['entry']=='qa/index.html')},ensure_ascii=False))\n\n",
+    "probe": "from pathlib import Path\nfrom playwright.sync_api import sync_playwright\nimport datetime,hashlib,sys,json,urllib.parse,os,re\nR=Path('/tmp/amc-c-0054-public-dec11')\nfrom zipfile import ZipFile\nfrom http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler\nfrom pathlib import PurePosixPath\nfrom threading import Thread\nA=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip')\nP=Z.namelist()[0]\nassert Z.comment.decode()=='ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads((R/'verified-formal.json').read_text())\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor k,h in pin['blobs'].items():assert blob((A/'output'/k).read_bytes())==h\ndef raw(k):\n for p in (A/'output'/k,A/'formal'/k):\n  if p.is_file():return p.read_bytes()\n return Z.read(P+k)\nclass Site(SimpleHTTPRequestHandler):\n def do_GET(self):\n  k=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')\n  if not k or k.endswith('/'):k+='index.html'\n  if '..' in PurePosixPath(k).parts:return self.send_error(404)\n  try:b=raw(k)\n  except KeyError:return self.send_error(404)\n  self.send_response(200);self.send_header('Content-Type',self.guess_type(k));self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*a):pass\nweb=ThreadingHTTPServer(('127.0.0.1',0),Site)\nThread(target=web.serve_forever,daemon=True).start()\nroot=f'http://127.0.0.1:{web.server_port}/'\n\nexpected='efc1a47bd5c0f91a04b776162b3ef10e954c5f2e'\nqaHash='97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf'\nmodule='b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4'\nsha=lambda b:hashlib.sha256(b).hexdigest()\nR=Path('/tmp/amc-c-n04-fb02-transfer0150-candidate-dec11')\nE=json.loads((R/'frozen.json').read_text());S=json.loads((R/'static.json').read_text())\nQ=next(x for x in S['entries'] if x['entry']=='qa/index.html')\nqaHash=Q['entrySHA256'];module=Path(Q['newParts'][0]).stem\nentryblob=next(x['sha'] for x in E['blobs'] if x['path']=='qa/index.html')\nfor e in E['blobs']:\n bb=(R/'out'/e['path']).read_bytes()\n assert blob(bb)==e['sha'] and sha(bb)==e['fileSHA256']\nground=raw\ndef raw(k):\n p=R/'out'/k\n return p.read_bytes() if p.is_file() else ground(k)\n\nengine=sys.argv[1];qid='COMP-I-integratedWeightedPlan-mean-admission-1'\nquery=root+'qa/?'+urllib.parse.urlencode(dict(familyId='integratedWeightedPlan',configuration='mean-admission',seed=1,generatorRevision=5))\nd=dict(engine=engine,case='RC72 N04 FB02 / transfer-0150 same 270 after different partial model verification',candidate=E['candidate'],candidateTree=E['tree'],rowSHA256='3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d',formal=expected,tree=pin['tree'],boundary='normal represented source via exact frozen candidate layered over #346 Git bytes loopback; actual independent contexts, no injected model/answers, no historical family identity claim',started=datetime.datetime.now(datetime.timezone.utc).isoformat(),profiles=[])\ndef save():(R/(engine+'.json')).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nwith sync_playwright() as w:\n f={'chromium':'v341-e2e/Editorial_Chromium_Runtime/bin/chromium','webkit':'amc8-test-runtime/browsers/webkit-2227/minibrowser-wpe/MiniBrowser'}[engine]\n opts=dict(executable_path=os.path.abspath(f),headless=True)\n if engine=='chromium':opts.update(ignore_default_args=['--disable-dev-shm-usage'],args=['--no-sandbox','--disable-gpu','--disable-software-rasterizer','--no-zygote'])\n b=getattr(w,engine).launch(timeout=45000,**opts);d['version']=b.version\n for label in ('A_materials_unverified','B_materials_and_feasible_admission_verified'):\n  simple=label.startswith('A')\n  ctx=b.new_context(viewport={'width':1024,'height':768},has_touch=True);g=ctx.new_page();g.set_default_timeout(16500)\n  p=dict(which=label,errors=[],realRelations=[]);d['profiles'].append(p)\n  try:\n   obs={}\n   g.on('response',lambda x:obs.update({x.url:x}) if x.ok else p['errors'].append([x.status,x.url]))\n   g.on('pageerror',lambda e:p['errors'].append(str(e)))\n   a=g.goto(query,wait_until='domcontentloaded',timeout=62000)\n   assert a.ok and blob(a.body())==entryblob and sha(a.body())==qaHash\n   p['actualQASHA256']=sha(a.body())\n   g.wait_for_function(\"\"\"()=>document.body.innerText.includes('已加载 integratedWeightedPlan · mean-admission · seed 1 · 生成版本 5 · COMP-I-integratedWeightedPlan-mean-admission-1')&&Boolean(document.querySelector('main form[data-competition-form=main] input[data-competition-input=final]'))\"\"\",timeout=65000,polling=180)\n   y=next((v for k,v in obs.items() if module in k),None);assert y and sha(y.body())==module;p['actualModuleSHA256']=module\n   guide=g.get_by_role('button',name='知道了，开始学习',exact=True)\n   if guide.count() and guide.first.is_visible():guide.first.press('Enter')\n   p['stem']=g.locator('main article h2').inner_text()\n   assert all(x in p['stem'] for x in ['30人','2:3','60','80','90','至少75','4份材料','每包8份、18元']),p['stem']\n   # Independent arithmetic from the visible problem: 12*60+18*80, min k such that 2160+90k >= 75*(30+k).\n   total=12*60+18*80;low=min(j for j in range(11) if total+90*j>=75*(30+j))\n   assert low==6 and (30+low)*4==144\n   form=g.locator('main form[data-competition-form=main]');work=form.locator('.model-workspace[data-scope-id=main]')\n   work.locator('button[data-action=competitionModelToggle]').press('Enter')\n   box=work.locator('input[data-competition-input=relation]');go=work.locator('button[data-action=competitionRelationCheck]')\n   def state():\n    return g.evaluate(\"\"\"()=>{const t=playerTask(),w=competitionState(),s=w.scopes.main,m=s.model,x=CompetitionContentContracts.resolve(t,'main');const facts=CompetitionModelWorkspace.facts(t,s,'main');return {taskId:t.id,sessionId:topicSession().id,recipe:t.competition.recipe,goalId:x.goal.id,modelId:x.modelId,scope:s.scopeId,answer:s.answerState,formulaDraft:m?.draft,relations:Object.fromEntries(Object.entries(facts.relations).map(([k,v])=>[k,{input:v.input,status:v.status,providedBy:v.providedBy,semanticDigest:v.semanticDigest}])),candidateTable:m?.tableDraft,candidateProof:m?.candidateProof,processVerified:m?.processVerified,submissionKey:s.lastSubmissionKey,attempts:saved.competition.attempts.filter(a=>a.signature===t.competition.signature&&a.scopeId==='main').map(a=>({correct:a.correct,input:a.freeInput,key:a.submissionKey,modelId:a.modelId,goal:a.goalId}))}}\"\"\")\n   start=[('counts','红队人数=总人数*2/5'),('blue-count','蓝队人数=总人数-红队人数'),('total','原总分=红队人数*红队均分+蓝队人数*蓝队均分')]\n   full=start+[('new-mean','新均分=(原总分+新增人数*新增均分)/(总人数+新增人数)'),('people','活动人数=总人数+新增人数'),('materials','材料份数=活动人数*4')]\n   for key,value in start if simple else full:\n    box.fill(value);assert box.input_value()==value;go.press('Enter')\n    msg=work.locator('[data-model-feedback]').inner_text()\n    r=state()['relations'].get(key)\n    assert msg=='数量关系与条件一致。' and r and r['status']=='verified' and r['input']==value and r['providedBy']=='student' and r['semanticDigest'],(key,msg,r)\n    p['realRelations'].append({'rule':key,'actualMessage':msg,'actualVerified':r})\n   if not simple:\n    table=';'.join(f\"{k}:{'是' if total+90*k>=75*(30+k) else '否'}\" for k in range(low+1))\n    t=work.locator('input[data-competition-input=candidates]');t.fill(table);assert t.input_value()==table\n    work.locator('button[data-action=competitionCandidatesCheck]').press('Enter')\n    p['candidateMessage']=work.locator('[data-model-feedback]').inner_text()\n    proof=state()['candidateProof']\n    assert proof and proof['providedBy']=='student' and proof['coverage']=='complete' and proof['candidates']==list(range(7)),proof\n    assert proof['decisions'][-1]['result']=='是'\n   rawDraft='材料份数=总人数*4' if simple else '整包条件=15*8>=材料份数'\n   box.fill(rawDraft);assert box.input_value()==rawDraft;go.press('Enter')\n   p['actualRejectedFormulaMessage']=work.locator('[data-model-feedback]').inner_text()\n   p['before']=state()\n   assert p['before']['taskId']==qid and p['before']['goalId']=='mean-admission-cost' and p['before']['scope']=='main'\n   assert p['before']['formulaDraft']==rawDraft and not p['before']['attempts'] and not p['before']['processVerified']\n   assert ('materials' in p['before']['relations'])!=simple and 'packing-enough' not in p['before']['relations']\n   fi=form.locator('input[data-competition-input=final]');assert fi.input_value()==''\n   fi.fill('270');assert fi.input_value()=='270';form.locator('button[data-action=check]').press('Enter')\n   p['after']=state()\n   fb=form.locator('.feedback[data-answer-status]')\n   p['realMainFeedback']={'status':fb.get_attribute('data-answer-status'),'text':fb.inner_text(),'ax':fb.aria_snapshot()}\n   assert p['realMainFeedback']['status']=='needs_revision' and '324' not in p['realMainFeedback']['text']\n   assert p['after']['answer']=='incorrect' and len(p['after']['attempts'])==1 and p['after']['attempts'][0]['input']=='270' and p['after']['attempts'][0]['correct'] is False\n   assert p['after']['formulaDraft']==rawDraft and p['after']['relations']==p['before']['relations'] and p['after']['candidateProof']==p['before']['candidateProof']\n   orig=json.loads((Path('/tmp/amc-c-n04-fb02-transfer0150-dec11')/(engine+'.json')).read_text())\n   prev=next(q for q in orig['profiles'] if q['which']==label)\n   assert prev['verdict']=='REAL_PARTIAL_STRUCTURES_AND_WRONG_270' and prev['before']['goalId']==p['before']['goalId']\n   p['baselineFeedback']=prev['realMainFeedback']['text']\n   if simple:\n    assert p['realMainFeedback']['text']==p['baselineFeedback']\n   else:\n    assert p['realMainFeedback']['text']=='这次还没答对。'+S['newB'] and p['realMainFeedback']['text']!=p['baselineFeedback']\n    assert '270' not in S['newB'] and '324' not in S['newB'] and '15' not in S['newB']\n   p['verdict']='CANDIDATE_ACTUAL_PARTIAL_STRUCTURES_WRONG_270_ONLY_VERIFIED_STATE_SHIFTS'\n  except Exception as e:\n   p['error']=repr(e)\n   try:p['lastVisible']=g.evaluate(\"()=>document.body.innerText.slice(-5700)\")\n   except Exception:pass\n  finally:save();ctx.close()\n b.close()\nd['end']=datetime.datetime.now(datetime.timezone.utc).isoformat();d['passes']=sum(p.get('verdict')=='CANDIDATE_ACTUAL_PARTIAL_STRUCTURES_WRONG_270_ONLY_VERIFIED_STATE_SHIFTS' for p in d['profiles']);save()\nprint(json.dumps({'engine':engine,'passes':d['passes'],'profiles':[{k:p.get(k) for k in ['which','candidateMessage','actualRejectedFormulaMessage','realMainFeedback','verdict','error','lastVisible']} for p in d['profiles']]},ensure_ascii=False),flush=True)\nassert d['passes']==2\n\n"
+  },
+  "boundary": "Exact candidate C self-test only; actual two structures each browser over native UI. No restore or H2 changes, no public validation, no registration, no other project paths, no whole contract increment.",
+  "wholeContractDelta": 0
+}
