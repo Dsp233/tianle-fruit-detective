@@ -1,0 +1,74 @@
+{
+  "schema": "amc8-r11-d2-original-integrated-targeted-hints/v1",
+  "contract": "V12-MATH-04",
+  "officialRelease": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+  "source": "RC72 integrated-misconceptions-8.csv row 9",
+  "originalCase": "integrated_misconceptions-0008",
+  "result": "ACTUAL_SECOND_HINT_FAILS_FIXED_CORNER_POST_COST_DISTINCTION",
+  "wholeContractSignature": false,
+  "signedDelta": 0,
+  "expect": "From native 270 (board cost only), alert that question asks for total cost and each mandatory post cost must be added without stating the final amount. H2 should distinguish optimized variable panel purchase from fixed posts; no addition amounts or total leaked.",
+  "independentOracle": "Need 19 panels; optimum panel-only cost 3 packs × 70 + 4 panels × 15 = 270; mandatory 4 posts × 6 = 24; total 294. This assessment does not run the already-verified correction or reload again.",
+  "distinction": "Original 0007 wrong304 concerns comparing package-and-single alternatives; it was not tested here. Existing wrong feedback and figure/wrong+correct persistence are inherited from 16732f2. Current new evidence is the actual hints, specifically H2 missing mandatory fixed posts; non-leaking.",
+  "raw": {
+    "original": {
+      "sourceLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/integrated-misconceptions-8.csv",
+      "csvRow1Based": 9,
+      "caseId": "integrated_misconceptions-0008",
+      "executionId": "integrated_misconceptions:0008:teaching_review",
+      "familyId": "integratedRatioPlan",
+      "configurationId": "perimeter-fence",
+      "seed": "1",
+      "generatorRevision": "5",
+      "scopeId": "main",
+      "pathNumber": "2",
+      "questionForDesign": "长方形长宽比3:2，宽8米，外围留3米门洞。围栏板每块2米，可裁剪，余料可跨边拼用。单块15元，5块装70元。另需4个角柱，每个6元。最少总费用多少元？",
+      "misconception": "最优板材费漏加角柱",
+      "wrongDerivation": "3包+4单块=270",
+      "designedWrongAnswer": "270",
+      "predictedDiagnostic": "问题求总费用，四根角柱是否已经计入？",
+      "inputRoute": "free_input",
+      "status": "NOT_RUN",
+      "currentExactEvidence": "NOT_LOCATED: exact integrated ID/input and feedback exposure required; design NOT_RUN is not proof of later absence or current product state."
+    },
+    "startedUTC": "2026-12-11T07:53:17.175635+00:00",
+    "priorOriginalExactWrongFeedbackAndRefresh": "16732f2c8b5db5c5ce988a19bc7460843e0ed394",
+    "scope": "Uncovered H1/H2 wording at original wrong 270 only. Prior mismatch in first feedback and both wrong/correct reload are inherited; entering the old wrong value is only the prerequisite to see actual post-miss help. Neither correction nor reload is re-tested. Isolated normal QA profile, no state writes or programmatic alteration.",
+    "engine": "WebKit",
+    "version": "26.0",
+    "markerBefore": {
+      "mode": "release",
+      "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+    },
+    "entryBlob": "a95176ff174ef6cf5551ae7a47bc6e27e66f3cd9",
+    "entrySHA256": "f81f1851bdc5a13b832d91fa0155a7ef9bce559771bc5ed292828a8e24b7a217",
+    "caseIdentity": "已加载 integratedRatioPlan · perimeter-fence · seed 1 · 生成版本 5 · COMP-I-integratedRatioPlan-perimeter-fence-1",
+    "actualStem": "长方形长宽比3:2，宽8米，外围留3米门洞。围栏板每块2米，可裁剪，余料可跨边拼用。单块15元，5块装70元。另需4个角柱，每个6元。最少总费用多少元？ 🔊",
+    "usedWrongPrerequisite": "270",
+    "h1Snapshot": "- main:\n  - paragraph: 第 1 / 1 题 · 挑战\n  - heading \"尺寸与采购规划\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"长方形长宽比3:2，宽8米，外围留3米门洞。围栏板每块2米，可裁剪，余料可跨边拼用。单块15元，5块装70元。另需4个角柱，每个6元。最少总费用多少元？ 朗读题目及图表条件\" [level=2]:\n      - text: 长方形长宽比3:2，宽8米，外围留3米门洞。围栏板每块2米，可裁剪，余料可跨边拼用。单块15元，5块装70元。另需4个角柱，每个6元。最少总费用多少元？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"查看已用提示\" [expanded]\n    - paragraph: 先选择已学工具，把题给条件与最终目标连接起来；不急着计算所有数字。\n    - button \"朗读第1条提示\": 🔊 朗读提示 1\n    - figure \"只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。\":\n      - img \"只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。\": 长3份；宽2份 周长 ? 米；宽 8 米 门洞 3 米\n      - text: 只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。\n    - button \"停止朗读\"\n    - button \"收起提示\"\n    - button \"下一条提示\"\n    - text: 最终答案\n    - textbox \"最终答案\":\n      - /placeholder: 填写精确数值\n      - text: \"270\"\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - status: 这次还没答对。你得到的是 270。当前求的是边界长度还是覆盖面积？检查转角、重叠和被移除的部分。\n    - button \"自己画一张关系草图\"\n    - button \"整理条件 / 画一画\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"比较条件变化\"\n    - button \"单独做变式\"\n  - heading \"这次卡在哪里？\" [level=3]\n  - paragraph: 读题和数学想法可以分别记录。\n  - button \"有字不认识\"\n  - button \"没有找清条件\"\n  - button \"读懂了，还在想解法\"",
+    "h1Relevant": [
+      "长方形长宽比3:2，宽8米，外围留3米门洞。围栏板每块2米，可裁剪，余料可跨边拼用。单块15元，5块装70元。另需4个角柱，每个6元。最少总费用多少元？ 🔊",
+      "查看已用提示",
+      "先选择已学工具，把题给条件与最终目标连接起来；不急着计算所有数字。",
+      "🔊 朗读提示 1",
+      "门洞 3 米",
+      "只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。",
+      "收起提示",
+      "下一条提示",
+      "这次还没答对。你得到的是 270。当前求的是边界长度还是覆盖面积？检查转角、重叠和被移除的部分。"
+    ],
+    "h2Snapshot": "- main:\n  - paragraph: 第 1 / 1 题 · 挑战\n  - heading \"尺寸与采购规划\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"长方形长宽比3:2，宽8米，外围留3米门洞。围栏板每块2米，可裁剪，余料可跨边拼用。单块15元，5块装70元。另需4个角柱，每个6元。最少总费用多少元？ 朗读题目及图表条件\" [level=2]:\n      - text: 长方形长宽比3:2，宽8米，外围留3米门洞。围栏板每块2米，可裁剪，余料可跨边拼用。单块15元，5块装70元。另需4个角柱，每个6元。最少总费用多少元？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"查看已用提示\" [expanded]\n    - paragraph: 先选择已学工具，把题给条件与最终目标连接起来；不急着计算所有数字。\n    - button \"朗读第1条提示\": 🔊 朗读提示 1\n    - paragraph: 比较可行性、整体和整包限制，保留合法方案后再判断最少。\n    - button \"朗读第2条提示\": 🔊 朗读提示 2\n    - figure \"只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。\":\n      - img \"只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。\": 长3份；宽2份 周长 ? 米；宽 8 米 门洞 3 米\n      - text: 只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。\n    - button \"停止朗读\"\n    - button \"收起提示\"\n    - status: 提示已全部展开，可以回看和朗读。\n    - text: 最终答案\n    - textbox \"最终答案\":\n      - /placeholder: 填写精确数值\n      - text: \"270\"\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - status: 这次还没答对。你得到的是 270。当前求的是边界长度还是覆盖面积？检查转角、重叠和被移除的部分。\n    - button \"自己画一张关系草图\"\n    - button \"整理条件 / 画一画\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"比较条件变化\"\n    - button \"单独做变式\"\n  - heading \"这次卡在哪里？\" [level=3]\n  - paragraph: 读题和数学想法可以分别记录。\n  - button \"有字不认识\"\n  - button \"没有找清条件\"\n  - button \"读懂了，还在想解法\"",
+    "h2AddedLines": [
+      "比较可行性、整体和整包限制，保留合法方案后再判断最少。",
+      "🔊 朗读提示 2",
+      "提示已全部展开，可以回看和朗读。"
+    ],
+    "markerAfter": {
+      "mode": "release",
+      "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+    },
+    "errors": [],
+    "result": "ACTUAL_ORIGINAL_INTEGRATED_0008_H1_H2_OBSERVED",
+    "endedUTC": "2026-12-11T07:54:23.288458+00:00"
+  }
+}
