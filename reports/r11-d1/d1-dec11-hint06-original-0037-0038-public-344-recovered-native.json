@@ -1,0 +1,403 @@
+{
+  "scope": "Formal #344 original HINT06 0037/0038 targeted public acceptance only; 4 fresh isolated Chromium/WebKit contexts, no candidate repeat, no unrelated cases, no whole contract signoff.",
+  "formal": "7b15286c42cf0c10ad31835c2fba74a7f749c25a",
+  "deployedCandidate": "81275e9a9fd7c456e600fda35b4aaa15f1988b0b",
+  "existingOfficialG1": "48745070530",
+  "existingControlledPages": "48745170981",
+  "existingCandidateIndependent": "b0762450f23eaa99299ef767a3865b14665d6b39",
+  "supersedesPublicRuntimeHoldOnly": "31458ad018c318a7c0d2e861e69b7c30d3f4289f",
+  "method": "True public HTTPS original linked QA route, Chromium/WebKit serial in the recovered environment. Playwright waited for real app readiness and used visible native test controls and keyboard actions, no request override or learner-state injection. Both release markers and actual browser response body SHA verified. Old renderer/timeout attempts remain retained and are not claimed as passes; incomplete pre-target local harness steps were excluded.",
+  "independentOracle": {
+    "formula": "4! × C(5,4) × 4! = 2880, using four distinct odd orders, distinct nonadjacent even gaps, and four distinct even orders",
+    "numeric": 2880
+  },
+  "noMainSubmission": true,
+  "result": "PASS_4_OF_4_INDEPENDENT_PUBLIC_EXACT_ASSERTIONS",
+  "wholeContractDelta": 0,
+  "nativeRecords": [
+    {
+      "case": "0037",
+      "engine": "chromium",
+      "version": "153.0.8010.0",
+      "utc": [
+        "2026-12-11T09:27:38.903284+00:00",
+        "2026-12-11T09:28:29.275946+00:00"
+      ],
+      "officialBeforeAfter": {
+        "mode": "release",
+        "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+      },
+      "qaEntry": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+        "http": 200,
+        "bodySHA256": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f"
+      },
+      "actualNetworkModule": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json",
+        "http": 200,
+        "bodySHA256": "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+      },
+      "question": "把 1 到 8 这些不同的数字排成一行，要求任何两个偶数都不相邻。共有多少种排列？ 🔊",
+      "mainObservedOptions": [
+        "2881",
+        "2879",
+        "2878",
+        "2880",
+        "2883"
+      ],
+      "exactTerminal": "target",
+      "prerequisites": [
+        {
+          "stage": "odd-count",
+          "typed": "4"
+        },
+        {
+          "stage": "odd-choice-1",
+          "typed": "4"
+        },
+        {
+          "stage": "odd-choice-2",
+          "typed": "3"
+        },
+        {
+          "stage": "odd-choice-3",
+          "typed": "2"
+        },
+        {
+          "stage": "odd-choice-4",
+          "typed": "1"
+        },
+        {
+          "stage": "odd-orders",
+          "typed": "24"
+        },
+        {
+          "stage": "gaps",
+          "typed": "5"
+        },
+        {
+          "stage": "gap-selection",
+          "typed": "5"
+        },
+        {
+          "stage": "even-choice-1",
+          "typed": "4"
+        },
+        {
+          "stage": "even-choice-2",
+          "typed": "3"
+        },
+        {
+          "stage": "even-choice-3",
+          "typed": "2"
+        },
+        {
+          "stage": "even-choice-4",
+          "typed": "1"
+        },
+        {
+          "stage": "even-orders",
+          "typed": "24"
+        }
+      ],
+      "wrong": "576",
+      "sameTerminalWrongRejected": true,
+      "observedImmediateFeedback": "检查你是否把“首位必须是奇数”带进了原题。那是变式多加的限制；原题只要求偶数互不相邻。",
+      "observedH1": "每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？ 想想题干中哪条条件能帮助你。",
+      "observedH2": "排好奇数后，原题也可以在最左端的空隙放一个偶数。把左端用与不用都纳入考虑，再与奇数和偶数各自的顺序配对。",
+      "correctAccepted": "2880",
+      "noTerminalAnswerLeakBeforePositiveControl": true,
+      "rawBytes": 10173,
+      "rawSHA256": "22c7f27f57a5e55114b9364623ec75ce2071104850301623dc51b3e438efc4e9",
+      "rawGzipBase64": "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"
+    },
+    {
+      "case": "0038",
+      "engine": "chromium",
+      "version": "153.0.8010.0",
+      "utc": [
+        "2026-12-11T09:28:29.285865+00:00",
+        "2026-12-11T09:29:18.910913+00:00"
+      ],
+      "officialBeforeAfter": {
+        "mode": "release",
+        "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+      },
+      "qaEntry": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+        "http": 200,
+        "bodySHA256": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f"
+      },
+      "actualNetworkModule": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json",
+        "http": 200,
+        "bodySHA256": "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+      },
+      "question": "把 1 到 8 这些不同的数字排成一行，要求任何两个偶数都不相邻。共有多少种排列？ 🔊",
+      "mainObservedOptions": [
+        "2881",
+        "2878",
+        "2879",
+        "2880",
+        "2883"
+      ],
+      "exactTerminal": "target",
+      "prerequisites": [
+        {
+          "stage": "odd-count",
+          "typed": "4"
+        },
+        {
+          "stage": "odd-choice-1",
+          "typed": "4"
+        },
+        {
+          "stage": "odd-choice-2",
+          "typed": "3"
+        },
+        {
+          "stage": "odd-choice-3",
+          "typed": "2"
+        },
+        {
+          "stage": "odd-choice-4",
+          "typed": "1"
+        },
+        {
+          "stage": "odd-orders",
+          "typed": "24"
+        },
+        {
+          "stage": "gaps",
+          "typed": "5"
+        },
+        {
+          "stage": "gap-selection",
+          "typed": "5"
+        },
+        {
+          "stage": "even-choice-1",
+          "typed": "4"
+        },
+        {
+          "stage": "even-choice-2",
+          "typed": "3"
+        },
+        {
+          "stage": "even-choice-3",
+          "typed": "2"
+        },
+        {
+          "stage": "even-choice-4",
+          "typed": "1"
+        },
+        {
+          "stage": "even-orders",
+          "typed": "24"
+        }
+      ],
+      "wrong": "40320",
+      "sameTerminalWrongRejected": true,
+      "observedImmediateFeedback": "把所有排列都算进去时，会包括偶数相邻的排法。原题要求任何两个偶数都不相邻，这些排法要排除。",
+      "observedH1": "每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？ 想想题干中哪条条件能帮助你。",
+      "observedH2": "先排好奇数，再从它们两端和中间挑出不同的空隙，每个选中的空隙只放一个偶数。把选空隙的方法与奇数、偶数各自的顺序配对。",
+      "correctAccepted": "2880",
+      "noTerminalAnswerLeakBeforePositiveControl": true,
+      "rawBytes": 10211,
+      "rawSHA256": "42f2351850198f421cc0ff7c448bfc8cf398017c29f1e21c4d544f8d2f9dd489",
+      "rawGzipBase64": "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"
+    },
+    {
+      "case": "0037",
+      "engine": "webkit",
+      "version": "26.0",
+      "utc": [
+        "2026-12-11T09:29:19.510974+00:00",
+        "2026-12-11T09:30:08.318744+00:00"
+      ],
+      "officialBeforeAfter": {
+        "mode": "release",
+        "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+      },
+      "qaEntry": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+        "http": 200,
+        "bodySHA256": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f"
+      },
+      "actualNetworkModule": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json",
+        "http": 200,
+        "bodySHA256": "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+      },
+      "question": "把 1 到 8 这些不同的数字排成一行，要求任何两个偶数都不相邻。共有多少种排列？ 🔊",
+      "mainObservedOptions": [
+        "2881",
+        "2879",
+        "2883",
+        "2880",
+        "2878"
+      ],
+      "exactTerminal": "target",
+      "prerequisites": [
+        {
+          "stage": "odd-count",
+          "typed": "4"
+        },
+        {
+          "stage": "odd-choice-1",
+          "typed": "4"
+        },
+        {
+          "stage": "odd-choice-2",
+          "typed": "3"
+        },
+        {
+          "stage": "odd-choice-3",
+          "typed": "2"
+        },
+        {
+          "stage": "odd-choice-4",
+          "typed": "1"
+        },
+        {
+          "stage": "odd-orders",
+          "typed": "24"
+        },
+        {
+          "stage": "gaps",
+          "typed": "5"
+        },
+        {
+          "stage": "gap-selection",
+          "typed": "5"
+        },
+        {
+          "stage": "even-choice-1",
+          "typed": "4"
+        },
+        {
+          "stage": "even-choice-2",
+          "typed": "3"
+        },
+        {
+          "stage": "even-choice-3",
+          "typed": "2"
+        },
+        {
+          "stage": "even-choice-4",
+          "typed": "1"
+        },
+        {
+          "stage": "even-orders",
+          "typed": "24"
+        }
+      ],
+      "wrong": "576",
+      "sameTerminalWrongRejected": true,
+      "observedImmediateFeedback": "检查你是否把“首位必须是奇数”带进了原题。那是变式多加的限制；原题只要求偶数互不相邻。",
+      "observedH1": "每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？ 想想题干中哪条条件能帮助你。",
+      "observedH2": "排好奇数后，原题也可以在最左端的空隙放一个偶数。把左端用与不用都纳入考虑，再与奇数和偶数各自的顺序配对。",
+      "correctAccepted": "2880",
+      "noTerminalAnswerLeakBeforePositiveControl": true,
+      "rawBytes": 10171,
+      "rawSHA256": "145f57e8d5600fd62f6fd0eb3cf3d375b980b4da45452fddbba412192b93a770",
+      "rawGzipBase64": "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"
+    },
+    {
+      "case": "0038",
+      "engine": "webkit",
+      "version": "26.0",
+      "utc": [
+        "2026-12-11T09:30:08.327062+00:00",
+        "2026-12-11T09:31:02.999843+00:00"
+      ],
+      "officialBeforeAfter": {
+        "mode": "release",
+        "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+      },
+      "qaEntry": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+        "http": 200,
+        "bodySHA256": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f"
+      },
+      "actualNetworkModule": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json",
+        "http": 200,
+        "bodySHA256": "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+      },
+      "question": "把 1 到 8 这些不同的数字排成一行，要求任何两个偶数都不相邻。共有多少种排列？ 🔊",
+      "mainObservedOptions": [
+        "2881",
+        "2883",
+        "2879",
+        "2878",
+        "2880"
+      ],
+      "exactTerminal": "target",
+      "prerequisites": [
+        {
+          "stage": "odd-count",
+          "typed": "4"
+        },
+        {
+          "stage": "odd-choice-1",
+          "typed": "4"
+        },
+        {
+          "stage": "odd-choice-2",
+          "typed": "3"
+        },
+        {
+          "stage": "odd-choice-3",
+          "typed": "2"
+        },
+        {
+          "stage": "odd-choice-4",
+          "typed": "1"
+        },
+        {
+          "stage": "odd-orders",
+          "typed": "24"
+        },
+        {
+          "stage": "gaps",
+          "typed": "5"
+        },
+        {
+          "stage": "gap-selection",
+          "typed": "5"
+        },
+        {
+          "stage": "even-choice-1",
+          "typed": "4"
+        },
+        {
+          "stage": "even-choice-2",
+          "typed": "3"
+        },
+        {
+          "stage": "even-choice-3",
+          "typed": "2"
+        },
+        {
+          "stage": "even-choice-4",
+          "typed": "1"
+        },
+        {
+          "stage": "even-orders",
+          "typed": "24"
+        }
+      ],
+      "wrong": "40320",
+      "sameTerminalWrongRejected": true,
+      "observedImmediateFeedback": "把所有排列都算进去时，会包括偶数相邻的排法。原题要求任何两个偶数都不相邻，这些排法要排除。",
+      "observedH1": "每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？ 想想题干中哪条条件能帮助你。",
+      "observedH2": "先排好奇数，再从它们两端和中间挑出不同的空隙，每个选中的空隙只放一个偶数。把选空隙的方法与奇数、偶数各自的顺序配对。",
+      "correctAccepted": "2880",
+      "noTerminalAnswerLeakBeforePositiveControl": true,
+      "rawBytes": 10209,
+      "rawSHA256": "e7e7e5069fbb57222dc4df2ea14fd62b60753d5fbc03593e6ae14dbcac5b9132",
+      "rawGzipBase64": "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"
+    }
+  ]
+}
