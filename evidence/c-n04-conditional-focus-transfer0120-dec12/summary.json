@@ -1,0 +1,50 @@
+{
+  "scope": "RC70 §8.3 conditional-sampling/wrong-whole, FB03, RC72 original transfer-0120 conditionalBalls seed1/rev3",
+  "frozenSource": "transfer:0120:teaching_review",
+  "sourceSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+  "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+  "independentOracle": {
+    "red": 6,
+    "blue": 6,
+    "targetRedPairs": 15,
+    "oldWholeRedOrMixed": 51,
+    "changedWholeSameColourRedOrBlue": 30,
+    "originalOldValueWrongInVariation": "5/17",
+    "correctOnlyForVariation": "1/2"
+  },
+  "observed": [
+    {
+      "browser": "chromium",
+      "version": "153.0.8010.0",
+      "scope": "variation:condition-transfer",
+      "goal": "conditionalBalls:variation:both-red-probability",
+      "wrong": "这次还没答对。附加条件留下了哪些同色球对？分子与分母都应来自这个新样本范围。",
+      "right": "✓ 变式答案正确。",
+      "checks": {
+        "alignedToSameColour": true,
+        "doesNotReapplyOldWhole": true,
+        "allowsNeutralCorrectionNoCausalAttribution": true,
+        "noNumericFinalLeak": true
+      },
+      "mainAttempts": 0
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "scope": "variation:condition-transfer",
+      "goal": "conditionalBalls:variation:both-red-probability",
+      "wrong": "这次还没答对。附加条件留下了哪些同色球对？分子与分母都应来自这个新样本范围。",
+      "right": "✓ 变式答案正确。",
+      "checks": {
+        "alignedToSameColour": true,
+        "doesNotReapplyOldWhole": true,
+        "allowsNeutralCorrectionNoCausalAttribution": true,
+        "noNumericFinalLeak": true
+      },
+      "mainAttempts": 0
+    }
+  ],
+  "boundary": "Native real teaching UI on pinned shipped Git bytes via localhost. Reuse old whole result as this variation’s intentional stale input, never submit main and never attribute unique learner cause from number. No live public or whole signoff.",
+  "overallOutcome": "No wrong-whole scope defect at this test. A safe old-value fallback asks which pairs compose this same-color whole without guessing the learner’s reasoning or disclosing 1/2. The RC70 fixed weighted removal identity remains separately unavailable, and this exercise is no substitute."
+}

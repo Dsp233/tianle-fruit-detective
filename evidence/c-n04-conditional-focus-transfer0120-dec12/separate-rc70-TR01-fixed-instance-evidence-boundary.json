@@ -1,0 +1,50 @@
+{
+  "integratedRawArtifactId": 12056111619,
+  "workflow": 38923543357,
+  "artifactSHA256": "2eb2adaa895a46ba3635e3dc476326794df93e91a0689b5acded3bb4ebb4b663",
+  "sourceArchiveSHA256": "a8407a1579bae2683583ebe182d1d7ffa4a2a39dad71498c06a1a1df9e9878ca",
+  "buildId": "25d0721de6fb8b9ca0ff44f85782056899f59b947e510ac8800a0e9767a2fc10",
+  "developerStatus": "PASS",
+  "integratedJson": "cases/core/test_rc70_integrated/attempt-1/evidence/integrated.json",
+  "integratedSHA256": "f65615761ba65b39c816a3e434db2c3c5499bbc48b8f043d2ed651610e4c3e38",
+  "boundTestSHA256": "1bababe08adc0894e08eaeab7cce329817fb4eff17b36fa292a235fc597ee6ea",
+  "resultJsonSHA256": "abb6807de37d806664cadda32880cf2ff10fa68dda37f9c4840476ca78d501b7",
+  "weightedResultCount": 131,
+  "weightedMinima": {
+    "1": 65,
+    "2": 66
+  },
+  "weightedSeed1": {
+    "caseId": "weighted-removal/1",
+    "status": "PASS",
+    "actual": {
+      "minimum": 2,
+      "oldReplay": true
+    }
+  },
+  "allWeightedRows": true,
+  "actualFixedRows": [
+    {
+      "caseId": "fixed-example/mean-admission",
+      "status": "PASS",
+      "actual": 324
+    },
+    {
+      "caseId": "fixed-example/score-training",
+      "status": "PASS",
+      "actual": 52
+    },
+    {
+      "caseId": "fixed-example/length-border",
+      "status": "PASS",
+      "actual": 375
+    },
+    {
+      "caseId": "fixed-example/perimeter-fence",
+      "status": "PASS",
+      "actual": 294
+    }
+  ],
+  "documentBoundary": "RC70 §9.6 older fixed story red12 at 60, blue18 at 80, <=70, expected6. None of the archived actual fixed or weighted rows addresses it. Current scope 0034 is a different case, not surrogate.",
+  "normalPathProof": "Published weighted generator draws red in {1,2,3}, blue=red+1+r(2), target midpoint. For distinct scores h>l, (r*l+b*h-h*k)/(r+b-k) <= (h+l)/2 iff k>=b-r (for positive remainder). So normal existing configuration cannot reach k=6 or 12/18 via seed. Other integrated 12/18 is not this same task or outcome. No supported normal exact fixture or real independent per-case receipt found in the inspected original RC70 release archive; this is no claim none exists elsewhere."
+}

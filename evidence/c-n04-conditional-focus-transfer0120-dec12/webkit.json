@@ -1,0 +1,197 @@
+{
+  "engine": "webkit",
+  "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+  "target": "RC70 §8.3 conditional-sampling/wrong-whole, FB03, RC72 original transfer-0120 conditionalBalls seed1/rev3",
+  "worksheet": "transfer:0120:teaching_review",
+  "worksheetSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+  "boundary": "Native real teaching UI on pinned shipped Git bytes via localhost. Reuse old whole result as this variation’s intentional stale input, never submit main and never attribute unique learner cause from number. No live public or whole signoff.",
+  "started": "2026-12-11T16:25:06.763477+00:00",
+  "errors": [],
+  "version": "26.0",
+  "QAEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+  "actuallyLoadedModule": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+  "mainStem": "袋中 6 个红球、6 个蓝球，不放回随机取两个，每一对具体球等可能。已知至少有一个红球，两个都是红球的概率是多少？ 🔊",
+  "independentOracle": {
+    "red": 6,
+    "blue": 6,
+    "targetRedPairs": 15,
+    "oldWholeRedOrMixed": 51,
+    "changedWholeSameColourRedOrBlue": 30,
+    "originalOldValueWrongInVariation": "5/17",
+    "correctOnlyForVariation": "1/2"
+  },
+  "variantStem": "若改为已知两个颜色相同，两个都是红球的概率是多少？ 🔊",
+  "variantColdAX": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 若改为已知两个颜色相同，两个都是红球的概率是多少？\n    - button \"朗读变式\": 🔊\n  - button \"提示\"\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+  "before": {
+    "taskId": "COMP-6411C93D",
+    "recipe": {
+      "engine": 3,
+      "familyId": "conditionalBalls",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "mode": "independent",
+    "variation": {
+      "id": "variation:condition-transfer",
+      "goal": "conditionalBalls:variation:both-red-probability",
+      "model": "sample-space",
+      "math": {
+        "red": 6,
+        "blue": 6,
+        "draws": 2,
+        "replacement": false,
+        "condition": "same-color"
+      },
+      "currentInput": "",
+      "result": null,
+      "answer": "editing",
+      "hints": []
+    },
+    "main": {
+      "scope": "main",
+      "goal": "conditionalBalls:main:target",
+      "hints": [],
+      "answer": "editing",
+      "submissionKey": null,
+      "attempts": 0
+    },
+    "attempts": []
+  },
+  "wrong": {
+    "feedback": "这次还没答对。附加条件留下了哪些同色球对？分子与分母都应来自这个新样本范围。",
+    "status": "needs_revision",
+    "ax": "- status: 这次还没答对。附加条件留下了哪些同色球对？分子与分母都应来自这个新样本范围。",
+    "record": {
+      "taskId": "COMP-6411C93D",
+      "recipe": {
+        "engine": 3,
+        "familyId": "conditionalBalls",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "mode": "independent",
+      "variation": {
+        "id": "variation:condition-transfer",
+        "goal": "conditionalBalls:variation:both-red-probability",
+        "model": "sample-space",
+        "math": {
+          "red": 6,
+          "blue": 6,
+          "draws": 2,
+          "replacement": false,
+          "condition": "same-color"
+        },
+        "currentInput": "5/17",
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "附加条件留下了哪些同色球对？分子与分母都应来自这个新样本范围。",
+          "scopeId": "variation:condition-transfer",
+          "goalId": "conditionalBalls:variation:both-red-probability",
+          "input": "5/17",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"D03\\\"],\\\"family\\\":\\\"conditionalBalls\\\",\\\"math\\\":{\\\"red\\\":6,\\\"blue\\\":6}}\",\"variation\":\"condition-transfer\"}"
+        },
+        "answer": "incorrect",
+        "hints": []
+      },
+      "main": {
+        "scope": "main",
+        "goal": "conditionalBalls:main:target",
+        "hints": [],
+        "answer": "editing",
+        "submissionKey": null,
+        "attempts": 0
+      },
+      "attempts": [
+        {
+          "input": "5/17",
+          "scope": "variation:condition-transfer",
+          "goal": "conditionalBalls:variation:both-red-probability",
+          "correct": false,
+          "independent": true,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797006308964:COMP-6411C93D\",\"variation:condition-transfer\",1,\"5/17\",0]"
+        }
+      ]
+    }
+  },
+  "classificationChecks": {
+    "alignedToSameColour": true,
+    "doesNotReapplyOldWhole": true,
+    "allowsNeutralCorrectionNoCausalAttribution": true,
+    "noNumericFinalLeak": true
+  },
+  "right": {
+    "feedback": "✓ 变式答案正确。",
+    "status": "correct",
+    "ax": "- status: ✓ 变式答案正确。",
+    "record": {
+      "taskId": "COMP-6411C93D",
+      "recipe": {
+        "engine": 3,
+        "familyId": "conditionalBalls",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "mode": "independent",
+      "variation": {
+        "id": "variation:condition-transfer",
+        "goal": "conditionalBalls:variation:both-red-probability",
+        "model": "sample-space",
+        "math": {
+          "red": 6,
+          "blue": 6,
+          "draws": 2,
+          "replacement": false,
+          "condition": "same-color"
+        },
+        "currentInput": "1/2",
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:condition-transfer",
+          "goalId": "conditionalBalls:variation:both-red-probability",
+          "input": "1/2",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"D03\\\"],\\\"family\\\":\\\"conditionalBalls\\\",\\\"math\\\":{\\\"red\\\":6,\\\"blue\\\":6}}\",\"variation\":\"condition-transfer\"}"
+        },
+        "answer": "correct",
+        "hints": []
+      },
+      "main": {
+        "scope": "main",
+        "goal": "conditionalBalls:main:target",
+        "hints": [],
+        "answer": "editing",
+        "submissionKey": null,
+        "attempts": 0
+      },
+      "attempts": [
+        {
+          "input": "5/17",
+          "scope": "variation:condition-transfer",
+          "goal": "conditionalBalls:variation:both-red-probability",
+          "correct": false,
+          "independent": true,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797006308964:COMP-6411C93D\",\"variation:condition-transfer\",1,\"5/17\",0]"
+        },
+        {
+          "input": "1/2",
+          "scope": "variation:condition-transfer",
+          "goal": "conditionalBalls:variation:both-red-probability",
+          "correct": true,
+          "independent": false,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797006308964:COMP-6411C93D\",\"variation:condition-transfer\",2,\"1/2\",0]"
+        }
+      ]
+    }
+  },
+  "verdict": "CHANGED_SAME_COLOUR_WHOLE_APPLIED_IN_REAL_VARIATION",
+  "end": "2026-12-11T16:25:09.606924+00:00"
+}
