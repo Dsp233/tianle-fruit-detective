@@ -1,0 +1,77 @@
+{
+  "contract": "V12-MATH-04",
+  "original": {
+    "source": "RC72_Muse_Test_Engineering_V1.0/ledgers/integrated-misconceptions-8.csv",
+    "sourceSHA256": "d949f58fa97e74808f351dd9b2c5deb45e0c14782efb7fb08fb71fd0b34a5681",
+    "sourceCommit": "d3c6bdd63defafd5c5a98bebe5cdd1b746864ed9",
+    "originalCsvRow": 5,
+    "wrong": 48,
+    "misconception": "忽略三人班最多2组：3组可增加90分、费用48，但不合法",
+    "diagnosticTarget": "比较前核对三人班上限（最多两组）和同一人不能同时报名两种班，不能直接给最优方案或最终费用。"
+  },
+  "status": "SCOPED_PUBLIC_0004_H2_TEST_OBSERVED_TARGETED_CONSTRAINTS_MISSING",
+  "case": "integrated_misconceptions-0004",
+  "engine": "WebKit",
+  "entry": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=integratedWeightedPlan&configuration=score-training&seed=1&generatorRevision=5",
+  "startedUTC": "2026-12-11T09:38:57.789262+00:00",
+  "scope": "Old exact wrong/correct/refresh accepted independently in e78f619c. This run only new first wrong48 and actual H2 in a new clean supported learner test profile; no right52 re-submit, no reload or other case.",
+  "browserVersion": "26.0",
+  "before": {
+    "http": 200,
+    "value": {
+      "mode": "release",
+      "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+    }
+  },
+  "entryHTTP": 200,
+  "actualQAHash": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f",
+  "fixture": "已加载 integratedWeightedPlan · score-training · seed 1 · 生成版本 5 · COMP-I-integratedWeightedPlan-score-training-1",
+  "frozenFullQuestion": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+  "after": {
+    "http": 200,
+    "value": {
+      "mode": "release",
+      "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+    }
+  },
+  "runtimeActualHashes": {
+    "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de.json": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de",
+    "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json": "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+  },
+  "pageErrors": [],
+  "observedImmediate": "这次还没答对。你得到的是 48。这个数表示总量、每人量还是位置？先核对参与的人数或项数。",
+  "firstHintText": "先选择已学工具，把题给条件与最终目标连接起来；不急着计算所有数字。",
+  "secondHintText": "比较可行性、整体和整包限制，保留合法方案后再判断最少。",
+  "endUTC": "2026-12-11T09:39:42.194134+00:00",
+  "secondHintExplicitlyRendered": true,
+  "secondHintReceiptAX": [
+    "- paragraph: 比较可行性、整体和整包限制，保留合法方案后再判断最少。",
+    "- button \"朗读第2条提示\": 🔊 朗读提示 2",
+    "- figure \"比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。\":",
+    "- text: 比例代表2份与3份，不是实际人数；总人数30，各队实际人数由你求。"
+  ],
+  "raw": {
+    "format": "gzip+base64 UTF-8 JSON actual native UI/AX and version / hash observations",
+    "bytes": 13439,
+    "sha256": "c1df0bc25a62c50263ac5d6f27051ec7fa70727c1d443006285f8d0a4fc23dc8",
+    "data": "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"
+  },
+  "decision": {
+    "wrong48ActuallyRejected": true,
+    "sourceOriginalH2ActuallyOpened": true,
+    "H2StatesAtMostTwoGroups": false,
+    "H2StatesNoDuplicateLearner": false,
+    "questionStemStatesBothButNotHintEvidence": true,
+    "knownCorrect52NotLeakedAndNotReSubmitted": true,
+    "noDuplicateReloadOrGradingChecks": true,
+    "oneBrowserOnly": true,
+    "noClaimForCandidate429cOrFormalAfterMarkerChange": true
+  },
+  "preservedHistorical": {
+    "receipt": "e78f619c71f498ad5d95d8718a76f4bcdd5e720b",
+    "blob": "351211fab167b59980b6a96a03c95ac7d920bb35",
+    "release": "8ef96ac02c570797b69de7dd439784c18238866c",
+    "scope": "Real Chromium/WebKit exact 48 wrong and 52 correct, attempt IDs and graphic/AX before and after both refreshes. Inherited only; not duplicated."
+  },
+  "wholeSignoffDelta": 0
+}
