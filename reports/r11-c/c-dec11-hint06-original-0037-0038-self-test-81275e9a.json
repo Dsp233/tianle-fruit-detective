@@ -1,0 +1,163 @@
+{
+  "scope": "Exact original HINT06 0037/0038, COMP-229AE65B parityPermutations first-odd-transfer seed1/rev4, ordinary original main same-quantity terminal only. No modification to variant, correct answer, options, original H1 or original 0035/0036.",
+  "status": "C_WAITING_FOR_WEBKIT_ENVIRONMENT",
+  "base": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+  "candidate": "81275e9a9fd7c456e600fda35b4aaa15f1988b0b",
+  "tree": "9b5f27331ef9bbdbd856a2c23e94dd2cacd857f2",
+  "modifiedArtifacts": [
+    {
+      "n": 18882,
+      "sha": "e3fe7c5dfb186898d00026ccf21431ff903bc49f",
+      "path": "amc8/index.html"
+    },
+    {
+      "n": 109505,
+      "sha": "99ed5b9a12d1098bcf90acc1931303574e0ebbde",
+      "path": "assets/final-integration/0360f8645cec55063a43d2f1a8aaba7fe08d23e7793b34ea6b15f20ab798c4e9.json"
+    },
+    {
+      "n": 88577,
+      "sha": "e20495a0334cefc92eaac2fa97dd5f6418bf6401",
+      "path": "assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json"
+    },
+    {
+      "n": 87497,
+      "sha": "c1072861c32b9f1ecae1816b37c4905c98d4d1f3",
+      "path": "assets/final-integration/2b9fe1a3148c2311dee61969eed1bfceeaa1b2d670064f1cecc1a3db77ddb668.json"
+    },
+    {
+      "n": 19011,
+      "sha": "159a1392133b0061457bfe89d8ce32c3b3077f77",
+      "path": "index.html"
+    },
+    {
+      "n": 17957,
+      "sha": "44015306aa2523c320601b3566316b64efb0e422",
+      "path": "qa/index.html"
+    },
+    {
+      "n": 17528,
+      "sha": "d5d78fde0b06b88408ab88de8869088f976bda47",
+      "path": "qa/normal/index.html"
+    },
+    {
+      "n": 18882,
+      "sha": "e3fe7c5dfb186898d00026ccf21431ff903bc49f",
+      "path": "source/index.html"
+    }
+  ],
+  "independentBaseline": {
+    "original0037Both": "0feda3452472d0e6dbfc3bc093488b4e8e0c71af",
+    "original0038Chromium": "0659972d8caecd04d11826956a607a2c95507a14",
+    "original0038WebKitUnavailable": "ae3744ade2cf116360d13615cfe16dee2044d01e",
+    "notes": "The baseline's WebKit run reached HTTP 200 but did not reach teaching interaction; neither a pass nor a demonstrated scoring defect in that engine."
+  },
+  "selfTest": {
+    "chromium": {
+      "status": "PASS",
+      "assertions": "Each real input rejected, distinct case-bound immediate and H2 selected without final answer, original H1, main question/options and accepted correct 2880 preserved.",
+      "completed": [
+        {
+          "case": "0037",
+          "engine": "chromium",
+          "version": "153.0.8010.0",
+          "started": "2026-12-11T07:16:37.928169+00:00",
+          "pageErrors": [],
+          "requestFailures": [],
+          "qaHash": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f",
+          "identity": {
+            "id": "COMP-229AE65B",
+            "recipe": {
+              "engine": 3,
+              "familyId": "parityPermutations",
+              "seed": 1,
+              "generatorRevision": 4,
+              "configurationId": "first-odd-transfer"
+            },
+            "math": {
+              "n": 8,
+              "configurationId": "first-odd-transfer",
+              "transferConstraint": "first-odd"
+            }
+          },
+          "actualModuleHashes": [
+            "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+          ],
+          "mainOptions": [
+            "2881",
+            "2879",
+            "2880",
+            "2878",
+            "2883"
+          ],
+          "wrong": "576",
+          "feedback": "检查你是否把“首位必须是奇数”带进了原题。那是变式多加的限制；原题只要求偶数互不相邻。",
+          "rejected": true,
+          "H1": "我的数量关系\n1到题目上限的奇数有几个？（你的确认）\n4\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n奇数排好后，两端和中间共几个空隙？（你的确认）\n5\n给空隙编号，递增列全 4 个不同空隙的选择，有几种\n？（你的确认）\n5\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？ 想想题干中哪条条件能帮助你。\n\n检查你是否把“首位必须是奇数”带进了原题。那是变式多加的限制；原题只要求偶数互不相邻。\n\n重新建图收起，保留草稿",
+          "H2": "我的数量关系\n1到题目上限的奇数有几个？（你的确认）\n4\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n奇数排好后，两端和中间共几个空隙？（你的确认）\n5\n给空隙编号，递增列全 4 个不同空隙的选择，有几种\n？（你的确认）\n5\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n排好奇数后，原题也可以在最左端的空隙放一个偶数。把左端用与不用都纳入考虑，再与奇数和偶数各自的顺序配对。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n检查你是否把“首位必须是奇数”带进了原题。那是变式多加的限制；原题只要求偶数互不相邻。\n\n重新建图收起，保留草稿",
+          "correct": true
+        },
+        {
+          "case": "0038",
+          "engine": "chromium",
+          "version": "153.0.8010.0",
+          "started": "2026-12-11T07:16:00.940621+00:00",
+          "pageErrors": [],
+          "requestFailures": [],
+          "qaHash": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f",
+          "identity": {
+            "id": "COMP-229AE65B",
+            "recipe": {
+              "engine": 3,
+              "familyId": "parityPermutations",
+              "seed": 1,
+              "generatorRevision": 4,
+              "configurationId": "first-odd-transfer"
+            },
+            "math": {
+              "n": 8,
+              "configurationId": "first-odd-transfer",
+              "transferConstraint": "first-odd"
+            }
+          },
+          "actualModuleHashes": [
+            "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+          ],
+          "mainOptions": [
+            "2883",
+            "2879",
+            "2878",
+            "2880",
+            "2881"
+          ],
+          "wrong": "40320",
+          "feedback": "把所有排列都算进去时，会包括偶数相邻的排法。原题要求任何两个偶数都不相邻，这些排法要排除。",
+          "rejected": true,
+          "H1": "我的数量关系\n1到题目上限的奇数有几个？（你的确认）\n4\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n奇数排好后，两端和中间共几个空隙？（你的确认）\n5\n给空隙编号，递增列全 4 个不同空隙的选择，有几种\n？（你的确认）\n5\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？ 想想题干中哪条条件能帮助你。\n\n把所有排列都算进去时，会包括偶数相邻的排法。原题要求任何两个偶数都不相邻，这些排法要排除。\n\n重新建图收起，保留草稿",
+          "H2": "我的数量关系\n1到题目上限的奇数有几个？（你的确认）\n4\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n奇数排好后，两端和中间共几个空隙？（你的确认）\n5\n给空隙编号，递增列全 4 个不同空隙的选择，有几种\n？（你的确认）\n5\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n先排好奇数，再从它们两端和中间挑出不同的空隙，每个选中的空隙只放一个偶数。把选空隙的方法与奇数、偶数各自的顺序配对。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n把所有排列都算进去时，会包括偶数相邻的排法。原题要求任何两个偶数都不相邻，这些排法要排除。\n\n重新建图收起，保留草稿",
+          "correct": true
+        }
+      ],
+      "earlierEnvAttempt": "Chromium renderer crashed or timed out before verified interaction; successful 0038 was retained while only missing 0037 retried."
+    },
+    "webkit": {
+      "status": "NOT_EXECUTED_AT_ASSERTION_LEVEL",
+      "attempts": [
+        {
+          "version": "26.5",
+          "observed": "Runner started but did not reach page operation; stopped after no progress. A follow-up using server wire verification isolated prior delay before opening a child page."
+        },
+        {
+          "version": "26.0",
+          "runtime": "paired Playwright, isolated profile, DMABUF renderer disabled; direct localhost candidate",
+          "observed": [
+            "0037 actual candidate HTML returned 200 before app question render; main-question wait expired after 60 seconds; no page errors or request failure before that check.",
+            "0038 candidate HTML returned 200 before the session reached its external 175s timeout. No actual wrong-answer or correct-answer assertion ran for either."
+          ]
+        }
+      ],
+      "disposition": "Do not classify as WebKit pass, product wrong-score defect or regression. Preserve exact candidate; no policy registration, no product G1/Pages, no independent dispatch before C cross-browser acceptance."
+    }
+  },
+  "wholeContractDelta": 0
+}
