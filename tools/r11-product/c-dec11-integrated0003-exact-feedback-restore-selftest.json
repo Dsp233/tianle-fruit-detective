@@ -1,0 +1,603 @@
+{
+  "contract": "V12-MATH-04 integrated 0003 exact wrong-feedback reload only",
+  "candidate": {
+    "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+    "tree": "4b3a6cd97e00d6aed7b02fb61d758e3ae8f8b1ae",
+    "candidate": "d4aaf18551015dee9fe8c37a683e824a89f28c8f",
+    "branch": "codex/r11-c-integrated0003-exact-feedback-restore-dec11",
+    "blobs": [
+      {
+        "path": "amc8/index.html",
+        "n": 18882,
+        "sha": "dfbb8c0687a02206d8cc78dd10d37d157a00cf39",
+        "fileSHA256": "66117316e77806cc4037d4432e07914c474afbd8342249ac0f7ac8697772903f"
+      },
+      {
+        "path": "assets/final-integration/01791924fa864617bfa68664ca5e67ea814a6b9f2cb5fc516273d1c631859d54.json",
+        "n": 82241,
+        "sha": "30bce49539f21e1e923293b6d88246af5f9a6390",
+        "fileSHA256": "01791924fa864617bfa68664ca5e67ea814a6b9f2cb5fc516273d1c631859d54"
+      },
+      {
+        "path": "assets/final-integration/7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc.json",
+        "n": 90253,
+        "sha": "2999d24fd6088b78cbda7e08feb3a9c5207e1a82",
+        "fileSHA256": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+      },
+      {
+        "path": "assets/final-integration/823c0fc1a75b055d8ff23ecf6de9c0193ec57a08765ecbfcdd21bae3fc749779.json",
+        "n": 89241,
+        "sha": "a8658283edb985e1610a2c6aac5599e046fdfcea",
+        "fileSHA256": "823c0fc1a75b055d8ff23ecf6de9c0193ec57a08765ecbfcdd21bae3fc749779"
+      },
+      {
+        "path": "index.html",
+        "n": 19011,
+        "sha": "fc29524cb1a7111199edaca0a972a94917c131e5",
+        "fileSHA256": "2c895bcf12f16b538dc6283396ab1122eb1115148d4902504f425628dec5620b"
+      },
+      {
+        "path": "qa/index.html",
+        "n": 17957,
+        "sha": "1cdfa593438b4eb3068a8898b420e6728746ac4c",
+        "fileSHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a"
+      },
+      {
+        "path": "qa/normal/index.html",
+        "n": 17528,
+        "sha": "d269c8ff824d310305878d6f37de1548b930c7d7",
+        "fileSHA256": "158da227e2559f0bd7203942fce2bf6e3fa3fa7b0d6a47fd4236edb105a9b734"
+      },
+      {
+        "path": "source/index.html",
+        "n": 18882,
+        "sha": "dfbb8c0687a02206d8cc78dd10d37d157a00cf39",
+        "fileSHA256": "66117316e77806cc4037d4432e07914c474afbd8342249ac0f7ac8697772903f"
+      }
+    ]
+  },
+  "originalPublishedFault": "73892af854fe190a9bc1d60dfd7d42fa1e06879f",
+  "rootCause": "Saved wrong state is fed through topicRestoreState which used common directed feedback instead of the exact integrated miss helper used by initial submission. Root cause is restoration text routing, not storage, value, grading, or lost attempt identity.",
+  "scope": "One existing exact diagnostic derived anew for the same stored task and existing wrong attempt, guarded by task, canonical signature, session, goal, raw answer match, submission key, and prior wrong state. Do not trust saved prose. No schema changes or other source differences.",
+  "negative": "Separate clean profile left unsubmitted; actual reload stayed blank and no attempt/feedback appeared.",
+  "result": "Two real local candidate engines each exact wrong-refresh and untouched reload PASS. Same complete observed attempt object and visible text before/after; no duplicate attempts. Neither refreshed e.g. 0007 nor any earlier independently verified unrelated behavior.",
+  "reversibleStaticProof": {
+    "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+    "baseTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+    "source": "73892af854fe190a9bc1d60dfd7d42fa1e06879f",
+    "case": "integrated 0003 COMP-I-integratedWeightedPlan-score-training-1 seed1 rev5 score-training main wrong60; restore same stored exact attempt only",
+    "oldBlock": "  if(row.feedback?.ok===false){if(checked.recordAttempt&&!checked.ok){restoredFeedback={ok:false,status:'needs_revision'};restoredFeedback.text=competitionDirectedFeedback(task,input,restoredFeedback)}else if(!checked.recordAttempt&&row.feedback.status===checked.status)restoredFeedback=checked;}",
+    "newBlock": "  if(row.feedback?.ok===false){\n   if(checked.recordAttempt&&!checked.ok){\n    restoredFeedback={ok:false,status:'needs_revision'};\n    // Reuse the existing exact diagnosis only for the matching saved training attempt; do not trust stored prose.\n    const main=restoredDraft.work?.scopes?.main;\n    const linkedTrainingMiss=task.id==='COMP-I-integratedWeightedPlan-score-training-1'&&row.feedback.status==='needs_revision'&&typeof main?.lastSubmissionKey==='string'\n     &&saved.competition.attempts.some(a=>a.taskId===task.id&&a.signature===c.signature&&a.sessionId===source.id&&a.at>=row.openedAt&&a.scopeId==='main'&&a.goalId==='score-training-cost'&&a.inputMode==='free'&&a.correct===false&&a.submissionKey===main.lastSubmissionKey&&ProblemState.equal(a.freeInput,input));\n    restoredFeedback.text=(linkedTrainingMiss?competitionExactIntegratedMiss(task,input)?.text:null)||competitionDirectedFeedback(task,input,restoredFeedback);\n   }else if(!checked.recordAttempt&&row.feedback.status===checked.status)restoredFeedback=checked;\n  }",
+    "knownFeedback": "如果只算了个人班，别漏掉与三人班混合报名的办法；同一个人不能同时参加两种班。",
+    "entries": [
+      {
+        "entry": "amc8/index.html",
+        "entrySHA256": "66117316e77806cc4037d4432e07914c474afbd8342249ac0f7ac8697772903f",
+        "oldEntrySHA256": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+        "index": 10,
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "4f5f9204a63fb87f1f77ab878590e631e6bfb2c4c1ca6eb2c87211685bc5fd57",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/823c0fc1a75b055d8ff23ecf6de9c0193ec57a08765ecbfcdd21bae3fc749779.json"
+        ]
+      },
+      {
+        "entry": "index.html",
+        "entrySHA256": "2c895bcf12f16b538dc6283396ab1122eb1115148d4902504f425628dec5620b",
+        "oldEntrySHA256": "e76873c4741a8007e480e9ac89ac023d47c42b512f1afb99969c2c59622c9e17",
+        "index": 10,
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "4f5f9204a63fb87f1f77ab878590e631e6bfb2c4c1ca6eb2c87211685bc5fd57",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/823c0fc1a75b055d8ff23ecf6de9c0193ec57a08765ecbfcdd21bae3fc749779.json"
+        ]
+      },
+      {
+        "entry": "qa/index.html",
+        "entrySHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "oldEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+        "index": 10,
+        "oldPayloadSHA256": "49afad2c6b034109378102bf3ead6155b859739a8e700e1bdacd63bf9fca381e",
+        "newPayloadSHA256": "be308b7f35446bade10a004ceff3eea95193c8c3e49808dca2c6acf3e91ce1df",
+        "oldParts": [
+          "assets/final-integration/b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4.json"
+        ],
+        "newParts": [
+          "assets/final-integration/7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc.json"
+        ]
+      },
+      {
+        "entry": "qa/normal/index.html",
+        "entrySHA256": "158da227e2559f0bd7203942fce2bf6e3fa3fa7b0d6a47fd4236edb105a9b734",
+        "oldEntrySHA256": "14dbb05752262e18376c204e40645f58ff693915bc4b621bf15ee6a073d596a6",
+        "index": 10,
+        "oldPayloadSHA256": "cd6e4cb0378398dc40bc5964bc705e9d9c43b1a9fc228d25b6874d66e516f2e7",
+        "newPayloadSHA256": "84b12446ba1c822035a540d970f2b94acea1eb6f6c505d852ec166a307fdd857",
+        "oldParts": [
+          "assets/final-integration/2cadafa86e1349205ffb7543c69a37378a8ec9afeb4ef8eaa5896ea95842e86d.json"
+        ],
+        "newParts": [
+          "assets/final-integration/01791924fa864617bfa68664ca5e67ea814a6b9f2cb5fc516273d1c631859d54.json"
+        ]
+      },
+      {
+        "entry": "source/index.html",
+        "entrySHA256": "66117316e77806cc4037d4432e07914c474afbd8342249ac0f7ac8697772903f",
+        "oldEntrySHA256": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+        "index": 10,
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "4f5f9204a63fb87f1f77ab878590e631e6bfb2c4c1ca6eb2c87211685bc5fd57",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/823c0fc1a75b055d8ff23ecf6de9c0193ec57a08765ecbfcdd21bae3fc749779.json"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "amc8/index.html",
+        "n": 18882,
+        "sha": "dfbb8c0687a02206d8cc78dd10d37d157a00cf39",
+        "fileSHA256": "66117316e77806cc4037d4432e07914c474afbd8342249ac0f7ac8697772903f"
+      },
+      {
+        "path": "assets/final-integration/01791924fa864617bfa68664ca5e67ea814a6b9f2cb5fc516273d1c631859d54.json",
+        "n": 82241,
+        "sha": "30bce49539f21e1e923293b6d88246af5f9a6390",
+        "fileSHA256": "01791924fa864617bfa68664ca5e67ea814a6b9f2cb5fc516273d1c631859d54"
+      },
+      {
+        "path": "assets/final-integration/7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc.json",
+        "n": 90253,
+        "sha": "2999d24fd6088b78cbda7e08feb3a9c5207e1a82",
+        "fileSHA256": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+      },
+      {
+        "path": "assets/final-integration/823c0fc1a75b055d8ff23ecf6de9c0193ec57a08765ecbfcdd21bae3fc749779.json",
+        "n": 89241,
+        "sha": "a8658283edb985e1610a2c6aac5599e046fdfcea",
+        "fileSHA256": "823c0fc1a75b055d8ff23ecf6de9c0193ec57a08765ecbfcdd21bae3fc749779"
+      },
+      {
+        "path": "index.html",
+        "n": 19011,
+        "sha": "fc29524cb1a7111199edaca0a972a94917c131e5",
+        "fileSHA256": "2c895bcf12f16b538dc6283396ab1122eb1115148d4902504f425628dec5620b"
+      },
+      {
+        "path": "qa/index.html",
+        "n": 17957,
+        "sha": "1cdfa593438b4eb3068a8898b420e6728746ac4c",
+        "fileSHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a"
+      },
+      {
+        "path": "qa/normal/index.html",
+        "n": 17528,
+        "sha": "d269c8ff824d310305878d6f37de1548b930c7d7",
+        "fileSHA256": "158da227e2559f0bd7203942fce2bf6e3fa3fa7b0d6a47fd4236edb105a9b734"
+      },
+      {
+        "path": "source/index.html",
+        "n": 18882,
+        "sha": "dfbb8c0687a02206d8cc78dd10d37d157a00cf39",
+        "fileSHA256": "66117316e77806cc4037d4432e07914c474afbd8342249ac0f7ac8697772903f"
+      }
+    ],
+    "scopeProof": "Only replace topicRestoreState wrong rendering branch; reuses existing exact diagnostic under same identity/session/wrong value/submission key. Reverse reconstructs old module and every other statement and original companion release all unchanged. No new data fields, no regrading, no H1/H2 change, no write to formal or gating.",
+    "wholeDelta": 0
+  },
+  "runs": {
+    "chromium": {
+      "engine": "chromium",
+      "candidate": "d4aaf18551015dee9fe8c37a683e824a89f28c8f",
+      "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "candidateTree": "4b3a6cd97e00d6aed7b02fb61d758e3ae8f8b1ae",
+      "target": "0003 wrong60 → actual browser reload; no-answer control separate",
+      "boundary": "pinned candidate bytes local HTTP, no WAN or other misconception/variant tests",
+      "assets": [
+        {
+          "mode": "exactWrongReload",
+          "phase": "before",
+          "hash": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+        },
+        {
+          "mode": "exactWrongReload",
+          "phase": "before",
+          "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+        },
+        {
+          "mode": "exactWrongReload",
+          "phase": "reload",
+          "hash": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+        },
+        {
+          "mode": "exactWrongReload",
+          "phase": "reload",
+          "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+        },
+        {
+          "mode": "untouchedReloadControl",
+          "phase": "before",
+          "hash": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+        },
+        {
+          "mode": "untouchedReloadControl",
+          "phase": "before",
+          "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+        },
+        {
+          "mode": "untouchedReloadControl",
+          "phase": "reload",
+          "hash": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+        },
+        {
+          "mode": "untouchedReloadControl",
+          "phase": "reload",
+          "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+        }
+      ],
+      "errors": [],
+      "version": "153.0.8010.0",
+      "exactWrongReload": {
+        "beforeQASHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "unanswered": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991232228",
+          "input": "",
+          "visibleStatus": null,
+          "feedback": null,
+          "mainLastSubmissionKey": null,
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": []
+        },
+        "before": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991232228",
+          "input": "60",
+          "visibleStatus": "needs_revision",
+          "feedback": "这次还没答对。如果只算了个人班，别漏掉与三人班混合报名的办法；同一个人不能同时参加两种班。",
+          "mainLastSubmissionKey": "[\"qa-1796991232228:COMP-I-integratedWeightedPlan-score-training-1\",\"main\",1,\"60\",0]",
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": [
+            {
+              "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+              "at": 1796991233115,
+              "sessionId": "qa-1796991232228",
+              "goalId": "score-training-cost",
+              "scopeId": "main",
+              "freeInput": "60",
+              "correct": false,
+              "submissionKey": "[\"qa-1796991232228:COMP-I-integratedWeightedPlan-score-training-1\",\"main\",1,\"60\",0]",
+              "order": 1
+            }
+          ]
+        },
+        "reloadQASHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "after": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991232228",
+          "input": "60",
+          "visibleStatus": "needs_revision",
+          "feedback": "这次还没答对。如果只算了个人班，别漏掉与三人班混合报名的办法；同一个人不能同时参加两种班。",
+          "mainLastSubmissionKey": "[\"qa-1796991232228:COMP-I-integratedWeightedPlan-score-training-1\",\"main\",1,\"60\",0]",
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": [
+            {
+              "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+              "at": 1796991233115,
+              "sessionId": "qa-1796991232228",
+              "goalId": "score-training-cost",
+              "scopeId": "main",
+              "freeInput": "60",
+              "correct": false,
+              "submissionKey": "[\"qa-1796991232228:COMP-I-integratedWeightedPlan-score-training-1\",\"main\",1,\"60\",0]",
+              "order": 1
+            }
+          ]
+        },
+        "pass": true
+      },
+      "untouchedReloadControl": {
+        "beforeQASHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "unanswered": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991235406",
+          "input": "",
+          "visibleStatus": null,
+          "feedback": null,
+          "mainLastSubmissionKey": null,
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": []
+        },
+        "before": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991235406",
+          "input": "",
+          "visibleStatus": null,
+          "feedback": null,
+          "mainLastSubmissionKey": null,
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": []
+        },
+        "reloadQASHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "after": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991235406",
+          "input": "",
+          "visibleStatus": null,
+          "feedback": null,
+          "mainLastSubmissionKey": null,
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": []
+        },
+        "pass": true
+      },
+      "verdict": "EXACT_WRONG_FEEDBACK_AND_ATTEMPT_PRESERVED_AND_NO_WRONG_CONTROL_UNTOUCHED",
+      "finishedUTC": "2026-12-11T12:13:57.631037+00:00"
+    },
+    "webkit": {
+      "engine": "webkit",
+      "candidate": "d4aaf18551015dee9fe8c37a683e824a89f28c8f",
+      "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "candidateTree": "4b3a6cd97e00d6aed7b02fb61d758e3ae8f8b1ae",
+      "target": "0003 wrong60 → actual browser reload; no-answer control separate",
+      "boundary": "pinned candidate bytes local HTTP, no WAN or other misconception/variant tests",
+      "assets": [
+        {
+          "mode": "exactWrongReload",
+          "phase": "before",
+          "hash": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+        },
+        {
+          "mode": "exactWrongReload",
+          "phase": "before",
+          "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+        },
+        {
+          "mode": "exactWrongReload",
+          "phase": "reload",
+          "hash": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+        },
+        {
+          "mode": "exactWrongReload",
+          "phase": "reload",
+          "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+        },
+        {
+          "mode": "untouchedReloadControl",
+          "phase": "before",
+          "hash": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+        },
+        {
+          "mode": "untouchedReloadControl",
+          "phase": "before",
+          "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+        },
+        {
+          "mode": "untouchedReloadControl",
+          "phase": "reload",
+          "hash": "7d224243178676dfd14f2853291964fb18ef0b073e19a192bb8e85e4c643b4bc"
+        },
+        {
+          "mode": "untouchedReloadControl",
+          "phase": "reload",
+          "hash": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+        }
+      ],
+      "errors": [],
+      "version": "26.0",
+      "exactWrongReload": {
+        "beforeQASHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "unanswered": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991255122",
+          "input": "",
+          "visibleStatus": null,
+          "feedback": null,
+          "mainLastSubmissionKey": null,
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": []
+        },
+        "before": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991255122",
+          "input": "60",
+          "visibleStatus": "needs_revision",
+          "feedback": "这次还没答对。如果只算了个人班，别漏掉与三人班混合报名的办法；同一个人不能同时参加两种班。",
+          "mainLastSubmissionKey": "[\"qa-1796991255122:COMP-I-integratedWeightedPlan-score-training-1\",\"main\",1,\"60\",0]",
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": [
+            {
+              "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+              "at": 1796991255544,
+              "sessionId": "qa-1796991255122",
+              "goalId": "score-training-cost",
+              "scopeId": "main",
+              "freeInput": "60",
+              "correct": false,
+              "submissionKey": "[\"qa-1796991255122:COMP-I-integratedWeightedPlan-score-training-1\",\"main\",1,\"60\",0]",
+              "order": 1
+            }
+          ]
+        },
+        "reloadQASHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "after": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991255122",
+          "input": "60",
+          "visibleStatus": "needs_revision",
+          "feedback": "这次还没答对。如果只算了个人班，别漏掉与三人班混合报名的办法；同一个人不能同时参加两种班。",
+          "mainLastSubmissionKey": "[\"qa-1796991255122:COMP-I-integratedWeightedPlan-score-training-1\",\"main\",1,\"60\",0]",
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": [
+            {
+              "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+              "at": 1796991255544,
+              "sessionId": "qa-1796991255122",
+              "goalId": "score-training-cost",
+              "scopeId": "main",
+              "freeInput": "60",
+              "correct": false,
+              "submissionKey": "[\"qa-1796991255122:COMP-I-integratedWeightedPlan-score-training-1\",\"main\",1,\"60\",0]",
+              "order": 1
+            }
+          ]
+        },
+        "pass": true
+      },
+      "untouchedReloadControl": {
+        "beforeQASHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "unanswered": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991258693",
+          "input": "",
+          "visibleStatus": null,
+          "feedback": null,
+          "mainLastSubmissionKey": null,
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": []
+        },
+        "before": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991258693",
+          "input": "",
+          "visibleStatus": null,
+          "feedback": null,
+          "mainLastSubmissionKey": null,
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": []
+        },
+        "reloadQASHA256": "441f0542a2c09432afcbc3868ede8165b4b8c1576855ea6520fad38bc275a40a",
+        "after": {
+          "taskId": "COMP-I-integratedWeightedPlan-score-training-1",
+          "signature": "{\"family\":\"integratedWeightedPlan\",\"configuration\":\"score-training\",\"math\":{\"N\":30,\"red\":12,\"blue\":18,\"low\":60,\"high\":80,\"total\":2160,\"mean\":72,\"target\":75,\"deficit\":90}}",
+          "recipe": {
+            "engine": 3,
+            "familyId": "integratedWeightedPlan",
+            "configurationId": "score-training",
+            "generatorRevision": 5,
+            "seed": 1
+          },
+          "sessionId": "qa-1796991258693",
+          "input": "",
+          "visibleStatus": null,
+          "feedback": null,
+          "mainLastSubmissionKey": null,
+          "stem": "红蓝两队共30人，人数比2:3，蓝队均分80，全体均分72；红队每人原成绩相同。只培训红队，要求全体均分至少75。个人班每人12元，使该人成绩达到80；三人班每组16元，使每人成绩达到70，最多2组。每人只能参加一种。最少费用多少元？ 🔊",
+          "attempts": []
+        },
+        "pass": true
+      },
+      "verdict": "EXACT_WRONG_FEEDBACK_AND_ATTEMPT_PRESERVED_AND_NO_WRONG_CONTROL_UNTOUCHED",
+      "finishedUTC": "2026-12-11T12:14:20.478035+00:00"
+    }
+  },
+  "scripts": {
+    "build.py": {
+      "sha256": "c15ec69e13f07e1e428207adcfd08666cc807a11931098bc92617bd0d0da0b6c",
+      "text": "from pathlib import Path\nfrom zipfile import ZipFile\nfrom copy import deepcopy\nimport json,hashlib,sys,subprocess,gzip,base64\nsys.path.insert(0,'amc8-c-repair/tools')\nfrom g1_reading_packets import config,unpack,pack,replace_config\nB=Path('/tmp/amc-c-integrated0003-restore-dec11'); O=B/'out'\nR=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip');P=Z.namelist()[0]\nassert Z.comment==b'ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads((B/'pins.json').read_text())\nsha=lambda b:hashlib.sha256(b).hexdigest()\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor q,h in pin['blobs'].items():assert blob((R/'output'/q).read_bytes())==h,q\ndef read(k):\n for root in (R/'output',R/'formal'):\n  q=root/k\n  if q.is_file():return q.read_bytes()\n return Z.read(P+k)\ndef write(k,b):\n q=O/k;q.parent.mkdir(exist_ok=True,parents=True);q.write_bytes(b)\noldLine=b\"  if(row.feedback?.ok===false){if(checked.recordAttempt&&!checked.ok){restoredFeedback={ok:false,status:'needs_revision'};restoredFeedback.text=competitionDirectedFeedback(task,input,restoredFeedback)}else if(!checked.recordAttempt&&row.feedback.status===checked.status)restoredFeedback=checked;}\"\nnewLine=\"\"\"  if(row.feedback?.ok===false){\n   if(checked.recordAttempt&&!checked.ok){\n    restoredFeedback={ok:false,status:'needs_revision'};\n    // Reuse the existing exact diagnosis only for the matching saved training attempt; do not trust stored prose.\n    const main=restoredDraft.work?.scopes?.main;\n    const linkedTrainingMiss=task.id==='COMP-I-integratedWeightedPlan-score-training-1'&&row.feedback.status==='needs_revision'&&typeof main?.lastSubmissionKey==='string'\n     &&saved.competition.attempts.some(a=>a.taskId===task.id&&a.signature===c.signature&&a.sessionId===source.id&&a.at>=row.openedAt&&a.scopeId==='main'&&a.goalId==='score-training-cost'&&a.inputMode==='free'&&a.correct===false&&a.submissionKey===main.lastSubmissionKey&&ProblemState.equal(a.freeInput,input));\n    restoredFeedback.text=(linkedTrainingMiss?competitionExactIntegratedMiss(task,input)?.text:null)||competitionDirectedFeedback(task,input,restoredFeedback);\n   }else if(!checked.recordAttempt&&row.feedback.status===checked.status)restoredFeedback=checked;\n  }\"\"\".encode()\nanchor=oldLine\nentries=[q for q in pin['blobs'] if q.endswith('index.html')];assert len(entries)==5\nes=[]\nfor e in entries:\n h=read(e).decode();cfg=config(h); ks=[]\n for i,row in enumerate(cfg['math']['scripts']):\n  try:old=unpack(row,read)\n  except ValueError:\n   raw=gzip.decompress(b''.join(base64.b64decode(json.loads(read(q))['gz']) for q in row['parts']))\n   assert anchor not in raw\n   continue\n  if anchor in old:ks.append((i,row,old))\n assert len(ks)==1,e\n i,row,old=ks[0]\n assert old.count(anchor)==1 and newLine not in old\n assert sha(old)==row['id'] and all(sha(read(q))==Path(q).stem for q in row['parts'])\n new=old.replace(oldLine,newLine,1)\n assert new.replace(newLine,oldLine,1)==old\n subprocess.run(['node','--check','-'],input=new,check=True)\n newrow=pack(new,'final-integration',write,kind='js')\n assert unpack(newrow,lambda q:(O/q).read_bytes())==new\n c=deepcopy(cfg);c['math']['scripts'][i].update(newrow)\n hh=replace_config(h,c);assert replace_config(hh,cfg)==h\n rev=config(hh); rev['math']['scripts'][i]=row;assert rev==cfg\n write(e,hh.encode())\n es.append(dict(entry=e,entrySHA256=sha(hh.encode()),oldEntrySHA256=sha(h.encode()),index=i,oldPayloadSHA256=sha(old),newPayloadSHA256=sha(new),oldParts=row['parts'],newParts=newrow['parts']))\nfiles=[dict(path=str(q.relative_to(O)),n=q.stat().st_size,sha=blob(q.read_bytes()),fileSHA256=sha(q.read_bytes())) for q in sorted(O.rglob('*')) if q.is_file()]\nassert len(files)==8\nd=dict(base=pin['base'],baseTree=pin['tree'],source='73892af854fe190a9bc1d60dfd7d42fa1e06879f',case='integrated 0003 COMP-I-integratedWeightedPlan-score-training-1 seed1 rev5 score-training main wrong60; restore same stored exact attempt only',oldBlock=oldLine.decode(),newBlock=newLine.decode(),knownFeedback='如果只算了个人班，别漏掉与三人班混合报名的办法；同一个人不能同时参加两种班。',entries=es,files=files,scopeProof='Only replace topicRestoreState wrong rendering branch; reuses existing exact diagnostic under same identity/session/wrong value/submission key. Reverse reconstructs old module and every other statement and original companion release all unchanged. No new data fields, no regrading, no H1/H2 change, no write to formal or gating.',wholeDelta=0)\n(B/'static.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nprint(json.dumps({'files':files,'qa':next(z for z in es if z['entry']=='qa/index.html')},ensure_ascii=False))\n"
+    },
+    "probe.py": {
+      "sha256": "1c236db09c2934d8f91c38695b25fde4cf30c57b2e60455d10bf3737e93bd307",
+      "text": "from pathlib import Path\nfrom playwright.sync_api import sync_playwright\nimport datetime,hashlib,sys,json,urllib.parse,os,re\nR=Path(\"/tmp/amc-c-n04-fb01-candidate-dec11\")\nfrom zipfile import ZipFile\nfrom http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler\nfrom pathlib import PurePosixPath\nfrom threading import Thread\nA=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip')\nP=Z.namelist()[0]\nassert Z.comment.decode()=='ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads(Path('/tmp/amc-c-0054-public-dec11/verified-formal.json').read_text())\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor k,h in pin['blobs'].items():assert blob((A/'output'/k).read_bytes())==h\ndef raw(k):\n for p in (A/'output'/k,A/'formal'/k):\n  if p.is_file():return p.read_bytes()\n return Z.read(P+k)\nclass Site(SimpleHTTPRequestHandler):\n def do_GET(self):\n  k=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')\n  if not k or k.endswith('/'):k+='index.html'\n  if '..' in PurePosixPath(k).parts:return self.send_error(404)\n  try:b=raw(k)\n  except KeyError:return self.send_error(404)\n  self.send_response(200);self.send_header('Content-Type',self.guess_type(k));self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*a):pass\nweb=ThreadingHTTPServer(('127.0.0.1',0),Site)\nThread(target=web.serve_forever,daemon=True).start()\nroot=f'http://127.0.0.1:{web.server_port}/'\n\nR=Path('/tmp/amc-c-integrated0003-restore-dec11')\nE=json.loads((R/'frozen.json').read_text()); S=json.loads((R/'static.json').read_text()); QA=next(r for r in S['entries'] if r['entry']=='qa/index.html')\nsha=lambda b:hashlib.sha256(b).hexdigest()\nfor f in E['blobs']:\n v=(R/'out'/f['path']).read_bytes()\n assert blob(v)==f['sha'] and sha(v)==f['fileSHA256']\nground=raw\ndef raw(k):\n f=R/'out'/k\n return f.read_bytes() if f.is_file() else ground(k)\nengine=sys.argv[1]\ncase='COMP-I-integratedWeightedPlan-score-training-1'\nu=root+'qa/?'+urllib.parse.urlencode(dict(familyId='integratedWeightedPlan',configuration='score-training',seed=1,generatorRevision=5))\nd=dict(engine=engine,candidate=E['candidate'],base=E['base'],candidateTree=E['tree'],target='0003 wrong60 → actual browser reload; no-answer control separate',boundary='pinned candidate bytes local HTTP, no WAN or other misconception/variant tests',assets=[],errors=[])\ndef save():(R/(engine+'.json')).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nwith sync_playwright() as w:\n f={'chromium':'v341-e2e/Editorial_Chromium_Runtime/bin/chromium','webkit':'amc8-test-runtime/browsers/webkit-2227/minibrowser-wpe/MiniBrowser'}[engine]\n opts=dict(executable_path=os.path.abspath(f),headless=True)\n if engine=='chromium':opts.update(ignore_default_args=['--disable-dev-shm-usage'],args=['--no-sandbox','--disable-gpu','--disable-software-rasterizer','--no-zygote'])\n b=getattr(w,engine).launch(timeout=45000,**opts);d['version']=b.version\n for mode in ('exactWrongReload','untouchedReloadControl'):\n  q=b.new_context(viewport={'width':1024,'height':768},has_touch=True);g=q.new_page();g.set_default_timeout(17000)\n  observed={}\n  g.on('response',lambda x:observed.update({x.url:x}) if x.ok else d['errors'].append([x.status,x.url]))\n  g.on('pageerror',lambda x:d['errors'].append(str(x)))\n  d[mode]={}\n  row=d[mode]\n  try:\n   def ready(phase,response):\n    assert response.ok and sha(response.body())==QA['entrySHA256'];row[phase+'QASHA256']=sha(response.body())\n    g.wait_for_function(\"id=>document.body.innerText.includes('已加载 integratedWeightedPlan · score-training · seed 1 · 生成版本 5 · '+id)&&Boolean(document.querySelector('main input[data-competition-input=final]'))\",arg=case,timeout=65000,polling=180)\n    for file in (QA['newParts'][0],'assets/final-integration/2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de.json'):\n     a=next((x for x in observed.values() if file in x.url),None);assert a and sha(a.body())==Path(file).stem\n     d['assets'].append({'mode':mode,'phase':phase,'hash':sha(a.body())})\n    guide=g.get_by_role('button',name='知道了，开始学习',exact=True)\n    if guide.count() and guide.first.is_visible():guide.first.press('Enter')\n   def current():\n    return g.evaluate(\"\"\"()=>{const t=playerTask(),ss=topicSession(), sig=t.competition.signature; const f=document.querySelector('form[data-competition-form=main] .feedback[data-answer-status]');const input=document.querySelector('main input[data-competition-input=final]');const a=saved.competition.attempts.filter(x=>x.signature===sig&&x.sessionId===ss.id).map(x=>({taskId:x.taskId,at:x.at,sessionId:x.sessionId,goalId:x.goalId,scopeId:x.scopeId,freeInput:x.freeInput,correct:x.correct,submissionKey:x.submissionKey,order:x.order}));return {taskId:t.id,signature:sig,recipe:t.competition.recipe,sessionId:ss.id,input:input?.value??null,visibleStatus:f?.getAttribute('data-answer-status')??null,feedback:f?.innerText??null,mainLastSubmissionKey:draft.work?.scopes?.main?.lastSubmissionKey??null,stem:document.querySelector('main article h2')?.innerText??null,attempts:a}}\"\"\")\n   observed.clear();ready('before',g.goto(u,wait_until='domcontentloaded',timeout=65000))\n   row['unanswered']=current()\n   assert row['unanswered']['input']=='' and row['unanswered']['visibleStatus'] is None and row['unanswered']['attempts']==[]\n   if mode=='exactWrongReload':\n    g.locator('main input[data-competition-input=final]').fill('60')\n    g.locator('form[data-competition-form=main] button[data-action=check]').press('Enter')\n    g.wait_for_function(\"()=>document.querySelector('form[data-competition-form=main] .feedback[data-answer-status]')?.getAttribute('data-answer-status')==='needs_revision'\",timeout=15000,polling=150)\n   row['before']=current(); save()\n   x=row['before']\n   if mode=='exactWrongReload':\n    assert x['input']=='60' and x['feedback']=='这次还没答对。'+S['knownFeedback'] and len(x['attempts'])==1 and x['attempts'][0]['correct'] is False\n    assert x['attempts'][0]['submissionKey']==x['mainLastSubmissionKey']\n   observed.clear();ready('reload',g.reload(wait_until='domcontentloaded',timeout=65000))\n   if mode=='exactWrongReload':\n    g.wait_for_function(\"()=>document.querySelector('form[data-competition-form=main] .feedback[data-answer-status]')?.getAttribute('data-answer-status')==='needs_revision'\",timeout=15000,polling=150)\n   row['after']=current();save()\n   assert row['after']==x,(mode,x,row['after'])\n   row['pass']=True\n  except Exception as x:\n   row['error']=repr(x)\n   try:row['lastUI']=g.evaluate(\"()=>document.body.innerText.slice(-3600)\")\n   except Exception:pass\n  finally:q.close();save()\n b.close()\nd['verdict']='EXACT_WRONG_FEEDBACK_AND_ATTEMPT_PRESERVED_AND_NO_WRONG_CONTROL_UNTOUCHED' if all(d[k].get('pass') for k in ('exactWrongReload','untouchedReloadControl')) else 'NOT_COMPLETE'\nd['finishedUTC']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()\nfor mode in ('exactWrongReload','untouchedReloadControl'):\n x=d[mode]\n print(json.dumps({'mode':mode,'before':x.get('before'),'after':x.get('after'),'pass':x.get('pass'),'error':x.get('error'),'lastUI':x.get('lastUI')},ensure_ascii=False),flush=True)\nassert d['verdict']!='NOT_COMPLETE'\n"
+    }
+  },
+  "boundary": "C self-test on exact local candidate bytes only, not publish, independent verification or full signature. Candidate excludes N04 and all other pending work.",
+  "countDelta": 0
+}
