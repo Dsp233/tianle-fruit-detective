@@ -1,0 +1,203 @@
+{
+  "scope": "Original 0038 distinct wrong40320 only; no repetition of 0037 or old #139",
+  "release": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+  "formalPR": 342,
+  "controlledPages": "48730901082",
+  "frozenLedger": {
+    "member": "ledgers/misconceptions-64.csv",
+    "memberSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "record": "0038",
+    "historical": "HISTORICAL_ACTUAL_MECHANISM_EQUIVALENT; wrong 40320 not actually submitted."
+  },
+  "target": "Public normal family-quantities same-main-total terminal; exact 40320 not present among the native main choices, which were not submitted.",
+  "oracle": {
+    "all": "8! = 40320",
+    "excludedAdjacentEven": "37440",
+    "valid": "4! × choose(5,4) × 4! = 2880; exact direct 8! enumeration independently verified"
+  },
+  "finding": "40320 rejects and 2880 accepts, but actual feedback and H2 do not name the omitted restriction against adjacent evens or guide putting no more than one even in a gap. Need distinct from 0037's wrong first-position restriction. Scope: same original configuration, exact terminal and wrong value only; preserve scoring/first hint and don't disclose total.",
+  "webkitStatus": "First WebKit attempt saw correct release marker then timed out waiting for the QA payload before interaction. No WebKit result claimed here; retain Chromium and resume only WebKit.",
+  "wholeContractDelta": 0,
+  "engines": {
+    "chromium": {
+      "case": "0038",
+      "engine": "chromium",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+      "start": "2026-12-11T07:06:23.806734+00:00",
+      "release": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+      "version": "153.0.8010.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+      },
+      "entrySHA256": "f81f1851bdc5a13b832d91fa0155a7ef9bce559771bc5ed292828a8e24b7a217",
+      "actualAssetURL": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/c5b652a3cde53fe5931428e675fd38dcd9f63ed74baa7138df1094223fd93e15.json",
+      "actualAssetSHA256": "c5b652a3cde53fe5931428e675fd38dcd9f63ed74baa7138df1094223fd93e15",
+      "question": "第 1 / 1 题 · 挑战\n\n排列、组合与限制、约束、奇偶与不变量\n← 换主题\n← 上一题\n找关键关系，试试更简洁的解法\n把 1 到 8 这些不同的数字排成一行，要求任何两个偶数都不相邻。共有多少种排列？ 🔊\n提示\n2883\n划掉\n2880\n划掉\n2879\n划掉\n2881\n划掉\n2878\n划掉\n选择我的工具 / 写数量关系\n检查答案 ✓\n自己画一张关系草图整理条件 / 画一画\n记下我的思路\n先跳过，保留草稿\n查看解法\n比较条件变化\n单独做变式",
+      "identity": {
+        "id": "COMP-229AE65B",
+        "recipe": {
+          "engine": 3,
+          "familyId": "parityPermutations",
+          "seed": 1,
+          "generatorRevision": 4,
+          "configurationId": "first-odd-transfer"
+        },
+        "math": {
+          "n": 8,
+          "configurationId": "first-odd-transfer",
+          "transferConstraint": "first-odd"
+        }
+      },
+      "mainOptions": [
+        "2883",
+        "2880",
+        "2879",
+        "2881",
+        "2878"
+      ],
+      "prerequisites": [
+        {
+          "stage": "odd-count",
+          "prompts": [
+            "1到题目上限的奇数有几个？"
+          ],
+          "typed": "4",
+          "verified": true
+        },
+        {
+          "stage": "odd-choice-1",
+          "prompts": [
+            "第 1 个位置还有多少个不同对象可选？"
+          ],
+          "typed": "4",
+          "verified": true
+        },
+        {
+          "stage": "odd-choice-2",
+          "prompts": [
+            "第 2 个位置还有多少个不同对象可选？"
+          ],
+          "typed": "3",
+          "verified": true
+        },
+        {
+          "stage": "odd-choice-3",
+          "prompts": [
+            "第 3 个位置还有多少个不同对象可选？"
+          ],
+          "typed": "2",
+          "verified": true
+        },
+        {
+          "stage": "odd-choice-4",
+          "prompts": [
+            "第 4 个位置还有多少个不同对象可选？"
+          ],
+          "typed": "1",
+          "verified": true
+        },
+        {
+          "stage": "odd-orders",
+          "prompts": [
+            "把每个位置的合法选择逐层配对，完整顺序有多少种？"
+          ],
+          "typed": "24",
+          "verified": true
+        },
+        {
+          "stage": "gaps",
+          "prompts": [
+            "奇数排好后，两端和中间共几个空隙？"
+          ],
+          "typed": "5",
+          "verified": true
+        },
+        {
+          "stage": "gap-selection",
+          "prompts": [
+            "给空隙编号，递增列全 4 个不同空隙的选择，有几种？"
+          ],
+          "typed": "5",
+          "verified": true
+        },
+        {
+          "stage": "even-choice-1",
+          "prompts": [
+            "第 1 个位置还有多少个不同对象可选？"
+          ],
+          "typed": "4",
+          "verified": true
+        },
+        {
+          "stage": "even-choice-2",
+          "prompts": [
+            "第 2 个位置还有多少个不同对象可选？"
+          ],
+          "typed": "3",
+          "verified": true
+        },
+        {
+          "stage": "even-choice-3",
+          "prompts": [
+            "第 3 个位置还有多少个不同对象可选？"
+          ],
+          "typed": "2",
+          "verified": true
+        },
+        {
+          "stage": "even-choice-4",
+          "prompts": [
+            "第 4 个位置还有多少个不同对象可选？"
+          ],
+          "typed": "1",
+          "verified": true
+        },
+        {
+          "stage": "even-orders",
+          "prompts": [
+            "把每个位置的合法选择逐层配对，完整顺序有多少种？"
+          ],
+          "typed": "24",
+          "verified": true
+        }
+      ],
+      "target": "我的数量关系\n1到题目上限的奇数有几个？（你的确认）\n4\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n奇数排好后，两端和中间共几个空隙？（你的确认）\n5\n给空隙编号，递增列全 4 个不同空隙的选择，有几种\n？（你的确认）\n5\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "wrong": {
+        "typed": "40320",
+        "actualFeedbackDOM": "我的数量关系\n1到题目上限的奇数有几个？（你的确认）\n4\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n奇数排好后，两端和中间共几个空隙？（你的确认）\n5\n给空隙编号，递增列全 4 个不同空隙的选择，有几种\n？（你的确认）\n5\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "rejected": true
+      },
+      "H1": "我的数量关系\n1到题目上限的奇数有几个？（你的确认）\n4\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n奇数排好后，两端和中间共几个空隙？（你的确认）\n5\n给空隙编号，递增列全 4 个不同空隙的选择，有几种\n？（你的确认）\n5\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "H2": "我的数量关系\n1到题目上限的奇数有几个？（你的确认）\n4\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n奇数排好后，两端和中间共几个空隙？（你的确认）\n5\n给空隙编号，递增列全 4 个不同空隙的选择，有几种\n？（你的确认）\n5\n第 1 个位置还有多少个不同对象可选？（你的确认）\n4\n第 2 个位置还有多少个不同对象可选？（你的确认）\n3\n第 3 个位置还有多少个不同对象可选？（你的确认）\n2\n第 4 个位置还有多少个不同对象可选？（你的确认）\n1\n把每个位置的合法选择逐层配对，完整顺序有多少种？（\n你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "right": {
+        "typed": "2880",
+        "accepted": "这一步与条件一致。"
+      },
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+      },
+      "executed": true,
+      "mainAnswerSubmitted": false,
+      "end": "2026-12-11T07:07:29.553715+00:00",
+      "rawSHA256": "3cec417a006565539cab37bcaec342a3cec7d598495cae86df89557b60edd234"
+    },
+    "webkitFirstAttempt": {
+      "case": "0038",
+      "engine": "webkit",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+      "start": "2026-12-11T07:07:29.742554+00:00",
+      "release": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+      "version": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+      },
+      "error": "TimeoutError('Timeout 60000ms exceeded while waiting for event \"response\"')",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/d1-0038-public/probe.py\", line 23, in <module>\n    with pg.expect_response(lambda a: a.url.split('?')[0]==BASE+'assets/final-integration/'+PACK+'.json',timeout=60000) as asset:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4e0e5cd2a04b/amc8-test-runtime/py/playwright/_impl/_sync_base.py\", line 85, in __exit__\n    self._event.value\n  File \"/workspace/scratch/4e0e5cd2a04b/amc8-test-runtime/py/playwright/_impl/_sync_base.py\", line 59, in value\n    raise exception\nplaywright._impl._errors.TimeoutError: Timeout 60000ms exceeded while waiting for event \"response\"\n",
+      "end": "2026-12-11T07:08:43.213467+00:00",
+      "rawSHA256": "1138ac8f0998e9be611673d546906f1f24477b88dac92d7161dd295eeea85366"
+    }
+  }
+}
