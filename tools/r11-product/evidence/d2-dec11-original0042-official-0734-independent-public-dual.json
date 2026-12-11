@@ -1,0 +1,235 @@
+{
+  "contract": "V12-MATH-04",
+  "case": "misconceptions-0042",
+  "frozenOriginalLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 43",
+  "releasePR": 332,
+  "officialRelease": "07347c42eb499db3d4e318ed6658c3a5a98b64e6",
+  "controlledPages": 48722548918,
+  "G1": 48722483457,
+  "independentPagesJobsReadback": [
+    [
+      "preflight",
+      "success"
+    ],
+    [
+      "package",
+      "success"
+    ],
+    [
+      "deploy",
+      "success"
+    ],
+    [
+      "smoke",
+      "success"
+    ],
+    [
+      "emergency-rollback",
+      "skipped"
+    ]
+  ],
+  "independentG1JobsReadback": [
+    [
+      "AMC8 verified production identity",
+      "success"
+    ]
+  ],
+  "acceptedCandidate": "14ebfdd70e6f6cbe92c0cbdb89e1741fa29c8af0",
+  "independentCandidateProof": "3ccb387ce62378ce6a6590189ff53447c1d83449",
+  "originalGap": "bfd9a8c355a169ac5722e229e43a2e11e943d5a7",
+  "scope": "Actual controlled public Chromium and WebKit, fresh isolated QA contexts and only native controls. Independently compared actual public marker before and after, actual served QA Git blob from exact production commit, and loaded content-addressed module hash. Original 11 rejected in same-question native structured terminal, precise positive integer first-term rule explained with zero and negative starts excluded, numerical answer not leaked, original H1 unchanged, and 5 accepted on correction. Main choices unchanged and exclude 11. Excludes 0041, history recovery, whole V12-MATH-04, and all other tests.",
+  "verdict": "PASS_EXACT_OFFICIAL_0042_CHROMIUM_AND_WEBKIT",
+  "wholeContractSignoffDelta": 0,
+  "checks": [
+    {
+      "engine": "chromium",
+      "candidateInherited": "14ebfdd70e6f6cbe92c0cbdb89e1741fa29c8af0",
+      "officialPublic": "07347c42eb499db3d4e318ed6658c3a5a98b64e6",
+      "QAEntryGitBlobIndependentlyMatched": "090202494006d6dbfa5ebd3c17f7c2165b20571d",
+      "route": "/qa/?familyId=consecutiveRepresentations&configuration=consecutiveRepresentations&seed=1&generatorRevision=3",
+      "startedUTC": "2026-12-11T05:44:32.105983+00:00",
+      "case": "misconceptions-0042",
+      "scope": "Fresh independent browser context. Normal real public QA on the exact controlled release; no route or state overrides; same-question native learner controls.",
+      "version": "153.0.8010.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "07347c42eb499db3d4e318ed6658c3a5a98b64e6"
+      },
+      "actualQAEntrySHA256": "1026379faefa426e84a84bc2be652fcddbe05927ac88eaf0b5624ca00046404b",
+      "actualIdentity": "已加载 consecutiveRepresentations · consecutiveRepresentations · seed 1 · 生成版本 3 · COMP-7BE4C829",
+      "actualLoadedModuleSHA256": "3b90d51e7fa96482b89e3a89a96fe7f19961d0ce981ce22aeb64d664c57cdd59",
+      "stem": "把 63 写成至少两个连续正整数的和，有多少种写法？例如“首项不同”或“项数不同”都算不同写法，顺序固定为从小到大。 🔊",
+      "mainOptions": [
+        "12",
+        "4",
+        "8",
+        "5",
+        "6"
+      ],
+      "acceptedPrerequisites": [
+        [
+          "至少从1开始，连续项数最多检查到多少？",
+          "10"
+        ],
+        [
+          "检查 2 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "31"
+        ],
+        [
+          "检查 3 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "20"
+        ],
+        [
+          "检查 4 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "不成立"
+        ],
+        [
+          "检查 5 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "不成立"
+        ],
+        [
+          "检查 6 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "8"
+        ],
+        [
+          "检查 7 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "6"
+        ],
+        [
+          "检查 8 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "不成立"
+        ],
+        [
+          "检查 9 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "3"
+        ],
+        [
+          "检查 10 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "不成立"
+        ]
+      ],
+      "naturalSameQuantityTarget": "检查全部候选项数后，不同的正整数表示共有几种？",
+      "wrongInput": "11",
+      "initialFeedback": [
+        "核对每一种写法的首项是不是正整数。以零或负数开头的连续整数，即使相加等于原数，也不符合这道题。"
+      ],
+      "afterH1": [
+        "检查全部候选项数后，不同的正整数表示共有几种？ 想想题干中哪条条件能帮助你。",
+        "核对每一种写法的首项是不是正整数。以零或负数开头的连续整数，即使相加等于原数，也不符合这道题。"
+      ],
+      "afterH2": [
+        "按项数逐一看已经求出的首项：先确认它是整数，再确认它至少为一。把零或负数开头的写法剔除，只数符合条件的写法。",
+        "核对每一种写法的首项是不是正整数。以零或负数开头的连续整数，即使相加等于原数，也不符合这道题。"
+      ],
+      "correct5": [
+        "这一步与条件一致。",
+        "数量关系已核验。请回到题目提交最终答案。"
+      ],
+      "pageErrors": [],
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "07347c42eb499db3d4e318ed6658c3a5a98b64e6"
+      },
+      "result": "PASS_EXACT_PUBLIC_0042",
+      "endedUTC": "2026-12-11T05:45:10.209971+00:00"
+    },
+    {
+      "engine": "webkit",
+      "candidateInherited": "14ebfdd70e6f6cbe92c0cbdb89e1741fa29c8af0",
+      "officialPublic": "07347c42eb499db3d4e318ed6658c3a5a98b64e6",
+      "QAEntryGitBlobIndependentlyMatched": "090202494006d6dbfa5ebd3c17f7c2165b20571d",
+      "route": "/qa/?familyId=consecutiveRepresentations&configuration=consecutiveRepresentations&seed=1&generatorRevision=3",
+      "startedUTC": "2026-12-11T05:44:32.113347+00:00",
+      "case": "misconceptions-0042",
+      "scope": "Fresh independent browser context. Normal real public QA on the exact controlled release; no route or state overrides; same-question native learner controls.",
+      "version": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "07347c42eb499db3d4e318ed6658c3a5a98b64e6"
+      },
+      "actualQAEntrySHA256": "1026379faefa426e84a84bc2be652fcddbe05927ac88eaf0b5624ca00046404b",
+      "actualIdentity": "已加载 consecutiveRepresentations · consecutiveRepresentations · seed 1 · 生成版本 3 · COMP-7BE4C829",
+      "actualLoadedModuleSHA256": "3b90d51e7fa96482b89e3a89a96fe7f19961d0ce981ce22aeb64d664c57cdd59",
+      "stem": "把 63 写成至少两个连续正整数的和，有多少种写法？例如“首项不同”或“项数不同”都算不同写法，顺序固定为从小到大。 🔊",
+      "mainOptions": [
+        "8",
+        "6",
+        "4",
+        "12",
+        "5"
+      ],
+      "acceptedPrerequisites": [
+        [
+          "至少从1开始，连续项数最多检查到多少？",
+          "10"
+        ],
+        [
+          "检查 2 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "31"
+        ],
+        [
+          "检查 3 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "20"
+        ],
+        [
+          "检查 4 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "不成立"
+        ],
+        [
+          "检查 5 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "不成立"
+        ],
+        [
+          "检查 6 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "8"
+        ],
+        [
+          "检查 7 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "6"
+        ],
+        [
+          "检查 8 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "不成立"
+        ],
+        [
+          "检查 9 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "3"
+        ],
+        [
+          "检查 10 项：若能写成连续正整数之和，填首项；否则填“不成立”。",
+          "不成立"
+        ]
+      ],
+      "naturalSameQuantityTarget": "检查全部候选项数后，不同的正整数表示共有几种？",
+      "wrongInput": "11",
+      "initialFeedback": [
+        "核对每一种写法的首项是不是正整数。以零或负数开头的连续整数，即使相加等于原数，也不符合这道题。"
+      ],
+      "afterH1": [
+        "检查全部候选项数后，不同的正整数表示共有几种？ 想想题干中哪条条件能帮助你。",
+        "核对每一种写法的首项是不是正整数。以零或负数开头的连续整数，即使相加等于原数，也不符合这道题。"
+      ],
+      "afterH2": [
+        "按项数逐一看已经求出的首项：先确认它是整数，再确认它至少为一。把零或负数开头的写法剔除，只数符合条件的写法。",
+        "核对每一种写法的首项是不是正整数。以零或负数开头的连续整数，即使相加等于原数，也不符合这道题。"
+      ],
+      "correct5": [
+        "这一步与条件一致。",
+        "数量关系已核验。请回到题目提交最终答案。"
+      ],
+      "pageErrors": [],
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "07347c42eb499db3d4e318ed6658c3a5a98b64e6"
+      },
+      "result": "PASS_EXACT_PUBLIC_0042",
+      "endedUTC": "2026-12-11T05:45:10.252363+00:00"
+    }
+  ],
+  "raw": {
+    "encoding": "gzip+base64 UTF-8 actual browser observations",
+    "sha256": "81429066f3383c83a45960b3bf34a21a5f646ea76813f36135ed1200a357b15c",
+    "bytes": 19608,
+    "data": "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"
+  }
+}
