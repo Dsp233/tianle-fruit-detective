@@ -1,0 +1,441 @@
+{
+  "type": "C producer self-test only",
+  "case": "RC72 N04 / current FB01 original transfer-0145 exact COMP-DCE92297",
+  "baselineEvidence": "85485f8e9c150b811e1b3f3bdd548314e2d12c30",
+  "candidate": {
+    "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+    "tree": "3e985954becf859f26c273baeef0266000fe84b7",
+    "candidate": "d42c0bfcdd398111e4aa524c2bbc7e810ead65af",
+    "branch": "codex/r11-c-n04-transfer0145-24-44-dec11",
+    "blobs": [
+      {
+        "path": "amc8/index.html",
+        "n": 18882,
+        "sha": "0b68f8d6cd7f8264dea3639031ab7f76e03034c2",
+        "fileSHA256": "8aface64c62fc8a3ccea5a75449fe6b99a02ded60b968e1a9041e478576df2f1"
+      },
+      {
+        "path": "assets/final-integration/02149a4d1809b7a30def63819453e3848926c165d813fd5d915081fc00892c05.json",
+        "n": 89297,
+        "sha": "5c282aeef26dc5e3293db6c69857915a160cf3ff",
+        "fileSHA256": "02149a4d1809b7a30def63819453e3848926c165d813fd5d915081fc00892c05"
+      },
+      {
+        "path": "assets/final-integration/55a8f4b470b6533e47e57e2913df10d442aef7054996afbda77f0db56c068acc.json",
+        "n": 109889,
+        "sha": "a4b6b085bf0275ef3c11b5a10369300e8abf2cc2",
+        "fileSHA256": "55a8f4b470b6533e47e57e2913df10d442aef7054996afbda77f0db56c068acc"
+      },
+      {
+        "path": "assets/final-integration/71bf483be5b21c8fe69cc7ac905404c291dc68470a5f30bca78f1ddb22f8f93a.json",
+        "n": 90253,
+        "sha": "61c43b2ac423fadbb9c72311148137f5ea60aef4",
+        "fileSHA256": "71bf483be5b21c8fe69cc7ac905404c291dc68470a5f30bca78f1ddb22f8f93a"
+      },
+      {
+        "path": "index.html",
+        "n": 19011,
+        "sha": "996e82729a453962f161d5e11d5e8a69471b7a8d",
+        "fileSHA256": "5cd582a669e7faab17d3f173c2af70797716bbf655dbe322daf5ccf7fab597fc"
+      },
+      {
+        "path": "qa/index.html",
+        "n": 17957,
+        "sha": "8c5d5144652c0b9e5bbc04057510e4d955aa7356",
+        "fileSHA256": "cb87ff410a4babf21a5f44db578d3c2f4135bdd389d9573c648ef0f1fb899815"
+      },
+      {
+        "path": "qa/normal/index.html",
+        "n": 17528,
+        "sha": "ec6ba99c056277f0a8f7c8c6d7825ee038764669",
+        "fileSHA256": "a81408b43d340853aec58d255efb3f29078a8c603d0f790fa23a4bd8f23a40e2"
+      },
+      {
+        "path": "source/index.html",
+        "n": 18882,
+        "sha": "0b68f8d6cd7f8264dea3639031ab7f76e03034c2",
+        "fileSHA256": "8aface64c62fc8a3ccea5a75449fe6b99a02ded60b968e1a9041e478576df2f1"
+      }
+    ]
+  },
+  "noDeployNoRegistration": true,
+  "noWholeSignature": true,
+  "graderStaticEquivalent": true,
+  "pairExactGoal": "Main question, normal purchase-candidates structured target for minimum monetary cost. Only input 24 and 44 get diagnostic text; no change to H1/H2, model drafts, scoring, options, variant or any other existing hint. 1 is a necessary active negative control only. Only localized wording was built.",
+  "staticReversibleProof": {
+    "source": "85485f8e9c150b811e1b3f3bdd548314e2d12c30",
+    "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+    "baseTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+    "exact": "COMP-DCE92297/RC72 transfer-0145 (original 3/14 @ 8/4), same quantity purchase-candidates target only.",
+    "introduced": "   // RC72 transfer-0145: conditional checks for this original purchase target, not claims about the learner's process.\n   if(id==='rule-packs-enough'&&c.recipe?.familyId===id&&c.recipe.engine===3&&c.recipe.seed===1&&c.recipe.generatorRevision===3&&c.recipe.configurationId==null&&m.ruleVersion===1&&m.variant==='packs-enough'&&m.params?.count===14&&m.params.size===3&&m.params.pack===8&&m.params.single===4){\n    const n=base.routes.find(r=>r.id==='purchase-candidates')?.nodes.find(n=>n.id==='target'&&n.unit==='元'&&n.prompt==='比较合法方案，最低费用是多少？'&&n.prerequisiteIds.length===1&&n.prerequisiteIds[0]==='cost-5');\n    if(defaultDiagnostic(n,'40')&&!n.exactErrorDiagnostic&&!n.additionalExactErrorDiagnostics)n.additionalExactErrorDiagnostics=[{\"input\":\"24\",\"text\":\"先核对这笔费用对应的数量是否至少买够。如果只算了整包的费用，也要检查还需不需要单买。\"},{\"input\":\"44\",\"text\":\"即使一个买法已经买够，也不一定花得最少。把它的总费用和其他符合数量要求的买法比较，再选花费最低的。\"}];\n   }\n",
+    "diagnostics": {
+      "1": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+      "24": "先核对这笔费用对应的数量是否至少买够。如果只算了整包的费用，也要检查还需不需要单买。",
+      "44": "即使一个买法已经买够，也不一定花得最少。把它的总费用和其他符合数量要求的买法比较，再选花费最低的。"
+    },
+    "entries": [
+      {
+        "entry": "amc8/index.html",
+        "entrySHA256": "8aface64c62fc8a3ccea5a75449fe6b99a02ded60b968e1a9041e478576df2f1",
+        "oldEntrySHA256": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+        "index": 10,
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "7f6e9d77f2e5bef9616f3fc6c79f7fb3d44327edd8b882e8b1037a81dd4083dd",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/02149a4d1809b7a30def63819453e3848926c165d813fd5d915081fc00892c05.json"
+        ]
+      },
+      {
+        "entry": "index.html",
+        "entrySHA256": "5cd582a669e7faab17d3f173c2af70797716bbf655dbe322daf5ccf7fab597fc",
+        "oldEntrySHA256": "e76873c4741a8007e480e9ac89ac023d47c42b512f1afb99969c2c59622c9e17",
+        "index": 10,
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "7f6e9d77f2e5bef9616f3fc6c79f7fb3d44327edd8b882e8b1037a81dd4083dd",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/02149a4d1809b7a30def63819453e3848926c165d813fd5d915081fc00892c05.json"
+        ]
+      },
+      {
+        "entry": "qa/index.html",
+        "entrySHA256": "cb87ff410a4babf21a5f44db578d3c2f4135bdd389d9573c648ef0f1fb899815",
+        "oldEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+        "index": 10,
+        "oldPayloadSHA256": "49afad2c6b034109378102bf3ead6155b859739a8e700e1bdacd63bf9fca381e",
+        "newPayloadSHA256": "83f41fd5f887b8277abeffa676da2707624cf9032ccea9c71af210c0833e6104",
+        "oldParts": [
+          "assets/final-integration/b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4.json"
+        ],
+        "newParts": [
+          "assets/final-integration/71bf483be5b21c8fe69cc7ac905404c291dc68470a5f30bca78f1ddb22f8f93a.json"
+        ]
+      },
+      {
+        "entry": "qa/normal/index.html",
+        "entrySHA256": "a81408b43d340853aec58d255efb3f29078a8c603d0f790fa23a4bd8f23a40e2",
+        "oldEntrySHA256": "14dbb05752262e18376c204e40645f58ff693915bc4b621bf15ee6a073d596a6",
+        "index": 9,
+        "oldPayloadSHA256": "1f9f21992ec046ebff5bde17a26d810ad957eaa4d6fac7c3976124b04d6cd406",
+        "newPayloadSHA256": "7eecb29b6f9916ae965fd774503b7358907d81ae7da367a646aac467418d2c50",
+        "oldParts": [
+          "assets/final-integration/0360f8645cec55063a43d2f1a8aaba7fe08d23e7793b34ea6b15f20ab798c4e9.json"
+        ],
+        "newParts": [
+          "assets/final-integration/55a8f4b470b6533e47e57e2913df10d442aef7054996afbda77f0db56c068acc.json"
+        ]
+      },
+      {
+        "entry": "source/index.html",
+        "entrySHA256": "8aface64c62fc8a3ccea5a75449fe6b99a02ded60b968e1a9041e478576df2f1",
+        "oldEntrySHA256": "67f4573fda3271bfd4a2000857afda7d31fbb2889300f4c3515b983600776690",
+        "index": 10,
+        "oldPayloadSHA256": "e4be23216cd400670fb4be8d3069f4ccdeea41107fbbeae00f035143b362e6c4",
+        "newPayloadSHA256": "7f6e9d77f2e5bef9616f3fc6c79f7fb3d44327edd8b882e8b1037a81dd4083dd",
+        "oldParts": [
+          "assets/final-integration/2c735371a9b74f7cc8d8d4a09ed9ec4109739ec023f8bcf43b69f2b0312d73ed.json"
+        ],
+        "newParts": [
+          "assets/final-integration/02149a4d1809b7a30def63819453e3848926c165d813fd5d915081fc00892c05.json"
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "amc8/index.html",
+        "n": 18882,
+        "sha": "0b68f8d6cd7f8264dea3639031ab7f76e03034c2",
+        "fileSHA256": "8aface64c62fc8a3ccea5a75449fe6b99a02ded60b968e1a9041e478576df2f1"
+      },
+      {
+        "path": "assets/final-integration/02149a4d1809b7a30def63819453e3848926c165d813fd5d915081fc00892c05.json",
+        "n": 89297,
+        "sha": "5c282aeef26dc5e3293db6c69857915a160cf3ff",
+        "fileSHA256": "02149a4d1809b7a30def63819453e3848926c165d813fd5d915081fc00892c05"
+      },
+      {
+        "path": "assets/final-integration/55a8f4b470b6533e47e57e2913df10d442aef7054996afbda77f0db56c068acc.json",
+        "n": 109889,
+        "sha": "a4b6b085bf0275ef3c11b5a10369300e8abf2cc2",
+        "fileSHA256": "55a8f4b470b6533e47e57e2913df10d442aef7054996afbda77f0db56c068acc"
+      },
+      {
+        "path": "assets/final-integration/71bf483be5b21c8fe69cc7ac905404c291dc68470a5f30bca78f1ddb22f8f93a.json",
+        "n": 90253,
+        "sha": "61c43b2ac423fadbb9c72311148137f5ea60aef4",
+        "fileSHA256": "71bf483be5b21c8fe69cc7ac905404c291dc68470a5f30bca78f1ddb22f8f93a"
+      },
+      {
+        "path": "index.html",
+        "n": 19011,
+        "sha": "996e82729a453962f161d5e11d5e8a69471b7a8d",
+        "fileSHA256": "5cd582a669e7faab17d3f173c2af70797716bbf655dbe322daf5ccf7fab597fc"
+      },
+      {
+        "path": "qa/index.html",
+        "n": 17957,
+        "sha": "8c5d5144652c0b9e5bbc04057510e4d955aa7356",
+        "fileSHA256": "cb87ff410a4babf21a5f44db578d3c2f4135bdd389d9573c648ef0f1fb899815"
+      },
+      {
+        "path": "qa/normal/index.html",
+        "n": 17528,
+        "sha": "ec6ba99c056277f0a8f7c8c6d7825ee038764669",
+        "fileSHA256": "a81408b43d340853aec58d255efb3f29078a8c603d0f790fa23a4bd8f23a40e2"
+      },
+      {
+        "path": "source/index.html",
+        "n": 18882,
+        "sha": "0b68f8d6cd7f8264dea3639031ab7f76e03034c2",
+        "fileSHA256": "8aface64c62fc8a3ccea5a75449fe6b99a02ded60b968e1a9041e478576df2f1"
+      }
+    ],
+    "scopeProof": "Exactly one inserted node-diagnostic block. Removing it reconstructs every uncompressed module byte, and reverting the one module descriptor reconstructs all five original entry HTML files. No prior behavior outside conditions changes. No main options, grading, existing H1/H2, variant, model/candidate proof, policy, or all-up governance edits.",
+    "wholeDelta": 0
+  },
+  "nativeBrowserSelfTest": {
+    "chromium": {
+      "engine": "chromium",
+      "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "candidate": "d42c0bfcdd398111e4aa524c2bbc7e810ead65af",
+      "tree": "3e985954becf859f26c273baeef0266000fe84b7",
+      "recipe": {
+        "familyId": "rule-packs-enough",
+        "configuration": "finite-purchase:packs-enough",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "case": "RC72 transfer-0145 COMP-DCE92297 original purchase-candidates target",
+      "scope": "frozen exact candidate local HTTP; only two exact changed terminal wrong responses and one unmatched negative control",
+      "pageErrors": [],
+      "assetErrors": [],
+      "trials": [
+        {
+          "submitted": "24",
+          "expected": "先核对这笔费用对应的数量是否至少买够。如果只算了整包的费用，也要检查还需不需要单买。",
+          "actualStatus": [
+            "先核对这笔费用对应的数量是否至少买够。如果只算了整包的费用，也要检查还需不需要单买。"
+          ],
+          "targetUnadvanced": true,
+          "inputRemains": "24",
+          "pass": true
+        },
+        {
+          "submitted": "44",
+          "expected": "即使一个买法已经买够，也不一定花得最少。把它的总费用和其他符合数量要求的买法比较，再选花费最低的。",
+          "actualStatus": [
+            "即使一个买法已经买够，也不一定花得最少。把它的总费用和其他符合数量要求的买法比较，再选花费最低的。"
+          ],
+          "targetUnadvanced": true,
+          "inputRemains": "44",
+          "pass": true
+        },
+        {
+          "submitted": "1",
+          "expected": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+          "actualStatus": [
+            "这个数代表哪个量？把它代回当前使用的条件，再核对单位。"
+          ],
+          "targetUnadvanced": true,
+          "inputRemains": "1",
+          "pass": true
+        }
+      ],
+      "requiredPreparatoryNodes": [
+        {
+          "node": "upper-pack",
+          "actualInputNotTerminal": "5"
+        },
+        {
+          "node": "cost-0",
+          "actualInputNotTerminal": "56"
+        },
+        {
+          "node": "cost-1",
+          "actualInputNotTerminal": "52"
+        },
+        {
+          "node": "cost-2",
+          "actualInputNotTerminal": "48"
+        },
+        {
+          "node": "cost-3",
+          "actualInputNotTerminal": "44"
+        },
+        {
+          "node": "cost-4",
+          "actualInputNotTerminal": "40"
+        },
+        {
+          "node": "cost-5",
+          "actualInputNotTerminal": "40"
+        }
+      ],
+      "version": "153.0.8010.0",
+      "actualQASHA256": "cb87ff410a4babf21a5f44db578d3c2f4135bdd389d9573c648ef0f1fb899815",
+      "actualModuleSHA256": "71bf483be5b21c8fe69cc7ac905404c291dc68470a5f30bca78f1ddb22f8f93a",
+      "identity": {
+        "taskId": "COMP-DCE92297",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-enough",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "ruleVersion": 1,
+          "variant": "packs-enough",
+          "context": "brushes",
+          "params": {
+            "size": 3,
+            "single": 4,
+            "pack": 8,
+            "count": 14
+          }
+        },
+        "scopeId": "main",
+        "goalId": "rule-packs-enough:main:target",
+        "modelId": "finite-purchase"
+      },
+      "unchangedMainChoices": [
+        "39",
+        "41",
+        "47",
+        "56",
+        "40"
+      ],
+      "verdict": "CANDIDATE_TWO_EXACT_DIAGNOSTICS_AND_ONE_UNCHANGED_NEGATIVE_CONTROL_PASS",
+      "finishedUTC": "2026-12-11T11:58:26.036537+00:00"
+    },
+    "webkit": {
+      "engine": "webkit",
+      "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "candidate": "d42c0bfcdd398111e4aa524c2bbc7e810ead65af",
+      "tree": "3e985954becf859f26c273baeef0266000fe84b7",
+      "recipe": {
+        "familyId": "rule-packs-enough",
+        "configuration": "finite-purchase:packs-enough",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "case": "RC72 transfer-0145 COMP-DCE92297 original purchase-candidates target",
+      "scope": "frozen exact candidate local HTTP; only two exact changed terminal wrong responses and one unmatched negative control",
+      "pageErrors": [],
+      "assetErrors": [],
+      "trials": [
+        {
+          "submitted": "24",
+          "expected": "先核对这笔费用对应的数量是否至少买够。如果只算了整包的费用，也要检查还需不需要单买。",
+          "actualStatus": [
+            "先核对这笔费用对应的数量是否至少买够。如果只算了整包的费用，也要检查还需不需要单买。"
+          ],
+          "targetUnadvanced": true,
+          "inputRemains": "24",
+          "pass": true
+        },
+        {
+          "submitted": "44",
+          "expected": "即使一个买法已经买够，也不一定花得最少。把它的总费用和其他符合数量要求的买法比较，再选花费最低的。",
+          "actualStatus": [
+            "即使一个买法已经买够，也不一定花得最少。把它的总费用和其他符合数量要求的买法比较，再选花费最低的。"
+          ],
+          "targetUnadvanced": true,
+          "inputRemains": "44",
+          "pass": true
+        },
+        {
+          "submitted": "1",
+          "expected": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+          "actualStatus": [
+            "这个数代表哪个量？把它代回当前使用的条件，再核对单位。"
+          ],
+          "targetUnadvanced": true,
+          "inputRemains": "1",
+          "pass": true
+        }
+      ],
+      "requiredPreparatoryNodes": [
+        {
+          "node": "upper-pack",
+          "actualInputNotTerminal": "5"
+        },
+        {
+          "node": "cost-0",
+          "actualInputNotTerminal": "56"
+        },
+        {
+          "node": "cost-1",
+          "actualInputNotTerminal": "52"
+        },
+        {
+          "node": "cost-2",
+          "actualInputNotTerminal": "48"
+        },
+        {
+          "node": "cost-3",
+          "actualInputNotTerminal": "44"
+        },
+        {
+          "node": "cost-4",
+          "actualInputNotTerminal": "40"
+        },
+        {
+          "node": "cost-5",
+          "actualInputNotTerminal": "40"
+        }
+      ],
+      "version": "26.0",
+      "actualQASHA256": "cb87ff410a4babf21a5f44db578d3c2f4135bdd389d9573c648ef0f1fb899815",
+      "actualModuleSHA256": "71bf483be5b21c8fe69cc7ac905404c291dc68470a5f30bca78f1ddb22f8f93a",
+      "identity": {
+        "taskId": "COMP-DCE92297",
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-enough",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "ruleVersion": 1,
+          "variant": "packs-enough",
+          "context": "brushes",
+          "params": {
+            "size": 3,
+            "single": 4,
+            "pack": 8,
+            "count": 14
+          }
+        },
+        "scopeId": "main",
+        "goalId": "rule-packs-enough:main:target",
+        "modelId": "finite-purchase"
+      },
+      "unchangedMainChoices": [
+        "47",
+        "39",
+        "56",
+        "41",
+        "40"
+      ],
+      "verdict": "CANDIDATE_TWO_EXACT_DIAGNOSTICS_AND_ONE_UNCHANGED_NEGATIVE_CONTROL_PASS",
+      "finishedUTC": "2026-12-11T11:58:43.458052+00:00"
+    }
+  },
+  "exactScripts": {
+    "build.py": {
+      "sha256": "3acd1e058e08edf1635cbec823673da2610a28409958f6947c982f9adb8d2b73",
+      "exactText": "from pathlib import Path\nfrom zipfile import ZipFile\nfrom copy import deepcopy\nimport json,hashlib,sys,subprocess,gzip,base64\nsys.path.insert(0,'amc8-c-repair/tools')\nfrom g1_reading_packets import config,unpack,pack,replace_config\nB=Path('/tmp/amc-c-n04-fb01-candidate-dec11'); O=B/'out'\nR=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip');P=Z.namelist()[0]\nassert Z.comment==b'ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads((B/'pins.json').read_text())\nsha=lambda b:hashlib.sha256(b).hexdigest()\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor q,h in pin['blobs'].items():assert blob((R/'output'/q).read_bytes())==h,q\ndef read(k):\n for root in (R/'output',R/'formal'):\n  q=root/k\n  if q.is_file():return q.read_bytes()\n return Z.read(P+k)\ndef write(k,b):\n q=O/k;q.parent.mkdir(exist_ok=True,parents=True);q.write_bytes(b)\ntext24='先核对这笔费用对应的数量是否至少买够。如果只算了整包的费用，也要检查还需不需要单买。'\ntext44='即使一个买法已经买够，也不一定花得最少。把它的总费用和其他符合数量要求的买法比较，再选花费最低的。'\nassert all(not any(x in s for x in ['40','四十','24','44','二十四','四十四','你只买','你一定']) for s in [text24,text44])\nintroduced=\"\"\"   // RC72 transfer-0145: conditional checks for this original purchase target, not claims about the learner's process.\n   if(id==='rule-packs-enough'&&c.recipe?.familyId===id&&c.recipe.engine===3&&c.recipe.seed===1&&c.recipe.generatorRevision===3&&c.recipe.configurationId==null&&m.ruleVersion===1&&m.variant==='packs-enough'&&m.params?.count===14&&m.params.size===3&&m.params.pack===8&&m.params.single===4){\n    const n=base.routes.find(r=>r.id==='purchase-candidates')?.nodes.find(n=>n.id==='target'&&n.unit==='元'&&n.prompt==='比较合法方案，最低费用是多少？'&&n.prerequisiteIds.length===1&&n.prerequisiteIds[0]==='cost-5');\n    if(defaultDiagnostic(n,'40')&&!n.exactErrorDiagnostic&&!n.additionalExactErrorDiagnostics)n.additionalExactErrorDiagnostics=DIAGNOSTICS;\n   }\n\"\"\".replace('DIAGNOSTICS',json.dumps([{'input':'24','text':text24},{'input':'44','text':text44}],ensure_ascii=False,separators=(',',':'))).encode()\nanchor=\"   const defaultDiagnostic=(n,answer)=>n&&math.equal(n.answer,answer)&&n.hints[1]==='把涉及同一量的条件放在一起；先只核对当前目标。'&&n.errorCheck==='这个数代表哪个量？把它代回当前使用的条件，再核对单位。';\\n\".encode()\nentries=[q for q in pin['blobs'] if q.endswith('index.html')];assert len(entries)==5\nes=[]\nfor e in entries:\n h=read(e).decode();cfg=config(h); ks=[]\n for i,row in enumerate(cfg['math']['scripts']):\n  try:old=unpack(row,read)\n  except ValueError:\n   raw=gzip.decompress(b''.join(base64.b64decode(json.loads(read(q))['gz']) for q in row['parts']))\n   assert anchor not in raw\n   continue\n  if anchor in old:ks.append((i,row,old))\n assert len(ks)==1,e\n i,row,old=ks[0]\n assert old.count(anchor)==1 and introduced not in old\n assert sha(old)==row['id'] and all(sha(read(q))==Path(q).stem for q in row['parts'])\n new=old.replace(anchor,anchor+introduced,1)\n assert new.replace(introduced,b'',1)==old\n subprocess.run(['node','--check','-'],input=new,check=True)\n newrow=pack(new,'final-integration',write,kind='js')\n assert unpack(newrow,lambda q:(O/q).read_bytes())==new\n c=deepcopy(cfg);c['math']['scripts'][i].update(newrow)\n hh=replace_config(h,c);assert replace_config(hh,cfg)==h\n rev=config(hh); rev['math']['scripts'][i]=row;assert rev==cfg\n write(e,hh.encode())\n es.append(dict(entry=e,entrySHA256=sha(hh.encode()),oldEntrySHA256=sha(h.encode()),index=i,oldPayloadSHA256=sha(old),newPayloadSHA256=sha(new),oldParts=row['parts'],newParts=newrow['parts']))\nfiles=[dict(path=str(q.relative_to(O)),n=q.stat().st_size,sha=blob(q.read_bytes()),fileSHA256=sha(q.read_bytes())) for q in sorted(O.rglob('*')) if q.is_file()]\nassert len(files)==8\nd=dict(source='85485f8e9c150b811e1b3f3bdd548314e2d12c30',base=pin['base'],baseTree=pin['tree'],exact='COMP-DCE92297/RC72 transfer-0145 (original 3/14 @ 8/4), same quantity purchase-candidates target only.',introduced=introduced.decode(),diagnostics={'24':text24,'44':text44,'1':'这个数代表哪个量？把它代回当前使用的条件，再核对单位。'},entries=es,files=files,scopeProof='Exactly one inserted node-diagnostic block. Removing it reconstructs every uncompressed module byte, and reverting the one module descriptor reconstructs all five original entry HTML files. No prior behavior outside conditions changes. No main options, grading, existing H1/H2, variant, model/candidate proof, policy, or all-up governance edits.',wholeDelta=0)\n(B/'static.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nprint(json.dumps({'files':files,'qa':next(z for z in es if z['entry']=='qa/index.html')},ensure_ascii=False))\n"
+    },
+    "probe.py": {
+      "sha256": "e69039552237f31935d26531bf260994e6990b860dcaf83e7c7d11275d91b10f",
+      "exactText": "from pathlib import Path\nfrom playwright.sync_api import sync_playwright\nimport datetime,hashlib,sys,json,urllib.parse,os,re\nR=Path(\"/tmp/amc-c-n04-fb01-candidate-dec11\")\nfrom zipfile import ZipFile\nfrom http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler\nfrom pathlib import PurePosixPath\nfrom threading import Thread\nA=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip')\nP=Z.namelist()[0]\nassert Z.comment.decode()=='ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads(Path('/tmp/amc-c-0054-public-dec11/verified-formal.json').read_text())\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor k,h in pin['blobs'].items():assert blob((A/'output'/k).read_bytes())==h\ndef raw(k):\n for p in (A/'output'/k,A/'formal'/k):\n  if p.is_file():return p.read_bytes()\n return Z.read(P+k)\nclass Site(SimpleHTTPRequestHandler):\n def do_GET(self):\n  k=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')\n  if not k or k.endswith('/'):k+='index.html'\n  if '..' in PurePosixPath(k).parts:return self.send_error(404)\n  try:b=raw(k)\n  except KeyError:return self.send_error(404)\n  self.send_response(200);self.send_header('Content-Type',self.guess_type(k));self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*a):pass\nweb=ThreadingHTTPServer(('127.0.0.1',0),Site)\nThread(target=web.serve_forever,daemon=True).start()\nroot=f'http://127.0.0.1:{web.server_port}/'\n\nfrom copy import deepcopy\nR=Path('/tmp/amc-c-n04-fb01-candidate-dec11')\nE=json.loads((R/'frozen.json').read_text())\nS=json.loads((R/'static.json').read_text()); QA=next(e for e in S['entries'] if e['entry']=='qa/index.html')\nfor item in E['blobs']:\n f=(R/'out'/item['path']).read_bytes()\n assert len(f)==item['n'] and blob(f)==item['sha'] and hashlib.sha256(f).hexdigest()==item['fileSHA256']\n# Wrap the pre-existing test server's bytes: candidate overlay is first and all other bytes are the original fixtures.\nread_base=raw\ndef raw(k):\n q=R/'out'/k\n return q.read_bytes() if q.is_file() else read_base(k)\nsha=lambda b:hashlib.sha256(b).hexdigest()\nqid=dict(familyId='rule-packs-enough',configuration='finite-purchase:packs-enough',seed=1,generatorRevision=3)\nu=root+'qa/?'+urllib.parse.urlencode(qid)\nengine=sys.argv[1]\nd=dict(engine=engine,base=E['base'],candidate=E['candidate'],tree=E['tree'],recipe=qid,case='RC72 transfer-0145 COMP-DCE92297 original purchase-candidates target',scope='frozen exact candidate local HTTP; only two exact changed terminal wrong responses and one unmatched negative control',pageErrors=[],assetErrors=[],trials=[],requiredPreparatoryNodes=[])\ndef save(): (R/(engine+'.json')).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nwith sync_playwright() as w:\n f={'chromium':'v341-e2e/Editorial_Chromium_Runtime/bin/chromium','webkit':'amc8-test-runtime/browsers/webkit-2227/minibrowser-wpe/MiniBrowser'}[engine]\n opts=dict(executable_path=os.path.abspath(f),headless=True)\n if engine=='chromium':opts.update(ignore_default_args=['--disable-dev-shm-usage'],args=['--no-sandbox','--disable-gpu','--disable-software-rasterizer','--no-zygote'])\n b=getattr(w,engine).launch(timeout=45000,**opts);d['version']=b.version\n q=b.new_context(viewport={'width':1024,'height':768},has_touch=True);g=q.new_page();g.set_default_timeout(17000)\n try:\n  resp={}\n  g.on('response',lambda x:resp.update({x.url:x}) if x.ok else d['assetErrors'].append([x.status,x.url]))\n  g.on('pageerror',lambda e:d['pageErrors'].append(str(e)))\n  x=g.goto(u,wait_until='domcontentloaded',timeout=65000)\n  assert x.ok and sha(x.body())==QA['entrySHA256']\n  d['actualQASHA256']=sha(x.body())\n  g.wait_for_function(\"()=>document.body.innerText.includes('已加载 rule-packs-enough · finite-purchase:packs-enough · seed 1 · 生成版本 3 · COMP-DCE92297') && Boolean(document.querySelector('main button[data-action=competitionPick]'))\",timeout=65000,polling=200)\n  a=QA['newParts'][0]\n  y=next((x for x in resp.values() if a in x.url),None);assert y and sha(y.body())==Path(a).stem\n  d['actualModuleSHA256']=sha(y.body())\n  guide=g.get_by_role('button',name='知道了，开始学习',exact=True)\n  if guide.count() and guide.first.is_visible():guide.first.press('Enter')\n  d['identity']=g.evaluate(\"\"\"()=>{const t=playerTask(),d=CompetitionContentContracts.resolve(t,'main');return {taskId:t.id,recipe:t.competition.recipe,math:t.competition.math,scopeId:d.scopeId,goalId:d.goal.id,modelId:d.modelId}}\"\"\")\n  assert d['identity']['taskId']=='COMP-DCE92297' and d['identity']['goalId']=='rule-packs-enough:main:target'\n  d['unchangedMainChoices']=g.locator('form[data-competition-form=main] button[data-action=competitionPick]').all_inner_texts()\n  assert set(v.strip() for v in d['unchangedMainChoices'])=={'39','40','41','47','56'}\n  g.locator('button[data-action=reasoningOpen]').press('Enter')\n  s=g.locator('.reasoning-panel');s.locator('[data-action=reasoningRoute][data-code=purchase-candidates]').press('Enter')\n  field=s.get_by_role('textbox',name='当前步骤作答');submit=s.get_by_role('button',name='确认这一步')\n  for stage,v in [('upper-pack','5'),('cost-0','56'),('cost-1','52'),('cost-2','48'),('cost-3','44'),('cost-4','40'),('cost-5','40')]:\n   assert s.get_attribute('data-reasoning-stage')==stage\n   field.fill(v);submit.press('Enter')\n   g.wait_for_function(\"stage=>{const r=document.querySelector('.reasoning-panel');return r?.dataset.reasoningStage!==stage&&r.innerText.includes('这一步与条件一致。')}\",arg=stage,timeout=14000,polling=150)\n   d['requiredPreparatoryNodes'].append({'node':stage,'actualInputNotTerminal':v})\n  assert s.get_attribute('data-reasoning-stage')=='target'\n  for v in ('24','44','1'):\n   d['trials'].append({'submitted':v,'expected':S['diagnostics'][v]})\n   t=d['trials'][-1]\n   field.fill(v);assert field.input_value()==v\n   submit.press('Enter')\n   ss=s.locator('[role=status]')\n   t['actualStatus']=ss.all_inner_texts()\n   t['targetUnadvanced']=s.get_attribute('data-reasoning-stage')=='target'\n   t['inputRemains']=field.input_value()\n   t['pass']=t['actualStatus']==[t['expected']] and t['targetUnadvanced'] and t['inputRemains']==v\n   save()\n   assert t['pass'],t\n  d['verdict']='CANDIDATE_TWO_EXACT_DIAGNOSTICS_AND_ONE_UNCHANGED_NEGATIVE_CONTROL_PASS'\n except Exception as x:\n  d['error']=repr(x)\n  try:d['lastUI']=g.evaluate(\"()=>document.body.innerText.slice(-4200)\")\n  except Exception:pass\n finally:\n  d['finishedUTC']=datetime.datetime.now(datetime.timezone.utc).isoformat();save();q.close();b.close()\nprint(json.dumps({k:d.get(k) for k in ['identity','trials','error','verdict','lastUI']},ensure_ascii=False),flush=True)\nassert d.get('verdict')\n"
+    }
+  },
+  "sourceFilesPathScope": "This is isolated candidate evidence; shared baseline paths referenced in scripts were read-only, ordinary browser inputs. Do not treat C results as independent D1/D2 report or public verification.",
+  "countDelta": 0
+}
