@@ -1,0 +1,75 @@
+{
+  "schema": "amc8-r11-d2-ordinary-exact-main-answer-restoration/v1",
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0006 (ordinary, not integrated_misconceptions-0006)",
+  "originalSource": {
+    "ledger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv",
+    "ledgerSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "identityReceipt": "d3c6bdd63defafd5c5a98bebe5cdd1b746864ed9",
+    "physicalCsvRow": 7,
+    "designedError": "把总出发时间当追赶时间",
+    "nativeWrongChoice": 9,
+    "oracle": "出发时领先2×3=6米，每分钟缩短3−2=1米，从小明出发算6分钟；错误9多计小乐先走的3分钟。"
+  },
+  "status": "PASS_CURRENT_NATIVE_WRONG_SELECTION_AND_EVALUATED_RESULT_ACTUALLY_RESTORED_AFTER_RELOAD",
+  "actualBrowser": {
+    "engine": "Cloud Chrome",
+    "sameActualTabBeforeAfter": true,
+    "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-catch&configuration=natural-catch&seed=1&generatorRevision=3",
+    "actualFixture": "已加载 natural-catch · natural-catch · seed 1 · 生成版本 3 · COMP-960705B6",
+    "actions": [
+      "visible normal exact option 9 clicked",
+      "visible button 检查答案 ✓ clicked once",
+      "observed evaluated wrong and button 9 pressed",
+      "actual tab reload once, waited for same exact fixture",
+      "same button 9 pressed and evaluated wrong feedback still present; no resubmission"
+    ],
+    "beforeReload": [
+      "已加载 natural-catch · natural-catch · seed 1 · 生成版本 3 · COMP-960705B6",
+      "小乐每分钟走 2 米，先走了 3 分钟；小明从同一点每分钟走 3 米追赶。小明出发后几分钟追上？",
+      "button \"9\" [pressed]",
+      "status [active]: 这次还没答对。先行造成的领先距离是多少？后者出发后，每分钟缩短多少距离？检查你的数代表时间还是路程。"
+    ],
+    "afterReload": [
+      "已加载 natural-catch · natural-catch · seed 1 · 生成版本 3 · COMP-960705B6",
+      "小乐每分钟走 2 米，先走了 3 分钟；小明从同一点每分钟走 3 米追赶。小明出发后几分钟追上？",
+      "button \"9\" [pressed]",
+      "button \"检查答案 ✓\"",
+      "status: 这次还没答对。先行造成的领先距离是多少？后者出发后，每分钟缩短多少距离？检查你的数代表时间还是路程。"
+    ],
+    "afterReloadObservedUTC": "2026-12-11T09:54:02.449Z"
+  },
+  "releaseContext": {
+    "markerAfterObservedSeparately": {
+      "mode": "release",
+      "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+    },
+    "sameInEarlierD2ActualSameWakeBoundary": true,
+    "exactLoadedAssetBytesNotCapturedInThisCUARun": true,
+    "pendingPR345WasOpenNotMergedWhenChecked": true
+  },
+  "retainedAndNotReRun": {
+    "olderD1ExactOriginalWrongAndHints": [
+      15339370501,
+      15339270982
+    ],
+    "actualOlderNote": "The original wrong option 9 was already observed on both earlier engines, with H1/H2. This receipt adds only the actual browser refresh assertion and does not replace those tests.",
+    "notRepeated": [
+      "already-observed hints/teaching semantics",
+      "correct6",
+      "other family/fixture"
+    ]
+  },
+  "integrated0006Boundary": {
+    "inherited": [
+      "eae8945bc919dbce6a6e3cd6f1da74965175a165",
+      "5fa73dd6800f0b4b7632f620764c3a0b87119c7b"
+    ],
+    "readOnlyThisWake": "Neither artifact includes an actual export or restorable profile. One normal targeted URL read in current cloud Chrome after earlier session turnover found the exact integrated fixture, an empty answer field, the initial teaching guide and no graded state; no click or answer in that test. This does not prove the earlier profile was globally deleted and the ordinary test here is not a substitute."
+  },
+  "limitations": [
+    "One real browser and visible persistence only, no parent export, durable attempt identities or WebKit assert for this new delta.",
+    "No old historical profile restored, no product changes, no formal whole contract signature."
+  ],
+  "wholeContractSignoffDelta": 0
+}
