@@ -1,0 +1,53 @@
+{
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0026",
+  "originalLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 27",
+  "dateUTC": "2026-12-11",
+  "sourceURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=routeProbability&configuration=routeProbability&seed=1&generatorRevision=3",
+  "publicMarkerReadAfter": {
+    "mode": "release",
+    "sourceSha": "825a9e114aa5e1c390978b8260f2114997432645"
+  },
+  "sourceBoundary": "Exact original case and wrong value, public QA in real cloud Chromium with normal learner buttons and native numeric form. No page state injection; isolated from learner history.",
+  "fixture": "routeProbability seed1 revision3 COMP-7BA9FB3D",
+  "actualStem": "从 A 到 B 的最短方格路线都要向右 3 段、向上 3 段。等可能地随机选其中一条完整路线（每条路线被选中的机会相同）。P 在 A 右方 2 段、上方 2 段。选中的路线不经过 P 的概率是多少？",
+  "originalMainOptions": [
+    "1/3",
+    "3/5",
+    "4/7",
+    "2/5",
+    "1/5"
+  ],
+  "mainOriginalWrongAvailable": false,
+  "normalUI": "整理条件 / 画一画 → 连接本题的数量关系 → true same-quantity free-input terminal",
+  "actualAcceptedPrerequisites": [
+    [
+      "题目怎样随机选路线？",
+      "完整路线等可能"
+    ],
+    [
+      "所有最短路线有多少条？",
+      20
+    ],
+    [
+      "避开P的最短路线有多少条？",
+      8
+    ]
+  ],
+  "actualTarget": "合法路线占全体路线的概率是多少？",
+  "wrong": {
+    "value": "5/8",
+    "graded": "rejected; target remained active",
+    "initial": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+    "H1": "合法路线占全体路线的概率是多少？ 想想题干中哪条条件能帮助你。",
+    "H2": "把涉及同一量的条件放在一起；先只核对当前目标。"
+  },
+  "corrected": {
+    "value": "2/5",
+    "observed": "这一步与条件一致。 数量关系已核验。请回到题目提交最终答案。"
+  },
+  "oracle": "Whole paths are equally likely: total C(6,3)=20; going through P gives C(4,2)×C(2,1)=12; avoiding P is 8/20=2/5. Original wrong 5/8 used six equally weighted four-step prefixes (6×1/16) to P and took the complement, substituting another sampling model.",
+  "disposition": "New actual original wrong-value evidence on legitimate same-quantity terminal, not older history-equivalent 0025. Generic immediate and H2 do not distinguish random whole paths from random individual turns, which is the exact original prediction. Initial visible prerequisite correctly states whole paths; the wrong-result feedback and two hints still do not carry that distinction forward. Keep main 5/8 limitation distinct per §16. Do not claim 0025's complement wrong case passed anew, do not mix with the deliberately turn-weighted 0047/0048 model, and no whole signature.",
+  "nextRepair": "If remediating, target only this exact 0026 free-input terminal on original fixture: ask what is equally likely, clarify that the numerator is the complete avoiding routes and denominator is all complete shortest routes and not turns/prefixes. Do not leak numerical values, change main choices/0025, or alter stepwiseRoute items.",
+  "wholeContractSignoffDelta": 0
+}
