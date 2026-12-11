@@ -1,0 +1,203 @@
+{
+  "schema": "amc8-r11-d2-original-targeted-new-public-observation/v1",
+  "contract": "V12-MATH-04",
+  "assertion": "RC72 §16 actualFeedback and hintFollowup, original 0027 only",
+  "status": "NEW_PUBLIC_TEACHING_DIAGNOSTIC_GAP_WITH_CORRECT_SCORING",
+  "deltaSigned": 0,
+  "primaryOrdinaryOptionsUnavailable": true,
+  "actualNativeSameQuantityEndpoint": true,
+  "answerLeakInImmediateOrHint": false,
+  "expected": "Point out that edge endpoints are corners with three colored faces, sometimes double-counted across edges. For exactly two painted faces count the non-endpoint parts of each edge only; divide their total by all small cubes. No numeric answer in the feedback.",
+  "oracle": "4 cubes per edge; only (4−2) interior cubes on each of 12 edges, each counted exactly once. All cubes 4³; 12(4−2)/4³ = 3/8. Historical designed wrong 3/4 is 12×4/4³.",
+  "related0028": "Different original wrong 1/2 and old normal main-choice path; leave its prior fix and existing evidence unchanged.",
+  "acquisitionNotes": "Exploratory UI opening and navigation established the legal prerequisites before the final fully verified exact flow. No main-choice claim or reconstruction of original historic archive.",
+  "raw": {
+    "original": {
+      "sourceLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv",
+      "csvRow1Based": 28,
+      "caseId": "misconceptions-0027",
+      "executionId": "misconceptions:0027:teaching_review",
+      "familyId": "cubeProbability",
+      "configurationId": "cubeProbability",
+      "seed": "1",
+      "generatorRevision": "3",
+      "scopeId": "main",
+      "pathNumber": "1",
+      "questionForDesign": "大正方体的六面都涂色，再切成每条棱 4 个的小正方体，把所有小块打散。等可能随机取一块，恰好两个面涂色的概率是多少？",
+      "misconception": "每条棱端点均当两面涂色且重复数",
+      "wrongDerivation": "12*4 / 4^3",
+      "designedWrongAnswer": "3/4",
+      "predictedDiagnostic": "角块有几个涂色面？棱的两个端点该不该算？",
+      "inputRoute": "not_representable_in_current_main_options",
+      "status": "NOT_RUN",
+      "retainedD1": {
+        "disposition": "SAME_CONFIGURATION_ACTUAL_MECHANISM_EQUIVALENT",
+        "review": "3/4不可选；0028实际H2每棱除去两角，反馈避免同块重复；共同计数边界。",
+        "artifacts": {
+          "chromium": 15338898562,
+          "webkit": 15338344879
+        },
+        "nativeWrongSubmitted": false,
+        "fullOriginalContractPass": false,
+        "substituteReference": 28
+      }
+    },
+    "startedUTC": "2026-12-11T06:25:25.807706+00:00",
+    "normalBrowserURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=cubeProbability&configuration=cubeProbability&seed=1&generatorRevision=3",
+    "engine": "Chromium",
+    "actions": [
+      {
+        "visible": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n恰好两面涂色的小块位于哪里？\n棱上但不是角\n整张面的所有小块\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+        "AX": "- heading \"我的数量关系\" [level=2]\n- paragraph: 先保留原题图，再添加你确认的数量关系。\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色的小块位于哪里？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"棱上但不是角\"\n- button \"整张面的所有小块\"\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "buttons": [
+          "棱上但不是角",
+          "整张面的所有小块",
+          "确认这一步",
+          "给当前步骤一点提示",
+          "🔊 听当前目标",
+          "暂停 / 继续朗读",
+          "停止",
+          "重新建图",
+          "收起，保留草稿"
+        ]
+      },
+      {
+        "visible": "我的数量关系\n恰好两面涂色的小块位于哪里？（你的确认）\n棱上但不是角\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n每条棱除去两角，还剩多少块？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 每条棱除去两角，还剩多少块？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这一步与条件一致。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "buttons": [
+          "确认这一步",
+          "给当前步骤一点提示",
+          "🔊 听当前目标",
+          "暂停 / 继续朗读",
+          "停止",
+          "重新建图",
+          "收起，保留草稿"
+        ]
+      },
+      {
+        "visible": "我的数量关系\n恰好两面涂色的小块位于哪里？（你的确认）\n棱上但不是角\n每条棱除去两角，还剩多少块？（你的确认）\n2\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n有多少条棱？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 有多少条棱？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这一步与条件一致。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "buttons": [
+          "确认这一步",
+          "给当前步骤一点提示",
+          "🔊 听当前目标",
+          "暂停 / 继续朗读",
+          "停止",
+          "重新建图",
+          "收起，保留草稿"
+        ]
+      },
+      {
+        "visible": "我的数量关系\n恰好两面涂色的小块位于哪里？（你的确认）\n棱上但不是角\n每条棱除去两角，还剩多少块？（你的确认）\n2\n有多少条棱？（你的确认）\n12\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n恰好两面涂色共有多少块？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色共有多少块？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这一步与条件一致。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "buttons": [
+          "确认这一步",
+          "给当前步骤一点提示",
+          "🔊 听当前目标",
+          "暂停 / 继续朗读",
+          "停止",
+          "重新建图",
+          "收起，保留草稿"
+        ]
+      },
+      {
+        "visible": "我的数量关系\n恰好两面涂色的小块位于哪里？（你的确认）\n棱上但不是角\n每条棱除去两角，还剩多少块？（你的确认）\n2\n有多少条棱？（你的确认）\n12\n恰好两面涂色共有多少块？（你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n恰好两面涂色占全体小块的概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色占全体小块的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这一步与条件一致。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "buttons": [
+          "确认这一步",
+          "给当前步骤一点提示",
+          "🔊 听当前目标",
+          "暂停 / 继续朗读",
+          "停止",
+          "重新建图",
+          "收起，保留草稿"
+        ]
+      }
+    ],
+    "engineVersion": "153.0.8010.0",
+    "releaseBefore": {
+      "mode": "release",
+      "sourceSha": "5a781d4be329bd76026947660938c158809c1056"
+    },
+    "entranceSha256": "b1059faa58c57998a7dab306c344571fb8508f2846d00e6c0ee1ffbd84e2395b",
+    "entranceGitBlob": "3ea6c06ad5e823eef5374b5abeb4983d5cfb5d45",
+    "liveIdentity": "已加载 cubeProbability · cubeProbability · seed 1 · 生成版本 3 · COMP-AA342666",
+    "stem": "大正方体的六面都涂色，再切成每条棱 4 个的小正方体，把所有小块打散。等可能随机取一块，恰好两个面涂色的概率是多少？ 🔊",
+    "mainOptions": [
+      "1/3",
+      "1/2",
+      "3/8",
+      "2/5",
+      "1/4"
+    ],
+    "nativePrerequisites": [
+      [
+        "每条棱除去两角，还剩多少块？",
+        "2"
+      ],
+      [
+        "有多少条棱？",
+        "12"
+      ],
+      [
+        "恰好两面涂色共有多少块？",
+        "24"
+      ]
+    ],
+    "nativeProbabilityPrompt": "恰好两面涂色占全体小块的概率是多少？",
+    "enteredOriginalWrong": "3/4",
+    "wrongSnapshot": {
+      "visible": "我的数量关系\n恰好两面涂色的小块位于哪里？（你的确认）\n棱上但不是角\n每条棱除去两角，还剩多少块？（你的确认）\n2\n有多少条棱？（你的确认）\n12\n恰好两面涂色共有多少块？（你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n恰好两面涂色占全体小块的概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色占全体小块的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 3/4\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "buttons": [
+        "确认这一步",
+        "给当前步骤一点提示",
+        "🔊 听当前目标",
+        "暂停 / 继续朗读",
+        "停止",
+        "重新建图",
+        "收起，保留草稿"
+      ]
+    },
+    "actualH1": {
+      "visible": "我的数量关系\n恰好两面涂色的小块位于哪里？（你的确认）\n棱上但不是角\n每条棱除去两角，还剩多少块？（你的确认）\n2\n有多少条棱？（你的确认）\n12\n恰好两面涂色共有多少块？（你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n恰好两面涂色占全体小块的概率是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n恰好两面涂色占全体小块的概率是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色占全体小块的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 3/4\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 恰好两面涂色占全体小块的概率是多少？ 想想题干中哪条条件能帮助你。\n- status: 这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "buttons": [
+        "确认这一步",
+        "给当前步骤一点提示",
+        "🔊 听当前目标",
+        "暂停 / 继续朗读",
+        "停止",
+        "重新建图",
+        "收起，保留草稿"
+      ]
+    },
+    "actualH2": {
+      "visible": "我的数量关系\n恰好两面涂色的小块位于哪里？（你的确认）\n棱上但不是角\n每条棱除去两角，还剩多少块？（你的确认）\n2\n有多少条棱？（你的确认）\n12\n恰好两面涂色共有多少块？（你的确认）\n24\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n恰好两面涂色占全体小块的概率是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+      "AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 恰好两面涂色占全体小块的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 3/4\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 把涉及同一量的条件放在一起；先只核对当前目标。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- status: 这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "buttons": [
+        "确认这一步",
+        "提示已用完",
+        "🔊 听当前目标",
+        "暂停 / 继续朗读",
+        "停止",
+        "看这一步示范",
+        "重新建图",
+        "收起，保留草稿"
+      ]
+    },
+    "correctSnapshot": {
+      "visible": "我的数量关系\n恰好两面涂色的小块位于哪里？（你的确认）\n棱上但不是角\n每条棱除去两角，还剩多少块？（你的确认）\n2\n有多少条棱？（你的确认）\n12\n恰好两面涂色共有多少块？（你的确认）\n24\n恰好两面涂色占全体小块的概率是多少？（你的确认）\n3/8\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n\n这一步与条件一致。\n\n数量关系已核验。请回到题目提交最终答案。\n\n重新建图收起，保留草稿",
+      "AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 恰好两面涂色的小块位于哪里？（你的确认） 棱上但不是角 每条棱除去两角，还剩多少块？（你的确认） 2 有多少条棱？（你的确认） 12 恰好两面涂色共有多少块？（你的确认） 24 恰好两面涂色占全体小块的概率是多少？（你的确认） 3/8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- status: 这一步与条件一致。\n- status: 数量关系已核验。请回到题目提交最终答案。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "buttons": [
+        "重新建图",
+        "收起，保留草稿"
+      ]
+    },
+    "releaseAfter": {
+      "mode": "release",
+      "sourceSha": "5a781d4be329bd76026947660938c158809c1056"
+    },
+    "end": "2026-12-11T06:26:11.844673+00:00"
+  }
+}
