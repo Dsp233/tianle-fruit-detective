@@ -1,0 +1,61 @@
+{
+  "candidate": "03eb7931761958afaf7233e08f14d3f50bd3eec3",
+  "baseline": "b545bcd3",
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0033",
+  "originalCSV": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 34",
+  "oldPublicEvidenceRetained": "3e19d61808ddafbe3d4067ab3dad6ff032bd11fd",
+  "verdict": "PASS_EXACT_CANDIDATE_0033_CHROMIUM_AND_WEBKIT",
+  "releaseScope": "Actual D2 independent two-engine candidate proof only. Tested the archive fetched by full immutable GitHub SHA via isolated localhost. Independently verified Git blob of QA HTML and byte SHA-256 of loaded candidate resource. Only normal actual QA controls in clean browser contexts. Candidate may proceed through existing gates; no public release validation or whole-contract signoff.",
+  "onlyNewAssertions": "Native wrong 4 gets a count-weighted diagnostic with no nonexistent figure or answer/intermediate leakage; 7/2 actually graded correct and selection retained in current view. Previously verified refresh intentionally not repeated.",
+  "runtimeNote": "Initial Chromium launch hit environment launcher/graphics timeouts; passed with GPU disabled. Initial WebKit stock runner didn't yield a valid result; WebKit 26.0 passed using the paired Playwright runtime with DMA-BUF renderer disabled. Failed setup attempts not counted.",
+  "wholeContractSignoffDelta": 0,
+  "checks": [
+    {
+      "startedUTC": "2026-12-11T03:25:55.912451+00:00",
+      "engine": "chromium",
+      "candidate": "03eb7931761958afaf7233e08f14d3f50bd3eec3",
+      "QAEntryGitBlob": "19e692dfa3da93da596cb77d427b5ae018c81683",
+      "scope": "D2 independent candidate test, fresh browser context, normal learner UI, no route interception or state injection",
+      "browserVersion": "153.0.8010.0",
+      "route": "/qa/?familyId=chartAverage&configuration=chartAverage&seed=1&generatorRevision=3",
+      "QAEntrySHA256": "3922b6f25cdc43822394b81cf38c44fcbb7d9b1bd13aa7acebd6f22330370273",
+      "caseIdentity": "已加载 chartAverage · chartAverage · seed 1 · 生成版本 3 · COMP-7874A589",
+      "FeedbackAssetSHA256": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de",
+      "stem": "所有人的得分分为 2 分、4 分、6 分，人数条件如下。所有人的平均分是多少？ 🔊",
+      "actualCounts": "题中人数：得 2 分的有 5 人；得 4 分的有 5 人；得 6 分的有 2 人。",
+      "visibleFigures": 0,
+      "wrong4": "这次还没答对。看题目里每个分数各有几人。先用每档的分数乘这一档的人数，把三档得分相加，再除以三档的总人数。想一想，直接把三个分数平均，会不会把每档都当成一样多人？",
+      "right7over2": "答对了。可以比较解题路线，再试条件变化。",
+      "pageErrors": [],
+      "result": "PASS_EXACT_CANDIDATE_0033",
+      "endedUTC": "2026-12-11T03:25:58.175948+00:00"
+    },
+    {
+      "startedUTC": "2026-12-11T03:26:57.456698+00:00",
+      "engine": "webkit",
+      "candidate": "03eb7931761958afaf7233e08f14d3f50bd3eec3",
+      "QAEntryGitBlob": "19e692dfa3da93da596cb77d427b5ae018c81683",
+      "scope": "D2 independent candidate test, fresh browser context, normal learner UI, no route interception or state injection",
+      "browserVersion": "26.0",
+      "route": "/qa/?familyId=chartAverage&configuration=chartAverage&seed=1&generatorRevision=3",
+      "QAEntrySHA256": "3922b6f25cdc43822394b81cf38c44fcbb7d9b1bd13aa7acebd6f22330370273",
+      "caseIdentity": "已加载 chartAverage · chartAverage · seed 1 · 生成版本 3 · COMP-7874A589",
+      "FeedbackAssetSHA256": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de",
+      "stem": "所有人的得分分为 2 分、4 分、6 分，人数条件如下。所有人的平均分是多少？ 🔊",
+      "actualCounts": "题中人数：得 2 分的有 5 人；得 4 分的有 5 人；得 6 分的有 2 人。",
+      "visibleFigures": 0,
+      "wrong4": "这次还没答对。看题目里每个分数各有几人。先用每档的分数乘这一档的人数，把三档得分相加，再除以三档的总人数。想一想，直接把三个分数平均，会不会把每档都当成一样多人？",
+      "right7over2": "答对了。可以比较解题路线，再试条件变化。",
+      "pageErrors": [],
+      "result": "PASS_EXACT_CANDIDATE_0033",
+      "endedUTC": "2026-12-11T03:27:00.952584+00:00"
+    }
+  ],
+  "raw": {
+    "format": "gzip+base64 UTF-8 original browser observations",
+    "sha256": "9a0c76fa99a83dbbc97185fd6f673184b2cc8ddc479672961eda41956c6545e6",
+    "bytes": 9910,
+    "data": "H4sIAAAAAAACA+1Y608b2RX/V678Yb80wDw8nhlLUeWSbJsPbXebbLtSQNE8ro27xqbjIWm0quSEDdg8YjaBDeEhYPNYmgKmC1oMhiD1T8n6zow/pX9Cz5mxMSyUjXZDlKoj2ePh3HPPPfd3npzrn0fytmbZ1PzkWnckTiICJ8Q6eKGD569xYlyQ4pLUqfJCVOJ/wXFxjotcIBGaTaWzFLmNPivXnx7sR6qhZc20qdn+AidSXVZFXo7xqqRoSS0pC6JIOSXJR00xKXG6KVJqiLjx48TlrG3d/nXa/lUmp+NuXqUxVTCTmmhqKnwlNWbosmxGBVmXNMrxiqHwMcXfnTdyA/6RlwSSzpp0gMIja5NDdYhN8/YFkrRovo/oVu5WnlrEyGVt+lcgZ3NWv5YhGapZWaB/cgVJxMoNwsY08FgGHbDTuSzJWQSQ8ql/pgaS8PSmvD9SK48U1F0SO7lOheO5Th8sXxQudP1F6/plUutPZ25fMS8afYB64ia1tBT9ALRJplODloZijy/lKTUv8h+kKGin2TnrD/RmGo+6eBS6q79JCFIMDxFVQdBjSUEyTCMqKoIgqlFd4Y2kqBjRaNLQddlUdV43eVHTZM2gugncYBpOlDlBFgND5ukVxDBt30aZbPtbNrrk7e+To5qRf22f+BuVJTy+uVOLTnHSLRWd+VUiIqX797/9qENW5GhCUlQ85kNg1jXjs0Q+T+32DQRDNjUlaSiGrKhaErQ3k5TqVBBkIUZVI2rqpqQKkiQBLSbyGrpZ0tDgEhonmNT3CZv2oyynVHDmS/XdXXf2C/byESsOw6de3SUCgZfvC3eizd8Y/r7eGwdWZ3rDWViu175jz+/Wq2PfF+4ek7KzyRZGgNmZqbCns2zjy9d7i+Tfi1OjeK5m2INapjs3mLXzeH7j65l6dS0Q+npvFlQITgZBIJFIBJZe780hPfpf6LEjdAHpoBAehV6gZ+iH6DYUD+OAeMvKZVNRPNk7eOysLnsHM863y+7aFKvswD53fgw0cufWGyPjTqVcr77Ai0xvsEkUz0aWAvHsXtGdWgEGZ/kJXtnnqe/MgMx6tRAQW3cad0ZH69USEAN83bkq+ArQ2fBE4/HTeu1ZsIo3KNSCXQjp0CaKGtoETnduy7n/LJDTVsnHGS2yN1uvTsATGAKVGkP7bP8heBdKWNoGK/hoLfrBpt36E2KQ+BRB6CD9Wjob78kS0kEGNPBSSxvoixN3dRW8tAu+AAf6pncw15j5LuDro5qZzqZIT6TpMXMveyLkeobepJmLfG/ApA/aNuSEnsir4UniTHxdr9ZAVE/klNV6FS5W8FfJdTOd18BqZlMMJpTBfJw4pZfs3mZjah2e7mYNru1VpuHjzG256wVn6w7A533zxNmcDvZB1KWNDPVvdlznd+Xxzvwjr1ILvImVRwEkb3klkNJGS+htaog6YrrFm74T/drHHtriTI3jfgi34DziKucUwa2T2tqVJ92nu4ED4UIKysYA0BuFEoSvs1wEHU+5lNoVbe05RmfFB879EmxuLO8QnylOAtopzHKX8ONCfKYzhYhvIkQ8U8gbiDhbQBSdbwASYr4ZY2eJOoHKEUZgccb+7hS/RA/bfsbubUO+YMOPwQ0aI+UgTNvWapvxScFZfBZYjLyaf9hmaYX6/2FiPoGSN/KCbf/TnaoBI9tbCtD0Jkp+qj2J6fSWOzkcRCoYIdgGzx8EC0C7vgHpIbCZU1jwtivHwT8hGfD0tje9A/86Bwvu9GNQwl05OE0JsOr8WDMHn7JcmfJeDjWzVHmGjX91ChObmHbHVtmdWeTYK7eqRTt5B77BJpbZ/Ap7+AKcAdE7TKdi74lKFmQ09mAcLbP2HOwG+rFyBczrp9Z/ACZsf7qZcY5lwxJbewQG9NafepXhE5ULvBNYoC451XutJPkDFjjbGblb38UsDf4MOsPxLYT8YpxO9dlyDtpDAatx4O3Aj57sqxigBlvgDmAtd/cg8E+sfEegbHY8UNu7c5YFvfd5V/cjwqB9xcicWmFFzP9YMpb2oDzBPjYEgXqfFWts97lPmWNFiMP73sGku/7I+aJc3ykh3Q8YeME6sj+BEQu7RpechSFc9YMKXzbKwRI8vf2tc2kzDi2AMB+3ABjNKX7l1r5xa2thjxH2GOfSY7x5af6f6Tbeyx7j52Tan1asf2oFBu4ga5FXww/eVdnFYjKgpehly8pZ+K/z9V4sLzQ/mLGxsHyUuHr1xuVPE93XbnQnfnfpyqXEtcs3OE4Ug9mXecasTOnkZUmNKs1Z2d8ukB+Zr8XiktwZlWIxVTltvnaL6p+l7XC6djhdE2LhVC2cqoVTtXCqFk7Vwo73nDren90YvpWJ2lvqu99CoxxO1cKpWjhVC6dq4VQtnKqFPcb71GO8vYnae9VthFO1cKrWmpDJcY7rVCVBUqKtqVrvfwDT1heatiYAAA=="
+  }
+}
