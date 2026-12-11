@@ -1,0 +1,1315 @@
+{
+  "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "contract": "RC72 N04 FB04 transfer-0144 exact fixed-seed negative-control main",
+  "manifest": "instance-environments.csv SHA256 daca1ed1bf99fbb4f05745d8af590852296c55250a28b8dc9b825ea58acd6cf9 / M72-I0716 through M72-I0720 original",
+  "supplementaryPositive": "e329e4d4aa296fd1108a4db4ac4b7c3056325be7 seed70 collision real ordinary UI, not repeated",
+  "native": {
+    "chromium": {
+      "version": "153.0.8010.0",
+      "firstUtc": "2026-12-11T14:40:05.421993+00:00",
+      "lastUtc": "2026-12-11T14:40:44.507483+00:00",
+      "passed": [
+        {
+          "seed": 1,
+          "rowId": "M72-I0716",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-82B533FF",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 1,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":4,\"pack\":8,\"count\":14}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 4,
+              "pack": 8,
+              "count": 14
+            },
+            "wrongChecks": [
+              {
+                "input": "56",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "40",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "画笔单支 4 元，3 支装每包 8 元。可以混合买，必须恰好买 14 支。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 56,
+            "roundedWholePacks": 40,
+            "correctMin": 40,
+            "feasible": [
+              [
+                0,
+                56
+              ],
+              [
+                1,
+                52
+              ],
+              [
+                2,
+                48
+              ],
+              [
+                3,
+                44
+              ],
+              [
+                4,
+                40
+              ]
+            ]
+          },
+          "actualOptions": [
+            "41",
+            "39",
+            "40",
+            "56",
+            "47"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 56,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 56,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "56",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 40,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        },
+        {
+          "seed": 2,
+          "rowId": "M72-I0717",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-EC7ED17C",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":3,\"pack\":8,\"count\":10}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 3,
+              "pack": 8,
+              "count": 10
+            },
+            "wrongChecks": [
+              {
+                "input": "30",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "32",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "画笔单支 3 元，3 支装每包 8 元。可以混合买，必须恰好买 10 支。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 30,
+            "roundedWholePacks": 32,
+            "correctMin": 27,
+            "feasible": [
+              [
+                0,
+                30
+              ],
+              [
+                1,
+                29
+              ],
+              [
+                2,
+                28
+              ],
+              [
+                3,
+                27
+              ]
+            ]
+          },
+          "actualOptions": [
+            "30",
+            "27",
+            "32",
+            "29",
+            "34"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 30,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 30,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "30",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 27,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        },
+        {
+          "seed": 129,
+          "rowId": "M72-I0718",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-D7BD95C8",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 129,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":8,\"pack\":16,\"count\":14}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 8,
+              "pack": 16,
+              "count": 14
+            },
+            "wrongChecks": [
+              {
+                "input": "112",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "80",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "画笔单支 8 元，3 支装每包 16 元。可以混合买，必须恰好买 14 支。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 112,
+            "roundedWholePacks": 80,
+            "correctMin": 80,
+            "feasible": [
+              [
+                0,
+                112
+              ],
+              [
+                1,
+                104
+              ],
+              [
+                2,
+                96
+              ],
+              [
+                3,
+                88
+              ],
+              [
+                4,
+                80
+              ]
+            ]
+          },
+          "actualOptions": [
+            "80",
+            "78",
+            "112",
+            "85",
+            "79"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 112,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 112,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "112",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 80,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        },
+        {
+          "seed": 2147483646,
+          "rowId": "M72-I0719",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-D1433E95",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2147483646,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":3,\"pack\":7,\"count\":14}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 3,
+              "pack": 7,
+              "count": 14
+            },
+            "wrongChecks": [
+              {
+                "input": "42",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "35",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "树苗单棵 3 元，3 棵装每包 7 元。必须恰好买 14 棵。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 42,
+            "roundedWholePacks": 35,
+            "correctMin": 34,
+            "feasible": [
+              [
+                0,
+                42
+              ],
+              [
+                1,
+                40
+              ],
+              [
+                2,
+                38
+              ],
+              [
+                3,
+                36
+              ],
+              [
+                4,
+                34
+              ]
+            ]
+          },
+          "actualOptions": [
+            "35",
+            "34",
+            "42",
+            "32",
+            "39"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 42,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 42,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "42",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 34,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        },
+        {
+          "seed": 2147483647,
+          "rowId": "M72-I0720",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-F0B924CF",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2147483647,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":4,\"pack\":11,\"count\":12}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 4,
+              "pack": 11,
+              "count": 12
+            },
+            "wrongChecks": [
+              {
+                "input": "48",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "44",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "树苗单棵 4 元，3 棵装每包 11 元。必须恰好买 12 棵。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 48,
+            "roundedWholePacks": 44,
+            "correctMin": 44,
+            "feasible": [
+              [
+                0,
+                48
+              ],
+              [
+                1,
+                47
+              ],
+              [
+                2,
+                46
+              ],
+              [
+                3,
+                45
+              ],
+              [
+                4,
+                44
+              ]
+            ]
+          },
+          "actualOptions": [
+            "45",
+            "44",
+            "43",
+            "51",
+            "48"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 48,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 48,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "48",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 44,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        }
+      ],
+      "preSubmit": [
+        {
+          "seed": 2147483646,
+          "rowId": "M72-I0719",
+          "identity": {
+            "id": "COMP-D1433E95",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2147483646,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":3,\"pack\":7,\"count\":14}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 3,
+              "pack": 7,
+              "count": 14
+            },
+            "wrongChecks": [
+              {
+                "input": "42",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "35",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "树苗单棵 3 元，3 棵装每包 7 元。必须恰好买 14 棵。最少花多少元？ 🔊",
+          "error": "AssertionError('树苗单棵 3 元，3 棵装每包 7 元。必须恰好买 14 棵。最少花多少元？ 🔊')"
+        },
+        {
+          "seed": 2147483647,
+          "rowId": "M72-I0720",
+          "identity": {
+            "id": "COMP-F0B924CF",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2147483647,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":4,\"pack\":11,\"count\":12}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 4,
+              "pack": 11,
+              "count": 12
+            },
+            "wrongChecks": [
+              {
+                "input": "48",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "44",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "树苗单棵 4 元，3 棵装每包 11 元。必须恰好买 12 棵。最少花多少元？ 🔊",
+          "error": "AssertionError('树苗单棵 4 元，3 棵装每包 11 元。必须恰好买 12 棵。最少花多少元？ 🔊')"
+        }
+      ]
+    },
+    "webkit": {
+      "version": "26.0",
+      "firstUtc": "2026-12-11T14:40:12.555241+00:00",
+      "lastUtc": "2026-12-11T14:40:48.964070+00:00",
+      "passed": [
+        {
+          "seed": 1,
+          "rowId": "M72-I0716",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-82B533FF",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 1,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":4,\"pack\":8,\"count\":14}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 4,
+              "pack": 8,
+              "count": 14
+            },
+            "wrongChecks": [
+              {
+                "input": "56",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "40",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "画笔单支 4 元，3 支装每包 8 元。可以混合买，必须恰好买 14 支。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 56,
+            "roundedWholePacks": 40,
+            "correctMin": 40,
+            "feasible": [
+              [
+                0,
+                56
+              ],
+              [
+                1,
+                52
+              ],
+              [
+                2,
+                48
+              ],
+              [
+                3,
+                44
+              ],
+              [
+                4,
+                40
+              ]
+            ]
+          },
+          "actualOptions": [
+            "47",
+            "40",
+            "56",
+            "41",
+            "39"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 56,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 56,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "56",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 40,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        },
+        {
+          "seed": 2,
+          "rowId": "M72-I0717",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-EC7ED17C",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":3,\"pack\":8,\"count\":10}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 3,
+              "pack": 8,
+              "count": 10
+            },
+            "wrongChecks": [
+              {
+                "input": "30",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "32",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "画笔单支 3 元，3 支装每包 8 元。可以混合买，必须恰好买 10 支。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 30,
+            "roundedWholePacks": 32,
+            "correctMin": 27,
+            "feasible": [
+              [
+                0,
+                30
+              ],
+              [
+                1,
+                29
+              ],
+              [
+                2,
+                28
+              ],
+              [
+                3,
+                27
+              ]
+            ]
+          },
+          "actualOptions": [
+            "30",
+            "32",
+            "29",
+            "27",
+            "34"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 30,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 30,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "30",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 27,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        },
+        {
+          "seed": 129,
+          "rowId": "M72-I0718",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-D7BD95C8",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 129,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":8,\"pack\":16,\"count\":14}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 8,
+              "pack": 16,
+              "count": 14
+            },
+            "wrongChecks": [
+              {
+                "input": "112",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "80",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "画笔单支 8 元，3 支装每包 16 元。可以混合买，必须恰好买 14 支。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 112,
+            "roundedWholePacks": 80,
+            "correctMin": 80,
+            "feasible": [
+              [
+                0,
+                112
+              ],
+              [
+                1,
+                104
+              ],
+              [
+                2,
+                96
+              ],
+              [
+                3,
+                88
+              ],
+              [
+                4,
+                80
+              ]
+            ]
+          },
+          "actualOptions": [
+            "79",
+            "80",
+            "85",
+            "78",
+            "112"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 112,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 112,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "112",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 80,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        },
+        {
+          "seed": 2147483646,
+          "rowId": "M72-I0719",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-D1433E95",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2147483646,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":3,\"pack\":7,\"count\":14}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 3,
+              "pack": 7,
+              "count": 14
+            },
+            "wrongChecks": [
+              {
+                "input": "42",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "35",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "树苗单棵 3 元，3 棵装每包 7 元。必须恰好买 14 棵。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 42,
+            "roundedWholePacks": 35,
+            "correctMin": 34,
+            "feasible": [
+              [
+                0,
+                42
+              ],
+              [
+                1,
+                40
+              ],
+              [
+                2,
+                38
+              ],
+              [
+                3,
+                36
+              ],
+              [
+                4,
+                34
+              ]
+            ]
+          },
+          "actualOptions": [
+            "42",
+            "32",
+            "35",
+            "34",
+            "39"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 42,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 42,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "42",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 34,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        },
+        {
+          "seed": 2147483647,
+          "rowId": "M72-I0720",
+          "errors": [],
+          "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+          "identity": {
+            "id": "COMP-F0B924CF",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2147483647,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":4,\"pack\":11,\"count\":12}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 4,
+              "pack": 11,
+              "count": 12
+            },
+            "wrongChecks": [
+              {
+                "input": "48",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "44",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "树苗单棵 4 元，3 棵装每包 11 元。必须恰好买 12 棵。最少花多少元？ 🔊",
+          "mathOracle": {
+            "allSingles": 48,
+            "roundedWholePacks": 44,
+            "correctMin": 44,
+            "feasible": [
+              [
+                0,
+                48
+              ],
+              [
+                1,
+                47
+              ],
+              [
+                2,
+                46
+              ],
+              [
+                3,
+                45
+              ],
+              [
+                4,
+                44
+              ]
+            ]
+          },
+          "actualOptions": [
+            "44",
+            "45",
+            "51",
+            "48",
+            "43"
+          ],
+          "selectedOnlyMatchingRule": {
+            "input": 48,
+            "matched": "检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrong": {
+            "input": 48,
+            "status": "needs_revision",
+            "text": "这次还没答对。检查是否存在费用更低的整包与单买组合。",
+            "AX": "- status: 这次还没答对。检查是否存在费用更低的整包与单买组合。"
+          },
+          "wrongState": {
+            "feedback": {
+              "scope": "main",
+              "goal": "rule-packs-exact:main:target",
+              "rule": null,
+              "collision": null
+            },
+            "events": [
+              {
+                "type": "final-error-check",
+                "input": "48",
+                "rule": null,
+                "collision": null
+              }
+            ],
+            "attempts": [
+              {
+                "correct": false,
+                "scope": "main",
+                "goal": "rule-packs-exact:main:target"
+              }
+            ]
+          },
+          "correct": {
+            "input": 44,
+            "status": "correct",
+            "text": "答对了。看看关键推理，再试条件变化。",
+            "AX": "- status: 答对了。看看关键推理，再试条件变化。"
+          },
+          "realFinalScores": [
+            false,
+            true
+          ],
+          "verdict": "ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED"
+        }
+      ],
+      "preSubmit": [
+        {
+          "seed": 2147483646,
+          "rowId": "M72-I0719",
+          "identity": {
+            "id": "COMP-D1433E95",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2147483646,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":3,\"pack\":7,\"count\":14}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 3,
+              "pack": 7,
+              "count": 14
+            },
+            "wrongChecks": [
+              {
+                "input": "42",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "35",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "树苗单棵 3 元，3 棵装每包 7 元。必须恰好买 14 棵。最少花多少元？ 🔊",
+          "error": "AssertionError('树苗单棵 3 元，3 棵装每包 7 元。必须恰好买 14 棵。最少花多少元？ 🔊')"
+        },
+        {
+          "seed": 2147483647,
+          "rowId": "M72-I0720",
+          "identity": {
+            "id": "COMP-F0B924CF",
+            "recipe": {
+              "engine": 3,
+              "familyId": "rule-packs-exact",
+              "seed": 2147483647,
+              "generatorRevision": 3
+            },
+            "signature": "{\"engine\":1,\"topicIds\":[\"R02\"],\"family\":\"rule-packs-exact\",\"math\":{\"ruleVersion\":1,\"variant\":\"packs-exact\",\"params\":{\"size\":3,\"single\":4,\"pack\":11,\"count\":12}}}",
+            "scope": "main",
+            "goal": "rule-packs-exact:main:target",
+            "model": "finite-purchase",
+            "params": {
+              "size": 3,
+              "single": 4,
+              "pack": 11,
+              "count": 12
+            },
+            "wrongChecks": [
+              {
+                "input": "48",
+                "text": "检查是否存在费用更低的整包与单买组合。"
+              },
+              {
+                "input": "44",
+                "text": "核对这个整包方案是否满足数量要求，以及是否真的最省。"
+              }
+            ]
+          },
+          "stem": "树苗单棵 4 元，3 棵装每包 11 元。必须恰好买 12 棵。最少花多少元？ 🔊",
+          "error": "AssertionError('树苗单棵 4 元，3 棵装每包 11 元。必须恰好买 12 棵。最少花多少元？ 🔊')"
+        }
+      ]
+    }
+  },
+  "readout": "5/5 real original fixed seeds per engine. Each visible single matching wrong value was rejected without a false ruleCollision in feedback or emitted final-error-check; correct entry accepted. Neutral checks, no attribution of a learner's thinking. Seed1/129/2147483647 preserve correct grading when a flawed calculation happens numerically to equal the properly established optimum. Last two seeds were pre-submit only until the fixture accepted 棵 as the visible unit; the three completed cases were not replayed.",
+  "scripts": {
+    "first": "from pathlib import Path\nfrom playwright.sync_api import sync_playwright\nimport datetime,hashlib,sys,json,urllib.parse,os,re\nR=Path('/tmp/amc-c-0054-public-dec11')\nfrom zipfile import ZipFile\nfrom http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler\nfrom pathlib import PurePosixPath\nfrom threading import Thread\nA=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip')\nP=Z.namelist()[0]\nassert Z.comment.decode()=='ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads((R/'verified-formal.json').read_text())\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor k,h in pin['blobs'].items():assert blob((A/'output'/k).read_bytes())==h\ndef raw(k):\n for p in (A/'output'/k,A/'formal'/k):\n  if p.is_file():return p.read_bytes()\n return Z.read(P+k)\nclass Site(SimpleHTTPRequestHandler):\n def do_GET(self):\n  k=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')\n  if not k or k.endswith('/'):k+='index.html'\n  if '..' in PurePosixPath(k).parts:return self.send_error(404)\n  try:b=raw(k)\n  except KeyError:return self.send_error(404)\n  self.send_response(200);self.send_header('Content-Type',self.guess_type(k));self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*a):pass\nweb=ThreadingHTTPServer(('127.0.0.1',0),Site)\nThread(target=web.serve_forever,daemon=True).start()\nroot=f'http://127.0.0.1:{web.server_port}/'\n\nexpected='efc1a47bd5c0f91a04b776162b3ef10e954c5f2e'\nqaHash='97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf'\nmodule='b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4'\nsha=lambda b:hashlib.sha256(b).hexdigest()\nR=Path('/tmp/amc-c-n04-fb04-fixed-negative-dec11')\nrefs=[(1,'M72-I0716'),(2,'M72-I0717'),(129,'M72-I0718'),(2147483646,'M72-I0719'),(2147483647,'M72-I0720')]\nengine=sys.argv[1]\nd=dict(engine=engine,formal=expected,tree=pin['tree'],case='RC72 N04 FB04 original transfer-0144 false-collision boundary fixed seeds only',\n        fixedManifest='instance-environments.csv/daca1ed1bf99fbb4f05745d8af590852296c55250a28b8dc9b825ea58acd6cf9',\n        transferManifest='transfer-153.csv/3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d',\n        inheritedPositive='e329e4d4aa296fd1108a4db4ac4b7c3056325be7 seed70 deliberately not repeated',\n        boundary='Exact formal #346 Git-pinned native application served locally, not live public. Only fixed original main false-collision evidence. Neither variant nor whole N04.',\n        started=datetime.datetime.now(datetime.timezone.utc).isoformat(),runs=[])\ndef save():(R/(engine+'.json')).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nwith sync_playwright() as w:\n f={'chromium':'v341-e2e/Editorial_Chromium_Runtime/bin/chromium','webkit':'amc8-test-runtime/browsers/webkit-2227/minibrowser-wpe/MiniBrowser'}[engine]\n opts=dict(executable_path=os.path.abspath(f),headless=True)\n if engine=='chromium':opts.update(ignore_default_args=['--disable-dev-shm-usage'],args=['--no-sandbox','--disable-gpu','--disable-software-rasterizer','--no-zygote'])\n b=getattr(w,engine).launch(timeout=45000,**opts);d['version']=b.version\n for seed,rowId in refs:\n  ctx=b.new_context(viewport={'width':1024,'height':768},has_touch=True)\n  g=ctx.new_page();g.set_default_timeout(16500)\n  query=root+'qa/?'+urllib.parse.urlencode(dict(familyId='rule-packs-exact',configuration='finite-purchase:packs-exact',seed=seed,generatorRevision=3))\n  p=dict(seed=seed,rowId=rowId,errors=[]);d['runs'].append(p)\n  try:\n   obs={}\n   g.on('response',lambda x:obs.update({x.url:x}) if x.ok else p['errors'].append([x.status,x.url]))\n   g.on('pageerror',lambda e:p['errors'].append(str(e)))\n   a=g.goto(query,wait_until='domcontentloaded',timeout=62000)\n   assert a.ok and blob(a.body())==pin['blobs']['qa/index.html'] and sha(a.body())==qaHash\n   p['actualEntrySHA256']=sha(a.body())\n   g.wait_for_function(\"\"\"seed=>document.body.innerText.includes('已加载 rule-packs-exact · finite-purchase:packs-exact · seed '+seed+' · 生成版本 3 · COMP-')&&Boolean(document.querySelector('main form[data-competition-form=main] button[data-action=competitionPick]'))\"\"\",arg=seed,timeout=63000,polling=150)\n   z=next((x for k,x in obs.items() if module in k),None);assert z and sha(z.body())==module;p['actualLoadedModuleSHA256']=module\n   p['identity']=g.evaluate(\"\"\"()=>{const t=playerTask(),c=t.competition,k=CompetitionContentContracts.resolve(t,'main');return {id:t.id,recipe:c.recipe,signature:c.signature,scope:k.scopeId,goal:k.goal.id,model:k.modelId,params:c.math.params,wrongChecks:c.misconceptions.map(x=>({input:String(x.value),text:x.feedback}))}}\"\"\")\n   ii=p['identity'];assert ii['recipe']['seed']==seed and ii['recipe']['generatorRevision']==3 and ii['scope']=='main' and ii['model']=='finite-purchase'\n   guide=g.get_by_role('button',name='知道了，开始学习',exact=True)\n   if guide.count() and guide.first.is_visible():guide.first.press('Enter')\n   p['stem']=g.locator('main article h2').inner_text()\n   m=re.search(r'单支\\s*(\\d+)\\s*元，(\\d+)\\s*支装每包\\s*(\\d+)\\s*元.*恰好买\\s*(\\d+)\\s*支',p['stem'])\n   assert m,p['stem'];single,size,pack,count=map(int,m.groups())\n   assert ii['params']==dict(size=size,single=single,pack=pack,count=count)\n   admissible=[(n,n*pack+(count-n*size)*single) for n in range(count//size+1)]\n   right=min(price for _,price in admissible);sprice=count*single;wprice=((count+size-1)//size)*pack\n   assert sprice!=wprice\n   p['mathOracle']={'allSingles':sprice,'roundedWholePacks':wprice,'correctMin':right,'feasible':admissible}\n   main=g.locator('main form[data-competition-form=main]');choices=main.locator('button[data-action=competitionPick]')\n   p['actualOptions']=choices.all_inner_texts()\n   visible=[]\n   for price in (sprice,wprice):\n    hit=sorted(set(x['text'] for x in ii['wrongChecks'] if x['input']==str(price) and x['text']))\n    if price!=right and len(hit)==1 and str(price) in p['actualOptions']:\n     visible.append((price,hit[0]))\n   if not visible:\n    p['verdict']='NO_VISIBLE_EXACT_SINGLE_RULE_WRONG_INPUT'\n    continue\n   wrong,authored=visible[0];p['selectedOnlyMatchingRule']={'input':wrong,'matched':authored}\n   def choose(n,status):\n    button=choices.filter(has_text=re.compile('^'+str(n)+'$'));assert button.count()==1\n    button.press('Enter');main.locator('button[data-action=check]').press('Enter')\n    g.wait_for_function(\"\"\"s=>document.querySelector('form[data-competition-form=main] .feedback[data-answer-status]')?.getAttribute('data-answer-status')===s\"\"\",arg=status,timeout=12000,polling=150)\n    q=main.locator('.feedback[data-answer-status]')\n    return {'input':n,'status':q.get_attribute('data-answer-status'),'text':q.inner_text(),'AX':q.aria_snapshot()}\n   p['wrong']=choose(wrong,'needs_revision')\n   state=g.evaluate(\"\"\"n=>{const c=playerTask().competition;const f=competitionState().scopes.main.feedback;const e=saved.competition.events.filter(v=>v.signature===c.signature&&v.type==='final-error-check'&&String(v.input)===String(n));return {feedback:{scope:f.scopeId,goal:f.goalId,rule:f.diagnosticRuleId??null,collision:f.ruleCollision??null},events:e.map(v=>({type:v.type,input:v.input,rule:v.diagnosticRuleId??null,collision:v.ruleCollision??null})),attempts:saved.competition.attempts.filter(a=>a.signature===c.signature&&a.scopeId==='main').map(a=>({correct:a.correct,scope:a.scopeId,goal:a.goalId}))}}\"\"\",arg=wrong)\n   p['wrongState']=state\n   assert state['feedback']['scope']=='main' and state['feedback']['goal']==ii['goal'] and 'ruleCollision' not in (state['feedback']['rule'] or '') and state['feedback']['collision'] is None\n   assert len(state['events'])==1 and state['events'][0]['collision'] is None and 'ruleCollision' not in (state['events'][0]['rule'] or '')\n   assert len(state['attempts'])==1 and state['attempts'][0]['correct'] is False\n   p['correct']=choose(right,'correct')\n   p['realFinalScores']=g.evaluate(\"\"\"()=>{const c=playerTask().competition;return saved.competition.attempts.filter(a=>a.signature===c.signature&&a.scopeId==='main').map(a=>a.correct)}\"\"\")\n   assert p['realFinalScores']==[False,True]\n   p['verdict']='ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED'\n  except Exception as e:\n   p['error']=repr(e)\n   try:p['lastVisible']=g.evaluate(\"()=>document.body.innerText.slice(-3200)\")\n   except Exception:pass\n  finally:save();ctx.close()\n b.close()\nd['end']=datetime.datetime.now(datetime.timezone.utc).isoformat();d['passed']=sum(x.get('verdict')=='ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED' for x in d['runs']);save()\nprint(json.dumps(dict(engine=engine,passed=d['passed'],runs=[{k:x.get(k) for k in ['seed','rowId','mathOracle','selectedOnlyMatchingRule','actualOptions','wrong','verdict','error']} for x in d['runs']]),ensure_ascii=False),flush=True)\n\n",
+    "lastTwo": "from pathlib import Path\nfrom playwright.sync_api import sync_playwright\nimport datetime,hashlib,sys,json,urllib.parse,os,re\nR=Path('/tmp/amc-c-0054-public-dec11')\nfrom zipfile import ZipFile\nfrom http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler\nfrom pathlib import PurePosixPath\nfrom threading import Thread\nA=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip')\nP=Z.namelist()[0]\nassert Z.comment.decode()=='ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads((R/'verified-formal.json').read_text())\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor k,h in pin['blobs'].items():assert blob((A/'output'/k).read_bytes())==h\ndef raw(k):\n for p in (A/'output'/k,A/'formal'/k):\n  if p.is_file():return p.read_bytes()\n return Z.read(P+k)\nclass Site(SimpleHTTPRequestHandler):\n def do_GET(self):\n  k=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')\n  if not k or k.endswith('/'):k+='index.html'\n  if '..' in PurePosixPath(k).parts:return self.send_error(404)\n  try:b=raw(k)\n  except KeyError:return self.send_error(404)\n  self.send_response(200);self.send_header('Content-Type',self.guess_type(k));self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*a):pass\nweb=ThreadingHTTPServer(('127.0.0.1',0),Site)\nThread(target=web.serve_forever,daemon=True).start()\nroot=f'http://127.0.0.1:{web.server_port}/'\n\nexpected='efc1a47bd5c0f91a04b776162b3ef10e954c5f2e'\nqaHash='97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf'\nmodule='b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4'\nsha=lambda b:hashlib.sha256(b).hexdigest()\nR=Path('/tmp/amc-c-n04-fb04-fixed-negative-dec11')\nrefs=[(2147483646,'M72-I0719'),(2147483647,'M72-I0720')]\nengine=sys.argv[1]\nd=dict(engine=engine,formal=expected,tree=pin['tree'],case='RC72 N04 FB04 original transfer-0144 false-collision boundary fixed seeds only',\n        fixedManifest='instance-environments.csv/daca1ed1bf99fbb4f05745d8af590852296c55250a28b8dc9b825ea58acd6cf9',\n        transferManifest='transfer-153.csv/3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d',\n        inheritedPositive='e329e4d4aa296fd1108a4db4ac4b7c3056325be7 seed70 deliberately not repeated',\n        boundary='Exact formal #346 Git-pinned native application served locally, not live public. Only fixed original main false-collision evidence. Neither variant nor whole N04.',\n        started=datetime.datetime.now(datetime.timezone.utc).isoformat(),runs=[])\ndef save():(R/(engine+'-remaining-two.json')).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nwith sync_playwright() as w:\n f={'chromium':'v341-e2e/Editorial_Chromium_Runtime/bin/chromium','webkit':'amc8-test-runtime/browsers/webkit-2227/minibrowser-wpe/MiniBrowser'}[engine]\n opts=dict(executable_path=os.path.abspath(f),headless=True)\n if engine=='chromium':opts.update(ignore_default_args=['--disable-dev-shm-usage'],args=['--no-sandbox','--disable-gpu','--disable-software-rasterizer','--no-zygote'])\n b=getattr(w,engine).launch(timeout=45000,**opts);d['version']=b.version\n for seed,rowId in refs:\n  ctx=b.new_context(viewport={'width':1024,'height':768},has_touch=True)\n  g=ctx.new_page();g.set_default_timeout(16500)\n  query=root+'qa/?'+urllib.parse.urlencode(dict(familyId='rule-packs-exact',configuration='finite-purchase:packs-exact',seed=seed,generatorRevision=3))\n  p=dict(seed=seed,rowId=rowId,errors=[]);d['runs'].append(p)\n  try:\n   obs={}\n   g.on('response',lambda x:obs.update({x.url:x}) if x.ok else p['errors'].append([x.status,x.url]))\n   g.on('pageerror',lambda e:p['errors'].append(str(e)))\n   a=g.goto(query,wait_until='domcontentloaded',timeout=62000)\n   assert a.ok and blob(a.body())==pin['blobs']['qa/index.html'] and sha(a.body())==qaHash\n   p['actualEntrySHA256']=sha(a.body())\n   g.wait_for_function(\"\"\"seed=>document.body.innerText.includes('已加载 rule-packs-exact · finite-purchase:packs-exact · seed '+seed+' · 生成版本 3 · COMP-')&&Boolean(document.querySelector('main form[data-competition-form=main] button[data-action=competitionPick]'))\"\"\",arg=seed,timeout=63000,polling=150)\n   z=next((x for k,x in obs.items() if module in k),None);assert z and sha(z.body())==module;p['actualLoadedModuleSHA256']=module\n   p['identity']=g.evaluate(\"\"\"()=>{const t=playerTask(),c=t.competition,k=CompetitionContentContracts.resolve(t,'main');return {id:t.id,recipe:c.recipe,signature:c.signature,scope:k.scopeId,goal:k.goal.id,model:k.modelId,params:c.math.params,wrongChecks:c.misconceptions.map(x=>({input:String(x.value),text:x.feedback}))}}\"\"\")\n   ii=p['identity'];assert ii['recipe']['seed']==seed and ii['recipe']['generatorRevision']==3 and ii['scope']=='main' and ii['model']=='finite-purchase'\n   guide=g.get_by_role('button',name='知道了，开始学习',exact=True)\n   if guide.count() and guide.first.is_visible():guide.first.press('Enter')\n   p['stem']=g.locator('main article h2').inner_text()\n   m=re.search(r'单[支棵本件]\\s*(\\d+)\\s*元，(\\d+)\\s*[支棵本件]装每包\\s*(\\d+)\\s*元.*恰好买\\s*(\\d+)\\s*[支棵本件]',p['stem'])\n   assert m,p['stem'];single,size,pack,count=map(int,m.groups())\n   assert ii['params']==dict(size=size,single=single,pack=pack,count=count)\n   admissible=[(n,n*pack+(count-n*size)*single) for n in range(count//size+1)]\n   right=min(price for _,price in admissible);sprice=count*single;wprice=((count+size-1)//size)*pack\n   assert sprice!=wprice\n   p['mathOracle']={'allSingles':sprice,'roundedWholePacks':wprice,'correctMin':right,'feasible':admissible}\n   main=g.locator('main form[data-competition-form=main]');choices=main.locator('button[data-action=competitionPick]')\n   p['actualOptions']=choices.all_inner_texts()\n   visible=[]\n   for price in (sprice,wprice):\n    hit=sorted(set(x['text'] for x in ii['wrongChecks'] if x['input']==str(price) and x['text']))\n    if price!=right and len(hit)==1 and str(price) in p['actualOptions']:\n     visible.append((price,hit[0]))\n   if not visible:\n    p['verdict']='NO_VISIBLE_EXACT_SINGLE_RULE_WRONG_INPUT'\n    continue\n   wrong,authored=visible[0];p['selectedOnlyMatchingRule']={'input':wrong,'matched':authored}\n   def choose(n,status):\n    button=choices.filter(has_text=re.compile('^'+str(n)+'$'));assert button.count()==1\n    button.press('Enter');main.locator('button[data-action=check]').press('Enter')\n    g.wait_for_function(\"\"\"s=>document.querySelector('form[data-competition-form=main] .feedback[data-answer-status]')?.getAttribute('data-answer-status')===s\"\"\",arg=status,timeout=12000,polling=150)\n    q=main.locator('.feedback[data-answer-status]')\n    return {'input':n,'status':q.get_attribute('data-answer-status'),'text':q.inner_text(),'AX':q.aria_snapshot()}\n   p['wrong']=choose(wrong,'needs_revision')\n   state=g.evaluate(\"\"\"n=>{const c=playerTask().competition;const f=competitionState().scopes.main.feedback;const e=saved.competition.events.filter(v=>v.signature===c.signature&&v.type==='final-error-check'&&String(v.input)===String(n));return {feedback:{scope:f.scopeId,goal:f.goalId,rule:f.diagnosticRuleId??null,collision:f.ruleCollision??null},events:e.map(v=>({type:v.type,input:v.input,rule:v.diagnosticRuleId??null,collision:v.ruleCollision??null})),attempts:saved.competition.attempts.filter(a=>a.signature===c.signature&&a.scopeId==='main').map(a=>({correct:a.correct,scope:a.scopeId,goal:a.goalId}))}}\"\"\",arg=wrong)\n   p['wrongState']=state\n   assert state['feedback']['scope']=='main' and state['feedback']['goal']==ii['goal'] and 'ruleCollision' not in (state['feedback']['rule'] or '') and state['feedback']['collision'] is None\n   assert len(state['events'])==1 and state['events'][0]['collision'] is None and 'ruleCollision' not in (state['events'][0]['rule'] or '')\n   assert len(state['attempts'])==1 and state['attempts'][0]['correct'] is False\n   p['correct']=choose(right,'correct')\n   p['realFinalScores']=g.evaluate(\"\"\"()=>{const c=playerTask().competition;return saved.competition.attempts.filter(a=>a.signature===c.signature&&a.scopeId==='main').map(a=>a.correct)}\"\"\")\n   assert p['realFinalScores']==[False,True]\n   p['verdict']='ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED'\n  except Exception as e:\n   p['error']=repr(e)\n   try:p['lastVisible']=g.evaluate(\"()=>document.body.innerText.slice(-3200)\")\n   except Exception:pass\n  finally:save();ctx.close()\n b.close()\nd['end']=datetime.datetime.now(datetime.timezone.utc).isoformat();d['passed']=sum(x.get('verdict')=='ACTUAL_ONE_MATCH_WRONG_NO_FALSE_COLLISION_AND_TRUE_SCORE_PRESERVED' for x in d['runs']);save()\nprint(json.dumps(dict(engine=engine,passed=d['passed'],runs=[{k:x.get(k) for k in ['seed','rowId','mathOracle','selectedOnlyMatchingRule','actualOptions','wrong','verdict','error']} for x in d['runs']]),ensure_ascii=False),flush=True)\n\n"
+  },
+  "boundary": "Exact #346 bytes served locally, not live public. No variant, historical family list or full N04 claim. No changes to code, release, policy, whole-signoff.",
+  "wholeDelta": 0
+}
