@@ -1,0 +1,76 @@
+{
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0003",
+  "originalSource": {
+    "ledger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 4",
+    "ledgerSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "planSection": "RC72_Muse_完整测试工程方案_V1.0.md §16 (approximately lines 284–288)",
+    "planSHA256": "8556c6df48ec70a94512620897de38163e9993eb6be13b88ce877f97a64e4836"
+  },
+  "precedingProof0004": "65a7119123577f6cdc66127bf8b7b809bb9818c9",
+  "scope": "Fresh isolated Chromium QA context, independently executed frozen wrong 11/2, not replaying 17/4. Same-quantity native structured terminal after ordinary main UI could not accept the exact design answer; browser made no changes outside the usual QA UI.",
+  "oracle": "11/2=(3+8)/2 incorrectly gives the teams equal weight. 17/4=(3×3+8)/4 is the distinct wrong swapping weights. 27/4=(3×1+8×3)/(1+3) is correct.",
+  "findings": {
+    "immediateFeedback": "Observed the same 'did you multiply by the other team's people' wording as 0004. It gives a valid calculation direction, but does not expressly distinguish this input's equal-weight shortcut.",
+    "H1": "General restatement.",
+    "H2": "Expresses larger blue-team group and the valid per-team weighted sum divided by total shares; adequate next action on the same target, without numeric leakage.",
+    "correction": "27/4 passed the same node."
+  },
+  "ruling": "Supplemental native same-target evidence only. Do not credit ordinary main answer/test or original archival state. Do not claim exact first-feedback misconception separation. Frozen RC72 §16 records actualFeedback and hintFollowup separately; it does not require exact first response attribution. Do not treat this scoped nuance by itself as a new blocking product defect or a whole-contract signoff.",
+  "wholeContractSignoffDelta": 0,
+  "raw": {
+    "sourceURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-fractionWeighted&configuration=natural-fractionWeighted&seed=1&generatorRevision=3",
+    "startedUTC": "2026-12-11T04:24:05.430216+00:00",
+    "engine": "Chromium 153.0.8010.0",
+    "releaseMarkerBefore": {
+      "mode": "release",
+      "sourceSha": "b9ee71f3bfc4c2c6c2badacfce57bb96aea3372b"
+    },
+    "fixture": "已加载 natural-fractionWeighted · natural-fractionWeighted · seed 1 · 生成版本 3 · COMP-B23A1596",
+    "stem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 🔊",
+    "mainOptions": [
+      "27/4",
+      "13/2",
+      "7",
+      "29/6",
+      "27/5"
+    ],
+    "wrong": {
+      "value": "11/2",
+      "feedback": [
+        "找关键关系，试试更简洁的解法",
+        "先检查人数份有没有乘到另一队的每人得分：红队人数份只配红队分数，蓝队人数份只配蓝队分数。再用两队小计和合计人数份核对平均数。",
+        ""
+      ],
+      "ax": "- main:\n  - paragraph: 第 1 / 1 题 · 进阶\n  - heading \"两队的积分\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"27/4\"\n      - button \"划掉选项 27/4\": 划掉\n      - button \"13/2\"\n      - button \"划掉选项 13/2\": 划掉\n      - button \"7\"\n      - button \"划掉选项 7\": 划掉\n      - button \"29/6\"\n      - button \"划掉选项 29/6\": 划掉\n      - button \"27/5\"\n      - button \"划掉选项 27/5\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - button \"自己画一张关系草图\"\n    - heading \"我的数量关系\" [level=2]\n    - figure \"已确认的量与条件依赖；尚未确认的量留空\":\n      - img \"已确认的量与条件依赖；尚未确认的量留空\": 代表组共有多少人数份？（你的确认） 4 份 红队代表部分共得多少分？（你的确认） 3 分 蓝队代表部分共得多少分？（你的确认） 24 分\n      - text: 已确认的量与条件依赖；尚未确认的量留空\n    - group: 选择另一个目标 / 修改已确认关系\n    - text: 合计总分再按人数均分，平均是多少？\n    - textbox \"当前步骤作答\":\n      - /placeholder: 你的关系、算式或结果\n      - text: 11/2\n    - button \"确认这一步\"\n    - button \"给当前步骤一点提示\"\n    - button \"🔊 听当前目标\"\n    - button \"暂停 / 继续朗读\"\n    - button \"停止\"\n    - status: 先检查人数份有没有乘到另一队的每人得分：红队人数份只配红队分数，蓝队人数份只配蓝队分数。再用两队小计和合计人数份核对平均数。\n    - button \"重新建图\"\n    - button \"收起，保留草稿\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"比较条件变化\"\n    - button \"单独做变式\""
+    },
+    "firstHint": [
+      "找关键关系，试试更简洁的解法",
+      "合计总分再按人数均分，平均是多少？ 想想题干中哪条条件能帮助你。",
+      "先检查人数份有没有乘到另一队的每人得分：红队人数份只配红队分数，蓝队人数份只配蓝队分数。再用两队小计和合计人数份核对平均数。",
+      ""
+    ],
+    "secondHint": [
+      "找关键关系，试试更简洁的解法",
+      "先核对人数份和每人得分属于同一队：人数较多的是蓝队，蓝队的人数份要乘蓝队每人的得分。把两队各自的小计相加，再用合计人数份均分。",
+      "先检查人数份有没有乘到另一队的每人得分：红队人数份只配红队分数，蓝队人数份只配蓝队分数。再用两队小计和合计人数份核对平均数。",
+      ""
+    ],
+    "hintedAX": "- main:\n  - paragraph: 第 1 / 1 题 · 进阶\n  - heading \"两队的积分\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"27/4\"\n      - button \"划掉选项 27/4\": 划掉\n      - button \"13/2\"\n      - button \"划掉选项 13/2\": 划掉\n      - button \"7\"\n      - button \"划掉选项 7\": 划掉\n      - button \"29/6\"\n      - button \"划掉选项 29/6\": 划掉\n      - button \"27/5\"\n      - button \"划掉选项 27/5\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - button \"自己画一张关系草图\"\n    - heading \"我的数量关系\" [level=2]\n    - figure \"已确认的量与条件依赖；尚未确认的量留空\":\n      - img \"已确认的量与条件依赖；尚未确认的量留空\": 代表组共有多少人数份？（你的确认） 4 份 红队代表部分共得多少分？（你的确认） 3 分 蓝队代表部分共得多少分？（你的确认） 24 分\n      - text: 已确认的量与条件依赖；尚未确认的量留空\n    - group: 选择另一个目标 / 修改已确认关系\n    - text: 合计总分再按人数均分，平均是多少？\n    - textbox \"当前步骤作答\":\n      - /placeholder: 你的关系、算式或结果\n      - text: 11/2\n    - button \"确认这一步\"\n    - button \"提示已用完\"\n    - button \"🔊 听当前目标\"\n    - button \"暂停 / 继续朗读\"\n    - button \"停止\"\n    - status: 先核对人数份和每人得分属于同一队：人数较多的是蓝队，蓝队的人数份要乘蓝队每人的得分。把两队各自的小计相加，再用合计人数份均分。\n    - paragraph: 可以看这一步示范、保留草稿，或跳过。\n    - button \"看这一步示范\"\n    - status: 先检查人数份有没有乘到另一队的每人得分：红队人数份只配红队分数，蓝队人数份只配蓝队分数。再用两队小计和合计人数份核对平均数。\n    - button \"重新建图\"\n    - button \"收起，保留草稿\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"比较条件变化\"\n    - button \"单独做变式\"",
+    "correction": {
+      "value": "27/4",
+      "actualFeedback": [
+        "找关键关系，试试更简洁的解法",
+        "这一步与条件一致。",
+        "数量关系已核验。请回到题目提交最终答案。",
+        ""
+      ],
+      "ax": "- main:\n  - paragraph: 第 1 / 1 题 · 进阶\n  - heading \"两队的积分\" [level=1]\n  - button \"← 换主题\"\n  - button \"← 上一题\" [disabled]\n  - status: 找关键关系，试试更简洁的解法\n  - article:\n    - heading \"红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 朗读题目及图表条件\" [level=2]:\n      - text: 红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？\n      - button \"朗读题目及图表条件\": 🔊\n    - button \"提示\"\n    - group \"选答案\":\n      - button \"27/4\"\n      - button \"划掉选项 27/4\": 划掉\n      - button \"13/2\"\n      - button \"划掉选项 13/2\": 划掉\n      - button \"7\"\n      - button \"划掉选项 7\": 划掉\n      - button \"29/6\"\n      - button \"划掉选项 29/6\": 划掉\n      - button \"27/5\"\n      - button \"划掉选项 27/5\": 划掉\n    - button \"选择我的工具 / 写数量关系\"\n    - button \"检查答案 ✓\"\n    - button \"自己画一张关系草图\"\n    - heading \"我的数量关系\" [level=2]\n    - figure \"已确认的量与条件依赖；尚未确认的量留空\":\n      - img \"已确认的量与条件依赖；尚未确认的量留空\": 代表组共有多少人数份？（你的确认） 4 份 红队代表部分共得多少分？（你的确认） 3 分 蓝队代表部分共得多少分？（你的确认） 24 分 合计总分再按人数均分，平均是多少？（你的确认） 27/4 分\n      - text: 已确认的量与条件依赖；尚未确认的量留空\n    - group: 选择另一个目标 / 修改已确认关系\n    - status: 这一步与条件一致。\n    - status: 数量关系已核验。请回到题目提交最终答案。\n    - button \"重新建图\"\n    - button \"收起，保留草稿\"\n    - group: 记下我的思路\n    - status\n    - button \"先跳过，保留草稿\"\n    - button \"查看解法\"\n    - button \"比较条件变化\"\n    - button \"单独做变式\""
+    },
+    "releaseMarkerAfter": {
+      "mode": "release",
+      "sourceSha": "b9ee71f3bfc4c2c6c2badacfce57bb96aea3372b"
+    },
+    "status": "ACTUALLY_OBSERVED_FROZEN_0003"
+  }
+}
