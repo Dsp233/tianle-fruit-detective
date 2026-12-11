@@ -1,0 +1,55 @@
+{
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0039",
+  "originalSource": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 40",
+  "dayUTC": "2026-12-11",
+  "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=recurrenceRemainders&configuration=recurrenceRemainders&seed=1&generatorRevision=3",
+  "identity": "已加载 recurrenceRemainders · recurrenceRemainders · seed 1 · 生成版本 3 · COMP-BFFFF649",
+  "browser": "Real Chromium cloud browser, visible QA learner controls; no interception or injected state",
+  "stem": "数列前两项都是 1，从第三项起每项是前两项之和。把前 61 项各自除以 3 后的余数加起来，得到多少？",
+  "observedMainOptions": [
+    69,
+    68,
+    72,
+    70,
+    74
+  ],
+  "uiRoute": "整理条件 / 画一画 → 连接本题的数量关系",
+  "actualAcceptedPrerequisites": {
+    "cycleTrackingState": "相邻两个余数",
+    "remainders1Through8": [
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0
+    ],
+    "firstRepeatedState9and10": [
+      1,
+      1
+    ],
+    "cycleLength": 8,
+    "remainderSumPerCycle": 9,
+    "numberOfWholeCycles": 7,
+    "remainingTerms": 5,
+    "tailSum": 6
+  },
+  "sameTarget": "完整周期和加尾段和，共是多少？",
+  "wrong": {
+    "input": 63,
+    "feedback": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+    "H1": "完整周期和加尾段和，共是多少？ 想想题干中哪条条件能帮助你。",
+    "H2": "把一个完整周期的余数和乘以刚确认的完整周期个数；再加上已经核对的尾段余数和。尾段从下一个周期的开头算起，题目指定的最后一项也要计入。"
+  },
+  "right": {
+    "input": 69,
+    "feedback": "这一步与条件一致。",
+    "status": "数量关系已核验。请回到题目提交最终答案。"
+  },
+  "oracle": "Pair-based mod-3 recurrence repeats in 8 terms with sum 9; 61=7×8+5, five-term tail sum=6, total=69. Wrong 63 is exactly omission of the tail.",
+  "ruling": "Pass exact 63 on native, same-quantity structured terminal and H2 equivalent guidance without leaking a numerical answer. It is not literal main-option submission; immediate feedback is generic and H1 repeats the target, so not evidence of targeted first-feedback pass. Original 0040 wrong67 not submitted, no attribution. No older learner record recovery or whole V12-MATH-04 signoff.",
+  "wholeContractSignoffDelta": 0
+}
