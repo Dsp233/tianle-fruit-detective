@@ -1,0 +1,63 @@
+{
+  "scope": "Historical baseline original 0038 only, public #342. Do not treat as failed scoring, passing browser evidence, or a product diagnosis.",
+  "formal": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+  "chromiumActual": "0659972d8caecd04d11826956a607a2c95507a14",
+  "diagnosis": "WebKit read the exact release marker. Initial normal QA route did not receive the actual content packet, extended timeout did not help, and explicit canonical index.html responded HTTP 200 without a subsequent visible packet response. No education interactions in any blocked attempt. Same browser independently worked for adjacent 0037 and other 0050; no claim that WebKit generally fails, or that this is product UI behavior. Chromium exact evidence remains valid; on the new candidate, run both engines genuinely.",
+  "wholeContractDelta": 0,
+  "attempts": [
+    {
+      "case": "0038",
+      "engine": "webkit",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+      "start": "2026-12-11T07:07:29.742554+00:00",
+      "release": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+      "version": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+      },
+      "error": "TimeoutError('Timeout 60000ms exceeded while waiting for event \"response\"')",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/d1-0038-public/probe.py\", line 23, in <module>\n    with pg.expect_response(lambda a: a.url.split('?')[0]==BASE+'assets/final-integration/'+PACK+'.json',timeout=60000) as asset:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4e0e5cd2a04b/amc8-test-runtime/py/playwright/_impl/_sync_base.py\", line 85, in __exit__\n    self._event.value\n  File \"/workspace/scratch/4e0e5cd2a04b/amc8-test-runtime/py/playwright/_impl/_sync_base.py\", line 59, in value\n    raise exception\nplaywright._impl._errors.TimeoutError: Timeout 60000ms exceeded while waiting for event \"response\"\n",
+      "end": "2026-12-11T07:08:43.213467+00:00",
+      "rawSHA256": "1138ac8f0998e9be611673d546906f1f24477b88dac92d7161dd295eeea85366"
+    },
+    {
+      "case": "0038",
+      "engine": "webkit",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+      "start": "2026-12-11T07:11:41.569560+00:00",
+      "release": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+      "version": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+      },
+      "error": "TimeoutError('Timeout 105000ms exceeded while waiting for event \"response\"')",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/d1-0038-public/retry.py\", line 23, in <module>\n    with pg.expect_response(lambda a: a.url.split('?')[0]==BASE+'assets/final-integration/'+PACK+'.json',timeout=105000) as asset:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4e0e5cd2a04b/amc8-test-runtime/py/playwright/_impl/_sync_base.py\", line 85, in __exit__\n    self._event.value\n  File \"/workspace/scratch/4e0e5cd2a04b/amc8-test-runtime/py/playwright/_impl/_sync_base.py\", line 59, in value\n    raise exception\nplaywright._impl._errors.TimeoutError: Timeout 105000ms exceeded while waiting for event \"response\"\n",
+      "end": "2026-12-11T07:13:38.428928+00:00",
+      "rawSHA256": "ef88bdaa9cc3ee5748fc506ef334df655d6d04f0677711f3e6f194f185106d56"
+    },
+    {
+      "case": "0038",
+      "engine": "webkit",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/index.html?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+      "start": "2026-12-11T07:14:24.267679+00:00",
+      "release": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+      "version": "26.0",
+      "navigationTrace": [
+        {
+          "url": "https://dsp233.github.io/tianle-fruit-detective/qa/index.html?familyId=parityPermutations&configuration=first-odd-transfer&seed=1&generatorRevision=4",
+          "status": 200
+        }
+      ],
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c"
+      },
+      "error": "TimeoutError('Timeout 75000ms exceeded while waiting for event \"response\"')",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/d1-0038-public/index.py\", line 24, in <module>\n    with pg.expect_response(lambda a: a.url.split('?')[0]==BASE+'assets/final-integration/'+PACK+'.json',timeout=75000) as asset:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4e0e5cd2a04b/amc8-test-runtime/py/playwright/_impl/_sync_base.py\", line 85, in __exit__\n    self._event.value\n  File \"/workspace/scratch/4e0e5cd2a04b/amc8-test-runtime/py/playwright/_impl/_sync_base.py\", line 59, in value\n    raise exception\nplaywright._impl._errors.TimeoutError: Timeout 75000ms exceeded while waiting for event \"response\"\n",
+      "end": "2026-12-11T07:15:55.907585+00:00",
+      "rawSHA256": "089d67cd6a6dfc32973f3dbfa10a492bc2003fc34a236c00a2c7ec8f68519d60"
+    }
+  ]
+}
