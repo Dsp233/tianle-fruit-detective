@@ -1,0 +1,158 @@
+{
+  "scope": "HINT-10 original routes-0106, only possible-three. No final submissions, no neighboring target, no unrelated tests.",
+  "formal": "7b15286c42cf0c10ad31835c2fba74a7f749c25a",
+  "contract": "RC72-CASE-M72-H-HINT-10",
+  "sourceRun": 47010482015,
+  "oldLedgerSHA256": "a9dc1bedd2c6c1a11f619d19ab0795d71bca18fac0c2c92ad498ecb92d7f0596",
+  "taskId": "COMP-57BDC804",
+  "exactNode": "possible-three",
+  "oracle": {
+    "actualQuestion": "3-yuan and 5-yuan stamps totaling 18, both represented.",
+    "whySubstantive": "This step asks for an upper bound on the 3-yuan stamps while reserving a 5-yuan stamp. The required new strategy is subtracting the necessary 5-yuan stamp before reasoning about maximum whole 3-yuan stamps; restating the need to combine related quantities does not guide this misconception.",
+    "remediationScope": "Only this exact node H2: ask the learner to reserve enough for one 5-yuan stamp first, then determine how many whole 3-yuan stamps the remaining amount can buy. Do not state the remainder, intermediate maximum, or final solution count. Do not change H1, question, grading, routes, or other nodes."
+  },
+  "old": {
+    "chromium": {
+      "artifact": "15674165940",
+      "historicalFormal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+      "shard": 5,
+      "rawMemberSHA256": "77a16ddd4929018b1e2af7fdec121cf9e8ceb3372c7e6a80a45dabcfba1df3dc",
+      "historicallyObservedH1H2": [
+        "3元邮票最多有几张仍能留够一张5元？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ]
+    },
+    "webkit": {
+      "artifact": "15675245638",
+      "historicalFormal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+      "shard": 5,
+      "rawMemberSHA256": "dbf6b430ecda8312bab63b3922ae0039cc277d8cbef8e9aa3446b5ecee02615a",
+      "historicallyObservedH1H2": [
+        "3元邮票最多有几张仍能留够一张5元？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ]
+    }
+  },
+  "current": {
+    "chromium": {
+      "actualRawSHA256": "7f1ce579dfbdae6425baf042318e582ac97794b5b3fdee94307dfb25f4fefe40",
+      "raw": {
+        "routeCaseId": "routes-0106",
+        "exactNode": "possible-three",
+        "engine": "chromium",
+        "qaURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=stampConstraint&configuration=stampConstraint&seed=1&generatorRevision=3",
+        "startUtc": "2026-12-11T09:37:47.946406+00:00",
+        "requestFailures": [],
+        "pageErrors": [],
+        "verdict": "REPRODUCED_GENERIC_H2_LACKS_EXACT_RESERVATION_AND_QUOTIENT",
+        "browserVersion": "153.0.8010.0",
+        "before": {
+          "mode": "release",
+          "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+        },
+        "actualEntrySHA256": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f",
+        "resource": {
+          "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json",
+          "sha256": "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+        },
+        "question": "用3元和5元邮票凑恰好 18 元，两种各至少一张。有多少种不同的张数方案？ 🔊",
+        "prerequisiteVisibleBefore": {
+          "task": "COMP-57BDC804",
+          "route": "family-quantities",
+          "node": "decision-1",
+          "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n每种邮票的数量有什么边界？\n每种至少一张\n每种允许零张\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+          "attempts": 0
+        },
+        "targetBeforeHint": {
+          "task": "COMP-57BDC804",
+          "route": "family-quantities",
+          "node": "possible-three",
+          "text": "我的数量关系\n每种邮票的数量有什么边界？（你的确认）\n每种至少一张\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n3元邮票最多有几张仍能留够一张5元？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+          "attempts": 0
+        },
+        "observedH1Panel": {
+          "task": "COMP-57BDC804",
+          "route": "family-quantities",
+          "node": "possible-three",
+          "text": "我的数量关系\n每种邮票的数量有什么边界？（你的确认）\n每种至少一张\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n3元邮票最多有几张仍能留够一张5元？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n3元邮票最多有几张仍能留够一张5元？ 想想题干中哪条条件能帮助你。\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+          "attempts": 0
+        },
+        "observedH2Panel": {
+          "task": "COMP-57BDC804",
+          "route": "family-quantities",
+          "node": "possible-three",
+          "text": "我的数量关系\n每种邮票的数量有什么边界？（你的确认）\n每种至少一张\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n3元邮票最多有几张仍能留够一张5元？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+          "attempts": 0
+        },
+        "after": {
+          "mode": "release",
+          "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+        },
+        "actualH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "noFinalSubmission": true,
+        "endUtc": "2026-12-11T09:38:34.921077+00:00"
+      }
+    },
+    "webkit": {
+      "actualRawSHA256": "6927e10710fe0ad028260359189bcd526de133aae95a3f6ae417207bc85ccb58",
+      "raw": {
+        "routeCaseId": "routes-0106",
+        "exactNode": "possible-three",
+        "engine": "webkit",
+        "qaURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=stampConstraint&configuration=stampConstraint&seed=1&generatorRevision=3",
+        "startUtc": "2026-12-11T09:38:35.051756+00:00",
+        "requestFailures": [],
+        "pageErrors": [],
+        "verdict": "REPRODUCED_GENERIC_H2_LACKS_EXACT_RESERVATION_AND_QUOTIENT",
+        "browserVersion": "26.0",
+        "before": {
+          "mode": "release",
+          "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+        },
+        "actualEntrySHA256": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f",
+        "resource": {
+          "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c.json",
+          "sha256": "1587ce4d12591fb2f53fb4bc6e3b3ba3e0625bb8610644b758e5d3fd5f96d69c"
+        },
+        "question": "用3元和5元邮票凑恰好 18 元，两种各至少一张。有多少种不同的张数方案？ 🔊",
+        "prerequisiteVisibleBefore": {
+          "task": "COMP-57BDC804",
+          "route": "family-quantities",
+          "node": "decision-1",
+          "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n每种邮票的数量有什么边界？\n每种至少一张\n每种允许零张\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+          "attempts": 0
+        },
+        "targetBeforeHint": {
+          "task": "COMP-57BDC804",
+          "route": "family-quantities",
+          "node": "possible-three",
+          "text": "我的数量关系\n\n\n每种邮票的数量有什么边界？（你的确认）\n每种至少一张\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n3元邮票最多有几张仍能留够一张5元？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+          "attempts": 0
+        },
+        "observedH1Panel": {
+          "task": "COMP-57BDC804",
+          "route": "family-quantities",
+          "node": "possible-three",
+          "text": "我的数量关系\n\n\n每种邮票的数量有什么边界？（你的确认）\n每种至少一张\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n3元邮票最多有几张仍能留够一张5元？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n3元邮票最多有几张仍能留够一张5元？ 想想题干中哪条条件能帮助你。\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+          "attempts": 0
+        },
+        "observedH2Panel": {
+          "task": "COMP-57BDC804",
+          "route": "family-quantities",
+          "node": "possible-three",
+          "text": "我的数量关系\n\n\n每种邮票的数量有什么边界？（你的确认）\n每种至少一张\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n3元邮票最多有几张仍能留够一张5元？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+          "attempts": 0
+        },
+        "after": {
+          "mode": "release",
+          "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+        },
+        "actualH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "noFinalSubmission": true,
+        "endUtc": "2026-12-11T09:39:19.113287+00:00"
+      }
+    }
+  },
+  "finding": "ACTUAL_DUAL_BROWSER_EXACT_CONTEXT_H2_SEMANTIC_GAP",
+  "wholeContractDelta": 0
+}
