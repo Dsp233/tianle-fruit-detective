@@ -1,0 +1,172 @@
+{
+  "schema": "amc8-r11-d2-independent-original-exact-public/v1",
+  "contract": "V12-MATH-04",
+  "assertion": "RC72 §16 actualFeedback and hintFollowup, original case 0026 only",
+  "originalCSVRow": 27,
+  "disposition": "EXACT_PUBLIC_FIX_INDEPENDENT_PASS_NOT_WHOLE_CONTRACT",
+  "officialPR": 336,
+  "strategyPR": 335,
+  "formalRelease": "5a781d4be329bd76026947660938c158809c1056",
+  "wholeContractSignature": false,
+  "signedDelta": 0,
+  "mainPolicy": "Original 5/8 is absent from unchanged main options; observed only through legitimate native same-quantity terminal; no main-choice or original history claim. Option order varies by independent clean context.",
+  "oracle": "Complete shortest routes C(6,3)=20; through P C(4,2)*C(2,1)=12; avoiding P 8; ratio 8/20=2/5. Full-chain feedback distinguishes equiprobable complete paths from local turns and does not give these values.",
+  "exclusions": [
+    "0025",
+    "0047",
+    "0048",
+    "other families",
+    "release approval",
+    "whole V12-MATH-04 adjudication"
+  ],
+  "runners": [
+    {
+      "engine": "chromium",
+      "originalCase": "misconceptions-0026",
+      "candidate": "a3dd4881519c5f4167a766631315093e8bae0f53",
+      "parent": "825a9e114aa5e1c390978b8260f2114997432645",
+      "originalPublicPreFixReceipt": "baa07868c1204891976de1a84650516e5b1794ec",
+      "CChromiumReceipt": "c98af8766a277218be7840b92e93f923c3217582",
+      "scope": "Freshly isolated normal learner controls on the official public QA runtime. Independent public verification from normal page; no state overrides or whole-contract disposition. Exact candidate archive only used as byte comparison, not as the test server.",
+      "formalRelease": "5a781d4be329bd76026947660938c158809c1056",
+      "G1": "48726620593",
+      "controlledPages": "48726689258",
+      "publicSmokeJob": "149788229153",
+      "independentCandidateReceipt": "4eeff4307662e8f6c90f460e26dc9467feed9a63",
+      "route": "/qa/?familyId=routeProbability&configuration=routeProbability&seed=1&generatorRevision=3",
+      "startedUTC": "2026-12-11T06:20:27.631129+00:00",
+      "archiveComment": "a3dd4881519c5f4167a766631315093e8bae0f53",
+      "qaGitBlobVerified": "3ea6c06ad5e823eef5374b5abeb4983d5cfb5d45",
+      "archiveQA256": "b1059faa58c57998a7dab306c344571fb8508f2846d00e6c0ee1ffbd84e2395b",
+      "archiveModule256": "b08cbb561b6a1be984210d3514bd4762db379c005c810c8f4ca19418db1b8edc",
+      "version": "153.0.8010.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "5a781d4be329bd76026947660938c158809c1056"
+      },
+      "questionIdentity": "已加载 routeProbability · routeProbability · seed 1 · 生成版本 3 · COMP-7BA9FB3D",
+      "actualBrowserQASHA256": "b1059faa58c57998a7dab306c344571fb8508f2846d00e6c0ee1ffbd84e2395b",
+      "actualBrowserModuleSHA256": "b08cbb561b6a1be984210d3514bd4762db379c005c810c8f4ca19418db1b8edc",
+      "actualDecodedScriptSHA256": "8fed63b94fdbc99963f28120dab0579e526085a8035b1acbfccbbcc2cdaaaf32",
+      "stem": "从 A 到 B 的最短方格路线都要向右 3 段、向上 3 段。等可能地随机选其中一条完整路线（每条路线被选中的机会相同）。P 在 A 右方 2 段、上方 2 段。选中的路线不经过 P 的概率是多少？ 🔊",
+      "mainOptions": [
+        "4/7",
+        "1/5",
+        "2/5",
+        "3/5",
+        "1/3"
+      ],
+      "acceptedPrerequisites": [
+        [
+          "所有最短路线有多少条？",
+          "20"
+        ],
+        [
+          "避开P的最短路线有多少条？",
+          "8"
+        ]
+      ],
+      "naturalTarget": "合法路线占全体路线的概率是多少？",
+      "wrongInput": "5/8",
+      "first": [
+        "如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。"
+      ],
+      "wrongAX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 题目怎样随机选路线？（你的确认） 完整路线等可能 所有最短路线有多少条？（你的确认） 20 避开P的最短路线有多少条？（你的确认） 8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 合法路线占全体路线的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 5/8\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "H1": [
+        "合法路线占全体路线的概率是多少？ 想想题干中哪条条件能帮助你。",
+        "如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。"
+      ],
+      "H2": [
+        "把每条完整最短路线当成一个等可能结果。分子只数避开 P 的完整最短路线，分母数全部完整最短路线；不把路口或未走完的路线当作结果。",
+        "如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。"
+      ],
+      "H2AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 题目怎样随机选路线？（你的确认） 完整路线等可能 所有最短路线有多少条？（你的确认） 20 避开P的最短路线有多少条？（你的确认） 8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 合法路线占全体路线的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 5/8\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 把每条完整最短路线当成一个等可能结果。分子只数避开 P 的完整最短路线，分母数全部完整最短路线；不把路口或未走完的路线当作结果。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- status: 如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "correctStatus": [
+        "这一步与条件一致。",
+        "数量关系已核验。请回到题目提交最终答案。"
+      ],
+      "correctAX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 题目怎样随机选路线？（你的确认） 完整路线等可能 所有最短路线有多少条？（你的确认） 20 避开P的最短路线有多少条？（你的确认） 8 合法路线占全体路线的概率是多少？（你的确认） 2/5\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- status: 这一步与条件一致。\n- status: 数量关系已核验。请回到题目提交最终答案。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "pageErrors": [],
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "5a781d4be329bd76026947660938c158809c1056"
+      },
+      "result": "PASS_EXACT_PUBLIC_0026",
+      "endedUTC": "2026-12-11T06:20:58.409192+00:00"
+    },
+    {
+      "engine": "webkit",
+      "originalCase": "misconceptions-0026",
+      "candidate": "a3dd4881519c5f4167a766631315093e8bae0f53",
+      "parent": "825a9e114aa5e1c390978b8260f2114997432645",
+      "originalPublicPreFixReceipt": "baa07868c1204891976de1a84650516e5b1794ec",
+      "CChromiumReceipt": "c98af8766a277218be7840b92e93f923c3217582",
+      "scope": "Freshly isolated normal learner controls on the official public QA runtime. Independent public verification from normal page; no state overrides or whole-contract disposition. Exact candidate archive only used as byte comparison, not as the test server.",
+      "formalRelease": "5a781d4be329bd76026947660938c158809c1056",
+      "G1": "48726620593",
+      "controlledPages": "48726689258",
+      "publicSmokeJob": "149788229153",
+      "independentCandidateReceipt": "4eeff4307662e8f6c90f460e26dc9467feed9a63",
+      "route": "/qa/?familyId=routeProbability&configuration=routeProbability&seed=1&generatorRevision=3",
+      "startedUTC": "2026-12-11T06:20:27.628168+00:00",
+      "archiveComment": "a3dd4881519c5f4167a766631315093e8bae0f53",
+      "qaGitBlobVerified": "3ea6c06ad5e823eef5374b5abeb4983d5cfb5d45",
+      "archiveQA256": "b1059faa58c57998a7dab306c344571fb8508f2846d00e6c0ee1ffbd84e2395b",
+      "archiveModule256": "b08cbb561b6a1be984210d3514bd4762db379c005c810c8f4ca19418db1b8edc",
+      "version": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "5a781d4be329bd76026947660938c158809c1056"
+      },
+      "questionIdentity": "已加载 routeProbability · routeProbability · seed 1 · 生成版本 3 · COMP-7BA9FB3D",
+      "actualBrowserQASHA256": "b1059faa58c57998a7dab306c344571fb8508f2846d00e6c0ee1ffbd84e2395b",
+      "actualBrowserModuleSHA256": "b08cbb561b6a1be984210d3514bd4762db379c005c810c8f4ca19418db1b8edc",
+      "actualDecodedScriptSHA256": "8fed63b94fdbc99963f28120dab0579e526085a8035b1acbfccbbcc2cdaaaf32",
+      "stem": "从 A 到 B 的最短方格路线都要向右 3 段、向上 3 段。等可能地随机选其中一条完整路线（每条路线被选中的机会相同）。P 在 A 右方 2 段、上方 2 段。选中的路线不经过 P 的概率是多少？ 🔊",
+      "mainOptions": [
+        "4/7",
+        "2/5",
+        "3/5",
+        "1/3",
+        "1/5"
+      ],
+      "acceptedPrerequisites": [
+        [
+          "所有最短路线有多少条？",
+          "20"
+        ],
+        [
+          "避开P的最短路线有多少条？",
+          "8"
+        ]
+      ],
+      "naturalTarget": "合法路线占全体路线的概率是多少？",
+      "wrongInput": "5/8",
+      "first": [
+        "如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。"
+      ],
+      "wrongAX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 题目怎样随机选路线？（你的确认） 完整路线等可能 所有最短路线有多少条？（你的确认） 20 避开P的最短路线有多少条？（你的确认） 8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 合法路线占全体路线的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 5/8\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "H1": [
+        "合法路线占全体路线的概率是多少？ 想想题干中哪条条件能帮助你。",
+        "如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。"
+      ],
+      "H2": [
+        "把每条完整最短路线当成一个等可能结果。分子只数避开 P 的完整最短路线，分母数全部完整最短路线；不把路口或未走完的路线当作结果。",
+        "如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。"
+      ],
+      "H2AX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 题目怎样随机选路线？（你的确认） 完整路线等可能 所有最短路线有多少条？（你的确认） 20 避开P的最短路线有多少条？（你的确认） 8\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 合法路线占全体路线的概率是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: 5/8\n- button \"确认这一步\"\n- button \"提示已用完\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 把每条完整最短路线当成一个等可能结果。分子只数避开 P 的完整最短路线，分母数全部完整最短路线；不把路口或未走完的路线当作结果。\n- paragraph: 可以看这一步示范、保留草稿，或跳过。\n- button \"看这一步示范\"\n- status: 如果是按每个岔口来算，先看题目怎么随机：这里每条完整最短路线被选中的机会相同，不是在每个岔口随机转向。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "correctStatus": [
+        "这一步与条件一致。",
+        "数量关系已核验。请回到题目提交最终答案。"
+      ],
+      "correctAX": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 题目怎样随机选路线？（你的确认） 完整路线等可能 所有最短路线有多少条？（你的确认） 20 避开P的最短路线有多少条？（你的确认） 8 合法路线占全体路线的概率是多少？（你的确认） 2/5\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- status: 这一步与条件一致。\n- status: 数量关系已核验。请回到题目提交最终答案。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+      "pageErrors": [],
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "5a781d4be329bd76026947660938c158809c1056"
+      },
+      "result": "PASS_EXACT_PUBLIC_0026",
+      "endedUTC": "2026-12-11T06:21:13.570996+00:00"
+    }
+  ]
+}
