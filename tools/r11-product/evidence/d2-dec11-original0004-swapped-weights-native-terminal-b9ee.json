@@ -1,0 +1,55 @@
+{
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0004",
+  "originalLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 5",
+  "evidenceDateUTC": "2026-12-11",
+  "sourceURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=natural-fractionWeighted&configuration=natural-fractionWeighted&seed=1&generatorRevision=3",
+  "postRunPublicMarker": {
+    "mode": "release",
+    "sourceSha": "b9ee71f3bfc4c2c6c2badacfce57bb96aea3372b"
+  },
+  "taskIdentity": "已加载 natural-fractionWeighted · natural-fractionWeighted · seed 1 · 生成版本 3 · COMP-B23A1596",
+  "engine": "real cloud Chrome; official QA separated from user's normal learner records",
+  "stem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？",
+  "ordinaryMainOptions": [
+    "13/2",
+    "7",
+    "29/6",
+    "27/4",
+    "27/5"
+  ],
+  "nativeScopedRoute": "整理条件 / 画一画 → 连接本题的数量关系 → 同一最终量的「合计总分再按人数均分，平均是多少？」原生自由输入终点",
+  "prerequisitesActuallyCompleted": [
+    [
+      "代表组共有多少人数份？",
+      "4"
+    ],
+    [
+      "红队代表部分共得多少分？",
+      "3"
+    ],
+    [
+      "蓝队代表部分共得多少分？",
+      "24"
+    ]
+  ],
+  "nativeWrong": {
+    "input": "17/4",
+    "wrongFormula": "(3×3 + 8×1)/4",
+    "firstFeedback": "先检查人数份有没有乘到另一队的每人得分：红队人数份只配红队分数，蓝队人数份只配蓝队分数。再用两队小计和合计人数份核对平均数。",
+    "H1": "合计总分再按人数均分，平均是多少？ 想想题干中哪条条件能帮助你。",
+    "H2": "先核对人数份和每人得分属于同一队：人数较多的是蓝队，蓝队的人数份要乘蓝队每人的得分。把两队各自的小计相加，再用合计人数份均分。"
+  },
+  "nativeCorrect": {
+    "input": "27/4",
+    "observed": "这一步与条件一致。 数量关系已核验。请回到题目提交最终答案。"
+  },
+  "oracle": "(3×1+8×3)/(1+3)=27/4. The historical wrong 17/4 is exact swapped weights, not a random distractor.",
+  "scopeRuling": "PASS native exact wrong/correction at same-quantity structured terminal, with directly appropriate initial feedback and H2 and neither disclosing the numerical answer; H1 only restates target. RC72 original §16 separates actualFeedback/hintFollowup and bars claiming the normal main path ran when frozen wrong choice is unavailable; 17/4 is not a main-option submission, and richer structured evidence does not convert historical records into a PASS. No currently evidenced substantive defect within this exact native route. 0003 (11/2 direct averaging) was not tested or credited, despite same target fixture.",
+  "nextExactMissing": [
+    "For distinct original 0003 11/2: use a genuinely fresh native structured terminal run; isolate its distinct immediate feedback and H2 from 0004. Record the main-option admission limit separately.",
+    "Whole V12-MATH-04: join per-row retained primary, structured-scope, and named non-runnable dispositions against frozen source; missing literal primary route/archival learner records cannot be restored by passing alternative scope."
+  ],
+  "verdict": "PASS_EXACT_0004_STRUCTURED_WRONG_WEIGHT_DIAGNOSIS_AND_CORRECTION; PRIMARY_CHOICE_ABSENT",
+  "wholeContractSignoffDelta": 0
+}
