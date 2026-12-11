@@ -1,0 +1,122 @@
+{
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0033 (chartAverage seed1 rev3, COMP-7874A589)",
+  "originalDesign": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 34",
+  "officialRelease": "e88eb1a2ae432f612172bc46139bee0266229174",
+  "releasePR": 322,
+  "approvedCandidate": "03eb7931761958afaf7233e08f14d3f50bd3eec3",
+  "candidateReceiptInherited": "be9f28b2060d02774d32e22ed2c2f24093711ca7",
+  "preFixPublicAndRefreshEvidenceInherited": "3e19d61808ddafbe3d4067ab3dad6ff032bd11fd",
+  "productG1": 48707425451,
+  "controlledPages": 48707542730,
+  "independentlyReadJobs": [
+    [
+      [
+        "preflight",
+        "completed",
+        "success",
+        null
+      ],
+      [
+        "package",
+        "completed",
+        "success",
+        null
+      ],
+      [
+        "deploy",
+        "completed",
+        "success",
+        null
+      ],
+      [
+        "smoke",
+        "completed",
+        "success",
+        null
+      ],
+      [
+        "emergency-rollback",
+        "completed",
+        "skipped",
+        null
+      ]
+    ],
+    [
+      [
+        "AMC8 verified production identity",
+        "completed",
+        "success",
+        null
+      ]
+    ]
+  ],
+  "oracle": "(2×5+4×5+6×2)/(5+5+2) = 42/12 = 7/2; wrong 4 treats score bands as equally populous.",
+  "scope": "Real independent public Chromium/WebKit with a fresh runner and only normal public QA learner controls. Exact release marker before/after, exact Git blob for served QA, and exact loaded feedback bytes all matched. Wrong 4 received count-weighted instruction, no nonexistent graph or numerical leakage; 7/2 selected and graded correct. Inherited rather than repeating refresh. No other case or broad exercise tested.",
+  "verdict": "PASS_OFFICIAL_PUBLIC_EXACT_0033_CHROMIUM_AND_WEBKIT",
+  "wholeContractSignoffDelta": 0,
+  "checks": [
+    {
+      "engine": "chromium",
+      "startUTC": "2026-12-11T03:52:58.601787+00:00",
+      "publicURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=chartAverage&configuration=chartAverage&seed=1&generatorRevision=3",
+      "formal": "e88eb1a2ae432f612172bc46139bee0266229174",
+      "pages": 48707542730,
+      "browserVersion": "153.0.8010.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "e88eb1a2ae432f612172bc46139bee0266229174"
+      },
+      "verifiedQAGitBlob": "19e692dfa3da93da596cb77d427b5ae018c81683",
+      "actualQAEntrySHA256": "3922b6f25cdc43822394b81cf38c44fcbb7d9b1bd13aa7acebd6f22330370273",
+      "caseIdentity": "已加载 chartAverage · chartAverage · seed 1 · 生成版本 3 · COMP-7874A589",
+      "verifiedLoadedFeedbackSHA256": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de",
+      "stem": "所有人的得分分为 2 分、4 分、6 分，人数条件如下。所有人的平均分是多少？ 🔊",
+      "counts": "题中人数：得 2 分的有 5 人；得 4 分的有 5 人；得 6 分的有 2 人。",
+      "visibleFigures": 0,
+      "wrong4": "这次还没答对。看题目里每个分数各有几人。先用每档的分数乘这一档的人数，把三档得分相加，再除以三档的总人数。想一想，直接把三个分数平均，会不会把每档都当成一样多人？",
+      "correct7over2": "答对了。可以比较解题路线，再试条件变化。",
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "e88eb1a2ae432f612172bc46139bee0266229174"
+      },
+      "pageErrors": [],
+      "verdict": "PASS_EXACT_LIVE_0033",
+      "endUTC": "2026-12-11T03:53:29.573168+00:00"
+    },
+    {
+      "engine": "webkit",
+      "startUTC": "2026-12-11T03:52:58.601860+00:00",
+      "publicURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=chartAverage&configuration=chartAverage&seed=1&generatorRevision=3",
+      "formal": "e88eb1a2ae432f612172bc46139bee0266229174",
+      "pages": 48707542730,
+      "browserVersion": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "e88eb1a2ae432f612172bc46139bee0266229174"
+      },
+      "verifiedQAGitBlob": "19e692dfa3da93da596cb77d427b5ae018c81683",
+      "actualQAEntrySHA256": "3922b6f25cdc43822394b81cf38c44fcbb7d9b1bd13aa7acebd6f22330370273",
+      "caseIdentity": "已加载 chartAverage · chartAverage · seed 1 · 生成版本 3 · COMP-7874A589",
+      "verifiedLoadedFeedbackSHA256": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de",
+      "stem": "所有人的得分分为 2 分、4 分、6 分，人数条件如下。所有人的平均分是多少？ 🔊",
+      "counts": "题中人数：得 2 分的有 5 人；得 4 分的有 5 人；得 6 分的有 2 人。",
+      "visibleFigures": 0,
+      "wrong4": "这次还没答对。看题目里每个分数各有几人。先用每档的分数乘这一档的人数，把三档得分相加，再除以三档的总人数。想一想，直接把三个分数平均，会不会把每档都当成一样多人？",
+      "correct7over2": "答对了。可以比较解题路线，再试条件变化。",
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "e88eb1a2ae432f612172bc46139bee0266229174"
+      },
+      "pageErrors": [],
+      "verdict": "PASS_EXACT_LIVE_0033",
+      "endUTC": "2026-12-11T03:53:42.491275+00:00"
+    }
+  ],
+  "raw": {
+    "format": "gzip+base64 UTF-8 browser observation JSON, including native DOM accessibility snapshots",
+    "bytes": 10184,
+    "sha256": "03e113457ae3d74ae203ff8a025c87bb0855f703258370113ddf7dc8c5598a3c",
+    "data": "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"
+  }
+}
