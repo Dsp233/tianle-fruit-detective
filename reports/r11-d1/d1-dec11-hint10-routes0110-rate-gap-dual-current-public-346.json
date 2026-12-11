@@ -1,0 +1,223 @@
+{
+  "task": "HINT10 frozen routes-0110 machineMeeting/family-quantities rate-gap only",
+  "originalEvidence": {
+    "actionsRun": 47010482015,
+    "shard": 9,
+    "chromeArtifact": 15675195179,
+    "chromeRawSHA256": "d602d0acc15befea3d317afdfb912a19ae185a45310c408cfb33c638ce061e56",
+    "webkitArtifact": 15675031641,
+    "webkitRawSHA256": "39eff447f639b905e93c87cb99a964d2686eb93e9d4e5a92f9477f51461f3db8",
+    "previousFormal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc"
+  },
+  "result": "EXACT_ORIGINAL_RATEGAP_STILL_GENERIC_ON_BOTH_REAL_FORMAL_ENGINES",
+  "reason": "H2 does not distinguish output change due to one new input unit from fixed offsets, or guide comparing the incremental rates in the same direction. Direct raw values not disclosed. For clarity compare B-minus-A; absolute gap before equality actually shrinks. Scope only the H2 instruction; no neighboring nodes, no product changes and no submission or passing count.",
+  "currentRawSha256": {
+    "chromium": "3987086cdb5c936451b1e10460f3ca4dac50d93e1e0df442e05880707e4a5098",
+    "webkit": "9296624999be35b363cf0105c257272e15bbf4ba887b04bddda8b7db8966d5b1"
+  },
+  "browser": {
+    "chromium": {
+      "case": "routes-0110",
+      "engine": "chromium",
+      "node": "rate-gap",
+      "scope": "published QA exact current app real H1/H2 only, No prerequisites on frozen path. No final answer submission.",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=machineMeeting&configuration=machineMeeting&seed=1&generatorRevision=3",
+      "startUtc": "2026-12-11T12:10:45.505916+00:00",
+      "verdict": "REPRODUCED_GENERIC_H2_WITHOUT_COMPARING_INCREMENT_RATES",
+      "requestFailures": [],
+      "pageErrors": [],
+      "version": "153.0.8010.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e"
+      },
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualEntryGitBlob": "c3e5a76f1cc312d2e6b4c73fc84cb2fec75d7a88",
+      "loadedModule": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4.json",
+        "sha256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4"
+      },
+      "question": "甲机器输出 3×输入+50，乙机器输出 7×输入+2。输入同一个数时，两台输出相等。这个输入是多少？ 🔊",
+      "independentOracle": {
+        "increments": [
+          3,
+          7
+        ],
+        "selectedIntermediate": 4,
+        "finalEqualInput": 12,
+        "relation": "With each input step both fixed terms are unchanged; the magnitudes of the fixed additions are not rate contributions."
+      },
+      "beforeAnyHint": {
+        "id": "COMP-C13E3B1F",
+        "recipe": {
+          "engine": 3,
+          "familyId": "machineMeeting",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "rate-gap",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n同一输入每增加1，两机输出差增加多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "H1": {
+        "id": "COMP-C13E3B1F",
+        "recipe": {
+          "engine": 3,
+          "familyId": "machineMeeting",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "rate-gap",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n同一输入每增加1，两机输出差增加多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。\n\n重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "H2": {
+        "id": "COMP-C13E3B1F",
+        "recipe": {
+          "engine": 3,
+          "familyId": "machineMeeting",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "rate-gap",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n同一输入每增加1，两机输出差增加多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "actualVisibleH1H2": [
+        "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "frozenH1Match": true,
+      "exactAnswerDisclosure": {
+        "incrementGap4": false,
+        "finalInput12": false
+      },
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e"
+      },
+      "noIntermediateOrFinalSubmitted": true,
+      "endUtc": "2026-12-11T12:11:37.985561+00:00"
+    },
+    "webkit": {
+      "case": "routes-0110",
+      "engine": "webkit",
+      "node": "rate-gap",
+      "scope": "published QA exact current app real H1/H2 only, No prerequisites on frozen path. No final answer submission.",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=machineMeeting&configuration=machineMeeting&seed=1&generatorRevision=3",
+      "startUtc": "2026-12-11T12:11:38.120847+00:00",
+      "verdict": "REPRODUCED_GENERIC_H2_WITHOUT_COMPARING_INCREMENT_RATES",
+      "requestFailures": [],
+      "pageErrors": [],
+      "version": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e"
+      },
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualEntryGitBlob": "c3e5a76f1cc312d2e6b4c73fc84cb2fec75d7a88",
+      "loadedModule": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4.json",
+        "sha256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4"
+      },
+      "question": "甲机器输出 3×输入+50，乙机器输出 7×输入+2。输入同一个数时，两台输出相等。这个输入是多少？ 🔊",
+      "independentOracle": {
+        "increments": [
+          3,
+          7
+        ],
+        "selectedIntermediate": 4,
+        "finalEqualInput": 12,
+        "relation": "With each input step both fixed terms are unchanged; the magnitudes of the fixed additions are not rate contributions."
+      },
+      "beforeAnyHint": {
+        "id": "COMP-C13E3B1F",
+        "recipe": {
+          "engine": 3,
+          "familyId": "machineMeeting",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "rate-gap",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n同一输入每增加1，两机输出差增加多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "H1": {
+        "id": "COMP-C13E3B1F",
+        "recipe": {
+          "engine": 3,
+          "familyId": "machineMeeting",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "rate-gap",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n同一输入每增加1，两机输出差增加多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。\n\n重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "H2": {
+        "id": "COMP-C13E3B1F",
+        "recipe": {
+          "engine": 3,
+          "familyId": "machineMeeting",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "rate-gap",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n同一输入每增加1，两机输出差增加多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "actualVisibleH1H2": [
+        "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "frozenH1Match": true,
+      "exactAnswerDisclosure": {
+        "incrementGap4": false,
+        "finalInput12": false
+      },
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e"
+      },
+      "noIntermediateOrFinalSubmitted": true,
+      "endUtc": "2026-12-11T12:12:57.048138+00:00"
+    }
+  },
+  "wholeContractDelta": 0
+}
