@@ -1,0 +1,845 @@
+{
+  "contract": "RC72-ISSUE-N04 / FB02 new current structured-history comparison",
+  "exact": "transfer-0152 original integratedRatioPlan:length-border seed1 rev5 COMP-I-integratedRatioPlan-length-border-1, main goal length-border-cost",
+  "source": [
+    {
+      "member": "RC72_Muse_Test_Engineering_V1.0/ledgers/transfer-153.csv",
+      "sha256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+      "rowIncludingHeader": 153,
+      "caseId": "transfer-0152",
+      "family": "integratedRatioPlan",
+      "configuration": "length-border",
+      "qaUrl": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=integratedRatioPlan&configuration=length-border&seed=1&generatorRevision=5"
+    },
+    {
+      "member": "RC72_Muse_Test_Engineering_V1.0/ledgers/integrated-misconceptions-8.csv",
+      "sha256": "d949f58fa97e74808f351dd9b2c5deb45e0c14782efb7fb08fb71fd0b34a5681",
+      "rowIncludingHeader": 7,
+      "caseId": "integrated_misconceptions-0006",
+      "family": "integratedRatioPlan",
+      "configuration": "length-border",
+      "qaUrl": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=integratedRatioPlan&configuration=length-border&seed=1&generatorRevision=5"
+    }
+  ],
+  "assessment": "Observed real distinct verified partial AST histories. In A, 7 valid relations include exact annulus area and tile count; the incompatible packing inequality was kept unverified. In B, 5 dimensions verified, wrong area subtracts an extra 1 m² and remains a draft, no area/tile verification. Both wrong routes produce 350 independently; exact app feedback is the same conditional packing check in both and score stays wrong. The product did not use the difference to distinguish the earlier area error here. It also did not assert one cause as confirmed, and did not mark either wrong relation as verified. This is partial FB02 evidence, not full two verified erroneous ASTs or a new required change inferred merely from a correct fallback.",
+  "priorEvidenceNotRepeated": {
+    "regular unmodeled wrong path and exported records": "67376382",
+    "transfer-0145 ordinary FB02 no proof": "68a3e364d478eacca9aa89ce999d90da0a1e73cd",
+    "transfer-0145 FB03": "2996910b8b01f7a80040c8e8341588118e23ef9a",
+    "extra rev3 FB04 true triggered": "e329e4d4aa296fd1108a4db4ac4b7c3056325be7",
+    "candidate transfer-0145 independently verified 24/44 +1, unregistered and unpublished": "f4c953ba00fb4a47227f09c4f8e878098d8f3898"
+  },
+  "remaining": [
+    "No original 13 historical N04 recovery; current replacement full coverage allowed by RC70 v2 lines 515/754-757/989/1096 without equating P1-002.",
+    "FB01 current 153 configurations / 306 scope slots are only mapped; still need exact model/goal/scope and actual two typical errors + unmatched across eligible scope (2 policy-block configurations kept separate). transfer-0145 local chosen candidate not yet deployed.",
+    "FB02 no-model and partial structured feedback evidence exists; no confirmed differentiation with accepted structured evidence here and no basis to treat this as whole scope. Use independently verified semantic facts and preserved wrong drafts separately.",
+    "FB03 specific same-config variant proven only, not global. FB04 genuine revision3 supplement proven only, not the fixed-seed matrix or all applicable configurations."
+  ],
+  "mode": "Git-verified formal #346 bytes on loopback, fresh synthetic profiles, no real learner, no live WAN or software edits, zero additional signatures.",
+  "runs": {
+    "chromium": {
+      "engine": "chromium",
+      "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+      "recipe": {
+        "familyId": "integratedRatioPlan",
+        "configuration": "length-border",
+        "seed": 1,
+        "generatorRevision": 5
+      },
+      "case": "RC72 transfer-0152 / N04 FB02 verified structure comparison; not plain 0006 rerun",
+      "provenance": "formal Git release bytes verified on loopback, separate original fresh QA profile per structural history",
+      "conditions": {
+        "A": "Verified exact area 36 and tiles 144. A false floor buys 14 packs: 350 and insufficient for 144.",
+        "B": "Verified dimensions only, then wrote a draft removing one extra square metre from genuine 36 m² (gets 35 m² and wrongly 140 tiles). If 140 were the requirement, 14 packs and 350 would fit, so the issue in this path is already the area."
+      },
+      "errors": [],
+      "profiles": [
+        {
+          "mode": "A_verified_area_tiles_then_wrong_pack_constraint",
+          "relations": [
+            {
+              "ruleId": "side-sum",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "width",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "length",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "inner-length",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "inner-width",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "area",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "边框面积=长*宽-内长*内宽",
+                "status": "verified",
+                "semanticDigest": "-(*(quantity:宽,quantity:长),*(quantity:内宽,quantity:内长))",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "tiles",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "砖块数=边框面积/0.25",
+                "status": "verified",
+                "semanticDigest": "/(quantity:边框面积,number:0.25)",
+                "providedBy": "student"
+              }
+            }
+          ],
+          "actualQA": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": [
+            "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+            "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+          ],
+          "stem": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？ 🔊",
+          "wrongRelationCheck": "这段数量关系已保留，暂未核验量的对应、整体与单位。",
+          "before": {
+            "taskId": "COMP-I-integratedRatioPlan-length-border-1",
+            "sessionId": "qa-1796991830157",
+            "goalId": "length-border-cost",
+            "scopeId": "main",
+            "modelId": "boundary-and-area",
+            "scopeRevision": 15,
+            "liveWrongDraft": "整包条件=包数*10<=砖块数",
+            "relations": {
+              "side-sum": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              },
+              "width": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              },
+              "length": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              },
+              "inner-length": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "inner-width": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "area": {
+                "input": "边框面积=长*宽-内长*内宽",
+                "status": "verified",
+                "semanticDigest": "-(*(quantity:宽,quantity:长),*(quantity:内宽,quantity:内长))",
+                "providedBy": "student"
+              },
+              "tiles": {
+                "input": "砖块数=边框面积/0.25",
+                "status": "verified",
+                "semanticDigest": "/(quantity:边框面积,number:0.25)",
+                "providedBy": "student"
+              }
+            },
+            "processVerified": false,
+            "attempts": [],
+            "feedback": null
+          },
+          "observedWrong": {
+            "input": "350",
+            "status": "needs_revision",
+            "text": "这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？",
+            "ax": "- status: 这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+          },
+          "after": {
+            "taskId": "COMP-I-integratedRatioPlan-length-border-1",
+            "sessionId": "qa-1796991830157",
+            "goalId": "length-border-cost",
+            "scopeId": "main",
+            "modelId": "boundary-and-area",
+            "scopeRevision": 15,
+            "liveWrongDraft": "整包条件=包数*10<=砖块数",
+            "relations": {
+              "side-sum": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              },
+              "width": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              },
+              "length": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              },
+              "inner-length": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "inner-width": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "area": {
+                "input": "边框面积=长*宽-内长*内宽",
+                "status": "verified",
+                "semanticDigest": "-(*(quantity:宽,quantity:长),*(quantity:内宽,quantity:内长))",
+                "providedBy": "student"
+              },
+              "tiles": {
+                "input": "砖块数=边框面积/0.25",
+                "status": "verified",
+                "semanticDigest": "/(quantity:边框面积,number:0.25)",
+                "providedBy": "student"
+              }
+            },
+            "processVerified": false,
+            "attempts": [
+              {
+                "correct": false,
+                "scopeId": "main",
+                "goalId": "length-border-cost",
+                "freeInput": "350",
+                "processVerification": "insufficient",
+                "order": 1
+              }
+            ],
+            "feedback": "只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+          },
+          "passActualOnly": true
+        },
+        {
+          "mode": "B_verified_dimensions_then_wrong_area_relation",
+          "relations": [
+            {
+              "ruleId": "side-sum",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "width",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "length",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "inner-length",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "inner-width",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            }
+          ],
+          "actualQA": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": [
+            "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+            "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+          ],
+          "stem": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？ 🔊",
+          "wrongRelationCheck": "这段数量关系已保留，暂未核验量的对应、整体与单位。",
+          "before": {
+            "taskId": "COMP-I-integratedRatioPlan-length-border-1",
+            "sessionId": "qa-1796991863000",
+            "goalId": "length-border-cost",
+            "scopeId": "main",
+            "modelId": "boundary-and-area",
+            "scopeRevision": 11,
+            "liveWrongDraft": "边框面积=长*宽-内长*内宽-1",
+            "relations": {
+              "side-sum": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              },
+              "width": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              },
+              "length": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              },
+              "inner-length": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "inner-width": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            "processVerified": false,
+            "attempts": [],
+            "feedback": null
+          },
+          "observedWrong": {
+            "input": "350",
+            "status": "needs_revision",
+            "text": "这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？",
+            "ax": "- status: 这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+          },
+          "after": {
+            "taskId": "COMP-I-integratedRatioPlan-length-border-1",
+            "sessionId": "qa-1796991863000",
+            "goalId": "length-border-cost",
+            "scopeId": "main",
+            "modelId": "boundary-and-area",
+            "scopeRevision": 11,
+            "liveWrongDraft": "边框面积=长*宽-内长*内宽-1",
+            "relations": {
+              "side-sum": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              },
+              "width": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              },
+              "length": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              },
+              "inner-length": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "inner-width": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            "processVerified": false,
+            "attempts": [
+              {
+                "correct": false,
+                "scopeId": "main",
+                "goalId": "length-border-cost",
+                "freeInput": "350",
+                "processVerification": "insufficient",
+                "order": 1
+              }
+            ],
+            "feedback": "只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+          },
+          "passActualOnly": true
+        }
+      ],
+      "version": "153.0.8010.0",
+      "priorBoundary": "Initial Chromium A fully executed and preserved; initial B never got a usable page due to harness variable shadowing, so only remaining B is executed here.",
+      "verdict": "REAL_DIFFERENT_PARTIAL_VERIFIED_STRUCTURE_SAME_WRONG_VALUE_SAME_NONASSERTIVE_FEEDBACK",
+      "finishedUTC": "2026-12-11T12:24:31.017354+00:00"
+    },
+    "webkit": {
+      "engine": "webkit",
+      "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+      "formalTree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+      "recipe": {
+        "familyId": "integratedRatioPlan",
+        "configuration": "length-border",
+        "seed": 1,
+        "generatorRevision": 5
+      },
+      "case": "RC72 transfer-0152 / N04 FB02 verified structure comparison; not plain 0006 rerun",
+      "provenance": "formal Git release bytes verified on loopback, separate original fresh QA profile per structural history",
+      "conditions": {
+        "A": "Verified exact area 36 and tiles 144. A false floor buys 14 packs: 350 and insufficient for 144.",
+        "B": "Verified dimensions only, then wrote a draft removing one extra square metre from genuine 36 m² (gets 35 m² and wrongly 140 tiles). If 140 were the requirement, 14 packs and 350 would fit, so the issue in this path is already the area."
+      },
+      "errors": [],
+      "profiles": [
+        {
+          "mode": "A_verified_area_tiles_then_wrong_pack_constraint",
+          "relations": [
+            {
+              "ruleId": "side-sum",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "width",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "length",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "inner-length",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "inner-width",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "area",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "边框面积=长*宽-内长*内宽",
+                "status": "verified",
+                "semanticDigest": "-(*(quantity:宽,quantity:长),*(quantity:内宽,quantity:内长))",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "tiles",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "砖块数=边框面积/0.25",
+                "status": "verified",
+                "semanticDigest": "/(quantity:边框面积,number:0.25)",
+                "providedBy": "student"
+              }
+            }
+          ],
+          "actualQA": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": [
+            "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+            "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+          ],
+          "stem": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？ 🔊",
+          "wrongRelationCheck": "这段数量关系已保留，暂未核验量的对应、整体与单位。",
+          "before": {
+            "taskId": "COMP-I-integratedRatioPlan-length-border-1",
+            "sessionId": "qa-1796991874679",
+            "goalId": "length-border-cost",
+            "scopeId": "main",
+            "modelId": "boundary-and-area",
+            "scopeRevision": 15,
+            "liveWrongDraft": "整包条件=包数*10<=砖块数",
+            "relations": {
+              "side-sum": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              },
+              "width": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              },
+              "length": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              },
+              "inner-length": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "inner-width": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "area": {
+                "input": "边框面积=长*宽-内长*内宽",
+                "status": "verified",
+                "semanticDigest": "-(*(quantity:宽,quantity:长),*(quantity:内宽,quantity:内长))",
+                "providedBy": "student"
+              },
+              "tiles": {
+                "input": "砖块数=边框面积/0.25",
+                "status": "verified",
+                "semanticDigest": "/(quantity:边框面积,number:0.25)",
+                "providedBy": "student"
+              }
+            },
+            "processVerified": false,
+            "attempts": [],
+            "feedback": null
+          },
+          "observedWrong": {
+            "input": "350",
+            "status": "needs_revision",
+            "text": "这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？",
+            "ax": "- status: 这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+          },
+          "after": {
+            "taskId": "COMP-I-integratedRatioPlan-length-border-1",
+            "sessionId": "qa-1796991874679",
+            "goalId": "length-border-cost",
+            "scopeId": "main",
+            "modelId": "boundary-and-area",
+            "scopeRevision": 15,
+            "liveWrongDraft": "整包条件=包数*10<=砖块数",
+            "relations": {
+              "side-sum": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              },
+              "width": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              },
+              "length": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              },
+              "inner-length": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "inner-width": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "area": {
+                "input": "边框面积=长*宽-内长*内宽",
+                "status": "verified",
+                "semanticDigest": "-(*(quantity:宽,quantity:长),*(quantity:内宽,quantity:内长))",
+                "providedBy": "student"
+              },
+              "tiles": {
+                "input": "砖块数=边框面积/0.25",
+                "status": "verified",
+                "semanticDigest": "/(quantity:边框面积,number:0.25)",
+                "providedBy": "student"
+              }
+            },
+            "processVerified": false,
+            "attempts": [
+              {
+                "correct": false,
+                "scopeId": "main",
+                "goalId": "length-border-cost",
+                "freeInput": "350",
+                "processVerification": "insufficient",
+                "order": 1
+              }
+            ],
+            "feedback": "只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+          },
+          "passActualOnly": true
+        },
+        {
+          "mode": "B_verified_dimensions_then_wrong_area_relation",
+          "relations": [
+            {
+              "ruleId": "side-sum",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "width",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "length",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "inner-length",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            {
+              "ruleId": "inner-width",
+              "actualMessage": "数量关系与条件一致。",
+              "actualVerifiedModel": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            }
+          ],
+          "actualQA": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+          "actualLoadedModuleSHA256": [
+            "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+            "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de"
+          ],
+          "stem": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？ 🔊",
+          "wrongRelationCheck": "这段数量关系已保留，暂未核验量的对应、整体与单位。",
+          "before": {
+            "taskId": "COMP-I-integratedRatioPlan-length-border-1",
+            "sessionId": "qa-1796991878072",
+            "goalId": "length-border-cost",
+            "scopeId": "main",
+            "modelId": "boundary-and-area",
+            "scopeRevision": 11,
+            "liveWrongDraft": "边框面积=长*宽-内长*内宽-1",
+            "relations": {
+              "side-sum": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              },
+              "width": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              },
+              "length": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              },
+              "inner-length": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "inner-width": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            "processVerified": false,
+            "attempts": [],
+            "feedback": null
+          },
+          "observedWrong": {
+            "input": "350",
+            "status": "needs_revision",
+            "text": "这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？",
+            "ax": "- status: 这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+          },
+          "after": {
+            "taskId": "COMP-I-integratedRatioPlan-length-border-1",
+            "sessionId": "qa-1796991878072",
+            "goalId": "length-border-cost",
+            "scopeId": "main",
+            "modelId": "boundary-and-area",
+            "scopeRevision": 11,
+            "liveWrongDraft": "边框面积=长*宽-内长*内宽-1",
+            "relations": {
+              "side-sum": {
+                "input": "长宽和=周长/2",
+                "status": "verified",
+                "semanticDigest": "/(quantity:周长,number:2)",
+                "providedBy": "student"
+              },
+              "width": {
+                "input": "宽=长宽和*2/5",
+                "status": "verified",
+                "semanticDigest": "/(*(number:2,quantity:长宽和),number:5)",
+                "providedBy": "student"
+              },
+              "length": {
+                "input": "长=长宽和-宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长宽和,quantity:宽)",
+                "providedBy": "student"
+              },
+              "inner-length": {
+                "input": "内长=长-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:长,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              },
+              "inner-width": {
+                "input": "内宽=宽-2*边框宽",
+                "status": "verified",
+                "semanticDigest": "-(quantity:宽,*(number:2,quantity:边框宽))",
+                "providedBy": "student"
+              }
+            },
+            "processVerified": false,
+            "attempts": [
+              {
+                "correct": false,
+                "scopeId": "main",
+                "goalId": "length-border-cost",
+                "freeInput": "350",
+                "processVerification": "insufficient",
+                "order": 1
+              }
+            ],
+            "feedback": "只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+          },
+          "passActualOnly": true
+        }
+      ],
+      "version": "26.0",
+      "verdict": "REAL_DIFFERENT_PARTIAL_VERIFIED_STRUCTURE_SAME_WRONG_VALUE_SAME_NONASSERTIVE_FEEDBACK",
+      "finishedUTC": "2026-12-11T12:24:39.415989+00:00"
+    }
+  },
+  "rawProbe": {
+    "sha256": "2d5a1053ff719b5a11782a9a9721ea3799f7667b19be771d0bb135a72c2d26b1",
+    "text": "from pathlib import Path\nfrom playwright.sync_api import sync_playwright\nimport datetime,hashlib,sys,json,urllib.parse,os,re\nR=Path('/tmp/amc-c-0054-public-dec11')\nfrom zipfile import ZipFile\nfrom http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler\nfrom pathlib import PurePosixPath\nfrom threading import Thread\nA=Path('/tmp/amc-c-integrated-rebase-03-07-08')\nZ=ZipFile('/tmp/amc-c-ce0-exact-restore-dec11/candidate.zip')\nP=Z.namelist()[0]\nassert Z.comment.decode()=='ce0e8e97199912fd96d3d7d8823a21c0b9da962e'\npin=json.loads((R/'verified-formal.json').read_text())\nblob=lambda b:hashlib.sha1(f'blob {len(b)}\\0'.encode()+b).hexdigest()\nfor k,h in pin['blobs'].items():assert blob((A/'output'/k).read_bytes())==h\ndef raw(k):\n for p in (A/'output'/k,A/'formal'/k):\n  if p.is_file():return p.read_bytes()\n return Z.read(P+k)\nclass Site(SimpleHTTPRequestHandler):\n def do_GET(self):\n  k=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path).lstrip('/')\n  if not k or k.endswith('/'):k+='index.html'\n  if '..' in PurePosixPath(k).parts:return self.send_error(404)\n  try:b=raw(k)\n  except KeyError:return self.send_error(404)\n  self.send_response(200);self.send_header('Content-Type',self.guess_type(k));self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*a):pass\nweb=ThreadingHTTPServer(('127.0.0.1',0),Site)\nThread(target=web.serve_forever,daemon=True).start()\nroot=f'http://127.0.0.1:{web.server_port}/'\n\nexpected='efc1a47bd5c0f91a04b776162b3ef10e954c5f2e'\nqaHash='97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf'\nmodule='b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4'\nsha=lambda b:hashlib.sha256(b).hexdigest()\nR=Path('/tmp/amc-c-n04-fb02-structure-length-border-dec11')\npinblob=pin['blobs']['qa/index.html']\nengine=sys.argv[1];case='COMP-I-integratedRatioPlan-length-border-1'\nqid=dict(familyId='integratedRatioPlan',configuration='length-border',seed=1,generatorRevision=5)\nu=root+'qa/?'+urllib.parse.urlencode(qid)\nd=dict(engine=engine,formal=expected,formalTree=pin['tree'],recipe=qid,case='RC72 transfer-0152 / N04 FB02 verified structure comparison; not plain 0006 rerun',provenance='formal Git release bytes verified on loopback, separate original fresh QA profile per structural history',conditions={'A':'Verified exact area 36 and tiles 144. A false floor buys 14 packs: 350 and insufficient for 144.', 'B':'Verified dimensions only, then wrote a draft removing one extra square metre from genuine 36 m² (gets 35 m² and wrongly 140 tiles). If 140 were the requirement, 14 packs and 350 would fit, so the issue in this path is already the area.'},errors=[],profiles=[])\ndef save(): (R/(engine+'.json')).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\\n')\nwith sync_playwright() as w:\n f={'chromium':'v341-e2e/Editorial_Chromium_Runtime/bin/chromium','webkit':'amc8-test-runtime/browsers/webkit-2227/minibrowser-wpe/MiniBrowser'}[engine]\n opts=dict(executable_path=os.path.abspath(f),headless=True)\n if engine=='chromium':opts.update(ignore_default_args=['--disable-dev-shm-usage'],args=['--no-sandbox','--disable-gpu','--disable-software-rasterizer','--no-zygote'])\n b=getattr(w,engine).launch(timeout=45000,**opts);d['version']=b.version\n modes=('A_verified_area_tiles_then_wrong_pack_constraint','B_verified_dimensions_then_wrong_area_relation')\n if engine=='chromium':\n  prior=json.loads((R/'chromium-initial-A.json').read_text())\n  assert prior['profiles'][0]['passActualOnly'] and prior['formal']==d['formal'] and prior['recipe']==d['recipe']\n  d['profiles']=[prior['profiles'][0]]\n  d['priorBoundary']='Initial Chromium A fully executed and preserved; initial B never got a usable page due to harness variable shadowing, so only remaining B is executed here.'\n  modes=modes[1:]\n for mode in modes:\n  row=dict(mode=mode,relations=[])\n  d['profiles'].append(row)\n  q=b.new_context(viewport={'width':1024,'height':768},has_touch=True);g=q.new_page();g.set_default_timeout(16000)\n  try:\n   seen={}\n   g.on('response',lambda x:seen.update({x.url:x}) if x.ok else d['errors'].append([x.status,x.url]))\n   g.on('pageerror',lambda x:d['errors'].append(str(x)))\n   x=g.goto(u,wait_until='domcontentloaded',timeout=65000);assert x.ok and blob(x.body())==pinblob and sha(x.body())==qaHash\n   row['actualQA']=sha(x.body())\n   g.wait_for_function(\"id=>document.body.innerText.includes('已加载 integratedRatioPlan · length-border · seed 1 · 生成版本 5 · '+id)&&Boolean(document.querySelector('main input[data-competition-input=final]'))\",arg=case,timeout=65000,polling=170)\n   for s in (module,'2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de'):\n    y=next((x for x in seen.values() if s in x.url),None);assert y and sha(y.body())==s\n   row['actualLoadedModuleSHA256']=[module,'2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de']\n   guide=g.get_by_role('button',name='知道了，开始学习',exact=True)\n   if guide.count() and guide.first.is_visible():guide.first.press('Enter')\n   row['stem']=g.locator('main article h2').inner_text()\n   assert ('40' in row['stem'] and '0.25' in row['stem'] and '10' in row['stem'] and '25' in row['stem'])\n   form=g.locator('form[data-competition-form=main]'); assert form.count()==1\n   work=form.locator('[data-scope-id=main].model-workspace')\n   work.locator('button[data-action=competitionModelToggle]').press('Enter')\n   def state():\n    return g.evaluate(\"\"\"()=>{const t=playerTask(),c=t.competition,w=draft.work.scopes.main,model=w?.model,desc=CompetitionContentContracts.resolve(t,'main');return {taskId:t.id,sessionId:topicSession().id,goalId:desc.goal.id,scopeId:desc.scopeId,modelId:desc.modelId,scopeRevision:w.modelRevision,liveWrongDraft:model?.draft,relations:Object.fromEntries(Object.entries(model?.relations??{}).map(([k,v])=>[k,{input:v.input,status:v.status,semanticDigest:v.semanticDigest,providedBy:v.providedBy}])),processVerified:model?.processVerified,attempts:saved.competition.attempts.filter(x=>x.signature===c.signature).map(x=>({correct:x.correct,scopeId:x.scopeId,goalId:x.goalId,freeInput:x.freeInput,processVerification:x.processVerification,order:x.order})),feedback:w.feedback?.text??null}}\"\"\")\n   base=[('side-sum','长宽和=周长/2'),('width','宽=长宽和*2/5'),('length','长=长宽和-宽'),('inner-length','内长=长-2*边框宽'),('inner-width','内宽=宽-2*边框宽')]\n   alpha=mode.startswith('A')\n   steps=base+[('area','边框面积=长*宽-内长*内宽'),('tiles','砖块数=边框面积/0.25')] if alpha else base\n   for key,rawline in steps:\n    field=work.locator('input[data-competition-input=relation]')\n    field.fill(rawline); assert field.input_value()==rawline\n    work.locator('button[data-action=competitionRelationCheck]').press('Enter')\n    msg=work.locator('[data-model-feedback]').inner_text()\n    s=state()['relations'].get(key)\n    assert msg=='数量关系与条件一致。' and s and s['status']=='verified' and s['input']==rawline and s['providedBy']=='student' and s['semanticDigest'],(key,msg,s)\n    row['relations'].append(dict(ruleId=key,actualMessage=msg,actualVerifiedModel=s))\n   wrongModel='整包条件=包数*10<=砖块数' if alpha else '边框面积=长*宽-内长*内宽-1'\n   fld=work.locator('input[data-competition-input=relation]');fld.fill(wrongModel)\n   work.locator('button[data-action=competitionRelationCheck]').press('Enter')\n   assert fld.input_value()==wrongModel\n   row['wrongRelationCheck']=work.locator('[data-model-feedback]').inner_text()\n   row['before']=state()\n   assert not row['before']['attempts'] and row['before']['liveWrongDraft']==wrongModel\n   assert row['before']['relations'].get('packing-enough' if alpha else 'area') is None\n   assert ('tiles' in row['before']['relations'])==alpha\n   assert not row['before']['processVerified']\n   save()\n   fi=form.locator('input[data-competition-input=final]');assert fi.input_value()==''\n   fi.fill('350'); form.locator('button[data-action=check]').press('Enter')\n   g.wait_for_function(\"()=>document.querySelector('form[data-competition-form=main] .feedback[data-answer-status]')?.getAttribute('data-answer-status')==='needs_revision'\",timeout=15000,polling=150)\n   f=form.locator('.feedback[data-answer-status]')\n   row['observedWrong']={'input':fi.input_value(),'status':f.get_attribute('data-answer-status'),'text':f.inner_text(),'ax':f.aria_snapshot()}\n   row['after']=state()\n   assert len(row['after']['attempts'])==1 and row['after']['attempts'][0]['freeInput']=='350' and row['after']['attempts'][0]['correct'] is False\n   assert row['after']['relations']==row['before']['relations'] and row['after']['liveWrongDraft']==wrongModel\n   assert '只买你算出的整包数' in row['observedWrong']['text'] and '375' not in row['observedWrong']['text']\n   row['passActualOnly']=True\n  except Exception as x:\n   row['error']=repr(x)\n   try:row['lastUI']=g.evaluate(\"()=>document.body.innerText.slice(-6600)\")\n   except Exception:pass\n  finally:q.close();save()\n b.close()\nif all(x.get('passActualOnly') for x in d['profiles']):\n a,z=d['profiles']\n assert a['before']['sessionId']!=z['before']['sessionId'] and a['observedWrong']['text']==z['observedWrong']['text']\n d['verdict']='REAL_DIFFERENT_PARTIAL_VERIFIED_STRUCTURE_SAME_WRONG_VALUE_SAME_NONASSERTIVE_FEEDBACK'\nelse:d['verdict']='INCOMPLETE'\nd['finishedUTC']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()\nfor x in d['profiles']:print(json.dumps({'mode':x['mode'],'verified':list((x.get('before') or {}).get('relations',{})),'message':x.get('wrongRelationCheck'),'actual':x.get('observedWrong'),'error':x.get('error'),'lastUI':x.get('lastUI')},ensure_ascii=False),flush=True)\nassert d['verdict']!='INCOMPLETE'\n"
+  },
+  "countDelta": 0
+}
