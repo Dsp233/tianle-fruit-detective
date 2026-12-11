@@ -1,0 +1,1364 @@
+{
+  "engine": "webkit",
+  "formal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "tree": "746c7fb7bda66f61e3d64315a5a3a1566b87374b",
+  "case": "RC72 N04 FB04 original transfer-0144 fixed-seed independent variation only",
+  "manifest": "instance-environments.csv SHA256 daca1ed1bf99fbb4f05745d8af590852296c55250a28b8dc9b825ea58acd6cf9",
+  "retainedMain": "1e2920a1c1cee654b54a2fbfa45b5262f641ee17",
+  "retainedSupplementary": "e329e4d4aa296fd1108a4db4ac4b7c3056325be7",
+  "boundary": "Only original fixed seed ordinary variation controls, native exact #346 published bytes on loopback, not live public. Retain main and seed70; none re-run.",
+  "started": "2026-12-11T14:54:30.235294+00:00",
+  "runs": [
+    {
+      "seed": 1,
+      "rowId": "M72-I0716",
+      "errors": [],
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+      "before": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-82B533FF",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 4,
+          "pack": 8,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": null,
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "visibleMainStem": "画笔单支 4 元，3 支装每包 8 元。可以混合买，必须恰好买 14 支。最少花多少元？ 🔊",
+      "visibleVariationStem": "条件变化：画笔单支 4 元，3 支装每包 8 元。可以混合买，至少要买够 14 支，允许多买。最少花多少元？ 🔊",
+      "oracle": {
+        "parametersVisible": {
+          "size": 3,
+          "single": 4,
+          "pack": 8,
+          "count": 14
+        },
+        "allSinglesWrong": 56,
+        "leastLegalExpense": 40,
+        "actualEligiblePlans": [
+          {
+            "packs": 0,
+            "singles": 14,
+            "bought": 14,
+            "cost": 56
+          },
+          {
+            "packs": 1,
+            "singles": 11,
+            "bought": 14,
+            "cost": 52
+          },
+          {
+            "packs": 2,
+            "singles": 8,
+            "bought": 14,
+            "cost": 48
+          },
+          {
+            "packs": 3,
+            "singles": 5,
+            "bought": 14,
+            "cost": 44
+          },
+          {
+            "packs": 4,
+            "singles": 2,
+            "bought": 14,
+            "cost": 40
+          },
+          {
+            "packs": 5,
+            "singles": 0,
+            "bought": 15,
+            "cost": 40
+          }
+        ],
+        "overPurchaseCandidate": {
+          "packs": 5,
+          "singles": 0,
+          "bought": 15,
+          "cost": 40
+        }
+      },
+      "enteredVariation": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-82B533FF",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 4,
+          "pack": 8,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "wrongVisible": {
+        "answer": 56,
+        "text": "这次还没答对。每包3件，需求14件。本次允许多买，比较总费用而非只看单价。",
+        "status": "needs_revision",
+        "ax": "- status: 这次还没答对。每包3件，需求14件。本次允许多买，比较总费用而非只看单价。"
+      },
+      "actualWrongState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-82B533FF",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 4,
+          "pack": 8,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "incorrect",
+        "hints": [],
+        "picked": "56",
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "每包3件，需求14件。本次允许多买，比较总费用而非只看单价。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "56",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":4,\\\"pack\\\":8,\\\"count\\\":14}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"14\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "56",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000872288:COMP-82B533FF\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"14\\\"}\",1,\"56\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "howManyActualRulesMatchWrong": 0,
+      "rightVisible": {
+        "answer": 40,
+        "text": "✓ 变式答案正确。",
+        "status": "correct",
+        "ax": "- status: ✓ 变式答案正确。"
+      },
+      "actualRightState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-82B533FF",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 4,
+          "pack": 8,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "correct",
+        "hints": [],
+        "picked": "40",
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "40",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":4,\\\"pack\\\":8,\\\"count\\\":14}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"14\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "56",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000872288:COMP-82B533FF\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"14\\\"}\",1,\"56\",0]",
+            "hinted": false
+          },
+          {
+            "input": "40",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"8\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": true,
+            "independent": false,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000872288:COMP-82B533FF\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"14\\\"}\",2,\"40\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "verdict": "AT_LEAST_VARIATION_ISOLATED_NO_FALSE_COLLISION_AND_TRUE_SCORE"
+    },
+    {
+      "seed": 2,
+      "rowId": "M72-I0717",
+      "errors": [],
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+      "before": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-EC7ED17C",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 3,
+          "pack": 8,
+          "count": 10,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": null,
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "visibleMainStem": "画笔单支 3 元，3 支装每包 8 元。可以混合买，必须恰好买 10 支。最少花多少元？ 🔊",
+      "visibleVariationStem": "条件变化：画笔单支 3 元，3 支装每包 8 元。可以混合买，至少要买够 10 支，允许多买。最少花多少元？ 🔊",
+      "oracle": {
+        "parametersVisible": {
+          "size": 3,
+          "single": 3,
+          "pack": 8,
+          "count": 10
+        },
+        "allSinglesWrong": 30,
+        "leastLegalExpense": 27,
+        "actualEligiblePlans": [
+          {
+            "packs": 0,
+            "singles": 10,
+            "bought": 10,
+            "cost": 30
+          },
+          {
+            "packs": 1,
+            "singles": 7,
+            "bought": 10,
+            "cost": 29
+          },
+          {
+            "packs": 2,
+            "singles": 4,
+            "bought": 10,
+            "cost": 28
+          },
+          {
+            "packs": 3,
+            "singles": 1,
+            "bought": 10,
+            "cost": 27
+          },
+          {
+            "packs": 4,
+            "singles": 0,
+            "bought": 12,
+            "cost": 32
+          }
+        ],
+        "overPurchaseCandidate": {
+          "packs": 4,
+          "singles": 0,
+          "bought": 12,
+          "cost": 32
+        }
+      },
+      "enteredVariation": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-EC7ED17C",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 3,
+          "pack": 8,
+          "count": 10,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "wrongVisible": {
+        "answer": 30,
+        "text": "这次还没答对。每包3件，需求10件。本次允许多买，比较总费用而非只看单价。",
+        "status": "needs_revision",
+        "ax": "- status: 这次还没答对。每包3件，需求10件。本次允许多买，比较总费用而非只看单价。"
+      },
+      "actualWrongState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-EC7ED17C",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 3,
+          "pack": 8,
+          "count": 10,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "incorrect",
+        "hints": [],
+        "picked": "30",
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "每包3件，需求10件。本次允许多买，比较总费用而非只看单价。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "30",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":3,\\\"pack\\\":8,\\\"count\\\":10}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"10\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "30",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000874274:COMP-EC7ED17C\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"10\\\"}\",1,\"30\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "howManyActualRulesMatchWrong": 0,
+      "rightVisible": {
+        "answer": 27,
+        "text": "✓ 变式答案正确。",
+        "status": "correct",
+        "ax": "- status: ✓ 变式答案正确。"
+      },
+      "actualRightState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-EC7ED17C",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 3,
+          "pack": 8,
+          "count": 10,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "correct",
+        "hints": [],
+        "picked": "27",
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "27",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":3,\\\"pack\\\":8,\\\"count\\\":10}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"10\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "30",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000874274:COMP-EC7ED17C\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"10\\\"}\",1,\"30\",0]",
+            "hinted": false
+          },
+          {
+            "input": "27",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"8\",\"count\":\"10\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": true,
+            "independent": false,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000874274:COMP-EC7ED17C\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"8\\\",\\\"count\\\":\\\"10\\\"}\",2,\"27\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "verdict": "AT_LEAST_VARIATION_ISOLATED_NO_FALSE_COLLISION_AND_TRUE_SCORE"
+    },
+    {
+      "seed": 129,
+      "rowId": "M72-I0718",
+      "errors": [],
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+      "before": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 129,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-D7BD95C8",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 8,
+          "pack": 16,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": null,
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "visibleMainStem": "画笔单支 8 元，3 支装每包 16 元。可以混合买，必须恰好买 14 支。最少花多少元？ 🔊",
+      "visibleVariationStem": "条件变化：画笔单支 8 元，3 支装每包 16 元。可以混合买，至少要买够 14 支，允许多买。最少花多少元？ 🔊",
+      "oracle": {
+        "parametersVisible": {
+          "size": 3,
+          "single": 8,
+          "pack": 16,
+          "count": 14
+        },
+        "allSinglesWrong": 112,
+        "leastLegalExpense": 80,
+        "actualEligiblePlans": [
+          {
+            "packs": 0,
+            "singles": 14,
+            "bought": 14,
+            "cost": 112
+          },
+          {
+            "packs": 1,
+            "singles": 11,
+            "bought": 14,
+            "cost": 104
+          },
+          {
+            "packs": 2,
+            "singles": 8,
+            "bought": 14,
+            "cost": 96
+          },
+          {
+            "packs": 3,
+            "singles": 5,
+            "bought": 14,
+            "cost": 88
+          },
+          {
+            "packs": 4,
+            "singles": 2,
+            "bought": 14,
+            "cost": 80
+          },
+          {
+            "packs": 5,
+            "singles": 0,
+            "bought": 15,
+            "cost": 80
+          }
+        ],
+        "overPurchaseCandidate": {
+          "packs": 5,
+          "singles": 0,
+          "bought": 15,
+          "cost": 80
+        }
+      },
+      "enteredVariation": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 129,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-D7BD95C8",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 8,
+          "pack": 16,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "wrongVisible": {
+        "answer": 112,
+        "text": "这次还没答对。每包3件，需求14件。本次允许多买，比较总费用而非只看单价。",
+        "status": "needs_revision",
+        "ax": "- status: 这次还没答对。每包3件，需求14件。本次允许多买，比较总费用而非只看单价。"
+      },
+      "actualWrongState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 129,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-D7BD95C8",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 8,
+          "pack": 16,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "incorrect",
+        "hints": [],
+        "picked": "112",
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "每包3件，需求14件。本次允许多买，比较总费用而非只看单价。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "112",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":8,\\\"pack\\\":16,\\\"count\\\":14}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"8\\\",\\\"pack\\\":\\\"16\\\",\\\"count\\\":\\\"14\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "112",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000876186:COMP-D7BD95C8\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"8\\\",\\\"pack\\\":\\\"16\\\",\\\"count\\\":\\\"14\\\"}\",1,\"112\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "howManyActualRulesMatchWrong": 0,
+      "rightVisible": {
+        "answer": 80,
+        "text": "✓ 变式答案正确。",
+        "status": "correct",
+        "ax": "- status: ✓ 变式答案正确。"
+      },
+      "actualRightState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 129,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-D7BD95C8",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 8,
+          "pack": 16,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "correct",
+        "hints": [],
+        "picked": "80",
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "80",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":8,\\\"pack\\\":16,\\\"count\\\":14}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"8\\\",\\\"pack\\\":\\\"16\\\",\\\"count\\\":\\\"14\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "112",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000876186:COMP-D7BD95C8\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"8\\\",\\\"pack\\\":\\\"16\\\",\\\"count\\\":\\\"14\\\"}\",1,\"112\",0]",
+            "hinted": false
+          },
+          {
+            "input": "80",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"8\",\"pack\":\"16\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": true,
+            "independent": false,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000876186:COMP-D7BD95C8\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"8\\\",\\\"pack\\\":\\\"16\\\",\\\"count\\\":\\\"14\\\"}\",2,\"80\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "verdict": "AT_LEAST_VARIATION_ISOLATED_NO_FALSE_COLLISION_AND_TRUE_SCORE"
+    },
+    {
+      "seed": 2147483646,
+      "rowId": "M72-I0719",
+      "errors": [],
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+      "before": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2147483646,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-D1433E95",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 3,
+          "pack": 7,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": null,
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "visibleMainStem": "树苗单棵 3 元，3 棵装每包 7 元。必须恰好买 14 棵。最少花多少元？ 🔊",
+      "visibleVariationStem": "条件变化：树苗单棵 3 元，3 棵装每包 7 元。至少要买够 14 棵，允许多买。最少花多少元？ 🔊",
+      "oracle": {
+        "parametersVisible": {
+          "size": 3,
+          "single": 3,
+          "pack": 7,
+          "count": 14
+        },
+        "allSinglesWrong": 42,
+        "leastLegalExpense": 34,
+        "actualEligiblePlans": [
+          {
+            "packs": 0,
+            "singles": 14,
+            "bought": 14,
+            "cost": 42
+          },
+          {
+            "packs": 1,
+            "singles": 11,
+            "bought": 14,
+            "cost": 40
+          },
+          {
+            "packs": 2,
+            "singles": 8,
+            "bought": 14,
+            "cost": 38
+          },
+          {
+            "packs": 3,
+            "singles": 5,
+            "bought": 14,
+            "cost": 36
+          },
+          {
+            "packs": 4,
+            "singles": 2,
+            "bought": 14,
+            "cost": 34
+          },
+          {
+            "packs": 5,
+            "singles": 0,
+            "bought": 15,
+            "cost": 35
+          }
+        ],
+        "overPurchaseCandidate": {
+          "packs": 5,
+          "singles": 0,
+          "bought": 15,
+          "cost": 35
+        }
+      },
+      "enteredVariation": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2147483646,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-D1433E95",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 3,
+          "pack": 7,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "wrongVisible": {
+        "answer": 42,
+        "text": "这次还没答对。每包3件，需求14件。本次允许多买，比较总费用而非只看单价。",
+        "status": "needs_revision",
+        "ax": "- status: 这次还没答对。每包3件，需求14件。本次允许多买，比较总费用而非只看单价。"
+      },
+      "actualWrongState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2147483646,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-D1433E95",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 3,
+          "pack": 7,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "incorrect",
+        "hints": [],
+        "picked": "42",
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "每包3件，需求14件。本次允许多买，比较总费用而非只看单价。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "42",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":3,\\\"pack\\\":7,\\\"count\\\":14}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"7\\\",\\\"count\\\":\\\"14\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "42",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000877856:COMP-D1433E95\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"7\\\",\\\"count\\\":\\\"14\\\"}\",1,\"42\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "howManyActualRulesMatchWrong": 0,
+      "rightVisible": {
+        "answer": 34,
+        "text": "✓ 变式答案正确。",
+        "status": "correct",
+        "ax": "- status: ✓ 变式答案正确。"
+      },
+      "actualRightState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2147483646,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-D1433E95",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 3,
+          "pack": 7,
+          "count": 14,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "correct",
+        "hints": [],
+        "picked": "34",
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "34",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":3,\\\"pack\\\":7,\\\"count\\\":14}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"7\\\",\\\"count\\\":\\\"14\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "42",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000877856:COMP-D1433E95\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"7\\\",\\\"count\\\":\\\"14\\\"}\",1,\"42\",0]",
+            "hinted": false
+          },
+          {
+            "input": "34",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"3\",\"pack\":\"7\",\"count\":\"14\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": true,
+            "independent": false,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000877856:COMP-D1433E95\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"3\\\",\\\"pack\\\":\\\"7\\\",\\\"count\\\":\\\"14\\\"}\",2,\"34\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "verdict": "AT_LEAST_VARIATION_ISOLATED_NO_FALSE_COLLISION_AND_TRUE_SCORE"
+    },
+    {
+      "seed": 2147483647,
+      "rowId": "M72-I0720",
+      "errors": [],
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualLoadedModuleSHA256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4",
+      "before": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2147483647,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-F0B924CF",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 4,
+          "pack": 11,
+          "count": 12,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": null,
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "visibleMainStem": "树苗单棵 4 元，3 棵装每包 11 元。必须恰好买 12 棵。最少花多少元？ 🔊",
+      "visibleVariationStem": "条件变化：树苗单棵 4 元，3 棵装每包 11 元。至少要买够 12 棵，允许多买。最少花多少元？ 🔊",
+      "oracle": {
+        "parametersVisible": {
+          "size": 3,
+          "single": 4,
+          "pack": 11,
+          "count": 12
+        },
+        "allSinglesWrong": 48,
+        "leastLegalExpense": 44,
+        "actualEligiblePlans": [
+          {
+            "packs": 0,
+            "singles": 12,
+            "bought": 12,
+            "cost": 48
+          },
+          {
+            "packs": 1,
+            "singles": 9,
+            "bought": 12,
+            "cost": 47
+          },
+          {
+            "packs": 2,
+            "singles": 6,
+            "bought": 12,
+            "cost": 46
+          },
+          {
+            "packs": 3,
+            "singles": 3,
+            "bought": 12,
+            "cost": 45
+          },
+          {
+            "packs": 4,
+            "singles": 0,
+            "bought": 12,
+            "cost": 44
+          }
+        ],
+        "overPurchaseCandidate": null
+      },
+      "enteredVariation": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2147483647,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-F0B924CF",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 4,
+          "pack": 11,
+          "count": 12,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "editing",
+        "hints": [],
+        "picked": "",
+        "result": null,
+        "diagnosticCandidates": [],
+        "attempts": []
+      },
+      "wrongVisible": {
+        "answer": 48,
+        "text": "这次还没答对。每包3件，需求12件。本次允许多买，比较总费用而非只看单价。",
+        "status": "needs_revision",
+        "ax": "- status: 这次还没答对。每包3件，需求12件。本次允许多买，比较总费用而非只看单价。"
+      },
+      "actualWrongState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2147483647,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-F0B924CF",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 4,
+          "pack": 11,
+          "count": 12,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "incorrect",
+        "hints": [],
+        "picked": "48",
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "每包3件，需求12件。本次允许多买，比较总费用而非只看单价。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "48",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":4,\\\"pack\\\":11,\\\"count\\\":12}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"11\\\",\\\"count\\\":\\\"12\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "48",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000879852:COMP-F0B924CF\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"11\\\",\\\"count\\\":\\\"12\\\"}\",1,\"48\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "howManyActualRulesMatchWrong": 0,
+      "rightVisible": {
+        "answer": 44,
+        "text": "✓ 变式答案正确。",
+        "status": "correct",
+        "ax": "- status: ✓ 变式答案正确。"
+      },
+      "actualRightState": {
+        "recipe": {
+          "engine": 3,
+          "familyId": "rule-packs-exact",
+          "seed": 2147483647,
+          "generatorRevision": 3
+        },
+        "taskId": "COMP-F0B924CF",
+        "main": {
+          "scope": "main",
+          "goal": "rule-packs-exact:main:target",
+          "answer": "editing",
+          "hints": [],
+          "key": null,
+          "attemptCount": 0,
+          "collisionEvents": 0
+        },
+        "variationModel": "finite-purchase",
+        "variationScope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+        "variationGoal": "rule-packs-exact:variation:minimum-cost",
+        "requirement": "at-least",
+        "parameters": {
+          "size": 3,
+          "single": 4,
+          "pack": 11,
+          "count": 12,
+          "requirement": "at-least",
+          "singleAllowed": true
+        },
+        "mode": "independent",
+        "answer": "correct",
+        "hints": [],
+        "picked": "44",
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+          "goalId": "rule-packs-exact:variation:minimum-cost",
+          "input": "44",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R02\\\"],\\\"family\\\":\\\"rule-packs-exact\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"packs-exact\\\",\\\"params\\\":{\\\"size\\\":3,\\\"single\\\":4,\\\"pack\\\":11,\\\"count\\\":12}}}\",\"variation\":\"rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"11\\\",\\\"count\\\":\\\"12\\\"}\"}"
+        },
+        "diagnosticCandidates": [],
+        "attempts": [
+          {
+            "input": "48",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": false,
+            "independent": true,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000879852:COMP-F0B924CF\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"11\\\",\\\"count\\\":\\\"12\\\"}\",1,\"48\",0]",
+            "hinted": false
+          },
+          {
+            "input": "44",
+            "scope": "variation:rules-v1:packs-enough:{\"size\":\"3\",\"single\":\"4\",\"pack\":\"11\",\"count\":\"12\"}",
+            "goal": "rule-packs-exact:variation:minimum-cost",
+            "correct": true,
+            "independent": false,
+            "priorMainSolution": false,
+            "key": "[\"qa-1797000879852:COMP-F0B924CF\",\"variation:rules-v1:packs-enough:{\\\"size\\\":\\\"3\\\",\\\"single\\\":\\\"4\\\",\\\"pack\\\":\\\"11\\\",\\\"count\\\":\\\"12\\\"}\",2,\"44\",0]",
+            "hinted": false
+          }
+        ]
+      },
+      "verdict": "AT_LEAST_VARIATION_ISOLATED_NO_FALSE_COLLISION_AND_TRUE_SCORE"
+    }
+  ],
+  "version": "26.0",
+  "end": "2026-12-11T14:54:40.546934+00:00",
+  "passed": 5
+}
