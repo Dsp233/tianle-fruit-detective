@@ -1,0 +1,119 @@
+{
+  "contract": "V12-MATH-04",
+  "case": "misconceptions-0059",
+  "source": {
+    "ledger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv",
+    "physicalRow": 60,
+    "sha256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "identity": "d3c6bdd63defafd5c5a98bebe5cdd1b746864ed9",
+    "frozenError": "沿用甲比乙多的旧关系"
+  },
+  "candidate": "35c1514808cb2c95cb8f1d1319240b82ef16ac53",
+  "base": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "archiveComment": "35c1514808cb2c95cb8f1d1319240b82ef16ac53",
+  "archiveSHA256": "42b3d85837ebf7a7000ec4dfcd1aa2a19cc4c3f3cd4b253628cd12f6b8e312ed",
+  "eightGitObjects": {
+    "amc8/index.html": {
+      "bytes": 18882,
+      "blob": "8d3c1519ada9409c0081340c5368524322ac2a37",
+      "sha256": "7ab137b0cec7e2be9e78759c8c23aaede315376a4da0d3774340bbe5f39cdbd3"
+    },
+    "assets/final-integration/2d986d34f54d671c248ea1129a503a4572cda5f448c20745f232f88829381ee1.json": {
+      "bytes": 89305,
+      "blob": "5d1544cec4e15664a868506ba83a7637df800f3c",
+      "sha256": "2d986d34f54d671c248ea1129a503a4572cda5f448c20745f232f88829381ee1"
+    },
+    "assets/final-integration/45cae273f214ddc4cfd2ee3c06837bafd108f346a56ba4718abd6bec9f0fbcbe.json": {
+      "bytes": 90297,
+      "blob": "fc539a08f4f1c671e0e8ebcf6b904147a9699ae6",
+      "sha256": "45cae273f214ddc4cfd2ee3c06837bafd108f346a56ba4718abd6bec9f0fbcbe"
+    },
+    "assets/final-integration/8e8bea6aacfe92e94ab0dc4eb82b5bc8b0a359c2997b2d6b5027f05967e37708.json": {
+      "bytes": 82301,
+      "blob": "15d5aebbd489a474e86d48d75a00f3b962fa6a25",
+      "sha256": "8e8bea6aacfe92e94ab0dc4eb82b5bc8b0a359c2997b2d6b5027f05967e37708"
+    },
+    "index.html": {
+      "bytes": 19011,
+      "blob": "f1471743246895a338ba21b0141f49688da68627",
+      "sha256": "f492c5d8d90422fe0a1c9bab77ada92576eec9ae61d7e6115f7176e702bba330"
+    },
+    "qa/index.html": {
+      "bytes": 17957,
+      "blob": "8aad25b26982b40ab560d743572f0bd3ddf3ca67",
+      "sha256": "781d3e39a37fd8102d883254460674725b414b431f01cc522e4524d2c6b87737"
+    },
+    "qa/normal/index.html": {
+      "bytes": 17528,
+      "blob": "96a92fa4f33459e826bc69b4a3d598e7bd898c44",
+      "sha256": "c2a2ab6e90d84a82286a4ac955edcb356146c471d52a9304bae35db16a1530ef"
+    },
+    "source/index.html": {
+      "bytes": 18882,
+      "blob": "8d3c1519ada9409c0081340c5368524322ac2a37",
+      "sha256": "7ab137b0cec7e2be9e78759c8c23aaede315376a4da0d3774340bbe5f39cdbd3"
+    }
+  },
+  "scriptDecompressedSHA256": "9441e109183be761b5394000e1fe89143fdf3db1eb79aea84e138b6457371adb",
+  "checks": [
+    {
+      "engine": "chromium",
+      "browserVersion": "153.0.8010.0",
+      "startUTC": "2026-12-11T10:55:44.349357+00:00",
+      "entry": "http://127.0.0.1:37407/qa/?familyId=threeGroupBalance&configuration=change-difference-direction&seed=1&generatorRevision=4",
+      "qaSHA256": "781d3e39a37fd8102d883254460674725b414b431f01cc522e4524d2c6b87737",
+      "actualFixture": "已加载 threeGroupBalance · change-difference-direction · seed 1 · 生成版本 4 · COMP-03222016",
+      "originalQuestion": "甲、乙、丙三个小组共有 54 人。甲组比乙组少 6 人，丙组人数是乙组的 2 倍。丙组有多少人？ 🔊",
+      "observedModuleSHA256": "45cae273f214ddc4cfd2ee3c06837bafd108f346a56ba4718abd6bec9f0fbcbe",
+      "status": "PASS",
+      "actualImmediate": "这次还没答对。这个数代表哪一组？请选择使用的两条条件，先检查它们能否同时成立。",
+      "actualH1": "把甲组与乙组的关系画出来或写出来。",
+      "actualH2": "先把乙组看作一份。甲组是这一份少6人，丙组是乙组的两份。要把总人数化成整份，先补回甲组少的6人，而不是再减一次。",
+      "wrongRejected": "24",
+      "rightActuallyAccepted": "30",
+      "endedUTC": "2026-12-11T10:55:47.393895+00:00",
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "browserVersion": "26.0",
+      "startUTC": "2026-12-11T10:55:40.656977+00:00",
+      "entry": "http://127.0.0.1:37407/qa/?familyId=threeGroupBalance&configuration=change-difference-direction&seed=1&generatorRevision=4",
+      "qaSHA256": "781d3e39a37fd8102d883254460674725b414b431f01cc522e4524d2c6b87737",
+      "actualFixture": "已加载 threeGroupBalance · change-difference-direction · seed 1 · 生成版本 4 · COMP-03222016",
+      "originalQuestion": "甲、乙、丙三个小组共有 54 人。甲组比乙组少 6 人，丙组人数是乙组的 2 倍。丙组有多少人？ 🔊",
+      "observedModuleSHA256": "45cae273f214ddc4cfd2ee3c06837bafd108f346a56ba4718abd6bec9f0fbcbe",
+      "status": "PASS",
+      "actualImmediate": "这次还没答对。这个数代表哪一组？请选择使用的两条条件，先检查它们能否同时成立。",
+      "actualH1": "把甲组与乙组的关系画出来或写出来。",
+      "actualH2": "先把乙组看作一份。甲组是这一份少6人，丙组是乙组的两份。要把总人数化成整份，先补回甲组少的6人，而不是再减一次。",
+      "wrongRejected": "24",
+      "rightActuallyAccepted": "30",
+      "endedUTC": "2026-12-11T10:55:44.171666+00:00",
+      "pageErrors": []
+    }
+  ],
+  "raw": {
+    "bytes": 24725,
+    "SHA256": "0e00a7742e93575897f9d1c7309e71f74452d29bffe0d4162ba70b6a388e0daa",
+    "format": "gzip+base64 original actual Chromium/WebKit UI and AX snapshots with wrong and correct answer states",
+    "data": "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"
+  },
+  "status": "EXACT_IMMUTABLE_CANDIDATE_INDEPENDENT_CHROMIUM_WEBKIT_2_OF_2",
+  "currentPublicObservedGapNotReTested": "9ea395580114c9afa1fdcdb636b797ea54dbdb26",
+  "CSeparateSelfTestNotCounted": "bbeceaaed62031c14911728158cc43ca83e83649",
+  "procedure": "Both actual locally served exact immutable GitHub archive browsers independently used normal learner experience in fresh contexts. ZIP commit identity, all eight changed Git object hashes, actual served entry and module response hashes, and decompressed script SHA verified. A real initial main numeric submission 24 then H1/H2 via normal controls and a real final 30 correction on each browser. No access bypass, local overlay, injected task state or reused C result.",
+  "assertions": {
+    "originalStemAndNumericFreeInputMatched": true,
+    "oldImmediateAndH1Unchanged": true,
+    "wrong24RejectedBoth": true,
+    "actualH2UseBAsOneShareAndAddsBackMissingSix": true,
+    "actualFigureContinuesAToBeSixFewerAndCGroupsTwiceB": true,
+    "actualH2DoesNotRevealFinal30OrNumericIntermediate15Or60": true,
+    "correct30ActuallyAcceptedBoth": true,
+    "AXSecondHintControlObservedButNotAudioPlayback": true,
+    "didNotReRunOldPublicOrOldRefresh": true,
+    "noRegistrationPublicationOrWholeSignature": true
+  },
+  "wholeContractSignoffDelta": 0
+}
