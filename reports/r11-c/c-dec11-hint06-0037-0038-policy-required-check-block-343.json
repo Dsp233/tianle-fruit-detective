@@ -1,0 +1,55 @@
+{
+  "candidate": "81275e9a9fd7c456e600fda35b4aaa15f1988b0b",
+  "formalBase": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+  "policyPR": 343,
+  "policyPRHead": "0b2b815904fc920c41bfed52ec08e4b6d05d5203",
+  "policyReview": {
+    "type": "independent COMMENTED technical review; not a GitHub APPROVED vote or a required-check result",
+    "ref": "https://github.com/Dsp233/tianle-fruit-detective/pull/343#pullrequestreview-6295021697",
+    "id": 6295021697
+  },
+  "policyDiff": "Existing two registries each append exactly this fixed candidate once; no production product changes.",
+  "result": "BLOCKED_REQUIRED_STATUS_CHECK; no merge attempted",
+  "activeProductionRuleset": {
+    "id": 27901073,
+    "target": "refs/heads/main",
+    "source": "GitHub repository branch rule, active",
+    "checkName": "AMC8 verified production identity",
+    "checkIntegrationId": 15368,
+    "requireUpToDate": true
+  },
+  "actualNegatives": [
+    {
+      "run": 48740516168,
+      "job": 149831349744,
+      "lines": [
+        "2026-12-11T07:57:07.7483372Z \u001b[36;1m    echo \"::error::Approved production gate bootstrap is required on main\"\u001b[0m",
+        "2026-12-11T07:57:07.7942144Z AMC8 production gate rejected: Production control changes require a separately reviewed policy update"
+      ],
+      "conclusion": "failure"
+    },
+    {
+      "run": 48740516098,
+      "job": 149831349589,
+      "lines": [
+        "2026-12-11T07:57:17.0040332Z \u001b[36;1massert base==\"05f73af21ddf35134bb7c5e598cd75845e82baf2\", \"main baseline changed\"\u001b[0m",
+        "2026-12-11T07:57:17.2325203Z AssertionError: main baseline changed"
+      ],
+      "conclusion": "failure"
+    }
+  ],
+  "normalStatus": {
+    "mergeableWithoutConflicts": true,
+    "mergeableState": "blocked",
+    "requiredCheck": "failure"
+  },
+  "existingRouteSurvey": {
+    "docs": [
+      "docs/engineering/governance/G1_PRODUCTION_GATE.md",
+      "docs/engineering/governance/G1_AUTOMATION_HANDOFF.md"
+    ],
+    "finding": "Controlled changes require separate genuine independent review and authorized registration; the actual product gate rejects these paths in a main PR by design. Production identity is the only matching required check among current G1 workflows, and runs the immutable base gate. The one-time frozen bootstrap is not reusable for this update; controlled Pages is downstream of an already valid main identity. No existing approved workflow located that can perform separate registration on this exact head while satisfying the enforced check; a technical comment does not override it."
+  },
+  "next": "An authorized owner/maintainer and independent reviewer must identify and approve the existing compliant registration channel with verifiable required-check satisfaction, or handle an explicitly approved policy correction separately. No bypass actor, permission edit, force/direct write, fake pass, rollback, product PR or Pages action. Current formal release unchanged; 0050/0034 non-release work can continue.",
+  "wholeContractDelta": 0
+}
