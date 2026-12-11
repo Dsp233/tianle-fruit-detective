@@ -1,0 +1,62 @@
+{
+  "contract": "V12-MATH-04",
+  "originalCase": "misconceptions-0042",
+  "originalSource": {
+    "muse604": "row 381: 72个误区历史恢复, current instance must actually be bound and executed",
+    "originalMisconceptionsFile": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv row 43",
+    "originalSHA256": "a2ca29af42c46b53b9538075e90eb11a42f7f69072949bc52c88773ee246b5a7",
+    "originalPlan": "RC72_Muse_完整测试工程方案_V1.0.md §16; no substitution for unavailable main value; independent actualFeedback and hintFollowup observations"
+  },
+  "browser": "Real cloud Chromium, native test UI on public Pages; no interactions on user practice state or injected page data",
+  "sourceURL": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=consecutiveRepresentations&configuration=consecutiveRepresentations&seed=1&generatorRevision=3",
+  "capturedPostRunReleaseMarker": {
+    "mode": "release",
+    "sourceSha": "e4bd55f75a411cc51e3f62fbe4af16d6f79ca6fc"
+  },
+  "originalFixture": "consecutiveRepresentations · seed 1 · generator revision 3 · COMP-7BE4C829",
+  "stem": "把 63 写成至少两个连续正整数的和，有多少种写法？例如“首项不同”或“项数不同”都算不同写法，顺序固定为从小到大。",
+  "mainOptions": [
+    "5",
+    "4",
+    "12",
+    "6",
+    "8"
+  ],
+  "mainExactWrongSelectable": false,
+  "nativeRoute": "整理条件 / 画一画 → 连接本题的数量关系 → 首项与项数 → 同题同量终点",
+  "actualPrerequisites": {
+    "maxLength": 10,
+    "firstTermByLength": {
+      "2": "31",
+      "3": "20",
+      "4": "不成立",
+      "5": "不成立",
+      "6": "8",
+      "7": "6",
+      "8": "不成立",
+      "9": "3",
+      "10": "不成立"
+    },
+    "allReceived": "这一步与条件一致。"
+  },
+  "actualTarget": "检查全部候选项数后，不同的正整数表示共有几种？",
+  "wrong": {
+    "submittedOnce": "11",
+    "immediateFeedback": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+    "H1": "检查全部候选项数后，不同的正整数表示共有几种？ 想想题干中哪条条件能帮助你。",
+    "H2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+    "passed": false
+  },
+  "corrected": {
+    "submitted": "5",
+    "feedback": [
+      "这一步与条件一致。",
+      "数量关系已核验。请回到题目提交最终答案。"
+    ]
+  },
+  "independentOracle": "For length k, first term a = 63/k - (k-1)/2. Require k>=2 and positive integer a. Bounds k<=10 because 1+...+11=66. Exactly lengths 2,3,6,7,9 work. The frozen wrong 11 retains the integer first terms including negative starts, instead of enforcing positivity.",
+  "preciseBoundary": "Original row exact wrong 11 not present in main options; actual same-quantity native terminal accepted the input for grading and correctly rejected it. After both hints the target still never relates the positivity constraint to the starting term and does not tell the learner to remove zero/negative starts. Prior 0041 ordinary wrong6 (counting single-item case) is not equivalent to this actual wrong11 positivity diagnosis and was not rerun. Not main-row original submission; not historical learner recovery; no #330 release verification or whole signature.",
+  "remaining": "A narrowly scoped first feedback or targeted H2 for official 0042 should ask whether every first term is at least 1, exclude zero/negative starts, and count valid established candidates without giving the result numerically. Keep original main options/design unchanged.",
+  "verdict": "EXACT_SAME_QUANTITY_0042_GRADED_REAL_INPUT; POSITIVITY_NEXT_STEP_ABSENT; MAIN_EXACT_OPTION_UNAVAILABLE",
+  "wholeContractSignoffDelta": 0
+}
