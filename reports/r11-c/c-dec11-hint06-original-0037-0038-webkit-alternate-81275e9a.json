@@ -1,0 +1,21 @@
+{
+  "candidate": "81275e9a9fd7c456e600fda35b4aaa15f1988b0b",
+  "baseline": "7e8aea7bd2ef4aaa0ba703c231b3c2f097985d7c",
+  "previousRealReceipt": "34da459c7249c3c9facd2d1a214bee2138239837",
+  "scope": "Only the missing candidate WebKit for HINT06 original 0037/0038. Chromium 2/2 inherited, no rerun.",
+  "existingHosted": {
+    "priorKnownSuccessfulRun": 48485602193,
+    "workflow": ".github/workflows/c-dec10-hint06-0047-0048.yml",
+    "workflowRevision": "44a946538e8280738b06795d3f3d4f72d48bc3c5",
+    "finding": "Push-only on the old 0047/0048 validation branch; exact old base, candidate branch and case-specific assertions are hard-coded. Re-run would use those historical parameters, not this candidate. Main RC72 is sealed package-specific; remaining old native/public workflow scope and G1/Pages do not expose the needed ordinary case arguments. No tab or connected alternate computer was available; no existing matching hosted workflow was dispatched or changed."
+  },
+  "differentSupportedEnvironment": {
+    "version": "System WebKitGTK 2.54.3; exact corresponding Debian WebDriver",
+    "driverDebSHA256": "ee18f8665e73b329780c1c238f8e70d419d4dc8861a1f4e0c7cb8a409c0e4604",
+    "xvfbDebSHA256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6",
+    "execution": "The actual native driver started. System MiniBrowser reported Gtk-WARNING cannot open display; both WebDriver session creations returned TimeoutError before app navigation. Independent environment check with xdpyinfo failed to open the display, and Xvfb logged that its local/unix listening sockets could not be established. An ordinary private D-Bus start was also rejected with Operation not permitted. No attempts to weaken desktop or networking controls.",
+    "assertionsExecuted": 0
+  },
+  "disposition": "C HOLD: no WebKit result (not a teaching failure and not pass). No independent test dispatch, policy registration or publication; exact immutable candidate and real Chromium evidence retained. Different approved runner or supported real device is needed.",
+  "wholeContractDelta": 0
+}
