@@ -1,0 +1,35 @@
+{
+  "contract": "V12-MATH-04",
+  "case": "integrated_misconceptions-0006",
+  "originalCSV": "RC72_Muse_Test_Engineering_V1.0/ledgers/integrated-misconceptions-8.csv row 7",
+  "dateUTC": "2026-12-11",
+  "formerlyKnown": "0ca9f60bca92d3b309ebf850fe9e2e5a45d53309: wrong-state-only; integrated group scoped ruling expressly excludes this case from completed-state proof",
+  "scope": "First targeted correct-state refresh observation on this run, directly from native published QA in real Chrome. Did not rerun wrong-state refresh, hint ladder, or C fixes.",
+  "entry": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=integratedRatioPlan&configuration=length-border&seed=1&generatorRevision=5",
+  "identity": "COMP-I-integratedRatioPlan-length-border-1",
+  "actual": [
+    [
+      "initial",
+      "已加载 integratedRatioPlan · length-border · seed 1 · 生成版本 5 · COMP-I-integratedRatioPlan-length-border-1",
+      "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？"
+    ],
+    [
+      "submit exact original 350",
+      "这次还没答对。只买你算出的整包数，每包的砖合起来够铺完吗？如果还差几块，不能拆包时该怎样选最少的整包数？"
+    ],
+    [
+      "submit 375",
+      "答对了。看看关键推理，再试条件变化。"
+    ],
+    [
+      "reload with actual browser then exact QA load",
+      "已加载 integratedRatioPlan · length-border · seed 1 · 生成版本 5 · COMP-I-integratedRatioPlan-length-border-1",
+      "same full stem accessible",
+      "textbox 最终答案: 375",
+      "这题已经答对，可以比较解法或继续。"
+    ]
+  ],
+  "independentCheck": "12×8 − 10×6 = 36 m²; 36/0.25 = 144 tiles; ceil(144/10) = 15 packs; 15×25 = 375.",
+  "signed": "Visible original 0006 correction and graded state/answer/identity restoration PASS in Chrome. Not an old student history, WebKit or whole 72 certificate. No raw event export or historical profile assumed.",
+  "wholeContractSignoffDelta": 0
+}
