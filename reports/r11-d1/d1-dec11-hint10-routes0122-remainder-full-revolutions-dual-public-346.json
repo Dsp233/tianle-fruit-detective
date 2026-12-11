@@ -1,0 +1,293 @@
+{
+  "sourceContract": "HINT10 original routes-0122 / COMP-19BC84EF / cyclicPosition seed1 rev3, family-quantities/remainder only",
+  "original": {
+    "actionsRun": 47010482015,
+    "shard": 9,
+    "formal": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+    "chromiumArtifact": 15675195179,
+    "chromiumRawSHA256": "d602d0acc15befea3d317afdfb912a19ae185a45310c408cfb33c638ce061e56",
+    "webkitArtifact": 15675031641,
+    "webkitRawSHA256": "39eff447f639b905e93c87cb99a964d2686eb93e9d4e5a92f9477f51461f3db8"
+  },
+  "currentFormal": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e",
+  "realScope": "Normal browser H1 then H2, no preliminary requirements on this node, no input to any teaching/terminal answer or attempt, no other node.",
+  "criterion": "Build on the original prompt: identify step count per whole turn and divide total steps by this number; a complete turn returns to start, so only the division remainder is used. Do not give remainder or final seat.",
+  "nativeRawSHA256": {
+    "chromium": "04a096fe20973c653afceda66b3a44cd9ad68b8fc5e745677ab651fbbd7c31d3",
+    "webkit": "1f18eccff08ccb4b2726d98999a8ef127603df25743cc83ae796904408c45d05"
+  },
+  "native": {
+    "chromium": {
+      "case": "routes-0122",
+      "engine": "chromium",
+      "node": "remainder",
+      "scope": "published QA exact current app real H1/H2 only, No prerequisites on frozen path. No final answer submission.",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=cyclicPosition&configuration=cyclicPosition&seed=1&generatorRevision=3",
+      "startUtc": "2026-12-11T12:40:28.619704+00:00",
+      "verdict": "REPRODUCED_GENERIC_H2_WITHOUT_DIVIDING_OUT_COMPLETE_TURNS",
+      "requestFailures": [],
+      "pageErrors": [],
+      "version": "153.0.8010.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e"
+      },
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualEntryGitBlob": "c3e5a76f1cc312d2e6b4c73fc84cb2fec75d7a88",
+      "loadedModule": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4.json",
+        "sha256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4"
+      },
+      "question": "6 个座位按顺时针编号1到 6。从 2 号座位开始，每一步走到下一个座位，共走 31 步，停在哪个号？ 🔊",
+      "independentOracle": {
+        "chairs": 6,
+        "start": 2,
+        "clockwiseSteps": 31,
+        "completeTurns": 5,
+        "remainderSteps": 1,
+        "finalSeat": 3,
+        "independentTrace": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3
+        ],
+        "relation": "Every full turn returns to the actual starting seat; divide total steps by the number of chairs and retain only the remainder."
+      },
+      "beforeAnyHint": {
+        "id": "COMP-19BC84EF",
+        "recipe": {
+          "engine": 3,
+          "familyId": "cyclicPosition",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "remainder",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n走完完整圈后，还剩几步？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "H1": {
+        "id": "COMP-19BC84EF",
+        "recipe": {
+          "engine": 3,
+          "familyId": "cyclicPosition",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "remainder",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n走完完整圈后，还剩几步？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。\n\n重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "H2": {
+        "id": "COMP-19BC84EF",
+        "recipe": {
+          "engine": 3,
+          "familyId": "cyclicPosition",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "remainder",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n走完完整圈后，还剩几步？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "actualVisibleH1H2": [
+        "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "frozenH1Match": true,
+      "exactAnswerDisclosure": {
+        "remainder1": false,
+        "finalSeat3": false
+      },
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e"
+      },
+      "noIntermediateOrFinalSubmitted": true,
+      "endUtc": "2026-12-11T12:41:16.738300+00:00"
+    },
+    "webkit": {
+      "case": "routes-0122",
+      "engine": "webkit",
+      "node": "remainder",
+      "scope": "published QA exact current app real H1/H2 only, No prerequisites on frozen path. No final answer submission.",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=cyclicPosition&configuration=cyclicPosition&seed=1&generatorRevision=3",
+      "startUtc": "2026-12-11T12:41:16.878720+00:00",
+      "verdict": "REPRODUCED_GENERIC_H2_WITHOUT_DIVIDING_OUT_COMPLETE_TURNS",
+      "requestFailures": [],
+      "pageErrors": [],
+      "version": "26.0",
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e"
+      },
+      "actualEntrySHA256": "97e5b3ba44f4a6fe552afa76bab8d59e4ede2bb98da2abee8b338987605339cf",
+      "actualEntryGitBlob": "c3e5a76f1cc312d2e6b4c73fc84cb2fec75d7a88",
+      "loadedModule": {
+        "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4.json",
+        "sha256": "b14bf35f14da71778999c665dec280dc87925a65de776ff0ed4098ede84510d4"
+      },
+      "question": "6 个座位按顺时针编号1到 6。从 2 号座位开始，每一步走到下一个座位，共走 31 步，停在哪个号？ 🔊",
+      "independentOracle": {
+        "chairs": 6,
+        "start": 2,
+        "clockwiseSteps": 31,
+        "completeTurns": 5,
+        "remainderSteps": 1,
+        "finalSeat": 3,
+        "independentTrace": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          3
+        ],
+        "relation": "Every full turn returns to the actual starting seat; divide total steps by the number of chairs and retain only the remainder."
+      },
+      "beforeAnyHint": {
+        "id": "COMP-19BC84EF",
+        "recipe": {
+          "engine": 3,
+          "familyId": "cyclicPosition",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "remainder",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n走完完整圈后，还剩几步？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "H1": {
+        "id": "COMP-19BC84EF",
+        "recipe": {
+          "engine": 3,
+          "familyId": "cyclicPosition",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "remainder",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n走完完整圈后，还剩几步？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。\n\n重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "H2": {
+        "id": "COMP-19BC84EF",
+        "recipe": {
+          "engine": 3,
+          "familyId": "cyclicPosition",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "route": "family-quantities",
+        "stage": "remainder",
+        "levels": null,
+        "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n走完完整圈后，还剩几步？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范重新建图收起，保留草稿",
+        "declaredHintLevels": [
+          "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "finalAttempts": 0
+      },
+      "actualVisibleH1H2": [
+        "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "frozenH1Match": true,
+      "exactAnswerDisclosure": {
+        "remainder1": false,
+        "finalSeat3": false
+      },
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "efc1a47bd5c0f91a04b776162b3ef10e954c5f2e"
+      },
+      "noIntermediateOrFinalSubmitted": true,
+      "endUtc": "2026-12-11T12:42:09.183720+00:00"
+    }
+  },
+  "verdict": "EXACT_ORIGINAL_0122_REMAINDER_H2_STILL_GENERIC_DUAL_CURRENT_FORMAL",
+  "wholeContractDelta": 0
+}
