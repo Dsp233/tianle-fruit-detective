@@ -1,0 +1,145 @@
+{
+  "schema": "amc8-r11-d2-original-integrated-evidence-association/v1",
+  "contract": "V12-MATH-04",
+  "case": "integrated_misconceptions-0005",
+  "source": {
+    "sourceLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/integrated-misconceptions-8.csv",
+    "csvRow1Based": 6,
+    "caseId": "integrated_misconceptions-0005",
+    "executionId": "integrated_misconceptions:0005:teaching_review",
+    "familyId": "integratedRatioPlan",
+    "configurationId": "length-border",
+    "seed": "1",
+    "generatorRevision": "5",
+    "scopeId": "main",
+    "pathNumber": "1",
+    "questionForDesign": "长方形长宽比3:2，周长40米。沿内部四边铺1米宽边框，每块砖覆盖0.25平方米，每包10块、25元，只能整包买，忽略切割损耗。最少费用多少元？",
+    "misconception": "周长乘宽重复计算四角",
+    "wrongDerivation": "40*1平方米，160砖，16包*25",
+    "designedWrongAnswer": "400",
+    "predictedDiagnostic": "四个角在四条边带中是否重叠？能用外减内复核吗？",
+    "inputRoute": "free_input",
+    "status": "NOT_RUN",
+    "currentExactEvidence": "NOT_LOCATED: exact integrated ID/input and feedback exposure required; design NOT_RUN is not proof of later absence or current product state.",
+    "frozenSourceSHA256": "d949f58fa97e74808f351dd9b2c5deb45e0c14782efb7fb08fb71fd0b34a5681",
+    "identityReceipt": "d3c6bdd63defafd5c5a98bebe5cdd1b746864ed9"
+  },
+  "signedDelta": 0,
+  "verdict": "NATIVE_WRONG_AND_CORRECT_PERSISTENT_ATTEMPT_IDENTITIES_RECOVERED_FROM_REAL_RAW_ARTIFACT; PUBLISHED_BRANCH_LINEAGE_CONFIRMED; NO_WHOLE_SIGNOFF",
+  "formalRaw": {
+    "formalRelease": "4a90e5fc2a88ba0f5025e3dcc5a01b81181f70fd",
+    "pages": 48473697450,
+    "ref": "a0ba2a8b1c3f1fd5ae1c17449a42dd92aa649e5d",
+    "path": "tools/r11-product/d2-dec10-v12-math04-integrated-0001-0005-4a90e5fc-independent-official-dual-engine.json",
+    "gitBlob": "40c975d6447c53ab4d51509dd52d530f7936afe6",
+    "verifiedRawBytes": 67014,
+    "verifiedRawSHA256": "ce3315a3303528f58466037f93c2f43a0636b748a9bdb67d323ef92e303c9a4d",
+    "checks": [
+      {
+        "engine": "chromium",
+        "version": "153.0.8010.0",
+        "fixture": "已加载 integratedRatioPlan · length-border · seed 1 · 生成版本 5 · COMP-I-integratedRatioPlan-length-border-1",
+        "fromUTC": "2026-12-10T04:44:09.645418+00:00",
+        "toUTC": "2026-12-10T04:44:43.964853+00:00",
+        "wrongAndCorrectNativeValues": [
+          "400",
+          "375"
+        ],
+        "sameWrongEntryAcrossReload": true,
+        "sameTwoAttemptEntriesAcrossSecondReload": true,
+        "exactTargetedFeedback": "这次还没答对。沿四条边分别算边带时，转角的小方块会不会被相邻两条边都算到？让每个角只算一次；也可以用外面整个长方形的面积减去中间没铺的长方形面积来核对。",
+        "noFinalLeak": true,
+        "attempts": [
+          {
+            "key": "[\"qa-1796877876474:COMP-I-integratedRatioPlan-length-border-1\",\"main\",1,\"400\",0]",
+            "input": "400",
+            "correct": false,
+            "scope": "main",
+            "at": 1796877877182
+          },
+          {
+            "key": "[\"qa-1796877876474:COMP-I-integratedRatioPlan-length-border-1\",\"main\",2,\"375\",0]",
+            "input": "375",
+            "correct": true,
+            "scope": "main",
+            "at": 1796877878566
+          }
+        ],
+        "freshSameSessionNamedFigureCaptured": false
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "fixture": "已加载 integratedRatioPlan · length-border · seed 1 · 生成版本 5 · COMP-I-integratedRatioPlan-length-border-1",
+        "fromUTC": "2026-12-10T04:44:21.475540+00:00",
+        "toUTC": "2026-12-10T04:45:17.699507+00:00",
+        "wrongAndCorrectNativeValues": [
+          "400",
+          "375"
+        ],
+        "sameWrongEntryAcrossReload": true,
+        "sameTwoAttemptEntriesAcrossSecondReload": true,
+        "exactTargetedFeedback": "这次还没答对。沿四条边分别算边带时，转角的小方块会不会被相邻两条边都算到？让每个角只算一次；也可以用外面整个长方形的面积减去中间没铺的长方形面积来核对。",
+        "noFinalLeak": true,
+        "attempts": [
+          {
+            "key": "[\"qa-1796877903060:COMP-I-integratedRatioPlan-length-border-1\",\"main\",1,\"400\",0]",
+            "input": "400",
+            "correct": false,
+            "scope": "main",
+            "at": 1796877904414
+          },
+          {
+            "key": "[\"qa-1796877903060:COMP-I-integratedRatioPlan-length-border-1\",\"main\",2,\"375\",0]",
+            "input": "375",
+            "correct": true,
+            "scope": "main",
+            "at": 1796877905885
+          }
+        ],
+        "freshSameSessionNamedFigureCaptured": false
+      }
+    ],
+    "newAssertion": "Both browsers preserved a single real wrong 400 attempt through the first refresh, and both real ordered 400 false/375 true attempt IDs and timestamps through the second refresh. This is recovered from original compressed native readbacks, not an inference from UI answer field restoring and not a new browser run."
+  },
+  "figureBoundary": {
+    "sameFrozenStemAndRecipe": true,
+    "independentDifferentMisconception": "integrated_misconceptions-0006 (350, not 400)",
+    "actualEarlierRelease": "8ef96ac02c570797b69de7dd439784c18238866c",
+    "receipt": "0ca9f60bca92d3b309ebf850fe9e2e5a45d53309",
+    "blob": "0e8800a00bd81939d25a9ce3279157d78e651e5f",
+    "labels": [
+      "长3份；宽2份",
+      "周长 40 米；宽 ? 米",
+      "边框宽 1 米"
+    ],
+    "accessibleName": "只表示题给比例、边框或门洞；未填写求解结果，尺寸以题给为准。",
+    "actualSameTaskFigureAndAXBeforeAfterEarlierRefresh": true,
+    "exact0005AfterFixNewFigureCaptured": false,
+    "scope": "Existing same-task figure evidence is linked at task level only. Neither 0005 formal raw run captured named figure, including diagram-open stage. This is not same-session proof or a reported current rendering defect."
+  },
+  "currentPublicStatic": {
+    "version": "7b15286c42cf0c10ad31835c2fba74a7f749c25a",
+    "markerBeforeAndAfter": {
+      "mode": "release",
+      "sourceSha": "7b15286c42cf0c10ad31835c2fba74a7f749c25a"
+    },
+    "entrySHA256": "e258a083b0cbab3cec21120c5e62745e7bc6ddad37299705a41a0d6b7a18830f",
+    "entryGitBlob": "44015306aa2523c320601b3566316b64efb0e422",
+    "feedbackAssetSHA256": "2c7da8fc8c789af4b8dfeebe22726e9c4dbd592555be2631a7931fca223a02de",
+    "feedbackGitBlob": "16e9ae8b9dad090ab6b69d6049c2b1b4f304c7a7",
+    "feedbackDecompressedSHA256": "8dc2e82f81c8e8116780d10e042bffc72b3d64793d825d46225ece78aebf8869",
+    "fixedReleaseModule": "assets/final-integration/4d3cb6dddbc08e3e8fb6db9242c0db050401068edf8eb5801787303b70650751.json",
+    "fixedReleaseModuleDecompressedSHA256": "538afa1dd3975fc91b712d871bb0d5a47192990587f477fc24b39bc9a320ff00",
+    "figureAndOtherDataManifestByteIdentical": true,
+    "fixedIsAncestor": true,
+    "compareMergeBase": "4a90e5fc2a88ba0f5025e3dcc5a01b81181f70fd",
+    "guardAndExactMessageByteIdentical": true,
+    "guardAndMessage": [
+      "  const borderCornerCheck=exactPackItem&&p.perimeter===40&&p.border===1&&p.tiles===144&&p.price===25&&P.equal(input,'400')",
+      "    ?\"沿四条边分别算边带时，转角的小方块会不会被相邻两条边都算到？让每个角只算一次；也可以用外面整个长方形的面积减去中间没铺的长方形面积来核对。\":'';"
+    ],
+    "changesNotConfusedWithBehavior": "Feedback module and reasoning module changed after prior actual test. Chain has unrelated extra authored fallbacks; on source review no evidence of a removed exact 400 branch. Byte/module provenance is not actual current browser behavior."
+  },
+  "remaining": "No new browser instances. The original learning archive or a current exact 400 same-session post-refresh visual/AX capture was not recovered by this change. Different 0006 personal-profile export and 0007 exact H2 remain separate unresolved, as do independently assigned 0003/8 and whole 72 adjudication."
+}
