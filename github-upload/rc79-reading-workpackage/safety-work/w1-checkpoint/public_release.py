@@ -100,7 +100,7 @@ def load_reading(root, artwork=None):
     return identity,baseline
 
 
-def load_contract(root):
+def load_contract(root, *, allow_repair_detection=False):
     manifest_bytes = (root / MANIFEST).read_bytes()
     manifest = json.loads(manifest_bytes)
     revision = manifest['deliveryRevision']
@@ -119,6 +119,10 @@ def load_contract(root):
     if integrated(root):
         verified = verify_integrated(root)
         if verified['repairTrial']:
+            if allow_repair_detection:
+                # Local Q0 preflight may identify a harness-only trial, but it
+                # must never emit a production revision or authorize a receipt.
+                return 'RC79-G1-INTEGRATED-REPAIR-TRIAL', {}
             raise ValueError('Repair trial cannot authorize public verification')
         return 'RC79-W1-ILLUSTRATION', verified['files']
     q0 = load_q0(root, manifest)
@@ -206,7 +210,7 @@ def main():
     parser.add_argument('--detect', action='store_true')
     parser.add_argument('--receipt', type=Path)
     args = parser.parse_args()
-    revision, rows = load_contract(Path.cwd())
+    revision, rows = load_contract(Path.cwd(), allow_repair_detection=args.detect)
     if args.detect:
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             print(f'revision={revision}', file=output)

@@ -1,20 +1,51 @@
 """Real Chromium/WebKit. Synthetic profiles only, no existing learner storage."""
-import json,os,sys,time
+import atexit,json,os,sys,time,subprocess,tarfile,tempfile
 from pathlib import Path
+from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 OUT=Path(os.getenv('READING_EVIDENCE_DIR',Path(__file__).parent/'evidence'));OUT.mkdir(parents=True,exist_ok=True)
 PUBLIC='--public' in sys.argv
 JOINT='--joint' in sys.argv
 IDENTITY='reading-art/release.json' if JOINT else 'reading-quality-identity.json'
 EXPECTED_HASH=json.loads(Path(IDENTITY).read_text())['contentHash']
+INTEGRATED=False
 if JOINT:
  sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
  from g1_integrated_reading_verify import integrated,verify as verify_integrated
  root=Path(__file__).resolve().parents[1]
  if integrated(root):
+  INTEGRATED=True
   EXPECTED_HASH=verify_integrated(root)['contentHash']
 URL=os.environ.get('READING_PUBLIC') if PUBLIC else 'http://127.0.0.1:4173/'
 BASE='http://127.0.0.1:4174/'
+# Exact prior published source of the integrated reading content transition.
+# Do not substitute the November historical release for its direct predecessor.
+ADJACENT_REF='ab1c623536f9f8ad894e3e5e58cdced230690fd2'
+ADJACENT_HASH='5d9e20827ac6d33a8cd2fa9f53b9ddfeba0e928d8f49d0a7aacf765595355c20'
+HISTORICAL_HASH='c025a1cac2ce2c9c8065256656ed83cf5517ab79cf44da8d5822fdf45ca26339'
+ADJACENT_URL='http://127.0.0.1:4175/'
+def start_adjacent():
+ stage=tempfile.TemporaryDirectory(prefix='w1-migration-adjacent-')
+ atexit.register(stage.cleanup)
+ with subprocess.Popen(['git','archive',ADJACENT_REF],stdout=subprocess.PIPE) as archive:
+  with tarfile.open(fileobj=archive.stdout,mode='r|') as tar:
+   tar.extractall(stage.name,filter='data')
+  if archive.wait():raise RuntimeError('Could not extract prior accepted reading version')
+ server=subprocess.Popen([sys.executable,'-m','http.server','4175','--bind','127.0.0.1','--directory',stage.name],
+                         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+ def stop():
+  server.terminate()
+  try:server.wait(timeout=5)
+  except subprocess.TimeoutExpired:server.kill();server.wait()
+ atexit.register(stop)
+ for _ in range(50):
+  if server.poll() is not None:raise RuntimeError('Adjacent source server stopped')
+  try:
+   with urlopen(ADJACENT_URL,timeout=1):break
+  except OSError:time.sleep(0.1)
+ else:raise RuntimeError('Adjacent source server did not start')
+ return stage,server
+ADJACENT_SERVER=start_adjacent() if INTEGRATED and not PUBLIC else None
 KEY='tianle_amc8_question_design_v1_reading_r1'
 results=[]
 def boot(browser,url,seed=None,synthetic_voice=False):
@@ -228,32 +259,52 @@ with sync_playwright() as p:
    results.append({'browser':name,'visibleCases':visible,'syntheticMandarinAndFirstAttempt':'PASS'})
   # Real old-page write -> exact raw injection into fresh candidate profile -> reload/rollback.
   if not PUBLIC:
-   for day in ([12,24] if JOINT else [2,12]):
-    c,old=boot(browser,BASE)
+   if INTEGRATED:
+    # Historical skip-version upgrades must archive all drafts safely, while
+    # a known adjacent upgrade must archive changed drafts and preserve others.
+    # The exact predecessor and change inventory are independently fixed here.
+    cases=[(BASE,12,True,HISTORICAL_HASH),(BASE,24,True,HISTORICAL_HASH),
+           (ADJACENT_URL,8,True,ADJACENT_HASH),(ADJACENT_URL,24,False,ADJACENT_HASH)]
+   else:
+    cases=[(BASE,day,day==(12 if JOINT else 2),None) for day in ([12,24] if JOINT else [2,12])]
+   for source_url,day,affected,source_hash in cases:
+    c,old=boot(browser,source_url)
+    if source_hash is not None:
+     assert old.evaluate('()=>window.__AMC8_READING_DATA.contentHash')==source_hash, ('Incorrect migration source',source_url,day,source_hash)
     old.evaluate('''day=>{const e=window.__AMC8_ReadingRuntime.engine();e.startDay(13);for(let n=0;n<10&&e.current();n++){e.markReadDone();e.submit(e.current().question.answer);e.next();}e.startDay(day);e.markReadDone();e.select(0);e.submit(0);e.select(1);}''',day)
     old_completed=old.evaluate('()=>window.__AMC8_ReadingRuntime.report().completedDays');assert old_completed==1
     seed=saved(old);assert KEY in seed,list(seed)
     original=json.loads(seed[KEY]);assert any(e['type']=='attempt' for e in original['events']);c.close()
+    assert original['session'] is not None,('No active source draft',source_url,day)
+    if source_hash is not None:assert original['contentHash']==source_hash
     seed['reading-quality-unrelated-sentinel']='unchanged'
     c,new=boot(browser,URL,seed);upgraded=saved(new);state=json.loads(upgraded[KEY])
     assert any(v==seed[KEY] for k,v in upgraded.items() if k.startswith(KEY+'_backup_before_content_')),'missing exact raw backup'
     for e in original['events']:assert e in state['events'],'lost/rewritten original event'
     assert upgraded['reading-quality-unrelated-sentinel']=='unchanged'
     assert new.evaluate('()=>window.__AMC8_ReadingRuntime.report().completedDays')==old_completed
-    affected=day==(12 if JOINT else 2)
+    if INTEGRATED:
+     policy=new.evaluate('()=>window.__AMC8_READING_DATA.compatibility')
+     assert policy['fromContentHash']==ADJACENT_HASH
+     assert set(policy['changedMaterialIds'])=={'R2-D008-CORE','R2-D028-CORE','R2-D076-EXTRA'}
+     if source_hash==ADJACENT_HASH:
+      assert bool(set(original['session']['materialIds'])&set(policy['changedMaterialIds']))==affected
+     else:
+      assert source_hash!=policy['fromContentHash'] and affected
     if affected:
      assert state['session'] is None
      assert any(original['session'] in x.get('sessions',[]) for x in state['legacy']),'missing archived draft'
     else:
+     assert state['session'] is not None,('Unchanged adjacent draft was lost',source_url,day)
      assert state['session']['id']==original['session']['id'];assert state['session']['drafts']==original['session']['drafts']
     new.reload();new.wait_for_function('window.__AMC8_ReadingRuntime');again=saved(new)
     againstate=json.loads(again[KEY])
     assert all(e in againstate['events'] for e in state['events']),{'before':state['events'],'after':againstate['events']}
     assert sum(e['type']=='content_upgrade' for e in againstate['events'])==sum(e['type']=='content_upgrade' for e in state['events']),'Upgrade repeated on reload'
     c.close()
-    c,rolled=boot(browser,BASE,again);back=saved(rolled);backstate=json.loads(back[KEY])
+    c,rolled=boot(browser,source_url,again);back=saved(rolled);backstate=json.loads(back[KEY])
     assert all(e in backstate['events'] for e in state['events']);assert any(v==again[KEY] for k,v in back.items() if k.startswith(KEY+'_backup_before_content_'))
-    c.close();results.append({'browser':name,'day':day,'upgrade':'PASS','rollback':'PASS','eventsPreserved':len(original['events']),'completedDaysPreserved':old_completed,'draft':'archived with exact original' if affected else 'preserved'})
+    c.close();results.append({'browser':name,'day':day,'sourceContentHash':source_hash,'sourceUrl':source_url,'upgrade':'PASS','rollback':'PASS','eventsPreserved':len(original['events']),'completedDaysPreserved':old_completed,'draft':'archived with exact original' if affected else 'preserved'})
    # Simulate full storage at the exact pre-upgrade backup boundary. Real engine, deterministic storage adapter.
    c,q=boot(browser,URL)
    fail=q.evaluate('''old=>{const map=new Map(Object.entries(old));const raw=map.get('tianle_amc8_question_design_v1_reading_r1');window.__AMC8_STORAGE_TEST=true;
