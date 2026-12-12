@@ -6,6 +6,13 @@ OUT=Path(os.getenv('READING_EVIDENCE_DIR',Path(__file__).parent/'evidence'));OUT
 PUBLIC='--public' in sys.argv
 JOINT='--joint' in sys.argv
 IDENTITY='reading-art/release.json' if JOINT else 'reading-quality-identity.json'
+EXPECTED_HASH=json.loads(Path(IDENTITY).read_text())['contentHash']
+if JOINT:
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+ from g1_integrated_reading_verify import integrated,verify as verify_integrated
+ root=Path(__file__).resolve().parents[1]
+ if integrated(root):
+  EXPECTED_HASH=verify_integrated(root)['contentHash']
 URL=os.environ.get('READING_PUBLIC') if PUBLIC else 'http://127.0.0.1:4173/'
 BASE='http://127.0.0.1:4174/'
 KEY='tianle_amc8_question_design_v1_reading_r1'
@@ -178,7 +185,7 @@ with sync_playwright() as p:
   page.evaluate("()=>{const r=window.__AMC8_ReadingRuntime;r.handle('rdStart',{day:'2'});r.handle('rdReadDone');}")
   page.locator('.rd-text-evidence').wait_for()
   actual=page.evaluate("()=>({hash:window.__AMC8_READING_DATA.contentHash,paragraphs:document.querySelectorAll('.rd-text-evidence .rd-paragraph').length})")
-  assert actual['hash']==json.loads(Path(IDENTITY).read_text())['contentHash'];assert actual['paragraphs']==3
+  assert actual['hash']==EXPECTED_HASH;assert actual['paragraphs']==3
   for width in [375,390]:
    page.set_viewport_size({'width':width,'height':844});page.locator('.rd-text-evidence').screenshot(path=str(OUT/f'{"public" if PUBLIC else "after"}-{name}-{width}.png'))
   # UI pinyin toggle persists, and character actions retain original passage offset.
