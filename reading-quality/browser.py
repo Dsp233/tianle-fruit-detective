@@ -20,7 +20,7 @@ URL=os.environ.get('READING_PUBLIC') if PUBLIC else 'http://127.0.0.1:4173/'
 BASE='http://127.0.0.1:4174/'
 # Exact prior published source of the integrated reading content transition.
 # Do not substitute the November historical release for its direct predecessor.
-ADJACENT_REF='ab1c623536f9f8ad894e3e5e58cdced230690fd2'
+ADJACENT_REF='6d605429a43657a54b71442d913cff7cc7a41499'
 ADJACENT_HASH='5d9e20827ac6d33a8cd2fa9f53b9ddfeba0e928d8f49d0a7aacf765595355c20'
 HISTORICAL_HASH='c025a1cac2ce2c9c8065256656ed83cf5517ab79cf44da8d5822fdf45ca26339'
 ADJACENT_URL='http://127.0.0.1:4175/'
