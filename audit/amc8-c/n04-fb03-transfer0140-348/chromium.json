@@ -1,0 +1,237 @@
+{
+  "engine": "chromium",
+  "case": "RC70 §8.3 ratio-perimeter feedback scope; RC72 N04 FB03 original transfer-0140 only",
+  "rowSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+  "formal": "f055cf6b0389bdd1868bedb9d6650399d5035b24",
+  "tree": "cda6a27cb51f7a204840697829a09678645d9411",
+  "recipe": {
+    "familyId": "rule-ratio-length",
+    "configuration": "ratio-perimeter:ratio-length",
+    "seed": 1,
+    "generatorRevision": 3
+  },
+  "scope": "standalone variation:find-perimeter-from-width",
+  "boundary": "Native app with immutable formal #348 byte-pinned local HTTP, independent isolated synthetic study account for each browser. No old main submission, no asset modification, no prior #348 public regression re-run, no candidate; checked actual actions, UI, accessible tree and read-only state identity.",
+  "started": "2026-12-12T03:40:08.973794+00:00",
+  "errors": [],
+  "version": "153.0.8010.0",
+  "actualEntrySHA256": "ee77afd54313da9d74b879ebf174222386574602e111e011cb8e0c0a72e9c2c3",
+  "actualAssetSHA256": "d6eec8826b2a755ce96b646f268051c9a5dd2cca68b239d72bbc82dfb5057bc1",
+  "mainStem": "长方形围栏的宽与长之比是 1:3，一周长 64 米。长是多少米？ 🔊",
+  "mainFigures": [],
+  "variationStem": "条件变化：长方形围栏的宽与长之比是 1:3，宽是 16 米。围栏一周长多少米？ 🔊",
+  "variationColdAx": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 条件变化：长方形围栏的宽与长之比是 1:3，宽是 16 米。围栏一周长多少米？\n    - button \"朗读变式\": 🔊\n  - button \"提示\"\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+  "variationColdFigures": [],
+  "oracleFromActualQuestion": {
+    "oldMainLength": 24,
+    "newKnownWidth": 16,
+    "newCalculatedLength": 48,
+    "newCorrectPerimeter": 128,
+    "widthToLengthRatio": [
+      1,
+      3
+    ]
+  },
+  "before": {
+    "taskId": "COMP-C5D8ED6B",
+    "recipe": {
+      "engine": 3,
+      "familyId": "rule-ratio-length",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "mode": "independent",
+    "variation": {
+      "scope": "variation:rules-v1:ratio-perimeter:{\"a\":\"1\",\"b\":\"3\",\"width\":\"16\"}",
+      "goal": {
+        "id": "rule-ratio-length:variation:perimeter",
+        "name": "perimeter",
+        "unit": "米",
+        "quantityId": "target",
+        "questionText": "条件变化：长方形围栏的宽与长之比是 1:3，宽是 16 米。围栏一周长多少米？"
+      },
+      "raw": "",
+      "status": "editing",
+      "model": "ratio-perimeter",
+      "result": null,
+      "reveals": []
+    },
+    "main": {
+      "scope": "main",
+      "goal": {
+        "id": "rule-ratio-length:main:target",
+        "quantityId": "target",
+        "questionText": "长方形围栏的宽与长之比是 1:3，一周长 64 米。长是多少米？",
+        "unit": ""
+      },
+      "raw": "",
+      "status": "editing",
+      "hints": [],
+      "attempts": 0
+    },
+    "attempts": []
+  },
+  "priorValueWrong": {
+    "input": 24,
+    "feedback": "这次还没答对。条件已经改变。比例对应长宽还是一周？标出所求边，核对所有边与周长条件。",
+    "status": "needs_revision",
+    "ax": "- status: 这次还没答对。条件已经改变。比例对应长宽还是一周？标出所求边，核对所有边与周长条件。",
+    "state": {
+      "taskId": "COMP-C5D8ED6B",
+      "recipe": {
+        "engine": 3,
+        "familyId": "rule-ratio-length",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "mode": "independent",
+      "variation": {
+        "scope": "variation:rules-v1:ratio-perimeter:{\"a\":\"1\",\"b\":\"3\",\"width\":\"16\"}",
+        "goal": {
+          "id": "rule-ratio-length:variation:perimeter",
+          "name": "perimeter",
+          "unit": "米",
+          "quantityId": "target",
+          "questionText": "条件变化：长方形围栏的宽与长之比是 1:3，宽是 16 米。围栏一周长多少米？"
+        },
+        "raw": "24",
+        "status": "incorrect",
+        "model": "ratio-perimeter",
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "条件已经改变。比例对应长宽还是一周？标出所求边，核对所有边与周长条件。",
+          "scopeId": "variation:rules-v1:ratio-perimeter:{\"a\":\"1\",\"b\":\"3\",\"width\":\"16\"}",
+          "goalId": "rule-ratio-length:variation:perimeter",
+          "input": "24",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R01\\\",\\\"G01\\\"],\\\"family\\\":\\\"rule-ratio-length\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"ratio-length\\\",\\\"params\\\":{\\\"a\\\":1,\\\"b\\\":3,\\\"perimeter\\\":64}}}\",\"variation\":\"rules-v1:ratio-perimeter:{\\\"a\\\":\\\"1\\\",\\\"b\\\":\\\"3\\\",\\\"width\\\":\\\"16\\\"}\"}"
+        },
+        "reveals": []
+      },
+      "main": {
+        "scope": "main",
+        "goal": {
+          "id": "rule-ratio-length:main:target",
+          "quantityId": "target",
+          "questionText": "长方形围栏的宽与长之比是 1:3，一周长 64 米。长是多少米？",
+          "unit": ""
+        },
+        "raw": "",
+        "status": "editing",
+        "hints": [],
+        "attempts": 0
+      },
+      "attempts": [
+        {
+          "input": "24",
+          "scope": "variation:rules-v1:ratio-perimeter:{\"a\":\"1\",\"b\":\"3\",\"width\":\"16\"}",
+          "goal": "rule-ratio-length:variation:perimeter",
+          "correct": false,
+          "independent": true,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797046810239:COMP-C5D8ED6B\",\"variation:rules-v1:ratio-perimeter:{\\\"a\\\":\\\"1\\\",\\\"b\\\":\\\"3\\\",\\\"width\\\":\\\"16\\\"}\",1,\"24\",0]"
+        }
+      ]
+    }
+  },
+  "H1": "画长和宽的比例份数，标出本次给的是一条边还是一整周。",
+  "variationH1Figures": [
+    {
+      "innerText": "长 3 份\n宽 1 份\n一周 ? 米\n宽 16 米\n长与宽同一份；两条长、两条宽组成一周",
+      "ax": "- figure \"长与宽同一份；两条长、两条宽组成一周\":\n  - img \"长与宽同一份；两条长、两条宽组成一周；示意图，比例按标注\": 长 3 份 宽 1 份 一周 ? 米 宽 16 米\n  - text: 长与宽同一份；两条长、两条宽组成一周"
+    }
+  ],
+  "H2": "用两条长与两条宽组成周长，连接比例份数与已知长度，再求本次指定的量。",
+  "variationH2Figures": [
+    {
+      "innerText": "长 3 份\n宽 1 份\n一周 ? 米\n宽 16 米\n长与宽同一份；两条长、两条宽组成一周",
+      "ax": "- figure \"长与宽同一份；两条长、两条宽组成一周\":\n  - img \"长与宽同一份；两条长、两条宽组成一周；示意图，比例按标注\": 长 3 份 宽 1 份 一周 ? 米 宽 16 米\n  - text: 长与宽同一份；两条长、两条宽组成一周"
+    }
+  ],
+  "correctNewTarget": {
+    "input": 128,
+    "feedback": "✓ 变式答案正确。",
+    "status": "correct",
+    "ax": "- status: ✓ 变式答案正确。",
+    "state": {
+      "taskId": "COMP-C5D8ED6B",
+      "recipe": {
+        "engine": 3,
+        "familyId": "rule-ratio-length",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "mode": "independent",
+      "variation": {
+        "scope": "variation:rules-v1:ratio-perimeter:{\"a\":\"1\",\"b\":\"3\",\"width\":\"16\"}",
+        "goal": {
+          "id": "rule-ratio-length:variation:perimeter",
+          "name": "perimeter",
+          "unit": "米",
+          "quantityId": "target",
+          "questionText": "条件变化：长方形围栏的宽与长之比是 1:3，宽是 16 米。围栏一周长多少米？"
+        },
+        "raw": "128",
+        "status": "correct",
+        "model": "ratio-perimeter",
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:rules-v1:ratio-perimeter:{\"a\":\"1\",\"b\":\"3\",\"width\":\"16\"}",
+          "goalId": "rule-ratio-length:variation:perimeter",
+          "input": "128",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"R01\\\",\\\"G01\\\"],\\\"family\\\":\\\"rule-ratio-length\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"ratio-length\\\",\\\"params\\\":{\\\"a\\\":1,\\\"b\\\":3,\\\"perimeter\\\":64}}}\",\"variation\":\"rules-v1:ratio-perimeter:{\\\"a\\\":\\\"1\\\",\\\"b\\\":\\\"3\\\",\\\"width\\\":\\\"16\\\"}\"}"
+        },
+        "reveals": [
+          "variation-h1",
+          "variation-h2"
+        ]
+      },
+      "main": {
+        "scope": "main",
+        "goal": {
+          "id": "rule-ratio-length:main:target",
+          "quantityId": "target",
+          "questionText": "长方形围栏的宽与长之比是 1:3，一周长 64 米。长是多少米？",
+          "unit": ""
+        },
+        "raw": "",
+        "status": "editing",
+        "hints": [],
+        "attempts": 0
+      },
+      "attempts": [
+        {
+          "input": "24",
+          "scope": "variation:rules-v1:ratio-perimeter:{\"a\":\"1\",\"b\":\"3\",\"width\":\"16\"}",
+          "goal": "rule-ratio-length:variation:perimeter",
+          "correct": false,
+          "independent": true,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797046810239:COMP-C5D8ED6B\",\"variation:rules-v1:ratio-perimeter:{\\\"a\\\":\\\"1\\\",\\\"b\\\":\\\"3\\\",\\\"width\\\":\\\"16\\\"}\",1,\"24\",0]"
+        },
+        {
+          "input": "128",
+          "scope": "variation:rules-v1:ratio-perimeter:{\"a\":\"1\",\"b\":\"3\",\"width\":\"16\"}",
+          "goal": "rule-ratio-length:variation:perimeter",
+          "correct": true,
+          "independent": false,
+          "hinted": true,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797046810239:COMP-C5D8ED6B\",\"variation:rules-v1:ratio-perimeter:{\\\"a\\\":\\\"1\\\",\\\"b\\\":\\\"3\\\",\\\"width\\\":\\\"16\\\"}\",2,\"128\",0]"
+        }
+      ]
+    }
+  },
+  "observedChecks": {
+    "newPromptUsesKnownWidthAndAsksForFullPerimeter": true,
+    "H2FindPerimeterProperly": true,
+    "noNumericFinalLeak": true,
+    "noStaleLiteralMainGoal": true
+  },
+  "verdict": "VARIATION_DEPENDENCY_REVERSED_WITH_SCOPED_FEEDBACK_AND_SCORING",
+  "end": "2026-12-12T03:40:11.540703+00:00"
+}
