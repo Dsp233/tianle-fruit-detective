@@ -1,0 +1,221 @@
+{
+  "case": "original HINT10 row467 routes-0012 M72-I0041 COMP-8EB0A25B target single-box weight",
+  "engine": "chromium",
+  "frozenProof": {
+    "actionsRun": 47010482015,
+    "artifactChromium": "15675785222",
+    "artifactArchiveSHA256": "e2bc7755e20b75f50649bb71f1f1489e6b9c11787020fdb310806b4210b362b9",
+    "node": "target"
+  },
+  "inheritedAlreadyCoveredBoxCount": "f0f4b79d7fde5e91f5c9f8530e24d4282ae61cdb",
+  "scope": "One exact new terminal node, official normal interaction, prerequisite actual equal removal and box difference only with no hints. No intermediate prompts replay, target or final grade, only actual terminal H1/H2. No issue release or contract signature.",
+  "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=balanceCancel&configuration=balanceCancel&seed=1&generatorRevision=3",
+  "startUtc": "2026-12-12T04:22:56.959274+00:00",
+  "verdict": "REPRODUCED_GENERIC_TERMINAL_H2_WITHOUT_WEIGHT_DIFFERENCE",
+  "requestFailures": [],
+  "pageErrors": [],
+  "version": "153.0.8010.0",
+  "markerBefore": {
+    "mode": "release",
+    "sourceSha": "e6509aa908950e0bed6c0a454b546d08f4551120"
+  },
+  "actualEntrySHA256": "ee77afd54313da9d74b879ebf174222386574602e111e011cb8e0c0a72e9c2c3",
+  "actualEntryGitBlob": "3606f2c237318c1e20f33b98cd771bc1742e02c7",
+  "loadedModule": {
+    "url": "https://dsp233.github.io/tianle-fruit-detective/assets/final-integration/d6eec8826b2a755ce96b646f268051c9a5dd2cca68b239d72bbc82dfb5057bc1.json",
+    "sha256": "d6eec8826b2a755ce96b646f268051c9a5dd2cca68b239d72bbc82dfb5057bc1"
+  },
+  "actualOriginalQuestion": "天平左边有 4 个相同盒子和 2 克砝码，右边有 3 个同样的盒子和 14 克砝码，天平平衡。每个盒子重多少克？ 🔊",
+  "independentMath": {
+    "equalsBefore": "4x+2=3x+14",
+    "afterRemovingEqualBoxes": "x+2=14",
+    "oneRemainingBoxAlreadyDerivedByLearner": 1,
+    "terminalKeyOnlyIndependentlyCalculatedNotSubmitted": 12,
+    "neededShape": "The remaining box balances the difference of the two labeled weight values, subtract lighter weights from heavier; distinguish leftover weight from count and do not state key."
+  },
+  "beforeDoctoringNoPrecondition": {
+    "id": "COMP-8EB0A25B",
+    "recipe": {
+      "engine": 3,
+      "familyId": "balanceCancel",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "route": "family-quantities",
+    "stage": "decision-1",
+    "levels": null,
+    "panelText": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n水平天平两边有相同盒子，可以怎样做？\n只移去一边的相同盒子\n两边同时移去相同盒子\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+    "declaredHintLevels": [
+      "题目限制了哪些条件？分别检查每一种说法。",
+      "用一个小例子检验你的选择，看看是否满足全部条件。"
+    ],
+    "finalAttempts": 0
+  },
+  "prerequisiteControls": [
+    {
+      "text": "只移去一边的相同盒子",
+      "data": {
+        "action": "reasoningChoice",
+        "code": "只移去一边的相同盒子"
+      },
+      "disabled": false
+    },
+    {
+      "text": "两边同时移去相同盒子",
+      "data": {
+        "action": "reasoningChoice",
+        "code": "两边同时移去相同盒子"
+      },
+      "disabled": false
+    },
+    {
+      "text": "确认这一步",
+      "data": {
+        "action": "reasoningCheck"
+      },
+      "disabled": false
+    },
+    {
+      "text": "给当前步骤一点提示",
+      "data": {
+        "action": "reasoningHint"
+      },
+      "disabled": false
+    },
+    {
+      "text": "🔊 听当前目标",
+      "data": {
+        "action": "reasoningRead"
+      },
+      "disabled": false
+    },
+    {
+      "text": "暂停 / 继续朗读",
+      "data": {
+        "action": "competitionPauseSpeech"
+      },
+      "disabled": false
+    },
+    {
+      "text": "停止",
+      "data": {
+        "action": "competitionStopSpeech"
+      },
+      "disabled": false
+    },
+    {
+      "text": "重新建图",
+      "data": {
+        "action": "reasoningReset"
+      },
+      "disabled": false
+    },
+    {
+      "text": "收起，保留草稿",
+      "data": {
+        "action": "reasoningClose"
+      },
+      "disabled": false
+    }
+  ],
+  "actualPrerequisiteControl": {
+    "action": "reasoningChoice",
+    "code": "两边同时移去相同盒子"
+  },
+  "actualControlPrerequisiteBoxDifference": "1",
+  "targetBeforeAnyHint": {
+    "id": "COMP-8EB0A25B",
+    "recipe": {
+      "engine": 3,
+      "familyId": "balanceCancel",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "route": "family-quantities",
+    "stage": "target",
+    "levels": null,
+    "panelText": "我的数量关系\n水平天平两边有相同盒子，可以怎样做？（你的确认）\n两边同时移去相同盒子\n移除相同部分后，两边相差几个盒子？（你的确认）\n1 个\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n留下的重量差对应单盒重量，是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+    "declaredHintLevels": [
+      "留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。",
+      "把涉及同一量的条件放在一起；先只核对当前目标。"
+    ],
+    "finalAttempts": 0
+  },
+  "confirmedPrerequisitesReadOnly": {
+    "completed": {
+      "decision-1": {
+        "input": "两边同时移去相同盒子",
+        "providedBy": "student",
+        "at": 1797049411816
+      },
+      "extra-boxes": {
+        "input": "1",
+        "providedBy": "student",
+        "at": 1797049412002
+      }
+    },
+    "levels": null
+  },
+  "figuresBeforeTargetHints": [
+    {
+      "html": "<figure class=\"competition-scene\" data-scene-kind=\"scene-quantities\"><svg class=\"scene-svg\" viewBox=\"0 0 480 162\" role=\"img\" aria-label=\"已确认的量与条件依赖；尚未确认的量留空\"><title>已确认的量与条件依赖；尚未确认的量留空</title><defs><linearGradient id=\"scene-2-shine\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff9be\"></stop><stop offset=\".5\" stop-color=\"#f7c64d\"></stop><stop offset=\"1\" stop-color=\"#ca8a18\"></stop></linearGradient><linearGradient id=\"scene-2-blue\" x2=\"0\" y2=\"1\"><stop stop-color=\"#adddf9\"></stop><stop offset=\"1\" stop-color=\"#4694cc\"></stop></linearGradient><linearGradient id=\"scene-2-red\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffb09e\"></stop><stop offset=\"1\" stop-color=\"#d8584b\"></stop></linearGradient></defs><g data-quantity-id=\"decision-1\" data-provided-by=\"student\"><rect x=\"24\" y=\"18\" width=\"432\" height=\"54\" rx=\"8\" class=\"scene-shape\"></rect><text x=\"240\" y=\"38\" text-anchor=\"middle\">水平天平两边有相同盒子，可以怎样做？（你的确认）</text><text x=\"240\" y=\"59\" text-anchor=\"middle\">两边同时移去相同盒子 </text></g><path d=\"M24 45 H12 V117 H24 l-5 -4 m5 4 l-5 4\" class=\"scene-line\" data-from=\"decision-1\" data-to=\"extra-boxes\"></path><g data-quantity-id=\"extra-boxes\" data-provided-by=\"student\"><rect x=\"24\" y=\"90\" width=\"432\" height=\"54\" rx=\"8\" class=\"scene-shape\"></rect><text x=\"240\" y=\"110\" text-anchor=\"middle\">移除相同部分后，两边相差几个盒子？（你的确认）</text><text x=\"240\" y=\"131\" text-anchor=\"middle\">1 个</text></g></svg><figcaption>已确认的量与条件依赖；尚未确认的量留空</figcaption></figure>",
+      "accessible": "已确认的量与条件依赖；尚未确认的量留空",
+      "shown": "水平天平两边有相同盒子，可以怎样做？（你的确认）\n两边同时移去相同盒子\n移除相同部分后，两边相差几个盒子？（你的确认）\n1 个\n已确认的量与条件依赖；尚未确认的量留空"
+    }
+  ],
+  "H1": {
+    "id": "COMP-8EB0A25B",
+    "recipe": {
+      "engine": 3,
+      "familyId": "balanceCancel",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "route": "family-quantities",
+    "stage": "target",
+    "levels": null,
+    "panelText": "我的数量关系\n水平天平两边有相同盒子，可以怎样做？（你的确认）\n两边同时移去相同盒子\n移除相同部分后，两边相差几个盒子？（你的确认）\n1 个\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n留下的重量差对应单盒重量，是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+    "declaredHintLevels": [
+      "留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。",
+      "把涉及同一量的条件放在一起；先只核对当前目标。"
+    ],
+    "finalAttempts": 0
+  },
+  "H2": {
+    "id": "COMP-8EB0A25B",
+    "recipe": {
+      "engine": 3,
+      "familyId": "balanceCancel",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "route": "family-quantities",
+    "stage": "target",
+    "levels": null,
+    "panelText": "我的数量关系\n水平天平两边有相同盒子，可以怎样做？（你的确认）\n两边同时移去相同盒子\n移除相同部分后，两边相差几个盒子？（你的确认）\n1 个\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n留下的重量差对应单盒重量，是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+    "declaredHintLevels": [
+      "留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。",
+      "把涉及同一量的条件放在一起；先只核对当前目标。"
+    ],
+    "finalAttempts": 0
+  },
+  "actualH1H2": [
+    "留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。",
+    "把涉及同一量的条件放在一起；先只核对当前目标。"
+  ],
+  "frozenH1Match": true,
+  "explicitAnswerTokens": {
+    "finalTwelveGrams": false
+  },
+  "noTargetNumericOrFinalAnswerSubmitted": true,
+  "wholeContractDelta": 0,
+  "markerAfter": {
+    "mode": "release",
+    "sourceSha": "e6509aa908950e0bed6c0a454b546d08f4551120"
+  },
+  "endUtc": "2026-12-12T04:23:42.529403+00:00",
+  "adjudication": {
+    "outcome": "One HINT10 node-level instructional deficiency. H2 adds no weight relation or mathematical operation beyond H1. The exact negative is terminal only, not evidence of a scoring/figure defect; it does not leak the correct number.",
+    "needed": "After the learner has already found one remaining box, tell them its weight balances the heavier side’s known weights minus the lighter side’s known weights. No direct number. Preserve the repaired preceding boxes H2 and original H1; no new scope."
+  }
+}
