@@ -1,0 +1,53 @@
+name: Math 04 three outstanding engine cases
+on:
+  push:
+    branches:
+      - evidence/math04-work-dec12
+    paths:
+      - .github/workflows/math04-work-dec12.yml
+      - tools/evidence-d2-24e79429/resume.cjs
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: reviewer
+          persist-credentials: false
+          sparse-checkout: tools/evidence-d2-24e79429
+      - uses: actions/checkout@v4
+        with:
+          ref: 86e16adc7ba0499d848a8dee17061368b7c44616
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            qa
+            assets/final-integration
+            assets/loading-r1
+            assets/loading-r2
+            assets/g1-runtime
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and WebKit
+        run: |
+          npm install --prefix "$RUNNER_TEMP/d2" --no-audit --no-fund playwright@1.57.0
+          "$RUNNER_TEMP/d2/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Exercise the original candidate cases
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = 86e16adc7ba0499d848a8dee17061368b7c44616
+          python3 -m http.server 8431 --bind 127.0.0.1 --directory candidate > "$RUNNER_TEMP/d2-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do curl -fsS -o /dev/null http://127.0.0.1:8431/qa/ && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/d2/node_modules" node reviewer/tools/evidence-d2-24e79429/resume.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: math04-three-outstanding-86e16adc
+          path: d2-records/
+          if-no-files-found: error
+          retention-days: 90
