@@ -1,0 +1,109 @@
+{
+  "0110": {
+    "query": "familyId=machineMeeting&configuration=machineMeeting&seed=1&generatorRevision=3",
+    "task": "COMP-C13E3B1F",
+    "stem": "甲机器输出 3×输入+50，乙机器输出 7×输入+2。输入同一个数时，两台输出相等。这个输入是多少？ 🔊",
+    "stage": "rate-gap",
+    "hints": [
+      "同一输入每增加1，两机输出差增加多少？ 想想题干中哪条条件能帮助你。",
+      "把同一个输入增加1，分别看甲、乙各多输出多少。比较时用乙多输出的量减去甲多输出的量；两台机器的固定加数前后都不变，不计入这一步。"
+    ],
+    "pre": [],
+    "priorReport": "reports/r11-d1/d1-dec11-hint10-routes0110-6dfb71ba-independent-dual-candidate.json"
+  },
+  "0119": {
+    "query": "familyId=divisorPowers&configuration=divisorPowers&seed=1&generatorRevision=3",
+    "task": "COMP-190E8165",
+    "stem": "整数 1728=2的6次方×3的3次方，有多少个正因数？ 🔊",
+    "stage": "target",
+    "hints": [
+      "每个因数由两个指数确定，合计有几个？ 想想题干中哪条条件能帮助你。",
+      "2的指数每选一种，都可以和3的指数的每一种取值配对。不同的指数对得到不同的因数，所以把两种指数各自的可选数量相乘。"
+    ],
+    "pre": [
+      [
+        "two-exponents",
+        "7"
+      ],
+      [
+        "three-exponents",
+        "4"
+      ]
+    ],
+    "priorReport": "reports/r11-d1/d1-dec11-hint10-routes0119-bbdfff50-independent-dual-candidate.json"
+  },
+  "0122": {
+    "query": "familyId=cyclicPosition&configuration=cyclicPosition&seed=1&generatorRevision=3",
+    "task": "COMP-19BC84EF",
+    "stem": "6 个座位按顺时针编号1到 6。从 2 号座位开始，每一步走到下一个座位，共走 31 步，停在哪个号？ 🔊",
+    "stage": "remainder",
+    "hints": [
+      "走完完整圈后，还剩几步？ 想想题干中哪条条件能帮助你。",
+      "先数清绕满整圈要走多少步。走完任意整圈都会回到原座位。用总步数除以整圈的步数，只保留余数，暂时不用找最后停在哪个座位。"
+    ],
+    "pre": [],
+    "priorReport": "reports/r11-d1/d1-dec11-hint10-routes0122-e2d514c7-independent-dual-candidate.json"
+  },
+  "0023": {
+    "query": "familyId=natural-coordinateDistance&configuration=natural-coordinateDistance&seed=1&generatorRevision=3",
+    "task": "COMP-F955DDAA",
+    "stem": "坐标平面中 A=(3,3)，B=(6,7)。从 A 到 B 的直线距离是多少？ 🔊",
+    "choices": [
+      "12",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "wrong": "7",
+    "right": "5",
+    "wrongText": "这次还没答对。你得到的是 7。先标出所求的两点或线段；检查方向、直角及图给长度，不用图上像素代替条件。",
+    "rightText": "答对了。可以比较解题路线，再试条件变化。",
+    "h1": "横坐标相差多少？",
+    "h2": "把横向距离和纵向距离相加，是先沿一条边横着走，再沿另一条边竖着走，得到的是折线长度。题目要的是两点之间的直线距离。把横、纵坐标差的绝对值当作直角三角形的两条直角边，用勾股定理求斜边。",
+    "controlH2": "纵坐标相差多少？",
+    "figure": {
+      "caption": "比较直线与网格距离",
+      "svgAccessibleName": "比较直线与网格距离",
+      "normalizedSVGMarkupSHA256": "ba3a9b544b30d642449a0d38504436d8b597f02c6502cbd489a460c677d57ad9",
+      "straightSegmentPath": "M230 120.55555555555556 L353.75 56.111111111111114",
+      "labels": [
+        "A(3,3)",
+        "B(6,7)"
+      ]
+    },
+    "priorReport": "reports/r11-d1/d1-dec11-hint06-0023-f3ce2ba1-independent-dual-candidate-coordinate-guard.json"
+  },
+  "0045": {
+    "query": "familyId=rotatingColors&configuration=rotatingColors&seed=1&generatorRevision=3",
+    "task": "COMP-3C31976D",
+    "stem": "圆环有 5 个等距位置，把其中 3 个涂红，其余涂蓝。没有固定起点，旋转后能完全重合的算同一种涂法；镜像本身不算相同，除非还能旋转重合。共有多少种涂法？ 🔊",
+    "choices": [
+      "1",
+      "10",
+      "2",
+      "3",
+      "5"
+    ],
+    "wrong": "10",
+    "right": "2",
+    "wrongText": "这次还没答对。你得到的是 10。检查顺序是否重要、旋转是否算同一种，再核对重复与遗漏。",
+    "rightText": "答对了。看看关键推理，再试条件变化。",
+    "h1": "旋转后相同的涂法如何计数？",
+    "h2": "从固定位置的涂法中挑一种作代表，只转动圆环，不翻面。把转动后能完全重合的涂法归为同一组。每组只留一个代表，再数共有几组。",
+    "controlH2": "暂时给每个位置编号，固定位置涂法有几种？",
+    "figure": {
+      "caption": "5 个位置：3 红、2 蓝",
+      "svgAccessibleName": "题目中的数学示意图",
+      "svgMarkupSHA256": "ac1fc688e17fa41c91494e64d1364469b72e3aa4e82f5b62f668b0023a8a6653",
+      "attributeSemantic": {
+        "role": "img",
+        "view": "0 0 285 190",
+        "nodes": [
+          "5 个位置：3 红、2 蓝"
+        ]
+      }
+    },
+    "priorReport": "reports/r11-d1/d1-dec11-hint06-0045-093d30b6-independent-dual-candidate-rotation-gating.json"
+  }
+}
