@@ -1,0 +1,137 @@
+{
+  "contract": "V12-MATH-04 / RC72 §16 exact originally omitted same-quantity endpoint only",
+  "case": "misconceptions-0002",
+  "design": {
+    "sourceLedger": "RC72_Muse_Test_Engineering_V1.0/ledgers/misconceptions-64.csv",
+    "csvRow1Based": 3,
+    "caseId": "misconceptions-0002",
+    "executionId": "misconceptions:0002:teaching_review",
+    "familyId": "natural-weighted",
+    "configurationId": "natural-weighted",
+    "seed": "1",
+    "generatorRevision": "5",
+    "scopeId": "main",
+    "pathNumber": "2",
+    "questionForDesign": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？",
+    "misconception": "把人数权重对调",
+    "wrongDerivation": "(3*3+11)/4",
+    "designedWrongAnswer": "5",
+    "predictedDiagnostic": "哪队对应1份、哪队对应3份？回到题干核对对象。",
+    "inputRoute": "not_representable_in_current_main_options",
+    "status": "NOT_RUN",
+    "retainedD1": {
+      "disposition": "SAME_CONFIGURATION_ACTUAL_MECHANISM_EQUIVALENT",
+      "review": "5不可选；0001实际H1/H2人数份、红队对应总分，实际图示支持对应；不是错5实测。",
+      "artifacts": {
+        "chromium": 15339560256,
+        "webkit": 15338454703
+      },
+      "nativeWrongSubmitted": false,
+      "fullOriginalContractPass": false,
+      "substituteReference": 1
+    }
+  },
+  "formal": "f055cf6b0389bdd1868bedb9d6650399d5035b24",
+  "scope": "Original literal main option availability and actually existing structurally same quantity endpoint only. No fabricated original option, no variant, no main record, no user data. Prior original authoritative evidence inherited.",
+  "actions": [
+    {
+      "observe": {
+        "node": "people-parts",
+        "text": "我的数量关系\n\n先保留原题图，再添加你确认的数量关系。\n\n选择另一个目标 / 修改已确认关系\n代表组共有多少人数份？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n重新建图收起，保留草稿",
+        "accessibility": "- heading \"我的数量关系\" [level=2]\n- paragraph: 先保留原题图，再添加你确认的数量关系。\n- group: 选择另一个目标 / 修改已确认关系\n- text: 代表组共有多少人数份？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "mainRecordCount": 0
+      }
+    },
+    {
+      "actualAction": "num",
+      "target": "4"
+    },
+    {
+      "observe": {
+        "node": "red-total",
+        "text": "我的数量关系\n\n\n代表组共有多少人数份？（你的确认）\n4 份\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n红队代表部分共得多少分？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "accessibility": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 代表组共有多少人数份？（你的确认） 4 份\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 红队代表部分共得多少分？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这一步与条件一致。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "mainRecordCount": 0
+      }
+    },
+    {
+      "actualAction": "num",
+      "target": "3"
+    },
+    {
+      "observe": {
+        "node": "blue-total",
+        "text": "我的数量关系\n\n\n代表组共有多少人数份？（你的确认）\n4 份\n红队代表部分共得多少分？（你的确认）\n3 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n蓝队代表部分共得多少分？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "accessibility": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 代表组共有多少人数份？（你的确认） 4 份 红队代表部分共得多少分？（你的确认） 3 分\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 蓝队代表部分共得多少分？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这一步与条件一致。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "mainRecordCount": 0
+      }
+    },
+    {
+      "actualAction": "num",
+      "target": "33"
+    },
+    {
+      "observe": {
+        "node": "target",
+        "text": "我的数量关系\n\n\n代表组共有多少人数份？（你的确认）\n4 份\n红队代表部分共得多少分？（你的确认）\n3 分\n蓝队代表部分共得多少分？（你的确认）\n33 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n合计总分再按人数均分，平均是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+        "accessibility": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 代表组共有多少人数份？（你的确认） 4 份 红队代表部分共得多少分？（你的确认） 3 分 蓝队代表部分共得多少分？（你的确认） 33 分\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 合计总分再按人数均分，平均是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这一步与条件一致。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "mainRecordCount": 0
+      }
+    },
+    {
+      "actualAction": "num",
+      "target": "5"
+    },
+    {
+      "observe": {
+        "node": "target",
+        "text": "我的数量关系\n\n\n代表组共有多少人数份？（你的确认）\n4 份\n红队代表部分共得多少分？（你的确认）\n3 分\n蓝队代表部分共得多少分？（你的确认）\n33 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n合计总分再按人数均分，平均是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "accessibility": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 代表组共有多少人数份？（你的确认） 4 份 红队代表部分共得多少分？（你的确认） 3 分 蓝队代表部分共得多少分？（你的确认） 33 分\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 合计总分再按人数均分，平均是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: \"5\"\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "mainRecordCount": 0
+      }
+    },
+    {
+      "actualAction": "choose",
+      "target": "给当前步骤一点提示"
+    },
+    {
+      "observe": {
+        "node": "target",
+        "text": "我的数量关系\n\n\n代表组共有多少人数份？（你的确认）\n4 份\n红队代表部分共得多少分？（你的确认）\n3 分\n蓝队代表部分共得多少分？（你的确认）\n33 分\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n合计总分再按人数均分，平均是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n合计总分再按人数均分，平均是多少？ 想想题干中哪条条件能帮助你。\n\n这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n\n重新建图收起，保留草稿",
+        "accessibility": "- heading \"我的数量关系\" [level=2]\n- figure \"已确认的量与条件依赖；尚未确认的量留空\":\n  - img \"已确认的量与条件依赖；尚未确认的量留空\": 代表组共有多少人数份？（你的确认） 4 份 红队代表部分共得多少分？（你的确认） 3 分 蓝队代表部分共得多少分？（你的确认） 33 分\n  - text: 已确认的量与条件依赖；尚未确认的量留空\n- group: 选择另一个目标 / 修改已确认关系\n- text: 合计总分再按人数均分，平均是多少？\n- textbox \"当前步骤作答\":\n  - /placeholder: 你的关系、算式或结果\n  - text: \"5\"\n- button \"确认这一步\"\n- button \"给当前步骤一点提示\"\n- button \"🔊 听当前目标\"\n- button \"暂停 / 继续朗读\"\n- button \"停止\"\n- status: 合计总分再按人数均分，平均是多少？ 想想题干中哪条条件能帮助你。\n- status: 这个数代表哪个量？把它代回当前使用的条件，再核对单位。\n- button \"重新建图\"\n- button \"收起，保留草稿\"",
+        "mainRecordCount": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "engineVersion": "26.0",
+  "actualLoadedIdentity": {
+    "fixture": "已加载 natural-weighted · natural-weighted · seed 1 · 生成版本 5 · COMP-30D489A8",
+    "QA": "ee77afd54313da9d74b879ebf174222386574602e111e011cb8e0c0a72e9c2c3",
+    "Runtime": "d6eec8826b2a755ce96b646f268051c9a5dd2cca68b239d72bbc82dfb5057bc1"
+  },
+  "stem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？ 🔊",
+  "actualMainOptions": [
+    "14",
+    "9",
+    "8",
+    "16",
+    "7"
+  ],
+  "result": "NORMAL_ORIGINAL_BROWSER_SCOPE_COMPLETE",
+  "endedUTC": "2026-12-12T04:08:58.952836+00:00",
+  "adjudication": {
+    "specificNewEvidence": "Current normal structured UI really accepts typed original wrong number 5 at the exact same average quantity, rejects it and separately exposes generic in-context help. Original literal main no 5 and no submission. Native feedback does not specifically diagnose swapped team weights; already-visible confirmed red3 and blue33 diagram gives context, not a new diagnostic. Endpoint necessarily has correct group subtotals, so it cannot represent a learner freely swapping the weights; do not label it as literal main or a definite defect on the unavailable original main.",
+    "arithmetic": {
+      "correct": "(1*3+3*11)/4=9",
+      "originalMisconception": "(3*3+1*11)/4=5"
+    },
+    "mainOptionRestrictionStillActual": true,
+    "correctMainNotRepeated": true,
+    "noThirdPartyHistory": true,
+    "countsForEntireOriginalContract": false,
+    "rawBytes": 11628,
+    "rawSHA256": "26ab352a27c829caf7aa02114983551ecf5d3e660710eea3e435e62b238fb03c",
+    "rawTraceGzipBase64": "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"
+  }
+}
