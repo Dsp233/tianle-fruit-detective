@@ -12,7 +12,7 @@ const scriptHash = '62e8fc6baa23b30fb0cecf487394fe6df84012c097491db4cfebbfbd7bbc
 const host = 'http://127.0.0.1:8431';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const now = () => new Date().toISOString();
-const scenarios = { chromium: ['h0004', 'h0059'], webkit: ['h0059'] };
+const scenarios = { webkit: ['h0059'] };
 fs.mkdirSync('d2-records', {recursive:true});
 
 async function trial(browser, engine, id, mode) {
@@ -34,11 +34,20 @@ async function trial(browser, engine, id, mode) {
     const url = host+'/qa/?'+c.query;
     const doc = reload ? await page.reload({waitUntil:'domcontentloaded'}) : await page.goto(url,{waitUntil:'domcontentloaded'});
     const wire = await packet;
-    const bytes = await wire.body();
-    const identity = {url:doc.url(),entryStatus:doc.status(),entry:hash(await doc.body()),moduleStatus:wire.status(),
+    // Reload can yield a validated cached response with no body in WebKit.
+    // Verify the exact original URL bytes with an unconditional HTTP request in that case.
+    async function verifiedBytes(response) {
+      if (response.status() === 200) return response.body();
+      assert.equal(response.status(),304);
+      const independent = await ctx.request.get(response.url());
+      assert.equal(independent.status(),200);
+      return independent.body();
+    }
+    const bytes = await verifiedBytes(wire);
+    const identity = {url:doc.url(),entryStatus:doc.status(),entry:hash(await verifiedBytes(doc)),moduleStatus:wire.status(),
       module:hash(bytes),script:hash(gunzipSync(Buffer.from(JSON.parse(bytes).gz,'base64')))};
     rec.documents.push(identity);
-    assert.equal(identity.entryStatus,200);assert.equal(identity.moduleStatus,200);
+    assert.ok([200,304].includes(identity.entryStatus));assert.ok([200,304].includes(identity.moduleStatus));
     assert.equal(identity.entry,entryHash);assert.equal(identity.module,moduleHash);assert.equal(identity.script,scriptHash);
     await input.waitFor({timeout:55000});
     identity.stem = (await page.locator('.task-title:visible').innerText()).trim();
@@ -148,6 +157,7 @@ async function trial(browser, engine, id, mode) {
 }
 (async()=>{
   for(const [engine,type] of Object.entries({chromium,webkit})){
+    if (!scenarios[engine]) continue;
     const browser=await type.launch();
     try {for(const id of scenarios[engine]) await trial(browser,engine,id,'hints');}
     finally {await browser.close();}
