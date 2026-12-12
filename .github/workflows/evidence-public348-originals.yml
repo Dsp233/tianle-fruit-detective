@@ -1,0 +1,36 @@
+name: AMC8 public 348 original 0034 and 0050
+on:
+  push:
+    branches:
+      - 'evidence/public348-original-0034-0050-dec12'
+    paths:
+      - '.github/workflows/evidence-public348-originals.yml'
+      - 'tools/evidence-public348/**'
+permissions:
+  contents: read
+jobs:
+  public-originals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/evidence-public348
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install two browser engines
+        run: |
+          npm install --prefix "$RUNNER_TEMP/public348" --no-audit --no-fund playwright@1.57.0
+          "$RUNNER_TEMP/public348/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Verify four isolated public structured-target paths
+        run: NODE_PATH="$RUNNER_TEMP/public348/node_modules" node tools/evidence-public348/public.cjs
+      - name: Preserve original browser records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public348-original-0034-0050-dual
+          path: public348-evidence/
+          if-no-files-found: error
+          retention-days: 90

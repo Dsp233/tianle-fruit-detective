@@ -1,0 +1,92 @@
+[
+  {
+    "id": "0034",
+    "task": "COMP-7874A589",
+    "query": "familyId=chartAverage&configuration=chartAverage&seed=1&generatorRevision=3",
+    "question": "题中人数：得 2 分的有 5 人；得 4 分的有 5 人；得 6 分的有 2 人。",
+    "math": {
+      "counts": [
+        5,
+        5,
+        2
+      ]
+    },
+    "recipe": {
+      "engine": 3,
+      "familyId": "chartAverage",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "pre": [
+      [
+        "count",
+        "12"
+      ],
+      [
+        "score-total",
+        "42"
+      ]
+    ],
+    "choices": [
+      "9/4",
+      "7/2",
+      "7/3",
+      "4",
+      "3"
+    ],
+    "wrong": "14",
+    "right": "7/2",
+    "feedback": "分数有几档，不等于一共有几人。检查分母是不是把分数的档数当成了人数。",
+    "h1": "按全体人数平均，结果是多少？ 想想题干中哪条条件能帮助你。",
+    "h2": "用每档分数乘对应的人数，把各档得分相加。再把每档的人数加起来，所得的总人数才是分母。"
+  },
+  {
+    "id": "0050",
+    "task": "COMP-EBB48BFA",
+    "query": "familyId=rule-weighted-mean&configuration=weighted-total%3Aweighted-mean&seed=1&generatorRevision=3",
+    "question": "甲、乙两队人数之比是 1:3。甲队每人得 7 分，乙队每人得 16 分。所有队员的平均分是多少？",
+    "math": {
+      "ruleVersion": 1,
+      "variant": "weighted-mean",
+      "context": "teams",
+      "params": {
+        "a": 1,
+        "b": 3,
+        "low": 7,
+        "high": 16
+      }
+    },
+    "recipe": {
+      "engine": 3,
+      "familyId": "rule-weighted-mean",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "pre": [
+      [
+        "count-parts",
+        "4"
+      ],
+      [
+        "A-score",
+        "7"
+      ],
+      [
+        "B-score",
+        "48"
+      ]
+    ],
+    "choices": [
+      "27/2",
+      "11",
+      "14",
+      "55/4",
+      "23/2"
+    ],
+    "wrong": "37/4",
+    "right": "55/4",
+    "feedback": "甲队的人数份要和甲队的每人分数配在一起，乙队也一样。检查有没有把两队的人数份用反。",
+    "h1": "按人数平均，结果是多少？ 想想题干中哪条条件能帮助你。",
+    "h2": "把甲队人数份乘甲队的每人分数，用同样办法算乙队。把两队的总分相加，再除以两队合计的人数份。"
+  }
+]
