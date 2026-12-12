@@ -179,7 +179,16 @@ def check_joint():
  print(json.dumps(receipt,ensure_ascii=False))
 
 if '--joint' in sys.argv:
- check_joint()
+ sys.path.insert(0,str(R/'tools'))
+ from g1_integrated_reading_verify import integrated,verify as verify_integrated
+ if integrated(R):
+  receipt=verify_integrated(R)
+  out=Path(os.getenv('READING_EVIDENCE_DIR',R/'reading-quality/evidence'))
+  out.mkdir(parents=True,exist_ok=True)
+  (out/'joint-static.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+  print(json.dumps({k:v for k,v in receipt.items() if k!='files'},ensure_ascii=False))
+ else:
+  check_joint()
  sys.exit(0)
 
 a=cfg(old('index.html'));b=cfg(new('index.html'))

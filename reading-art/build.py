@@ -208,6 +208,10 @@ def edit_language(data, runtime):
     return runtime
 
 def build(partial=False, verify=False, *, staged_root=None):
+    if verify and staged_root is None:
+        from g1_integrated_reading_verify import integrated, verify as verify_integrated
+        if integrated(ROOT):
+            return verify_integrated(ROOT)
     output = ROOT
     read_baseline = baseline
     if staged_root is not None:

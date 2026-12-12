@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 import re
 import time
 import subprocess
+import sys
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -99,7 +100,7 @@ def load_reading(root, artwork=None):
     return identity,baseline
 
 
-def load_contract(root):
+def load_contract(root, *, allow_repair_detection=False):
     manifest_bytes = (root / MANIFEST).read_bytes()
     manifest = json.loads(manifest_bytes)
     revision = manifest['deliveryRevision']
@@ -113,6 +114,17 @@ def load_contract(root):
             or manifest.get('sourceCommit') != allowlist['source']
             or manifest.get('w1ArtifactId') != allowlist['artifactId']):
         raise ValueError('W1 manifest does not identify the selected candidate')
+    sys.path.insert(0, str(root / 'tools'))
+    from g1_integrated_reading_verify import integrated, verify as verify_integrated
+    if integrated(root):
+        verified = verify_integrated(root)
+        if verified['repairTrial']:
+            if allow_repair_detection:
+                # Local Q0 preflight may identify a harness-only trial, but it
+                # must never emit a production revision or authorize a receipt.
+                return 'RC79-G1-INTEGRATED-REPAIR-TRIAL', {}
+            raise ValueError('Repair trial cannot authorize public verification')
+        return 'RC79-W1-ILLUSTRATION', verified['files']
     q0 = load_q0(root, manifest)
     artwork = load_art(root)
     reading, reading_baseline = load_reading(root, artwork)
@@ -180,11 +192,12 @@ def verify_live(rows, receipt, revision):
         for _ in range(40):
             if matches((MANIFEST, rows[MANIFEST])):
                 failures = [name for name, ok in zip(rows, pool.map(matches, rows.items())) if not ok]
-                if not failures:
+                if not failures and ('amc8-g1-release.json' not in rows or matches(('amc8-g1-release.json', rows['amc8-g1-release.json']))):
                     receipt.parent.mkdir(parents=True, exist_ok=True)
                     receipt.write_text(json.dumps({
                         'status': 'PUBLIC_ART_BYTES_VERIFIED' if revision == 'RC79-W1-ILLUSTRATION' else 'PUBLIC_READING_BYTES_VERIFIED' if revision == 'RC79-W1-LANGUAGE' else 'PUBLIC_Q0_BYTES_VERIFIED' if revision == 'RC79-Q0' else 'PUBLIC_W1_BYTES_VERIFIED', 'testedCommit': commit,
                         'runId': os.environ['GITHUB_RUN_ID'], 'sha256': rows,
+                        'verificationContract': 'G1_INTEGRATED_EXACT_TREE' if 'amc8-g1-release.json' in rows else 'HISTORICAL_W1',
                     }, indent=2) + '\n')
                     return
                 print('Mismatched paths:', ', '.join(failures), flush=True)
@@ -197,7 +210,7 @@ def main():
     parser.add_argument('--detect', action='store_true')
     parser.add_argument('--receipt', type=Path)
     args = parser.parse_args()
-    revision, rows = load_contract(Path.cwd())
+    revision, rows = load_contract(Path.cwd(), allow_repair_detection=args.detect)
     if args.detect:
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             print(f'revision={revision}', file=output)
