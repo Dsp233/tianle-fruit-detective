@@ -1,0 +1,238 @@
+{
+  "engine": "chromium",
+  "case": "RC70 §8.3 scoped whole/unit; RC72 N04 FB03 original transfer-0142 only",
+  "rowSHA256": "3c37df43e09b4add42c2607f1d2cf91b9367af9cb2cf3ce0c8f1464fd1bfde7d",
+  "formal": "f055cf6b0389bdd1868bedb9d6650399d5035b24",
+  "tree": "cda6a27cb51f7a204840697829a09678645d9411",
+  "recipe": {
+    "familyId": "rule-fraction-reverse",
+    "configuration": "fraction-wholes:fraction-reverse",
+    "seed": 1,
+    "generatorRevision": 3
+  },
+  "scope": "standalone second-fraction-of-first-use variant, new whole vs original post-first remainder",
+  "boundary": "Native app with immutable formal #348 byte-pinned local HTTP, independent isolated synthetic study account for each browser. No old main submission, no asset modification, no prior #348 public regression re-run, no candidate; checked actual actions, UI, accessible tree and read-only state identity.",
+  "started": "2026-12-12T04:08:11.348471+00:00",
+  "errors": [],
+  "version": "153.0.8010.0",
+  "actualEntrySHA256": "ee77afd54313da9d74b879ebf174222386574602e111e011cb8e0c0a72e9c2c3",
+  "actualAssetSHA256": "d6eec8826b2a755ce96b646f268051c9a5dd2cca68b239d72bbc82dfb5057bc1",
+  "mainStem": "一批手工纸，第一次用掉最初总数的 1/4，第二次用掉剩下纸张的 1/4，最后剩 63 张。最初有多少张？ 🔊",
+  "mainFigures": [],
+  "variationStem": "沿用原来的 112 张。第一次仍用掉原量的 1/4，第二次改为用掉“第一次用掉的量”的 1/4。最后剩多少张？ 🔊",
+  "variationColdAx": "- group:\n  - text: 条件变了，还能用原来的办法吗？\n  - paragraph:\n    - text: 沿用原来的 112 张。第一次仍用掉原量的 1/4，第二次改为用掉“第一次用掉的量”的 1/4。最后剩多少张？\n    - button \"朗读变式\": 🔊\n  - button \"提示\"\n  - button \"选择我的工具 / 写数量关系\"\n  - button \"自己画一张关系草图\"\n  - paragraph: 填写精确值；未要求近似时不把四舍五入当成相等。\n  - text: 答案\n  - textbox \"答案\":\n    - /placeholder: 精确值，可填分数或算式\n  - button \"检查变式\"",
+  "variationColdFigures": [],
+  "oracleFromActualQuestion": {
+    "mainStartingAmount": "112",
+    "firstUsed": "28",
+    "firstRemaining": "84",
+    "newSecondWhole": "28",
+    "wrongUsingMainSecondWhole": "63",
+    "correctRemaining": "77",
+    "unit": "张"
+  },
+  "before": {
+    "taskId": "COMP-1FAD19E0",
+    "recipe": {
+      "engine": 3,
+      "familyId": "rule-fraction-reverse",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "mode": "independent",
+    "variation": {
+      "scope": "variation:second-fraction-of-first-use",
+      "goal": {
+        "id": "rule-fraction-reverse:variation:remaining-amount",
+        "name": "remaining-amount",
+        "unit": "张",
+        "quantityId": "target",
+        "questionText": "沿用原来的 112 张。第一次仍用掉原量的 1/4，第二次改为用掉“第一次用掉的量”的 1/4。最后剩多少张？"
+      },
+      "raw": "",
+      "status": "editing",
+      "model": "changing-wholes",
+      "result": null,
+      "reveals": []
+    },
+    "main": {
+      "scope": "main",
+      "goal": {
+        "id": "rule-fraction-reverse:main:target",
+        "quantityId": "target",
+        "questionText": "一批手工纸，第一次用掉最初总数的 1/4，第二次用掉剩下纸张的 1/4，最后剩 63 张。最初有多少张？",
+        "unit": ""
+      },
+      "raw": "",
+      "status": "editing",
+      "hints": [],
+      "attempts": 0
+    },
+    "attempts": []
+  },
+  "priorValueWrong": {
+    "input": "63",
+    "feedback": "这次还没答对。条件已经改变。每个分数指的是哪一个整体？画出每次变化前后的整体，再代回剩余量。",
+    "status": "needs_revision",
+    "ax": "- status: 这次还没答对。条件已经改变。每个分数指的是哪一个整体？画出每次变化前后的整体，再代回剩余量。",
+    "state": {
+      "taskId": "COMP-1FAD19E0",
+      "recipe": {
+        "engine": 3,
+        "familyId": "rule-fraction-reverse",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "mode": "independent",
+      "variation": {
+        "scope": "variation:second-fraction-of-first-use",
+        "goal": {
+          "id": "rule-fraction-reverse:variation:remaining-amount",
+          "name": "remaining-amount",
+          "unit": "张",
+          "quantityId": "target",
+          "questionText": "沿用原来的 112 张。第一次仍用掉原量的 1/4，第二次改为用掉“第一次用掉的量”的 1/4。最后剩多少张？"
+        },
+        "raw": "63",
+        "status": "incorrect",
+        "model": "changing-wholes",
+        "result": {
+          "ok": false,
+          "status": "needs_revision",
+          "text": "条件已经改变。每个分数指的是哪一个整体？画出每次变化前后的整体，再代回剩余量。",
+          "scopeId": "variation:second-fraction-of-first-use",
+          "goalId": "rule-fraction-reverse:variation:remaining-amount",
+          "input": "63",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A03\\\"],\\\"family\\\":\\\"rule-fraction-reverse\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"fraction-reverse\\\",\\\"params\\\":{\\\"d1\\\":4,\\\"d2\\\":4,\\\"left\\\":63},\\\"quantityDomain\\\":\\\"count-items\\\"}}\",\"variation\":\"second-fraction-of-first-use\"}"
+        },
+        "reveals": []
+      },
+      "main": {
+        "scope": "main",
+        "goal": {
+          "id": "rule-fraction-reverse:main:target",
+          "quantityId": "target",
+          "questionText": "一批手工纸，第一次用掉最初总数的 1/4，第二次用掉剩下纸张的 1/4，最后剩 63 张。最初有多少张？",
+          "unit": ""
+        },
+        "raw": "",
+        "status": "editing",
+        "hints": [],
+        "attempts": 0
+      },
+      "attempts": [
+        {
+          "input": "63",
+          "scope": "variation:second-fraction-of-first-use",
+          "goal": "rule-fraction-reverse:variation:remaining-amount",
+          "correct": false,
+          "independent": true,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797048492409:COMP-1FAD19E0\",\"variation:second-fraction-of-first-use\",1,\"63\",0]"
+        }
+      ]
+    }
+  },
+  "H1": "第二次用量的整体改成第一次用掉的量，先画出这个量在原量中的位置。",
+  "variationH1Figures": [
+    {
+      "innerText": "最初：112 张\n用\n留\n留\n留\n第一次的整体是最初全部\n第二次整体：第一次用掉\n用\n留\n留\n留\n用掉这个整体的 1/4\n\n最后剩 ? 张\n\n第二次分数的整体用括号标出",
+      "ax": "- figure \"第二次分数的整体用括号标出\":\n  - text: 最初：112 张 用 留 留 留 第一次的整体是最初全部 第二次整体：第一次用掉 用 留 留 留 用掉这个整体的 1/4\n  - paragraph: 最后剩 ? 张\n  - text: 第二次分数的整体用括号标出"
+    }
+  ],
+  "H2": "先求第一次的用量，再把第二次分数乘这个用量，最后从最初总数中扣两次实际用量。",
+  "variationH2Figures": [
+    {
+      "innerText": "最初：112 张\n用\n留\n留\n留\n第一次的整体是最初全部\n第二次整体：第一次用掉\n用\n留\n留\n留\n用掉这个整体的 1/4\n\n最后剩 ? 张\n\n第二次分数的整体用括号标出",
+      "ax": "- figure \"第二次分数的整体用括号标出\":\n  - text: 最初：112 张 用 留 留 留 第一次的整体是最初全部 第二次整体：第一次用掉 用 留 留 留 用掉这个整体的 1/4\n  - paragraph: 最后剩 ? 张\n  - text: 第二次分数的整体用括号标出"
+    }
+  ],
+  "correctNewTarget": {
+    "input": "77",
+    "feedback": "✓ 变式答案正确。",
+    "status": "correct",
+    "ax": "- status: ✓ 变式答案正确。",
+    "state": {
+      "taskId": "COMP-1FAD19E0",
+      "recipe": {
+        "engine": 3,
+        "familyId": "rule-fraction-reverse",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "mode": "independent",
+      "variation": {
+        "scope": "variation:second-fraction-of-first-use",
+        "goal": {
+          "id": "rule-fraction-reverse:variation:remaining-amount",
+          "name": "remaining-amount",
+          "unit": "张",
+          "quantityId": "target",
+          "questionText": "沿用原来的 112 张。第一次仍用掉原量的 1/4，第二次改为用掉“第一次用掉的量”的 1/4。最后剩多少张？"
+        },
+        "raw": "77",
+        "status": "correct",
+        "model": "changing-wholes",
+        "result": {
+          "ok": true,
+          "status": "correct",
+          "text": "变式答案正确。",
+          "scopeId": "variation:second-fraction-of-first-use",
+          "goalId": "rule-fraction-reverse:variation:remaining-amount",
+          "input": "77",
+          "variationSignature": "{\"main\":\"{\\\"engine\\\":1,\\\"topicIds\\\":[\\\"A03\\\"],\\\"family\\\":\\\"rule-fraction-reverse\\\",\\\"math\\\":{\\\"ruleVersion\\\":1,\\\"variant\\\":\\\"fraction-reverse\\\",\\\"params\\\":{\\\"d1\\\":4,\\\"d2\\\":4,\\\"left\\\":63},\\\"quantityDomain\\\":\\\"count-items\\\"}}\",\"variation\":\"second-fraction-of-first-use\"}"
+        },
+        "reveals": [
+          "variation-h1",
+          "variation-h2"
+        ]
+      },
+      "main": {
+        "scope": "main",
+        "goal": {
+          "id": "rule-fraction-reverse:main:target",
+          "quantityId": "target",
+          "questionText": "一批手工纸，第一次用掉最初总数的 1/4，第二次用掉剩下纸张的 1/4，最后剩 63 张。最初有多少张？",
+          "unit": ""
+        },
+        "raw": "",
+        "status": "editing",
+        "hints": [],
+        "attempts": 0
+      },
+      "attempts": [
+        {
+          "input": "63",
+          "scope": "variation:second-fraction-of-first-use",
+          "goal": "rule-fraction-reverse:variation:remaining-amount",
+          "correct": false,
+          "independent": true,
+          "hinted": false,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797048492409:COMP-1FAD19E0\",\"variation:second-fraction-of-first-use\",1,\"63\",0]"
+        },
+        {
+          "input": "77",
+          "scope": "variation:second-fraction-of-first-use",
+          "goal": "rule-fraction-reverse:variation:remaining-amount",
+          "correct": true,
+          "independent": false,
+          "hinted": true,
+          "priorMainSolution": false,
+          "key": "[\"qa-1797048492409:COMP-1FAD19E0\",\"variation:second-fraction-of-first-use\",2,\"77\",0]"
+        }
+      ]
+    }
+  },
+  "observedChecks": {
+    "newPromptSeparatesFirstUseFromRemaining": true,
+    "H2UsesFirstUseAsWhole": true,
+    "immediateNamesNewWhole": false,
+    "fallsBackWithoutAssertingOldRemainingIsCorrect": true,
+    "figureAndAXExposeSecondWhole": true,
+    "noNumericFinalLeak": true
+  },
+  "verdict": "VARIATION_CHANGED_WHOLE_SAME_SCOPE_WRONG_THEN_CORRECT_OBSERVED",
+  "end": "2026-12-12T04:08:13.451468+00:00"
+}
