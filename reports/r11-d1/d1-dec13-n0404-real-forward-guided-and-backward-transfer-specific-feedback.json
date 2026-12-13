@@ -1,0 +1,677 @@
+{
+  "originalScope": [
+    "R09",
+    "V12-MATH-10",
+    "N04 adjacent evidence only"
+  ],
+  "skill": "N04.04",
+  "model": "GPT-6.2 Sol",
+  "effort": "Max",
+  "executionLane": "D1 native",
+  "wholeContractDelta": 0,
+  "source": "Actual learner interaction via https://dsp233.github.io/tianle-fruit-detective/index.html#math normal knowledge; isolated synthetic learner profile; no author solution substitution.",
+  "D": {
+    "rawSHA256": "1e7bcd569509943f4853cf3cb7b1a9bf157881c36508450a505740ccf3b0dc6a",
+    "wire": {
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "7d8f908a2b8de88c7cdad5a3cdd2b59e21042a69"
+      },
+      "onWireRootSHA256": "dad01d4153600268482bbda22ea22cd27b941a2189e046c9a21d7e3fb57ef4b4",
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "7d8f908a2b8de88c7cdad5a3cdd2b59e21042a69"
+      }
+    },
+    "actualFrames": [
+      {
+        "id": "D-N04-04-1",
+        "view": "学 · 另一道例子\n\n星期\n← 返回\n从星期六作为第0天，经过1天，到哪一天？\n← 上一步\n下一步 →\n▶ 连续看\n↩ 回放\n第0/2步\n星期\n\n起点今天是星期六，已过 0 天：0整轮＋0天。\n\n星期一\n星期二\n星期三\n星期四\n星期五\n星期六\n星期日\n0/1\n已经过的天数\n过1天\n实际走完一整轮7天\n↩ 撤回\n星期一\n星期二\n星期三\n星期四\n星期五\n星期六\n星期日\n这是另一道例子。一起观察对象怎么改变。\n🔊 听例题\n🔊 听这一步\n🔊 听当前状态\n家长说明"
+      },
+      {
+        "id": "D-N04-04-1",
+        "view": "学 · 另一道例子\n\n星期\n← 返回\n从星期六作为第0天，经过1天，到哪一天？\n← 上一步\n下一步 →\n▶ 连续看\n↩ 回放\n第1/2步\n星期\n\n起点今天是星期六，已过 1 天：0整轮＋1天。\n\n星期一\n星期二\n星期三\n星期四\n星期五\n星期六\n星期日\n1/1\n已经过的天数\n过1天\n实际走完一整轮7天\n↩ 撤回\n剩余第1段\n过1天 星期日\n星期一\n星期二\n星期三\n星期四\n星期五\n星期六\n星期日\n观察当前对象和前一步之间的变化，再核对题目条件。\n🔊 听例题\n🔊 听这一步\n🔊 听当前状态\n家长说明"
+      },
+      {
+        "id": "D-N04-04-1",
+        "view": "学 · 另一道例子\n\n星期\n← 返回\n从星期六作为第0天，经过1天，到哪一天？\n← 上一步\n下一步 →\n▶ 连续看\n↩ 回放\n第2/2步\n星期\n\n起点今天是星期六，已过 1 天：0整轮＋1天。\n\n星期一\n星期二\n星期三\n星期四\n星期五\n星期六\n星期日\n1/1\n已经过的天数\n过1天\n实际走完一整轮7天\n↩ 撤回\n剩余第1段\n过1天 星期日\n星期一\n星期二\n星期三\n星期四\n星期五\n星期六\n星期日\n“经过天数”从第0天计，不把起点算成已过1天。\n🔊 听例题\n🔊 听这一步\n🔊 听当前状态\n轮到我动手 →\n家长说明"
+      }
+    ],
+    "verdict": "Native Saturday as today=0, Sunday at next physical step; choose after move, no grades or defect."
+  },
+  "O": {
+    "rawSHA256": "722d47d4ab365196fd417de262fb9e1a8bfa13c64c94009b26a1bb94269a2632",
+    "wire": {
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "7d8f908a2b8de88c7cdad5a3cdd2b59e21042a69"
+      },
+      "onWireRootSHA256": "dad01d4153600268482bbda22ea22cd27b941a2189e046c9a21d7e3fb57ef4b4",
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "545079be93925645ed2c31343024be72aea22654"
+      }
+    },
+    "oldActualBytes": "#396 and #397 have identical normal player bytes; marker updates after learner work do not change the captured served-byte identity.",
+    "runLibrary": "libfile_074804298ce881919d6770994fc65c6f",
+    "wrong": {
+      "task": {
+        "id": "O-N04-04-1",
+        "v": 37,
+        "mode": "cycleLab",
+        "kind": "weekday",
+        "start": 0,
+        "target": 10,
+        "direction": null,
+        "prompt": "今天星期一。0天就在星期一，每走一步才过1天。实际走整周和余天，选择过10天的星期。"
+      },
+      "status": [
+        "- img \"周期7，当前星期四，周期第4位\": 星期一 星期二 星期三 星期四 星期五 星期六 星期日 10/10 已经过的天数",
+        "- status: 这张依据卡不能说明你的做法，再看一遍题目。"
+      ],
+      "history": {
+        "submissions": 1,
+        "legacyExposure": false,
+        "modelViewed": false,
+        "hintEvents": [],
+        "displayOrders": {
+          "reason": [
+            "O-N04-04-1:v37:reason:1",
+            "O-N04-04-1:v37:reason:2",
+            "O-N04-04-1:v37:reason:0"
+          ]
+        },
+        "teachingExposure": [],
+        "motionPrediction": null,
+        "priorMotionExposure": [],
+        "unverifiedMotionPrediction": null,
+        "viewedAt": 1797143024352,
+        "jointSignature": null,
+        "priorNativeExposure": false,
+        "priorJointExposure": [],
+        "firstPrediction": null
+      },
+      "visibleRelevant": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "过1天",
+          {
+            "action": "cycleAdvance"
+          },
+          true,
+          null
+        ],
+        [
+          "实际走完一整轮7天",
+          {
+            "action": "cycleRound"
+          },
+          true,
+          null
+        ],
+        [
+          "星期一",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "星期二",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "星期三",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "星期四",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "星期五",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "星期六",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "星期日",
+          {
+            "action": "cycleChoice",
+            "value": "6"
+          },
+          false,
+          null
+        ],
+        [
+          "今天要算已经过1天",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-04-1:v37:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "完整一周要移动8天",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-04-1:v37:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "今天是0天，第一步才过1天",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-04-1:v37:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    "right": {
+      "task": {
+        "id": "O-N04-04-1",
+        "v": 37,
+        "mode": "cycleLab",
+        "kind": "weekday",
+        "start": 0,
+        "target": 10,
+        "direction": null,
+        "prompt": "今天星期一。0天就在星期一，每走一步才过1天。实际走整周和余天，选择过10天的星期。"
+      },
+      "status": [
+        "- img \"周期7，当前星期四，周期第4位\": 星期一 星期二 星期三 星期四 星期五 星期六 星期日 10/10 已经过的天数",
+        "- status: 答对了！过7天回到星期一，再过3天是星期四。"
+      ],
+      "history": {
+        "submissions": 2,
+        "legacyExposure": false,
+        "modelViewed": false,
+        "hintEvents": [],
+        "displayOrders": {
+          "reason": [
+            "O-N04-04-1:v37:reason:1",
+            "O-N04-04-1:v37:reason:2",
+            "O-N04-04-1:v37:reason:0"
+          ]
+        },
+        "teachingExposure": [],
+        "motionPrediction": null,
+        "priorMotionExposure": [],
+        "unverifiedMotionPrediction": null,
+        "viewedAt": 1797143024352,
+        "jointSignature": null,
+        "priorNativeExposure": false,
+        "priorJointExposure": [],
+        "firstPrediction": null
+      },
+      "visibleRelevant": [
+        [
+          "过1天",
+          {
+            "action": "cycleAdvance"
+          },
+          true,
+          null
+        ],
+        [
+          "实际走完一整轮7天",
+          {
+            "action": "cycleRound"
+          },
+          true,
+          null
+        ],
+        [
+          "星期一",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "星期二",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "星期三",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "星期四",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "星期五",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "星期六",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "星期日",
+          {
+            "action": "cycleChoice",
+            "value": "6"
+          },
+          false,
+          null
+        ],
+        [
+          "今天要算已经过1天",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-04-1:v37:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "完整一周要移动8天",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-04-1:v37:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "今天是0天，第一步才过1天",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-04-1:v37:reason:0"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    "records": [
+      {
+        "correctness": "incorrect",
+        "probeId": "O-N04-04-1",
+        "first": null,
+        "work": null,
+        "prediction": null,
+        "used": null,
+        "option": null
+      },
+      {
+        "correctness": "correct",
+        "probeId": "O-N04-04-1",
+        "first": null,
+        "work": null,
+        "prediction": null,
+        "used": null,
+        "option": null
+      }
+    ],
+    "actualMath": "Monday today=0; one native 7-day round remains Monday, three extra days arrive Thursday. Same physical board and choice Thursday across both native submits. Only wrong today-is-already-one-day reason gets generic feedback.",
+    "cueScope": "O-N04-04-1 v37, exact starts-at-one authored reason selected; today still has zero elapsed days, first actual step is day 1; after full week count only remaining. Preserve current valid explanation/grade and all choices/records. No answer leak."
+  },
+  "T": {
+    "rawSHA256": "a1876816cb8a10f4bac02ac6a2cf8026108a52266cc725f57982e10bb53659c5",
+    "rawZipSHA256": "122c0ae25422f016c2c41952faeb6ea859a4de933425940c3f159bf6aa77c256",
+    "wire": {
+      "markerBefore": {
+        "mode": "release",
+        "sourceSha": "545079be93925645ed2c31343024be72aea22654"
+      },
+      "onWireRootSHA256": "e9ffc5958a0558315bda85885ea547dddaba209b9c22a9791e26ef6bc3ad95f4",
+      "markerAfter": {
+        "mode": "release",
+        "sourceSha": "545079be93925645ed2c31343024be72aea22654"
+      }
+    },
+    "wrong": {
+      "task": {
+        "id": "T-N04-04-1",
+        "v": 75,
+        "kind": "weekday",
+        "start": 1,
+        "target": 9,
+        "direction": -1,
+        "context": "向过去倒数",
+        "prompt": "今天星期二记作0天。实际往前倒数9天，判断那天是星期几。"
+      },
+      "status": [
+        "- img \"周期7，当前星期日，周期第7位\": 星期一 星期二 星期三 星期四 星期五 星期六 星期日 9/9 已经倒数的天数",
+        "- status: 按题目起点实际走到指定计数；第k项从第1项之前起数，过k天从今天0天起走，一基序号余0停末位，零基编号余0回编号0。"
+      ],
+      "history": {
+        "submissions": 1,
+        "legacyExposure": false,
+        "modelViewed": false,
+        "hintEvents": [],
+        "displayOrders": {},
+        "firstPrediction": null,
+        "motionPrediction": null,
+        "viewedAt": 1797143209945
+      },
+      "visibleRelevant": [
+        [
+          "检查当前操作 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "倒数1天",
+          {
+            "action": "cycleAdvance"
+          },
+          true,
+          null
+        ],
+        [
+          "实际倒走一整轮7天",
+          {
+            "action": "cycleRound"
+          },
+          true,
+          null
+        ],
+        [
+          "星期一",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "星期二",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "星期三",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "星期四",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "星期五",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "星期六",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "星期日",
+          {
+            "action": "cycleChoice",
+            "value": "6"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    "right": {
+      "task": {
+        "id": "T-N04-04-1",
+        "v": 75,
+        "kind": "weekday",
+        "start": 1,
+        "target": 9,
+        "direction": -1,
+        "context": "向过去倒数",
+        "prompt": "今天星期二记作0天。实际往前倒数9天，判断那天是星期几。"
+      },
+      "status": [
+        "- img \"周期7，当前星期日，周期第7位\": 星期一 星期二 星期三 星期四 星期五 星期六 星期日 9/9 已经倒数的天数",
+        "- status: 答对了！倒数7天仍星期二，再倒数2天到星期日；负位移不能仍顺向走。"
+      ],
+      "history": {
+        "submissions": 2,
+        "legacyExposure": false,
+        "modelViewed": false,
+        "hintEvents": [],
+        "displayOrders": {},
+        "firstPrediction": null,
+        "motionPrediction": null,
+        "viewedAt": 1797143209945
+      },
+      "visibleRelevant": [
+        [
+          "倒数1天",
+          {
+            "action": "cycleAdvance"
+          },
+          true,
+          null
+        ],
+        [
+          "实际倒走一整轮7天",
+          {
+            "action": "cycleRound"
+          },
+          true,
+          null
+        ],
+        [
+          "星期一",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "星期二",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "星期三",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "星期四",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "星期五",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "星期六",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "星期日",
+          {
+            "action": "cycleChoice",
+            "value": "6"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    "records": [
+      {
+        "correctness": "incorrect",
+        "probeId": "T-N04-04-1",
+        "first": null,
+        "work": null,
+        "prediction": null,
+        "used": null,
+        "option": null
+      },
+      {
+        "correctness": "correct",
+        "probeId": "T-N04-04-1",
+        "first": null,
+        "work": null,
+        "prediction": null,
+        "used": null,
+        "option": null
+      }
+    ],
+    "physical": [
+      [
+        "- img \"周期7，当前星期二，周期第2位\": 星期一 星期二 星期三 星期四 星期五 星期六 星期日 0/9 已经倒数的天数"
+      ],
+      [
+        "- img \"周期7，当前星期二，周期第2位\": 星期一 星期二 星期三 星期四 星期五 星期六 星期日 7/9 已经倒数的天数"
+      ],
+      [
+        "- img \"周期7，当前星期一，周期第1位\": 星期一 星期二 星期三 星期四 星期五 星期六 星期日 8/9 已经倒数的天数"
+      ],
+      [
+        "- img \"周期7，当前星期日，周期第7位\": 星期一 星期二 星期三 星期四 星期五 星期六 星期日 9/9 已经倒数的天数"
+      ]
+    ],
+    "actualMath": "Tuesday today=0; seven backwards returns Tuesday; extra past day Monday; second Sunday. Native wrong forward Thursday vs right Sunday on the same complete physical board. Generic feedback on actual wrong; specific explanation only after right.",
+    "cueScope": "T-N04-04-1 v75, exact authentic complete backwards board with Thursday selected; use native cycleRound then cycleAdvance twice. Suggest inspect arrow and count only leftover backwards after full week; no worded final weekday. Do not alter grader or other tasks.",
+    "next": "Real T-N04-04-2 cold learner gate opened. Actual raw has authenticColdI1Synthetic for targeted continuation, no prior grade replay.",
+    "library": "libfile_9655cfda61f08191aee3aa3b8379e22e"
+  }
+}
