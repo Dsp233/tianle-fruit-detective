@@ -1,0 +1,71 @@
+{
+  "schema": "amc8-r11-d1-scoped-acceptance-v1",
+  "runDate": "2026-12-13",
+  "originalContracts": [
+    "R09",
+    "V12-MATH-10"
+  ],
+  "physicalWorkbookRows": [
+    343,
+    387
+  ],
+  "skill": "G04.02 半径直径",
+  "fixture": "T-G04-02-1",
+  "contentVersion": 46,
+  "assessmentType": "guided-transfer",
+  "scope": "Original normal transfer only, distinct from retained G04.01 center position checks. Actual identical numeric answer controlled against real drawable prerequisite.",
+  "model": "GPT-6.2 Sol",
+  "effort": "max",
+  "actualEngine": "Chromium 153.0.8010.0",
+  "startUtc": "2026-12-13T04:15:55.813763Z",
+  "endUtc": "2026-12-13T04:16:45.468926Z",
+  "binding": {
+    "before": "6155740373fc0246ccb2736afd51fc58f049edc8",
+    "entrySHA256": "1b97f70007bb76ef5ae7451309634b9fdbbba78e0f1d27f543d2e30dc00ac5ac",
+    "sameLoadedDocumentThroughout": true,
+    "after": "10s timeout on the isolated deploy-marker request after completing the actual grade states. No stable post marker claim; the entry bytes were checked against exact published Git and both records came from same loaded document."
+  },
+  "math": "AB through O with d=10cm, so every radius is 5cm. A and B's visible SVG coordinates are symmetric about (180,180). The visible render adds thick AB after the correct join; adjustable prompt values do not substitute for real radius segments.",
+  "states": [
+    {
+      "submitted": "5 cm",
+      "operated": [
+        [
+          "A",
+          "O"
+        ]
+      ],
+      "joined": false,
+      "actualGrade": "incorrect"
+    },
+    {
+      "submitted": "5 cm",
+      "operated": [
+        [
+          "A",
+          "O"
+        ],
+        [
+          "B",
+          "O"
+        ]
+      ],
+      "joined": true,
+      "actualGrade": "correct",
+      "actualExplanation": "答对了！直径10厘米由两条反向半径组成，各半径5厘米。"
+    }
+  ],
+  "custody": [
+    {
+      "fileId": "libfile_d846afe790cc8191b01ce17db6546e9f",
+      "sha256": "d914f6ba2a329d3554993c43d2840f969b72bf1b19d42a3c3076a612bfdc5db7",
+      "role": "actual exact browser text and SVG, native two states and ordered attempts"
+    },
+    {
+      "fileId": "libfile_01c7ed259f2c81918d0d0d0b7fad1504",
+      "sha256": "e1b031503ceba66318010f6e7ea73044d2872953dc0f26711efc2f8bea2c75b9",
+      "role": "actual current accepted transfer screenshot"
+    }
+  ],
+  "wholeContractDelta": 0
+}
