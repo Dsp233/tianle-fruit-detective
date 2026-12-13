@@ -1,0 +1,614 @@
+{
+  "file": "AMC8_R11_D1_20261213_N0401_Native_Candies_Bags_vs_Residue_Raw.zip",
+  "rawZipSHA256": "11c1e14ceb6088f5f0b488f6a5f569bc4b2ac2979f239104a38ba2875f98629a",
+  "rawContents": {
+    "d1-20261213-n0401-native-group-remainder-seven-physical-demo-and-guided-cold.json": "1a27309a294d22002664819a0590d080e387c8f5d20d7c3d8b1da769b17f60e0",
+    "d1-20261213-n0401-original-guided-17-candies-bags-versus-loose-remainder.json": "65316d8f50733a732ae1c6854bd57f4d6bae343aa26e329149f1828a01832643",
+    "n0401_native_physical_bags_and_remainder_demo_cold_o.py": "490479fd26b45f746d62aeff77d40e2ee27ea0fdb2358495f83f7cc6c0c9f6d8",
+    "n0401_original_native_three_physical_bags_and_why_two.py": "3a3763c5b8347615ecc444d5c2bfd264e27ba18f87be58d1ce0e55e95b25097d"
+  },
+  "scope": "Original N04.01 exact ordinary actual demo and three guided controlled grades; user replay avoided. Does not exercise any older F1 identity or sign R09/V12-MATH-10 whole. No demo patch justified.",
+  "model": "GPT-6.2 Sol Max native",
+  "wholeContractDelta": 0,
+  "D": {
+    "wire": "b435f7474579182d9516367445577beae976f4decfba03038fcab023bca0b78f",
+    "markers": [
+      null,
+      {
+        "mode": "release",
+        "sourceSha": "8e0f6d57be9a581876793be165680e167365b447"
+      }
+    ],
+    "moves": 8,
+    "actualFinal": {
+      "task": {
+        "id": "D-N04-01-1",
+        "skill": "N04.01",
+        "mode": "groupingLab",
+        "kind": "remainder",
+        "prompt": "7个原圆点，每袋装2个。装完整袋并核对剩余数量。",
+        "unit": null,
+        "interval": null,
+        "start": null,
+        "multiplier": null,
+        "add": null,
+        "remove": null,
+        "contentVersion": 80
+      },
+      "nativeAXRelevant": [
+        "- paragraph: 已选0/2；已装3组；剩1个。",
+        "- paragraph: 剩下不足2个，不能再组成完整一组。",
+        "- button \"余1\" [disabled] [pressed]",
+        "- status: 7＝2×3＋1，余数要小于每袋量。"
+      ],
+      "nativeControls": [
+        [
+          "把选中的2个圈成一组",
+          {
+            "action": "groupWrap",
+            "card": "0"
+          },
+          true,
+          null
+        ],
+        [
+          "试一试还能再成一组吗",
+          {
+            "action": "groupProbe",
+            "card": "0"
+          },
+          true,
+          null
+        ],
+        [
+          "余0",
+          {
+            "action": "groupChoice",
+            "card": "0",
+            "value": "0"
+          },
+          true,
+          null
+        ],
+        [
+          "余1",
+          {
+            "action": "groupChoice",
+            "card": "0",
+            "value": "1"
+          },
+          true,
+          null
+        ]
+      ]
+    },
+    "mathematical": "Physical demonstration seven units wrapped into three complete pairs, one remaining; never represented a partial bag as complete."
+  },
+  "O": {
+    "wire": "b435f7474579182d9516367445577beae976f4decfba03038fcab023bca0b78f",
+    "markers": [
+      {
+        "mode": "release",
+        "sourceSha": "8e0f6d57be9a581876793be165680e167365b447"
+      },
+      {
+        "mode": "release",
+        "sourceSha": "8e0f6d57be9a581876793be165680e167365b447"
+      }
+    ],
+    "task": {
+      "id": "O-N04-01-1",
+      "v": 37,
+      "mode": "groupingLab",
+      "kind": "remainder",
+      "groupingCards": null,
+      "unit": null,
+      "prompt": "17颗糖每5颗装一袋。点选实际糖果装尽完整袋，试下一袋，再选择余数。"
+    },
+    "actualUniqueBagMembers": [
+      [
+        "G0-0",
+        "G0-1",
+        "G0-2",
+        "G0-3",
+        "G0-4"
+      ],
+      [
+        "G0-5",
+        "G0-6",
+        "G0-7",
+        "G0-8",
+        "G0-9"
+      ],
+      [
+        "G0-10",
+        "G0-11",
+        "G0-12",
+        "G0-13",
+        "G0-14"
+      ]
+    ],
+    "actualRemainderGroupCheck": {
+      "task": {
+        "id": "O-N04-01-1",
+        "v": 37,
+        "mode": "groupingLab",
+        "kind": "remainder",
+        "groupingCards": null,
+        "unit": null,
+        "prompt": "17颗糖每5颗装一袋。点选实际糖果装尽完整袋，试下一袋，再选择余数。"
+      },
+      "nativeAXRelevant": [
+        "- paragraph: 已选0/5；已装3组；剩2个。",
+        "- paragraph: 剩下不足5个，不能再组成完整一组。"
+      ],
+      "nativeControls": [
+        [
+          "把选中的5个圈成一组",
+          {
+            "action": "groupWrap",
+            "card": "0"
+          },
+          true,
+          null
+        ],
+        [
+          "试一试还能再成一组吗",
+          {
+            "action": "groupProbe",
+            "card": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "余0",
+          {
+            "action": "groupChoice",
+            "card": "0",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "余1",
+          {
+            "action": "groupChoice",
+            "card": "0",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "余2",
+          {
+            "action": "groupChoice",
+            "card": "0",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "余3",
+          {
+            "action": "groupChoice",
+            "card": "0",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "余4",
+          {
+            "action": "groupChoice",
+            "card": "0",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "只看完整袋的袋数就是余数",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-01-1:v37:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "完整袋各5颗，最后不足5颗留作余数",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-01-1:v37:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "最后一袋可以少装",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-01-1:v37:reason:1"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    "attempts": {
+      "incorrectThreeBagCountReplacesLooseTwo": {
+        "task": {
+          "id": "O-N04-01-1",
+          "v": 37,
+          "mode": "groupingLab",
+          "kind": "remainder",
+          "groupingCards": null,
+          "unit": null,
+          "prompt": "17颗糖每5颗装一袋。点选实际糖果装尽完整袋，试下一袋，再选择余数。"
+        },
+        "nativeAXRelevant": [
+          "- paragraph: 已选0/5；已装3组；剩2个。",
+          "- paragraph: 剩下不足5个，不能再组成完整一组。",
+          "- button \"余3\" [pressed]",
+          "- button \"完整袋各5颗，最后不足5颗留作余数\" [pressed]",
+          "- status: 每组相同数量；继续装到剩下不足一组，再核对余数、整除或奇偶。"
+        ],
+        "nativeControls": [
+          [
+            "把选中的5个圈成一组",
+            {
+              "action": "groupWrap",
+              "card": "0"
+            },
+            true,
+            null
+          ],
+          [
+            "试一试还能再成一组吗",
+            {
+              "action": "groupProbe",
+              "card": "0"
+            },
+            false,
+            null
+          ],
+          [
+            "余0",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "0"
+            },
+            false,
+            null
+          ],
+          [
+            "余1",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "1"
+            },
+            false,
+            null
+          ],
+          [
+            "余2",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "2"
+            },
+            false,
+            null
+          ],
+          [
+            "余3",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "3"
+            },
+            false,
+            null
+          ],
+          [
+            "余4",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "4"
+            },
+            false,
+            null
+          ],
+          [
+            "只看完整袋的袋数就是余数",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-N04-01-1:v37:reason:2"
+            },
+            false,
+            null
+          ],
+          [
+            "完整袋各5颗，最后不足5颗留作余数",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-N04-01-1:v37:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "最后一袋可以少装",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-N04-01-1:v37:reason:1"
+            },
+            false,
+            null
+          ]
+        ]
+      },
+      "wrongReasonBagCountOnExactRightModel": {
+        "task": {
+          "id": "O-N04-01-1",
+          "v": 37,
+          "mode": "groupingLab",
+          "kind": "remainder",
+          "groupingCards": null,
+          "unit": null,
+          "prompt": "17颗糖每5颗装一袋。点选实际糖果装尽完整袋，试下一袋，再选择余数。"
+        },
+        "nativeAXRelevant": [
+          "- paragraph: 已选0/5；已装3组；剩2个。",
+          "- paragraph: 剩下不足5个，不能再组成完整一组。",
+          "- button \"余2\" [pressed]",
+          "- button \"只看完整袋的袋数就是余数\" [pressed]",
+          "- status: 这张依据卡不能说明你的做法，再看一遍题目。"
+        ],
+        "nativeControls": [
+          [
+            "把选中的5个圈成一组",
+            {
+              "action": "groupWrap",
+              "card": "0"
+            },
+            true,
+            null
+          ],
+          [
+            "试一试还能再成一组吗",
+            {
+              "action": "groupProbe",
+              "card": "0"
+            },
+            false,
+            null
+          ],
+          [
+            "余0",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "0"
+            },
+            false,
+            null
+          ],
+          [
+            "余1",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "1"
+            },
+            false,
+            null
+          ],
+          [
+            "余2",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "2"
+            },
+            false,
+            null
+          ],
+          [
+            "余3",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "3"
+            },
+            false,
+            null
+          ],
+          [
+            "余4",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "4"
+            },
+            false,
+            null
+          ],
+          [
+            "只看完整袋的袋数就是余数",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-N04-01-1:v37:reason:2"
+            },
+            false,
+            null
+          ],
+          [
+            "完整袋各5颗，最后不足5颗留作余数",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-N04-01-1:v37:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "最后一袋可以少装",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-N04-01-1:v37:reason:1"
+            },
+            false,
+            null
+          ]
+        ]
+      },
+      "nativeAcceptedLooseOnlyDistinctFromBags": {
+        "task": {
+          "id": "O-N04-01-1",
+          "v": 37,
+          "mode": "groupingLab",
+          "kind": "remainder",
+          "groupingCards": null,
+          "unit": null,
+          "prompt": "17颗糖每5颗装一袋。点选实际糖果装尽完整袋，试下一袋，再选择余数。"
+        },
+        "nativeAXRelevant": [
+          "- paragraph: 已选0/5；已装3组；剩2个。",
+          "- paragraph: 剩下不足5个，不能再组成完整一组。",
+          "- button \"余2\" [pressed]",
+          "- button \"完整袋各5颗，最后不足5颗留作余数\" [pressed]",
+          "- status: 答对了！3袋共15颗，余2；不能把最后两颗当完整袋。"
+        ],
+        "nativeControls": [
+          [
+            "把选中的5个圈成一组",
+            {
+              "action": "groupWrap",
+              "card": "0"
+            },
+            true,
+            null
+          ],
+          [
+            "试一试还能再成一组吗",
+            {
+              "action": "groupProbe",
+              "card": "0"
+            },
+            false,
+            null
+          ],
+          [
+            "余0",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "0"
+            },
+            false,
+            null
+          ],
+          [
+            "余1",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "1"
+            },
+            false,
+            null
+          ],
+          [
+            "余2",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "2"
+            },
+            false,
+            null
+          ],
+          [
+            "余3",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "3"
+            },
+            false,
+            null
+          ],
+          [
+            "余4",
+            {
+              "action": "groupChoice",
+              "card": "0",
+              "value": "4"
+            },
+            false,
+            null
+          ],
+          [
+            "只看完整袋的袋数就是余数",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-N04-01-1:v37:reason:2"
+            },
+            false,
+            null
+          ],
+          [
+            "完整袋各5颗，最后不足5颗留作余数",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-N04-01-1:v37:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "最后一袋可以少装",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-N04-01-1:v37:reason:1"
+            },
+            false,
+            null
+          ]
+        ]
+      }
+    },
+    "gradeSequence": [
+      "incorrect",
+      "incorrect",
+      "correct"
+    ]
+  },
+  "math": "17 physical items, three complete groups with exactly five each, remaining item IDs distinct, two outside plus a failed probe at no fourth bag. Choosing 3 with right reason0 yields incorrect despite physically correct same board. Choosing 2 and changing only to reason index2 yields incorrect. Same model and answer with reason0 yields correct.",
+  "localizedCueOnly": [
+    "Exact correct complete board and attempted fourth group, wrong remainder=3: 先区分已装好的整袋和袋外剩下的糖。求余数只数还没装进袋里的散糖；袋数不能代替散糖颗数。 No answer value. Earlier incomplete-group branch remains unchanged.",
+    "Exact same valid complete board & right choice with wrong reason2: 装好的袋用“袋”数；剩下不足一袋的散糖用“颗”数。题目所说的余数属于后者。 No direct quantity. Existing correct explanation and grading stay."
+  ],
+  "rawLibrary": "libfile_ba7aa3a1cc948191a135da5ba5945e62"
+}
