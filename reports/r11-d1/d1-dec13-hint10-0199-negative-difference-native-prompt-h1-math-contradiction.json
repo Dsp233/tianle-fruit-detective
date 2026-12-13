@@ -1,0 +1,63 @@
+{
+  "kind": "EXACT_DEFICIT_SIGN_PROMPT_AND_H1_CONTRADICTION",
+  "contract": "HINT10 scope 0199 direct-C/net only",
+  "exactRecipe": {
+    "configuration": "change-difference-direction",
+    "familyId": "threeGroupBalance",
+    "generatorRevision": 4,
+    "seed": 1
+  },
+  "officialFixture": "COMP-03222016",
+  "currentProvenance": {
+    "product": "b478c3a7b93ed42f243fbcc4295b1fde18c17623",
+    "qaEntrySHA256": "99cd674d9c37b6e9a025664e95fce39a322a4aa0df53326365b8b19f87267319",
+    "bundleSHA256": "f7b576b7d7be2c4ef06e5d4e5e7eb1f4ed665109bf762d3c6c3becb71decb0fe",
+    "rawJoinSHA256": "f2d8c150fe5ac774d94144253d7cebec749f1c612626c2f5a1d26145fb8da74d",
+    "currentAuthoredBinding": "N('net','暂时去掉额外量，两个丙组共多少人？',m.T-d,'人')",
+    "realCurrentPrompt_and_H1": {
+      "id": "net",
+      "samePromptPrereqUnitScope": true,
+      "hintsByteEqual": true,
+      "oldNativeHints": [
+        "暂时去掉额外量，两个丙组共多少人？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+      "currentDeclaredHints": [
+        "暂时去掉额外量，两个丙组共多少人？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "currentPrompt": "暂时去掉额外量，两个丙组共多少人？",
+      "currentPrerequisiteIds": [
+        "total-model"
+      ],
+      "oldNativeVisibleFigureCount": 1
+    },
+    "noNewLearnerActions": true
+  },
+  "oldDualNativeEvidence": {
+    "chromium": {
+      "artifact": "15674726389",
+      "sha256": "04987d320f4f75d51e965f78e04788c51d2ebff28fea2c9ab2029f27c157830b",
+      "originalActualLivePanel": "我的数量关系\n甲组\n未建立关系\n乙组\n未建立关系\n丙组\n未建立关系\n\n甲加乙：丙-6\n\n总量关系：2*丙-6=54\n\n由已确认关系逐步建立；示范步骤单独标明，未确认的量保留为空。\n选择另一个目标 / 修改已确认关系\n暂时去掉额外量，两个丙组共多少人？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n\n暂时去掉额外量，两个丙组共多少人？ 想想题干中哪条条件能帮助你。\n\n这一步由示范提供。下一步由你继续。\n\n重新建图收起，保留草稿"
+    },
+    "webkit": {
+      "artifact": "15675220454",
+      "sha256": "57c9fd9c050faf749767c1e9e8a2fe9cdf4fdf8e16b493ab74a797c764152937",
+      "originalActualLivePanel": "我的数量关系\n\n甲组\n未建立关系\n乙组\n未建立关系\n丙组\n未建立关系\n甲加乙：丙-6\n\n总量关系：2*丙-6=54\n\n由已确认关系逐步建立；示范步骤单独标明，未确认的量保留为空。\n选择另一个目标 / 修改已确认关系\n暂时去掉额外量，两个丙组共多少人？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n暂时去掉额外量，两个丙组共多少人？ 想想题干中哪条条件能帮助你。\n\n这一步由示范提供。下一步由你继续。\n\n重新建图收起，保留草稿"
+    }
+  },
+  "math": "With A=B−6 and C=2B, A+B=C−6, A+B+C=2C−6. The true combined total of two complete C groups is the given total with that deficiency restored; subtracting six again is false. Normal d≥0 route 0196 has an actual extra and must remain unchanged. The current expected m.T-d is already correct, no grader defect.",
+  "suggestedScopedOnly": {
+    "prompt": "根据已确认的总量关系，调整甲组的差额，使总量等于两个一样的丙组。两个丙组合计多少人？",
+    "H1": "看总量关系中甲的差额，是多出来的，还是原合计中缺掉的？",
+    "H2": "原来的三组合计比两个整丙组少了甲缺的那一块。先把这块人数补回，再核对是否只剩两整份丙；不能把缺口再减一次。"
+  },
+  "preserve": [
+    "exact currently correct expected numerical assessment",
+    "existing formal #396 subsequent target H2 and grading",
+    "no route-wide prompt change, 0196 positive difference untouched",
+    "D2 COMP-03222016 independent wrong24 path untouched"
+  ],
+  "wholeContractDelta": 0
+}
