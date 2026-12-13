@@ -1,0 +1,148 @@
+{
+  "contract": "V13-VIC-09",
+  "case": "M72-I0181",
+  "found": "Variant H2 directs combining row and column tile counts ambiguously; multiplication is the unique mathematically appropriate method; after explicitly asking for help, no full numeral requested. Do not alter other geometry or original occurrence.",
+  "model": "8×20 given current variant, largest common square side gcd(8,20)=4; 2 rows of 5, not 2+5. Correct variation answer remains 10. Main 4×10 has same count for different largest side. Independent review: condition doubles area by 4 and allowed square side doubles; tile count invariant.",
+  "scopeToFix": {
+    "family": "natural-tiles",
+    "variant": "variation:condition-transfer",
+    "seed": 1,
+    "generatorRevision": 3,
+    "hint": "H2",
+    "prompt": "地面尺寸都变为两倍，并且允许重新选择最大的整块正方形砖。最少需要多少块砖？",
+    "old": "用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。",
+    "newSuggestion": "先用新地面两边的最大公因数确定方砖边长。用长和宽分别除以砖边长，得到每行砖数和行数；把这两个数相乘，不是相加。"
+  },
+  "oldNativeRawSHA256": "9a5f0496bf1bd25cd41910e00877e1dbccad6668455892c860dd1503c999ba04",
+  "currentScopeExactSourceReadback": {
+    "6155740373fc0246ccb2736afd51fc58f049edc8": {
+      "QA": "aa517d32a7078ee08181f157dfcfa7302ed3f4d897876dbe6c3c55b86f59bc27",
+      "row7": "8dc2e82f81c8e8116780d10e042bffc72b3d64793d825d46225ece78aebf8869",
+      "exactLine": "'natural-tiles':['地面尺寸改变后，重新找允许整铺的正方形砖边长。','用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。'],",
+      "lineSha256": "3274cb5f9aeaabca506d40449127dc175ddd6d7cb754ae63ac005897f86420cb"
+    },
+    "08445d482fb5431cf2712e8c4ba39ca1c53b1c3f": {
+      "QA": "cdbb24763b20c5e45c80ec048d851309bdefa6741c4a3cd8b44115572828447a",
+      "row7": "8dc2e82f81c8e8116780d10e042bffc72b3d64793d825d46225ece78aebf8869",
+      "exactLine": "'natural-tiles':['地面尺寸改变后，重新找允许整铺的正方形砖边长。','用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。'],",
+      "lineSha256": "3274cb5f9aeaabca506d40449127dc175ddd6d7cb754ae63ac005897f86420cb"
+    }
+  },
+  "actualAlreadyObservedBothNative": {
+    "chromium": {
+      "entry": "aa517d32a7078ee08181f157dfcfa7302ed3f4d897876dbe6c3c55b86f59bc27",
+      "exactH2": [
+        [
+          "variation:condition-transfer",
+          "0",
+          "地面尺寸改变后，重新找允许整铺的正方形砖边长。\n\n🔊 朗读提示 1"
+        ],
+        [
+          "variation:condition-transfer",
+          "1",
+          "用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。\n\n🔊 朗读提示 2"
+        ]
+      ],
+      "native": {
+        "requests": [
+          {
+            "text": "地面尺寸都变为两倍，并且允许重新选择最大的整块正方形砖。最少需要多少块砖？",
+            "lang": "zh-CN",
+            "voice": null,
+            "event": [
+              "error:synthesis-failed"
+            ]
+          },
+          {
+            "text": "地面尺寸改变后，重新找允许整铺的正方形砖边长。",
+            "lang": "zh-CN",
+            "voice": null,
+            "event": [
+              "error:synthesis-failed"
+            ]
+          },
+          {
+            "text": "用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。",
+            "lang": "zh-CN",
+            "voice": null,
+            "event": [
+              "error:synthesis-failed"
+            ]
+          }
+        ],
+        "features": {
+          "api": "function",
+          "native": "function",
+          "voices": 0
+        },
+        "notices": [
+          "找关键关系，试试更简洁的解法",
+          "朗读未成功，请检查设备音量或换用系统可用的中文声音。",
+          "近期看过关联提示或解法，本次会按带有方法暴露的练习记录。",
+          "提示已全部展开，可以回看和朗读。"
+        ]
+      },
+      "noGrade": true
+    },
+    "webkit": {
+      "entry": "aa517d32a7078ee08181f157dfcfa7302ed3f4d897876dbe6c3c55b86f59bc27",
+      "exactH2": [
+        [
+          "variation:condition-transfer",
+          "0",
+          "地面尺寸改变后，重新找允许整铺的正方形砖边长。\n\n🔊 朗读提示 1"
+        ],
+        [
+          "variation:condition-transfer",
+          "1",
+          "用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。\n\n🔊 朗读提示 2"
+        ]
+      ],
+      "native": {
+        "requests": [
+          {
+            "text": "地面尺寸都变为两倍，并且允许重新选择最大的整块正方形砖。最少需要多少块砖？",
+            "lang": "zh-CN",
+            "voice": null,
+            "event": [
+              "start",
+              "end"
+            ]
+          },
+          {
+            "text": "地面尺寸改变后，重新找允许整铺的正方形砖边长。",
+            "lang": "zh-CN",
+            "voice": null,
+            "event": [
+              "start",
+              "end"
+            ]
+          },
+          {
+            "text": "用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。",
+            "lang": "zh-CN",
+            "voice": null,
+            "event": [
+              "start",
+              "end"
+            ]
+          }
+        ],
+        "features": {
+          "api": "function",
+          "native": "function",
+          "voices": 4
+        },
+        "notices": [
+          "找关键关系，试试更简洁的解法",
+          "朗读已结束。",
+          "近期看过关联提示或解法，本次会按带有方法暴露的练习记录。",
+          "提示已全部展开，可以回看和朗读。"
+        ]
+      },
+      "noGrade": true
+    }
+  },
+  "noAdditionalSpeechOrGradeReplay": true,
+  "notTheAlreadyFixedMainWrongTileFeedback": true
+}
