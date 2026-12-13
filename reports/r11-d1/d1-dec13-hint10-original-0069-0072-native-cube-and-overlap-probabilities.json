@@ -1,0 +1,103 @@
+{
+  "evidence": "Original physical cube two derivations and overlapping-square union two derivations; not related old one-edge/all-edges or neighboring 0073 ratios.",
+  "ledgerOriginalRow": 469,
+  "sourceBothBeforeAfter": "23ea8a2d3ac3529d58a70da511288dac620de45d",
+  "qaEntrySHA256": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268",
+  "actualOriginalArchiveSHA256": "d75aab9c6e713a96c129ef2384ef76f134e2634ce8a291e54da8d2d856252a7b",
+  "actualNative": {
+    "observations": 8,
+    "engines": {
+      "chromium": "153.0.8010.0",
+      "webkit": "26.0"
+    },
+    "withheldTerminalOrMainGrades": true,
+    "actualH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+    "h1WasVisibleBeforeH2": true,
+    "studentCompletedPrerequisitesOnly": true,
+    "trueRawJSONSHA256": "5dc5a0bf7f4e1766b6f0ee4b50ff6b2b2d06a96dddbff7013c193ead445fd5f9",
+    "rawCustodyArchive": {
+      "library_id": "libfile_fee2b35a6da0819195293b46e3286cba",
+      "sha256": "e90dad13af1a1712001598dd1c12530c380969ca497cd02a61e04be5a1f0e774",
+      "size": 1102724
+    },
+    "unwidenedOriginalStages": [
+      {
+        "routeCase": "routes-0069",
+        "fixture": "COMP-AA342666",
+        "family": "cubeProbability",
+        "route": "family-quantities",
+        "config": "cubeProbability",
+        "seed": 1,
+        "rev": 3,
+        "stage": "target",
+        "prompt": "恰好两面涂色占全体小块的概率是多少？",
+        "accepted": {
+          "decision-1": "棱上但不是角",
+          "one-edge": 2,
+          "all-edges": 12,
+          "two-painted": 24
+        },
+        "action": "Numerator is verified non-corner edge physical pieces; denominator counts every physical cube by all three dimensions, not faces, edges or face occurrences. No 3/8."
+      },
+      {
+        "routeCase": "routes-0070",
+        "fixture": "COMP-AA342666",
+        "family": "cubeProbability",
+        "route": "face-deduplication",
+        "config": "cubeProbability",
+        "seed": 1,
+        "rev": 3,
+        "stage": "target",
+        "prompt": "符合条件的块数占全部小块几分之几？",
+        "accepted": {
+          "one-face": 8,
+          "six-faces": 48,
+          "multiplicity": 2,
+          "two-painted": 24,
+          "all-cubes": 64
+        },
+        "action": "Use the actual deduplicated qualifying physical pieces as numerator, not raw face appearances, and use all physical pieces once as denominator. No 3/8."
+      },
+      {
+        "routeCase": "routes-0071",
+        "fixture": "COMP-D23D937A",
+        "family": "overlapProbability",
+        "route": "family-quantities",
+        "config": "overlapProbability",
+        "seed": 1,
+        "rev": 3,
+        "stage": "target",
+        "prompt": "目标区域占等可能样本区域几分之几？",
+        "accepted": {
+          "overlap-width": 1,
+          "overlap-height": 4,
+          "intersection": 4,
+          "union": 68
+        },
+        "action": "Uniform point means area weighting. Use the shared area over the covered union counted once, not the two whole full squares with intersection doubled. No 1/17."
+      },
+      {
+        "routeCase": "routes-0072",
+        "fixture": "COMP-D23D937A",
+        "family": "overlapProbability",
+        "route": "three-regions",
+        "config": "overlapProbability",
+        "seed": 1,
+        "rev": 3,
+        "stage": "target",
+        "prompt": "共享区域占这三个区域之和几分之几？",
+        "accepted": {
+          "shared-width": 1,
+          "shared-height": 4,
+          "shared": 4,
+          "only-first": 32,
+          "only-second": 32,
+          "whole": 68
+        },
+        "action": "Shared area divided by only-first + shared once + only-second (these are disjoint), not the count of shapes or doubled shared area. No 1/17."
+      }
+    ]
+  },
+  "wholeDelta": 0,
+  "disposition": "EXACT_CURRENT_NEGATIVE_C_PRODUCT_HANDOFF"
+}
