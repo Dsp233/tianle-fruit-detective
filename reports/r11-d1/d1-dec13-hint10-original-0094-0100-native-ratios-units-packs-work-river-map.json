@@ -1,0 +1,158 @@
+{
+  "id": "RC72-CASE-M72-H-HINT-10",
+  "source": "Original 204 active routes; 0090–93 integrity excluded, not assigned",
+  "disposition": "SEVEN EXACT NEW NATIVE CURRENT TARGETED H2 DEFECTS, no whole signature",
+  "raw": {
+    "libraryFileId": "libfile_172e284962688191b81585f0e0109e57",
+    "archiveSHA256": "bcfd5def2143b7a5cfae6c7bb162086e24d5e5b4bfeaafc1106b8499579e5de0",
+    "bytes": 1682120
+  },
+  "actual": {
+    "nativeEngineVersions": [
+      "Chromium 153.0.8010.0",
+      "WebKit 26.0"
+    ],
+    "actualExecutedRelatedOnly": 14,
+    "initialZeroActionObservationsExcluded": 10,
+    "realTerminalOrMainSubmissions": 0,
+    "literalH2": "把涉及同一量的条件放在一起；先只核对当前目标。"
+  },
+  "releaseSplit": [
+    {
+      "validCases": [
+        "0094/Chromium",
+        "0094/WebKit",
+        "0095/Chromium",
+        "0095/WebKit"
+      ],
+      "markerBefore": "41dc60b1cb601024eab090e1f350989ffdf5ec6f",
+      "shaVerifiedQAEntry": "3433e882ed63d8296159eb99c5793003a9c346ba872c2cd97e924341623d4216",
+      "markerAfter": "05b715c2441105010ba92dced7f56740ea0f2a86",
+      "initialRemainingFiveAbortedAtEntryBeforeAnyLearnerActivity": true,
+      "rawSHA256": "6df77d97587c536ef577afbc569ea07deabe66442f5493a1c88776e3de33df81"
+    },
+    {
+      "validCases": "0096–0100 each Chromium and WebKit; earlier 0094/95 untouched, no replay",
+      "markerBoth": "05b715c2441105010ba92dced7f56740ea0f2a86",
+      "shaVerifiedQAEntry": "9fed1fcf3f204edd5b8d3691bf49f0ff5823771d81e01a9db56c30a57aa72913",
+      "rawSHA256": "ec96355ea06c47e5fee176f36a936a353c602a2a54f0db4c8b9f3e5bc520e9b0"
+    }
+  ],
+  "cases": [
+    {
+      "original": "routes-0094",
+      "family": "ratioTotal",
+      "configuration": "ratioTotal",
+      "fixture": "COMP-2254D046",
+      "route": "family-quantities",
+      "stage": "target",
+      "seed": 1,
+      "generatorRevision": 3,
+      "prompt": "所求颜色对应的实际数量是多少？",
+      "actualPrerequisites": {
+        "parts": 6,
+        "one-part": 12
+      },
+      "teachingIncrement": "Use specified RED ratio term times actual count per equal part, not blue or total number of parts."
+    },
+    {
+      "original": "routes-0095",
+      "family": "linkedRatios",
+      "configuration": "linkedRatios",
+      "fixture": "COMP-E7315819",
+      "route": "family-quantities",
+      "stage": "target",
+      "seed": 1,
+      "generatorRevision": 3,
+      "prompt": "三色总量是多少？",
+      "actualPrerequisites": {
+        "green": 60,
+        "blue": 45,
+        "red": 30
+      },
+      "teachingIncrement": "Sum actual counts in each of three disjoint color groups once. Blue links both ratios but must not be double-counted."
+    },
+    {
+      "original": "routes-0096",
+      "family": "unitConversion",
+      "configuration": "unitConversion",
+      "fixture": "COMP-DB5B39F7",
+      "route": "family-quantities",
+      "stage": "target",
+      "seed": 1,
+      "generatorRevision": 3,
+      "prompt": "用相同单位求完整杯数。",
+      "actualPrerequisites": {
+        "millilitres": 3000
+      },
+      "teachingIncrement": "Match all quantities in mL, divide the verified total amount by per-cup capacity, retaining complete cups only."
+    },
+    {
+      "original": "routes-0097",
+      "family": "mixedPacks",
+      "configuration": "mixedPacks",
+      "fixture": "COMP-FE5D420A",
+      "route": "family-quantities",
+      "stage": "target",
+      "seed": 1,
+      "generatorRevision": 3,
+      "prompt": "完整比较合法方案，最少费用是多少？",
+      "actualPrerequisites": {
+        "decision-1": "必须恰好",
+        "cost-0": 24
+      },
+      "teachingIncrement": "Compare whole pack expenditures only for plans providing exactly eight, not excess, nonexact or split packs. Keep final cost undisclosed despite validated predecessor."
+    },
+    {
+      "original": "routes-0098",
+      "family": "jointWork",
+      "configuration": "jointWork",
+      "fixture": "COMP-B60E770F",
+      "route": "family-quantities",
+      "stage": "target",
+      "seed": 1,
+      "generatorRevision": 3,
+      "prompt": "工作总量除以共同速度，需要几分钟？",
+      "actualPrerequisites": {
+        "rate-total": 7,
+        "work-total": 56
+      },
+      "teachingIncrement": "Both pack simultaneously; divide completed boxes by verified combined boxes per minute, not by the number of workers or by separate rates, reconstruct time units."
+    },
+    {
+      "original": "routes-0099",
+      "family": "riverTravel",
+      "configuration": "riverTravel",
+      "fixture": "COMP-FFCA4854",
+      "route": "family-quantities",
+      "stage": "target",
+      "seed": 1,
+      "generatorRevision": 3,
+      "prompt": "两段实际时间合计多少小时？",
+      "actualPrerequisites": {
+        "down-speed": 21,
+        "up-speed": 9,
+        "down-time": 18,
+        "up-time": 42
+      },
+      "teachingIncrement": "Add actual time for each direction with own current, no stops; equal distances do not justify averaging speeds to add time. Avoid final 60."
+    },
+    {
+      "original": "routes-0100",
+      "family": "mapScale",
+      "configuration": "mapScale",
+      "fixture": "COMP-409FB454",
+      "route": "family-quantities",
+      "stage": "target",
+      "seed": 1,
+      "generatorRevision": 3,
+      "prompt": "目标地图上的长度是多少？",
+      "actualPrerequisites": {
+        "same-length-factor": 3
+      },
+      "teachingIncrement": "Multiply source-map segment length by the verified target-to-source length multiplier in the same cm. Do not invert, add or square the ratio, no answer 12."
+    }
+  ],
+  "noScopeInflation": "Distinct earlier mathematical relation checks across another seed, week or V12 template aren't these exact pre-wrong H2s. Preserve prior H1s, scoring, histories and undisclosed final outputs. Route 0105/0106 publishing old candidate and routes-0101–0112 source-only adjudication are distinct.",
+  "wholeDelta": 0
+}
