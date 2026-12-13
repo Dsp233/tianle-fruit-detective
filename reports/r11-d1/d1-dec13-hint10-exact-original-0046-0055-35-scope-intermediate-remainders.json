@@ -1,0 +1,1272 @@
+{
+  "scope": "35 net-new original HINT10 intermediate/default-no-wrong guidance improvements only. Each uses prior actual dual-native and exact current-source read only; no new live intervention, terminal, formal publication, or whole signoff claimed. Preserve all exact terminal publications and active structured wrong-specific feedback; 0049 positive terminal untouched. 0052 width/height order checked against old real demo and matching fixture (first short, second long).",
+  "exactGraphWitness": "26110868bb417011b61cdb96f85820a9c84a521f",
+  "graphSHA256": "8d3332dd6bb4a975411e97b524d82596b74f73877b6696a4804d24c2a6fdf1be",
+  "oldNativeActions": 47010482015,
+  "cases": [
+    {
+      "routeCaseId": "routes-0046",
+      "fixture": "COMP-24B6A101",
+      "recipe": {
+        "configuration": "checkerDomino",
+        "familyId": "checkerDomino",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "remaining",
+      "exactStem": "一张 12 列、4 行的棋盘，黑白格相间，左上角为黑格。去掉左上角和右下角两个格子。每块骨牌恰好覆盖两个相邻格子，不能重叠或盖到空缺。最多能放几块骨牌？ 🔊",
+      "nativeOriginalBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "sameNodeAndFallback": {
+        "id": "remaining",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "去掉两格后剩几格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "去掉两格后剩几格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "去掉两格后剩几格？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "先把棋盘看成若干个一样长的整行：列数乘行数得到没挖之前的格数。两个被挖掉的角是不同的格子，各扣一次；这一小步先不按颜色分。"
+    },
+    {
+      "routeCaseId": "routes-0046",
+      "fixture": "COMP-24B6A101",
+      "recipe": {
+        "configuration": "checkerDomino",
+        "familyId": "checkerDomino",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "decision-1",
+      "exactStem": "一张 12 列、4 行的棋盘，黑白格相间，左上角为黑格。去掉左上角和右下角两个格子。每块骨牌恰好覆盖两个相邻格子，不能重叠或盖到空缺。最多能放几块骨牌？ 🔊",
+      "nativeOriginalBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "sameNodeAndFallback": {
+        "id": "decision-1",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentFreshStateResolvedH2": "用一个小例子检验你的选择，看看是否满足全部条件。",
+        "currentDeclaredHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentPrompt": "一块骨牌会覆盖怎样的颜色？",
+        "currentPrerequisiteIds": [
+          "remaining"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "从一个格子出发，试把骨牌的另一半放到它正上方、正下方或左、右的相邻格。比较这些格与起点的颜色；对角碰到的格不是这题允许的相邻。"
+    },
+    {
+      "routeCaseId": "routes-0046",
+      "fixture": "COMP-24B6A101",
+      "recipe": {
+        "configuration": "checkerDomino",
+        "familyId": "checkerDomino",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "limiting-color",
+      "exactStem": "一张 12 列、4 行的棋盘，黑白格相间，左上角为黑格。去掉左上角和右下角两个格子。每块骨牌恰好覆盖两个相邻格子，不能重叠或盖到空缺。最多能放几块骨牌？ 🔊",
+      "nativeOriginalBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "sameNodeAndFallback": {
+        "id": "limiting-color",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "去掉两个同色角后，较少的颜色还有几格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "去掉两个同色角后，较少的颜色还有几格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "去掉两个同色角后，较少的颜色还有几格？",
+        "currentPrerequisiteIds": [
+          "decision-1"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "没挖前每行的两种颜色轮流出现，且每行列数是偶数。先确定哪种颜色在两个被挖的角上；只从这一种的原有数量里扣掉被挖的格。"
+    },
+    {
+      "routeCaseId": "routes-0046",
+      "fixture": "COMP-24B6A101",
+      "recipe": {
+        "configuration": "checkerDomino",
+        "familyId": "checkerDomino",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "first-row",
+      "exactStem": "一张 12 列、4 行的棋盘，黑白格相间，左上角为黑格。去掉左上角和右下角两个格子。每块骨牌恰好覆盖两个相邻格子，不能重叠或盖到空缺。最多能放几块骨牌？ 🔊",
+      "nativeOriginalBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "sameNodeAndFallback": {
+        "id": "first-row",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "第一行从第2列横着配对，留最右一白格；放几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "第一行从第2列横着配对，留最右一白格；放几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "第一行从第2列横着配对，留最右一白格；放几块？",
+        "currentPrerequisiteIds": [
+          "limiting-color"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "跳过左边缺口，从下一列连续两格配成一对。右端特意留一个格子，这两处都不属于已铺位置；把实际能配对的位置数按每块两格换成骨牌数。"
+    },
+    {
+      "routeCaseId": "routes-0046",
+      "fixture": "COMP-24B6A101",
+      "recipe": {
+        "configuration": "checkerDomino",
+        "familyId": "checkerDomino",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "middle-rows",
+      "exactStem": "一张 12 列、4 行的棋盘，黑白格相间，左上角为黑格。去掉左上角和右下角两个格子。每块骨牌恰好覆盖两个相邻格子，不能重叠或盖到空缺。最多能放几块骨牌？ 🔊",
+      "nativeOriginalBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "sameNodeAndFallback": {
+        "id": "middle-rows",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "中间所有完整行逐行横铺，共放几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "中间所有完整行逐行横铺，共放几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "中间所有完整行逐行横铺，共放几块？",
+        "currentPrerequisiteIds": [
+          "first-row"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "中间行既没有挖掉的格，也不用留端点。先算完整一行能放几块横骨牌，再乘中间完整行的行数；不要把上下两行再加进这一小步。"
+    },
+    {
+      "routeCaseId": "routes-0046",
+      "fixture": "COMP-24B6A101",
+      "recipe": {
+        "configuration": "checkerDomino",
+        "familyId": "checkerDomino",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "last-row",
+      "exactStem": "一张 12 列、4 行的棋盘，黑白格相间，左上角为黑格。去掉左上角和右下角两个格子。每块骨牌恰好覆盖两个相邻格子，不能重叠或盖到空缺。最多能放几块骨牌？ 🔊",
+      "nativeOriginalBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "sameNodeAndFallback": {
+        "id": "last-row",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "最后一行从第1列横着配对，留最左一白格；放几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "最后一行从第1列横着配对，留最左一白格；放几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "最后一行从第1列横着配对，留最左一白格；放几块？",
+        "currentPrerequisiteIds": [
+          "middle-rows"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "这一行的缺口换到了右端，最左格按题意留空。只在它们之间连续两格一组；不要在缺口处跨过去，也不要把已统计的中间行再算一次。"
+    },
+    {
+      "routeCaseId": "routes-0047",
+      "fixture": "COMP-30D489A8",
+      "recipe": {
+        "configuration": "natural-weighted",
+        "familyId": "natural-weighted",
+        "generatorRevision": 5,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "people-parts",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675525062",
+        "15675750429"
+      ],
+      "sameNodeAndFallback": {
+        "id": "people-parts",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "代表组共有多少人数份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "代表组共有多少人数份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "代表组共有多少人数份？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "把题干的两队人数比当作一起放进来的代表份。只把红蓝代表人数相加；每人的分数不参与人数这一步。"
+    },
+    {
+      "routeCaseId": "routes-0047",
+      "fixture": "COMP-30D489A8",
+      "recipe": {
+        "configuration": "natural-weighted",
+        "familyId": "natural-weighted",
+        "generatorRevision": 5,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "red-total",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675525062",
+        "15675750429"
+      ],
+      "sameNodeAndFallback": {
+        "id": "red-total",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "红队代表部分共得多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "红队代表部分共得多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "红队代表部分共得多少分？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "每个红队代表人数份只对应红队自己的“每人几分”。用红队人数份乘红队每人分，别把蓝队分乘进来。"
+    },
+    {
+      "routeCaseId": "routes-0047",
+      "fixture": "COMP-30D489A8",
+      "recipe": {
+        "configuration": "natural-weighted",
+        "familyId": "natural-weighted",
+        "generatorRevision": 5,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "blue-total",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675525062",
+        "15675750429"
+      ],
+      "sameNodeAndFallback": {
+        "id": "blue-total",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "蓝队代表部分共得多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "蓝队代表部分共得多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "蓝队代表部分共得多少分？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "蓝队有几个代表人数份，就把蓝队每人的分数重复加几次。这里先求蓝队代表总分，不把它当人均分。"
+    },
+    {
+      "routeCaseId": "routes-0048",
+      "fixture": "COMP-30D489A8",
+      "recipe": {
+        "configuration": "natural-weighted",
+        "familyId": "natural-weighted",
+        "generatorRevision": 5,
+        "seed": 1
+      },
+      "routeId": "baseline-difference",
+      "nodeId": "score-gap",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675785222",
+        "15672584756"
+      ],
+      "sameNodeAndFallback": {
+        "id": "score-gap",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "蓝队每人比红队每人多多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "蓝队每人比红队每人多多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "蓝队每人比红队每人多多少分？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "这里比较的是同一人的分数口径：从蓝队每人分数减去红队每人分数。先不乘人数，也不除两队总人数。"
+    },
+    {
+      "routeCaseId": "routes-0048",
+      "fixture": "COMP-30D489A8",
+      "recipe": {
+        "configuration": "natural-weighted",
+        "familyId": "natural-weighted",
+        "generatorRevision": 5,
+        "seed": 1
+      },
+      "routeId": "baseline-difference",
+      "nodeId": "extra-total",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675785222",
+        "15672584756"
+      ],
+      "sameNodeAndFallback": {
+        "id": "extra-total",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "蓝队人数份合计多出多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "蓝队人数份合计多出多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "蓝队人数份合计多出多少分？",
+        "currentPrerequisiteIds": [
+          "score-gap"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "把全体每人先按红队分数记，只有蓝队人数份有刚确认的额外分。每个蓝队代表都增加同一个差额，用蓝队代表人数乘它。"
+    },
+    {
+      "routeCaseId": "routes-0048",
+      "fixture": "COMP-30D489A8",
+      "recipe": {
+        "configuration": "natural-weighted",
+        "familyId": "natural-weighted",
+        "generatorRevision": 5,
+        "seed": 1
+      },
+      "routeId": "baseline-difference",
+      "nodeId": "people-parts",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675785222",
+        "15672584756"
+      ],
+      "sameNodeAndFallback": {
+        "id": "people-parts",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "代表组共多少人数份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "代表组共多少人数份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "代表组共多少人数份？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "先看红蓝人数比，把两队代表份都算进同一个分母；最后均摊给全体，不是只摊给蓝队。"
+    },
+    {
+      "routeCaseId": "routes-0048",
+      "fixture": "COMP-30D489A8",
+      "recipe": {
+        "configuration": "natural-weighted",
+        "familyId": "natural-weighted",
+        "generatorRevision": 5,
+        "seed": 1
+      },
+      "routeId": "baseline-difference",
+      "nodeId": "extra-average",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 11 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675785222",
+        "15672584756"
+      ],
+      "sameNodeAndFallback": {
+        "id": "extra-average",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "把差额均分到所有人数份，每份多多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "把差额均分到所有人数份，每份多多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "把差额均分到所有人数份，每份多多少分？",
+        "currentPrerequisiteIds": [
+          "extra-total",
+          "people-parts"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "把刚求的整组蓝队额外分均摊到全体代表人数份。这里求的是每一份平均多多少分，还没加回原来的基准分。"
+    },
+    {
+      "routeCaseId": "routes-0049",
+      "fixture": "COMP-B23A1596",
+      "recipe": {
+        "configuration": "natural-fractionWeighted",
+        "familyId": "natural-fractionWeighted",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "people-parts",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15673972921",
+        "15675105686"
+      ],
+      "sameNodeAndFallback": {
+        "id": "people-parts",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "代表组共有多少人数份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "代表组共有多少人数份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "代表组共有多少人数份？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "本步只数代表人。把红队代表人数和蓝队代表人数相加；单位是人数份，不能把队伍个数当人数。"
+    },
+    {
+      "routeCaseId": "routes-0049",
+      "fixture": "COMP-B23A1596",
+      "recipe": {
+        "configuration": "natural-fractionWeighted",
+        "familyId": "natural-fractionWeighted",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "red-total",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15673972921",
+        "15675105686"
+      ],
+      "sameNodeAndFallback": {
+        "id": "red-total",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "红队代表部分共得多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "红队代表部分共得多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "红队代表部分共得多少分？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "给红队的每一份代表人数计同样的红队每人得分。与蓝队的每人得分无关，先独立求红队小计。"
+    },
+    {
+      "routeCaseId": "routes-0049",
+      "fixture": "COMP-B23A1596",
+      "recipe": {
+        "configuration": "natural-fractionWeighted",
+        "familyId": "natural-fractionWeighted",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "blue-total",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15673972921",
+        "15675105686"
+      ],
+      "sameNodeAndFallback": {
+        "id": "blue-total",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "蓝队代表部分共得多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "蓝队代表部分共得多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "蓝队代表部分共得多少分？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "先标出来哪个人数份属于蓝队，再给每个蓝队份放入蓝队的一人得分。各份相加得蓝队小计，不使用红队的每人分。"
+    },
+    {
+      "routeCaseId": "routes-0050",
+      "fixture": "COMP-B23A1596",
+      "recipe": {
+        "configuration": "natural-fractionWeighted",
+        "familyId": "natural-fractionWeighted",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "baseline-difference",
+      "nodeId": "score-gap",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674880646",
+        "15675380895"
+      ],
+      "sameNodeAndFallback": {
+        "id": "score-gap",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "蓝队每人比红队每人多多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "蓝队每人比红队每人多多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "蓝队每人比红队每人多多少分？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "从蓝队的一人分数减去红队的一人分数，得到每个蓝队代表比基准多的分。注意这是单人差额，不是两队总分之差。"
+    },
+    {
+      "routeCaseId": "routes-0050",
+      "fixture": "COMP-B23A1596",
+      "recipe": {
+        "configuration": "natural-fractionWeighted",
+        "familyId": "natural-fractionWeighted",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "baseline-difference",
+      "nodeId": "extra-total",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674880646",
+        "15675380895"
+      ],
+      "sameNodeAndFallback": {
+        "id": "extra-total",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "蓝队人数份合计多出多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "蓝队人数份合计多出多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "蓝队人数份合计多出多少分？",
+        "currentPrerequisiteIds": [
+          "score-gap"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "每个蓝队代表都比基准多刚确认的这一个差额，把相同差额按蓝队人数份累计。红队份没有这部分额外分，不要乘全体人数。"
+    },
+    {
+      "routeCaseId": "routes-0050",
+      "fixture": "COMP-B23A1596",
+      "recipe": {
+        "configuration": "natural-fractionWeighted",
+        "familyId": "natural-fractionWeighted",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "baseline-difference",
+      "nodeId": "people-parts",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674880646",
+        "15675380895"
+      ],
+      "sameNodeAndFallback": {
+        "id": "people-parts",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "代表组共多少人数份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "代表组共多少人数份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "代表组共多少人数份？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "均摊的全体既含红队也含蓝队。只相加人数比中的两种代表人数份，不加分数，也不把人数写成单位“队”。"
+    },
+    {
+      "routeCaseId": "routes-0050",
+      "fixture": "COMP-B23A1596",
+      "recipe": {
+        "configuration": "natural-fractionWeighted",
+        "familyId": "natural-fractionWeighted",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "baseline-difference",
+      "nodeId": "extra-average",
+      "exactStem": "红队与蓝队人数比为 1:3。红队每人得 3 分，蓝队每人得 8 分。所有队员的平均分是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674880646",
+        "15675380895"
+      ],
+      "sameNodeAndFallback": {
+        "id": "extra-average",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "把差额均分到所有人数份，每份多多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "把差额均分到所有人数份，每份多多少分？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "把差额均分到所有人数份，每份多多少分？",
+        "currentPrerequisiteIds": [
+          "extra-total",
+          "people-parts"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "把蓝队累积的额外分除以两队全体代表人数份。如果除不尽先保留分数；现在求的只是人均额外分，不是最后的平均分。"
+    },
+    {
+      "routeCaseId": "routes-0051",
+      "fixture": "COMP-960705B6",
+      "recipe": {
+        "configuration": "natural-catch",
+        "familyId": "natural-catch",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "lead-gap",
+      "nodeId": "lead",
+      "exactStem": "小乐每分钟走 2 米，先走了 3 分钟；小明从同一点每分钟走 3 米追赶。小明出发后几分钟追上？ 🔊",
+      "nativeOriginalBoth": [
+        "15674726389",
+        "15675220454"
+      ],
+      "sameNodeAndFallback": {
+        "id": "lead",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "先出发的人领先多少米？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "先出发的人领先多少米？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "先出发的人领先多少米？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "只看追赶者出发前：这时只有先出发者走动。用他的每分钟距离乘先走的分钟数；追赶者的速度还不参与。"
+    },
+    {
+      "routeCaseId": "routes-0051",
+      "fixture": "COMP-960705B6",
+      "recipe": {
+        "configuration": "natural-catch",
+        "familyId": "natural-catch",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "lead-gap",
+      "nodeId": "gap-speed",
+      "exactStem": "小乐每分钟走 2 米，先走了 3 分钟；小明从同一点每分钟走 3 米追赶。小明出发后几分钟追上？ 🔊",
+      "nativeOriginalBoth": [
+        "15674726389",
+        "15675220454"
+      ],
+      "sameNodeAndFallback": {
+        "id": "gap-speed",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "后出发后，每分钟把差距缩小多少米？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "后出发后，每分钟把差距缩小多少米？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "后出发后，每分钟把差距缩小多少米？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "两人在同一方向同时走一整分钟。追赶者每分钟走的距离中，先抵消前者这一分钟又向前走的距离；多出的才是真正缩小的差距。"
+    },
+    {
+      "routeCaseId": "routes-0052",
+      "fixture": "COMP-14B2E628",
+      "recipe": {
+        "configuration": "natural-tiles",
+        "familyId": "natural-tiles",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "largest-side",
+      "exactStem": "用同样大的正方形砖铺满长 4 米、宽 10 米的地面，不切砖。砖的边长取最大的整数米，需要多少块？ 🔊",
+      "nativeOriginalBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "sameNodeAndFallback": {
+        "id": "largest-side",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "最大正方形规格需同时整除两边，边长是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "最大正方形规格需同时整除两边，边长是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "最大正方形规格需同时整除两边，边长是多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "列出能把较短边恰好分完的整数长度，再逐个核对同一规格能否恰好分完较长边。只从两边都没有余数的规格中选最大。"
+    },
+    {
+      "routeCaseId": "routes-0052",
+      "fixture": "COMP-14B2E628",
+      "recipe": {
+        "configuration": "natural-tiles",
+        "familyId": "natural-tiles",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "along-width",
+      "exactStem": "用同样大的正方形砖铺满长 4 米、宽 10 米的地面，不切砖。砖的边长取最大的整数米，需要多少块？ 🔊",
+      "nativeOriginalBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "sameNodeAndFallback": {
+        "id": "along-width",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "一边有几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "一边有几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "一边有几块？",
+        "currentPrerequisiteIds": [
+          "largest-side"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "按这条路线先数较短的一边。用较短边的实际长度除以你已选的每块砖边长；商是沿这条边能排几块，不是面积。",
+      "axisOrderConfirmedByOriginalNative": "shorter first"
+    },
+    {
+      "routeCaseId": "routes-0052",
+      "fixture": "COMP-14B2E628",
+      "recipe": {
+        "configuration": "natural-tiles",
+        "familyId": "natural-tiles",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "along-height",
+      "exactStem": "用同样大的正方形砖铺满长 4 米、宽 10 米的地面，不切砖。砖的边长取最大的整数米，需要多少块？ 🔊",
+      "nativeOriginalBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "sameNodeAndFallback": {
+        "id": "along-height",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "另一边有几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "另一边有几块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "另一边有几块？",
+        "currentPrerequisiteIds": [
+          "largest-side"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "现在换到较长的一边。砖没有换规格，用较长边实际长度除以相同砖边长；暂时不把两个方向的数相加或相乘。",
+      "axisOrderConfirmedByOriginalNative": "longer second"
+    },
+    {
+      "routeCaseId": "routes-0053",
+      "fixture": "COMP-84783FDD",
+      "recipe": {
+        "configuration": "natural-pairChance",
+        "familyId": "natural-pairChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "all-pairs",
+      "exactStem": "袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675125065",
+        "15674382498"
+      ],
+      "sameNodeAndFallback": {
+        "id": "all-pairs",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "所有具体球对共有多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "所有具体球对共有多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "所有具体球对共有多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "把所有实物球区分开。任选一个与其他球配对，但一对球不因交换顺序变成新的一对。可以给球编号，只记较小编号在前。"
+    },
+    {
+      "routeCaseId": "routes-0053",
+      "fixture": "COMP-84783FDD",
+      "recipe": {
+        "configuration": "natural-pairChance",
+        "familyId": "natural-pairChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "red-pairs",
+      "exactStem": "袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15675125065",
+        "15674382498"
+      ],
+      "sameNodeAndFallback": {
+        "id": "red-pairs",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "两球都是红色有多少对？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "两球都是红色有多少对？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "两球都是红色有多少对？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "这一小步只拿红球作配对。继续同一种不分先后的记法，每对红球只记一次；别把红蓝混合对子放进来。"
+    },
+    {
+      "routeCaseId": "routes-0054",
+      "fixture": "COMP-84783FDD",
+      "recipe": {
+        "configuration": "natural-pairChance",
+        "familyId": "natural-pairChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "ordered-draws",
+      "nodeId": "all-first",
+      "exactStem": "袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "sameNodeAndFallback": {
+        "id": "all-first",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "第一次可取多少个不同的具体球？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "第一次可取多少个不同的具体球？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "第一次可取多少个不同的具体球？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "第一次还没有拿走任何东西，先给袋内每个具体球单独编号。红色或蓝色不是一次选择，具体是哪一个球才是一次选择。"
+    },
+    {
+      "routeCaseId": "routes-0054",
+      "fixture": "COMP-84783FDD",
+      "recipe": {
+        "configuration": "natural-pairChance",
+        "familyId": "natural-pairChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "ordered-draws",
+      "nodeId": "all-second",
+      "exactStem": "袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "sameNodeAndFallback": {
+        "id": "all-second",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "取走一个后，第二次还有多少个具体球可取？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "取走一个后，第二次还有多少个具体球可取？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "取走一个后，第二次还有多少个具体球可取？",
+        "currentPrerequisiteIds": [
+          "all-first"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "第一步选定一个具体球并且不放回。第二步不能再用先拿走的那一个；只数袋中仍然在的具体球。"
+    },
+    {
+      "routeCaseId": "routes-0054",
+      "fixture": "COMP-84783FDD",
+      "recipe": {
+        "configuration": "natural-pairChance",
+        "familyId": "natural-pairChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "ordered-draws",
+      "nodeId": "all-ordered",
+      "exactStem": "袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "sameNodeAndFallback": {
+        "id": "all-ordered",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "两次具体球的有序结果共有多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "两次具体球的有序结果共有多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "两次具体球的有序结果共有多少？",
+        "currentPrerequisiteIds": [
+          "all-second"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "每种第一球选法都有你刚核对过的第二球选择数。把这两步的分支数相乘；先拿甲后拿乙与先拿乙后拿甲是两条不同分支。"
+    },
+    {
+      "routeCaseId": "routes-0054",
+      "fixture": "COMP-84783FDD",
+      "recipe": {
+        "configuration": "natural-pairChance",
+        "familyId": "natural-pairChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "ordered-draws",
+      "nodeId": "red-first",
+      "exactStem": "袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "sameNodeAndFallback": {
+        "id": "red-first",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "第一次取红的具体球有多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "第一次取红的具体球有多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "第一次取红的具体球有多少？",
+        "currentPrerequisiteIds": [
+          "all-ordered"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "现在只数能使第一次就是红球的分支。把每个红色实物球单独当成一个选项，不把“红色”本身只记一次。"
+    },
+    {
+      "routeCaseId": "routes-0054",
+      "fixture": "COMP-84783FDD",
+      "recipe": {
+        "configuration": "natural-pairChance",
+        "familyId": "natural-pairChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "ordered-draws",
+      "nodeId": "red-second",
+      "exactStem": "袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "sameNodeAndFallback": {
+        "id": "red-second",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "已取走一红后，第二次可取多少个红球？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "已取走一红后，第二次可取多少个红球？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "已取走一红后，第二次可取多少个红球？",
+        "currentPrerequisiteIds": [
+          "red-first"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "刚拿走的是一个红球且不能放回。第二次仍要红色，所以只数剩下的红球，而不是数袋里所有留下的球。"
+    },
+    {
+      "routeCaseId": "routes-0054",
+      "fixture": "COMP-84783FDD",
+      "recipe": {
+        "configuration": "natural-pairChance",
+        "familyId": "natural-pairChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "ordered-draws",
+      "nodeId": "red-ordered",
+      "exactStem": "袋中有 3 个红球、3 个蓝球，不放回地随机取出两个球。每一对球等可能，两个都是红球的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "sameNodeAndFallback": {
+        "id": "red-ordered",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "两次红球的有序结果有多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "两次红球的有序结果有多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "两次红球的有序结果有多少？",
+        "currentPrerequisiteIds": [
+          "red-second"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "每个第一红球选法都可接上你刚数出的第二红球选择数。按阶段相乘；同为红色也要区分两个不同实物的先后。"
+    },
+    {
+      "routeCaseId": "routes-0055",
+      "fixture": "COMP-2F11A408",
+      "recipe": {
+        "configuration": "natural-unionChance",
+        "familyId": "natural-unionChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "attendance",
+      "exactStem": "共有 14 位小朋友，5 人参加红组，6 人参加蓝组，其中 2 人两组都参加。等可能随机选一人，至少参加一组的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674505626",
+        "15674579055"
+      ],
+      "sameNodeAndFallback": {
+        "id": "attendance",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "两组人数直接相加，得到的参加次数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "两组人数直接相加，得到的参加次数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "两组人数直接相加，得到的参加次数是多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedNoNumericAnswer": "两组卡片的名单先简单合在一起，红组名单上的人次与蓝组名单的人次相加。此时参加两组的人在两张名单各记一次；这是人次，还不是不同孩子数。"
+    },
+    {
+      "routeCaseId": "routes-0055",
+      "fixture": "COMP-2F11A408",
+      "recipe": {
+        "configuration": "natural-unionChance",
+        "familyId": "natural-unionChance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "nodeId": "union",
+      "exactStem": "共有 14 位小朋友，5 人参加红组，6 人参加蓝组，其中 2 人两组都参加。等可能随机选一人，至少参加一组的概率是多少？ 🔊",
+      "nativeOriginalBoth": [
+        "15674505626",
+        "15674579055"
+      ],
+      "sameNodeAndFallback": {
+        "id": "union",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "移除重复部分，至少参加一组的不同人数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "移除重复部分，至少参加一组的不同人数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "移除重复部分，至少参加一组的不同人数是多少？",
+        "currentPrerequisiteIds": [
+          "attendance"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedNoNumericAnswer": "总人次里同时参加两组的每位孩子出现两次。保留其中一份，扣掉另一份就够；不参加任何组的本来没列进去，不在此步再扣。"
+    }
+  ],
+  "wholeContractDelta": 0
+}
