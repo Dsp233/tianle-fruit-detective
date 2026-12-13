@@ -1,0 +1,94 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-10",
+  "ledgerPhysicalRow": 469,
+  "wholeContractSignoffDelta": 0,
+  "reason": "Exact learner-facing generic H2 currently adds no relation after accepted student prerequisites; targeted C product handoff.",
+  "source": {
+    "startPolicyMarker": "bd9628563ce82a03317474979bb34864895d3dbd",
+    "learnerBytesEqualFormal": "23ea8a2d3ac3529d58a70da511288dac620de45d",
+    "sha256LearnerEntry": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268",
+    "nextProductMarkerAtFinish": "6d05dd5813965336c957af61a74d92c682b974b5",
+    "nextProductEntrySHA256": "3433e882ed63d8296159eb99c5793003a9c346ba872c2cd97e924341623d4216",
+    "boundary": "All 8 actually performed observations pinned old checked learner bytes. The two 0083 only preflights on new entry refused before any learner actions: no product result and no replay claim."
+  },
+  "actual": {
+    "chromium": "153.0.8010.0",
+    "webkit": "26.0",
+    "attemptedOriginal8": 8,
+    "zeroAction0083Preflights": 2,
+    "terminalAndMainSubmissions": 0,
+    "literalH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+    "custody": {
+      "id": "libfile_7a153caa915481918d8a6bceae164cd7",
+      "archiveSHA256": "0b47cf4326a42ce525cffa5bf0600706562a0776798768f21d982f026c3d8921",
+      "size": 927497,
+      "rawJSONSHA256": "6b4ac7330b1a4e8a8bf2a483cd87129149f0f9be68fa7df635370deac41264e3"
+    },
+    "cases": [
+      {
+        "original": "routes-0079",
+        "family": "digitInsert",
+        "configuration": "digitInsert",
+        "fixture": "COMP-BB6E9C1B",
+        "route": "family-quantities",
+        "seed": 1,
+        "generatorRevision": 3,
+        "stage": "target",
+        "prompt": "按位值比较合法数，最大是多少？",
+        "accepted": {
+          "positions": 3
+        },
+        "change": "Keep 3 and 2 in their original order. Compare legal candidates by hundreds place, then tens if tied; don't choose by digit sum or move the original digits. Do not print 432."
+      },
+      {
+        "original": "routes-0080",
+        "family": "numberAppend",
+        "configuration": "numberAppend",
+        "fixture": "COMP-F73507B7",
+        "route": "family-quantities",
+        "seed": 1,
+        "generatorRevision": 3,
+        "stage": "target",
+        "prompt": "从已知差额移除末位数字，再反求原数。",
+        "accepted": {
+          "coefficient": 10,
+          "net-factor": 9
+        },
+        "change": "New number = ten times old plus appended units digit. The difference removes one old number. Subtract the added units digit from the known difference first, then divide by the verified net factor; don't disclose 49."
+      },
+      {
+        "original": "routes-0081",
+        "family": "pairedSum",
+        "configuration": "pairedSum",
+        "fixture": "COMP-3F7E4F7B",
+        "route": "family-quantities",
+        "seed": 1,
+        "generatorRevision": 3,
+        "stage": "target",
+        "prompt": "两份数列配对后再还原一份，总和是多少？",
+        "accepted": {
+          "pair-total": 11
+        },
+        "change": "Each of the original and reverse sequence positions makes the same paired sum. Multiply that common sum by the number of positions in the two-copy pairing, then halve because it counted each original term twice; no 55."
+      },
+      {
+        "original": "routes-0082",
+        "family": "telescopingDifferences",
+        "configuration": "telescopingDifferences",
+        "fixture": "COMP-C1682453",
+        "route": "family-quantities",
+        "seed": 1,
+        "generatorRevision": 3,
+        "stage": "target",
+        "prompt": "由两个端点确定差的总和。",
+        "accepted": {
+          "decision-1": "一正一负可以抵消",
+          "first": 21,
+          "last": 61
+        },
+        "change": "Each interior value appears once with + and once with −, so cancel all inner occurrences; take last minuend minus first subtrahend. Don't disclose 40."
+      }
+    ]
+  },
+  "action": "C only these four exact target nodes after currently frozen batches; no identity, grade, history, original H1 change or computed final answer. 0083 exclusively pending unperformed exact observation on new marker."
+}
