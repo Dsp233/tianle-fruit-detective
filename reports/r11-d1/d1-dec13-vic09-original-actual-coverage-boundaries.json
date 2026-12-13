@@ -1,0 +1,38 @@
+{
+  "model": "GPT-6.2 Sol",
+  "reasoning": "max",
+  "version": "V1.3 RC67",
+  "wholeContractDelta": 0,
+  "source": {
+    "zipSHA256": "34ebff6cc0812e060ee00c39fe6bd6827d6e22fe9f6b36abc00a386b3340e668",
+    "memberSHA256": "ba9331188496e43a113820f0a8a126444a8b2b97fb33d030101813377e1e77c1",
+    "ruleLines": [
+      566,
+      567,
+      568,
+      569,
+      570,
+      571,
+      572,
+      573,
+      574,
+      576,
+      837
+    ],
+    "lines": [
+      "1. `VIC-01 对象`: 图内每个重要对象及图例可与题干一一对应，无错配、遗漏关键对象或额外虚构条件。",
+      "2. `VIC-02 数量`: 人数、数量、比例、权重、包装内件数、分数份额和单位与题干一致；**展示代表份数时说明不是实际全部人数**。",
+      "3. `VIC-03 关系`: 边界、重叠、连接、包含、先后、方向、面积/周长与题目真实关系一致；非按比例示意需标明，不得用透视制造错误数量关系。",
+      "4. `VIC-04 约束`: 至少/恰好、最大/最小、正反方向、整数/可分割、开闭端点、排列有序性在图与条件中保持一致。",
+      "5. `VIC-05 阶段`: 初始图只表达当阶段允许的信息；提示/解法每一步与当前可见文字、数学事实同步，切题不留旧图。",
+      "6. `VIC-06 答案`: 独立计算检查正确数值、选项唯一性以及图形所表达的可行方案、总量、单位；不能拿生产答案字段作为唯一验证依据。",
+      "7. `VIC-07 解析`: 解法图/方案表中的每个实际数字、表达式、目标和转折符合题干与独立参考关系；“另一路径”须确有方法区别。",
+      "8. `VIC-08 朗读`: 实际可取得的已展开文字及读音脚本与当前题干、图标签、变式条件一致；只有声学真人听感超出范围。",
+      "9. `VIC-09 变式`: 变式必须重新核对 `VIC-01`～`VIC-08`，不能只验证主问题；相同答案也需核实条件是否真正改变。",
+      "**PASS 规则**：本案例适用的 `VIC-01`～`VIC-09` 全部有逐阶段可追溯证据且正确。任何一项错误即 `FAIL`；工具未暴露必要文字/图像且无可靠替代证据则 `BLOCKED`，不以“截图存在”“有diagram字段”“题干看着合理”替代。",
+      "- **新增结果输出**：`muse-rc67-visual-contracts.csv`，并扩展 case-results、family-matrix、progress、final-review 的两合同独立状态。"
+    ],
+    "stageScope": "Original V13-VIC-09 workbook row 520. The official RC67 acceptance packet states VIC01–08 need an independent variant recheck at each case, with per-family, per-declared-configuration and each actual-visible phase outcomes, not blanket seven or 149 positive geometry parity. Alternate-path difference only where actually offered but absence is no unauthorized coverage substitution. Physical human acoustics already excluded; correct native speech payload proves software request, not sound.",
+    "reused": "Old 149 geometry phase engine parity is useful, not semantic object, locality or solution assessment by itself. Exact current I0056 and I0156 positive retained; I0156 recent two-native geometry 04c5e6e2.. and main official audio request semantics 606a773..; other support artifacts already joined. No repeat of those cases and no signoff beyond scope."
+  }
+}
