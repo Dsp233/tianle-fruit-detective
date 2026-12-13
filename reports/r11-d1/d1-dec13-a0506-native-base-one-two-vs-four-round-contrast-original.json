@@ -1,0 +1,49 @@
+{
+  "scope": "Original ordinary A05.06 changed transfer only, R09/V12-MATH-10. Deliberate complete-vs-incomplete round contrast with identical final absolute value; no replay of guided, demo or independent assessments.",
+  "wholeContractDelta": 0,
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "actualFormal": {
+    "beforeAndAfter": "1a9c3efe73f4dab635a826d884f37c2662346a60",
+    "normalEntrySHA256": "dad01d4153600268482bbda22ea22cd27b941a2189e046c9a21d7e3fb57ef4b4",
+    "engine": "Chromium 153.0.8010.0"
+  },
+  "target": {
+    "id": "T-A05-06-1",
+    "v": 73,
+    "kind": "power",
+    "base": 1,
+    "exponent": 4,
+    "exactPrompt": "从1开始，每轮乘1，共做4轮。观察数量是否一定增长。",
+    "normalNavigation": "A05→A05.06→测：换一种题",
+    "nativeWork": "`integerMultiply` actual click round1,2; native `检查当前操作` one wrong. `integerMultiply` again rounds3,4 then one true grade, same value1 all through; no hint read."
+  },
+  "nativeStates": [
+    {
+      "entry": "1797142495847-hm76pk70tk5-1",
+      "w": {
+        "rounds": 2,
+        "value": 1
+      },
+      "nativeGrade": "incorrect",
+      "actualMessage": "核对起点、方向、每格距离，以及方格的行列或每一轮相乘的次数。",
+      "scopedCandidateCue": "乘1以后数量不会变，但每按一次仍算一轮。对照题目要求的轮数，把还没做的轮次做完。"
+    },
+    {
+      "entry": "1797142495847-hm76pk70tk5-2",
+      "w": {
+        "rounds": 4,
+        "value": 1
+      },
+      "nativeGrade": "correct",
+      "actualMessage": "答对了！1的四次幂仍为1。轮数变化并不意味着数量必定变大。"
+    }
+  ],
+  "notAFunctionalityFailure": "Correct grade records preserved. Problem is exact wrong-state pedagogical feedback only; candidate may guard task id/version/base/rounds and current value without altering assessment or other tasks.",
+  "nativeFollowup": "First cold T-A05-06-2 truly enabled and observed with no grade after 4-round acceptance. Raw native resume exists in `authenticColdI1Synthetic`; no task state fabrication.",
+  "raw": {
+    "Library": "libfile_b4ead1ec9cc081919e228c37816a03c7",
+    "ZIP_SHA256": "ff9490779055718c2fbfc1dbd6e220dcddcc2917ced10fb5b76bc01617cb4e1a",
+    "JSON_SHA256": "ce9fb999bc1ed044fdafdde4d9850f1aa5df070f0b2b0e2622abfd46ca7f7d9f"
+  }
+}
