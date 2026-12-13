@@ -1,0 +1,210 @@
+{
+  "kind": "EXACT_NATIVE_ORDINARY_TRANSFER_AND_COLD_CUE",
+  "originalRows": [
+    "R09",
+    "V12-MATH-10"
+  ],
+  "lane": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "max"
+  },
+  "originalRange": "R04.01 T-R04-01-1 v73 only",
+  "product": {
+    "formal": "b478c3a7b93ed42f243fbcc4295b1fde18c17623",
+    "normalServedSHA256": "61651bd1b9734604c8f18e893069265c74d25db2b40cc87d2ba8bc24b071de76",
+    "installedEngine": "153.0.8010.0",
+    "markerBefore": null,
+    "markerAfter": {
+      "mode": "release",
+      "sourceSha": "b478c3a7b93ed42f243fbcc4295b1fde18c17623"
+    },
+    "markerNote": "Independent marker endpoint timed out at startup; both monitored native responses were exact known independently published ordinary bytes; post-grade marker agrees."
+  },
+  "raw": {
+    "files": {
+      "d1-20261213-r0401-native-pair-scale-cold-transfer-after-authentic-o.json": "21aee6a483a5f81fde6e92371166aac09622d14df44f0a4aafb1e725457c48e4",
+      "d1-20261213-r0401-native-one-colour-changed-ratio-actual-transfer.json": "4f3c28a0f9ba946aa15485196bc5f654f248e846a42f1c08775dda59c325a7bc"
+    },
+    "zip": "AMC8_R11_D1_20261213_R0401_One_Colour_Native_Transfer_Raw.zip",
+    "zipSHA256": "d363e349da281504100428276ce3e71f8553d6bb26851a84bac30e7b0ab32b33",
+    "verifiedZIPCRC": true,
+    "libraryUploadStatus": "temporarily rate limited; no Library ID asserted"
+  },
+  "task": {
+    "id": "T-R04-01-1",
+    "v": 73,
+    "kind": "pair",
+    "context": "只改一种颜色",
+    "red": 2,
+    "blue": 3,
+    "factor": 2,
+    "unit": null,
+    "prompt": "红2朵、蓝3朵。只复制红色一份，蓝色保持不变，判断原配比是否保持。"
+  },
+  "cold": {
+    "visibleText": "R04.01 · 迁移练习\n\n换一种方式试一试\n← 微技能\n迁移 · 另一种表示/条件\n\n本题改变：同倍缩放改为单边改变的反例。\n\n红2朵、蓝3朵。只复制红色一份，蓝色保持不变，判断原配比是否保持。\n检查当前操作 ✓\n只改一种颜色 · 原来红2蓝3\n红 2 朵 · 1份\n蓝 3 朵 · 1份\n同时复制红蓝\n只复制红\n只复制蓝\n↩ 撤回\n\n现在保持原配比吗？\n\n保持相同\n🔊\n已经改变\n🔊\n🔊 听题目\n🔊 听当前状态\n💡 小提示\n检查答案 ✓\n本题证据边界\n\n这是与前一题不同的固定实例。提交会记首答、操作状态和提示使用；同题重做不会生成新的独立首答。系统核对操作或所选对象，不判断口述是否正确。",
+    "history": {
+      "submissions": 0,
+      "legacyExposure": false,
+      "modelViewed": false,
+      "hintEvents": [],
+      "displayOrders": {
+        "control:answer": [
+          "T-R04-01-1:v73:control:answer:same",
+          "T-R04-01-1:v73:control:answer:changed"
+        ]
+      },
+      "firstPrediction": null,
+      "motionPrediction": null,
+      "viewedAt": 1797145600865
+    },
+    "controls": [
+      [
+        "← 微技能",
+        {
+          "action": "micro",
+          "code": "R04.01"
+        },
+        false,
+        null
+      ],
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "同时复制红蓝",
+        {
+          "action": "scaleCopy",
+          "side": "both"
+        },
+        false,
+        null
+      ],
+      [
+        "只复制红",
+        {
+          "action": "scaleCopy",
+          "side": "red"
+        },
+        false,
+        null
+      ],
+      [
+        "只复制蓝",
+        {
+          "action": "scaleCopy",
+          "side": "blue"
+        },
+        false,
+        null
+      ],
+      [
+        "↩ 撤回",
+        {
+          "action": "scaleUndo"
+        },
+        true,
+        null
+      ],
+      [
+        "保持相同",
+        {
+          "action": "scaleChoice",
+          "value": "same",
+          "optionId": "T-R04-01-1:v73:control:answer:same"
+        },
+        false,
+        null
+      ],
+      [
+        "🔊",
+        {
+          "action": "speakControl",
+          "label": "保持相同"
+        },
+        false,
+        "朗读这张选择卡"
+      ],
+      [
+        "已经改变",
+        {
+          "action": "scaleChoice",
+          "value": "changed",
+          "optionId": "T-R04-01-1:v73:control:answer:changed"
+        },
+        false,
+        null
+      ],
+      [
+        "🔊",
+        {
+          "action": "speakControl",
+          "label": "已经改变"
+        },
+        false,
+        "朗读这张选择卡"
+      ],
+      [
+        "🔊 听题目",
+        {
+          "action": "speak"
+        },
+        false,
+        null
+      ],
+      [
+        "🔊 听当前状态",
+        {
+          "action": "speakState"
+        },
+        false,
+        null
+      ],
+      [
+        "💡 小提示",
+        {
+          "action": "hint"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "nativeGrades": 2,
+  "attempts": [
+    {
+      "choice": "same",
+      "accepted": false,
+      "view": "R04.01 · 迁移练习\n\n换一种方式试一试\n← 微技能\n迁移 · 另一种表示/条件\n\n本题改变：同倍缩放改为单边改变的反例。\n\n红2朵、蓝3朵。只复制红色一份，蓝色保持不变，判断原配比是否保持。\n检查当前操作 ✓\n只改一种颜色 · 原来红2蓝3\n红 4 朵 · 2份\n蓝 3 朵 · 1份\n同时复制红蓝\n只复制红\n只复制蓝\n↩ 撤回\n\n现在保持原配比吗？\n\n保持相同\n🔊\n已经改变\n🔊\n核对各对应量的倍数。只变一边会改变比或形状；面积用实际行数乘列数。\n🔊 听反馈\n🔊 听题目\n🔊 听当前状态\n💡 小提示\n检查答案 ✓\n本题证据边界\n\n这是与前一题不同的固定实例。提交会记首答、操作状态和提示使用；同题重做不会生成新的独立首答。系统核对操作或所选对象，不判断口述是否正确。\n\n这次卡在哪里？\n\n读题和数学想法可以分别记录。\n\n有字不认识没有找清条件读懂了，还在想解法"
+    },
+    {
+      "choice": "changed",
+      "accepted": true,
+      "view": "R04.01 · 迁移练习\n\n换一种方式试一试\n← 微技能\n迁移 · 另一种表示/条件\n\n本题改变：同倍缩放改为单边改变的反例。\n\n红2朵、蓝3朵。只复制红色一份，蓝色保持不变，判断原配比是否保持。\n完成本题，返回微技能 →\n只改一种颜色 · 原来红2蓝3\n红 4 朵 · 2份\n蓝 3 朵 · 1份\n同时复制红蓝\n只复制红\n只复制蓝\n↩ 撤回\n\n现在保持原配比吗？\n\n保持相同\n🔊\n已经改变\n🔊\n答对了！红4、蓝3的4:3与原2:3不同；两量必须同倍改变才保持比。\n🔊 听讲解\n🔊 听题目\n🔊 听当前状态\n继续 →\n本题证据边界\n\n这是与前一题不同的固定实例。提交会记首答、操作状态和提示使用；同题重做不会生成新的独立首答。系统核对操作或所选对象，不判断口述是否正确。"
+    }
+  ],
+  "recommendedScopedChange": {
+    "current": "同倍缩放改为单边改变的反例。",
+    "neutral": "这次只改变一种颜色，比较变化前后的配比。",
+    "reason": "The cold phrase labels this as a counterexample before the learner decides if the ratio changed. Preserve prompt, controls, hint, feedback, scoring, and records; no duplicate baseline grade."
+  },
+  "nextExact": "genuinely unlocked T-R04-01-2; independent stages separately tested",
+  "scopeBoundaries": [
+    "No arithmetic or product grade defect; correct existing wrong-one-side behavior preserved",
+    "No earlier O/D regrade",
+    "Zero whole contract credit"
+  ]
+}
