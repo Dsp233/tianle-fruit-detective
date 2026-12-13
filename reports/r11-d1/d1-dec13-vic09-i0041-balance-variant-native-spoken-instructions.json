@@ -1,0 +1,58 @@
+{
+  "schema": "amc8-r11-vic-native-utterance-v1",
+  "scope": "V13-VIC-09 exact original M72-I0041 changed-variant native software utterance only, supplements VIC-08",
+  "date": "2026-12-13",
+  "originalContractRow": 520,
+  "exactReference": "muse/rc73/rc73-muse-acceptance-kit.zip!/ledgers/instance-environments.csv exact balanceCancel seed1/rev3; prior actual visual scope tools/r11-product/d1-dec06-i0041-balance-variant-caption-native.json",
+  "model": "GPT-6.2 Sol",
+  "reasoning": "max",
+  "case": {
+    "id": "M72-I0041",
+    "fixtureId": "COMP-8EB0A25B",
+    "family": "balanceCancel",
+    "configuration": "balanceCancel",
+    "seed": 1,
+    "generatorRevision": 3
+  },
+  "publicIdentity": {
+    "formal": "d21ff2f78b75d7dfb04c8cfb90c42b612875119e",
+    "markerStable": true,
+    "qaEntrySHA256": "ee1bc5b0c121af4d6b9c33240312cf1c4818f78f567cf0902b8f47a8aaaaeb7d",
+    "identicalLearnerEntryFrom": "#372 f4f664dd; d21ff2f7 changed only the two existing version registries"
+  },
+  "nativeActualSpokenScripts": [
+    {
+      "stage": "changed variant prompt",
+      "text": "同一副天平，右边拿走一个盒子后，为重新平衡，右边应该加几克砝码？"
+    },
+    {
+      "stage": "revealed H1",
+      "text": "右边少了什么？先从原来平衡的两边比较变化。"
+    },
+    {
+      "stage": "revealed H2",
+      "text": "把拿走的盒子的重量作为右边减少的量，再检查在右侧补上多少才能恢复等式。"
+    }
+  ],
+  "observations": {
+    "nativeVisibleTextMatch": "3 exact zh-CN forwarded utterance requests per browser; no numeric answer or old context, no main or variant submission",
+    "webkit": {
+      "version": "26.0",
+      "voicesReported": 4,
+      "events": "three start and end pairs; no physical sound judgment",
+      "visibleText": "朗读已结束。"
+    },
+    "chromium": {
+      "version": "153.0.8010.0",
+      "voicesReported": 0,
+      "events": "three synthesis-failed events in this environment; system voice playback not demonstrable",
+      "visibleText": "朗读未成功，请检查设备音量或换用系统可用的中文声音。"
+    }
+  },
+  "analyzedMath": "Variant restores right-side reduction from one real box; 4/3 original boxes with 2/14 weights from the original balanced state are not re-solved as a 4/2 supposedly balanced problem. Current exact condition and old transform align.",
+  "raw": {
+    "libraryFileId": "libfile_531e4271595c81918ab35f8dd0fd162c",
+    "sha256": "2847911098e7175c7b6a03c1642b2ac558506f72bed0650893ac1c29e9abb76a"
+  },
+  "wholeContractDelta": 0
+}
