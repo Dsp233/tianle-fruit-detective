@@ -1,0 +1,73 @@
+{
+  "scope": "AMC8 R1.1 C actual second controlled release, HINT10 0018 only",
+  "agent": {
+    "model": "gpt-6.2-sol",
+    "reasoningEffort": "max",
+    "tokenAndQuota": null
+  },
+  "productPR": 356,
+  "policyPR": 355,
+  "policyCommit": "e63a96b3699307e2bb808277429a03ab16020007",
+  "candidate": "6762b52cf2febda4bfd661afe7ea87fca1d457c4",
+  "g1TestMerge": "0ecc7ad8ea4dbb1345cf8f574e3e33b873ae3ba5",
+  "sha": "d3dcd2ff63bdc201de908afccd5b6fa816a6b878",
+  "tree": "199cb001bba27987052e8f2f542cb2f2953adda0",
+  "preMergeChecks": [
+    49058676129,
+    49058676109,
+    49058676198
+  ],
+  "postMergeChecks": [
+    {
+      "id": 49058850399,
+      "name": "AMC8 controlled Pages delivery",
+      "result": "success"
+    },
+    {
+      "id": 49058850227,
+      "name": "W1 reading visual and language regression",
+      "result": "success"
+    },
+    {
+      "id": 49058850250,
+      "name": "RC79 public focused verification",
+      "result": "success"
+    }
+  ],
+  "originalDefectD1": "9052b895330436167be1d82707bf45b3a8883a4d",
+  "candidateNativeVerified": "2/2",
+  "scopedPublicNative": {
+    "rawArtifact": "libfile_e1fb8514c6188191af577040fc4d4f5c",
+    "rawSha256": "656bb4da3e4ab1ca0088bfb0682a63608992afccd26069d3b3fac7a3bcaef561",
+    "seconds": 53.893,
+    "assertion": [
+      {
+        "case": "routes-0018",
+        "engine": "chromium",
+        "version": "153.0.8010.0",
+        "task": "COMP-A3FEADC6",
+        "visibleH1": "按题目结束边界，共同时响几次？ 想想题干中哪条条件能帮助你。",
+        "visibleH2": "从开始以后计时。每过一个完整的共同间隔，就记一起响一次。用总时长除以刚求出的共同间隔，只数完整间隔；结束时若恰好一起响，也计入。不数开始时刻。",
+        "noFinalSubmission": true,
+        "sourceSHA": "d3dcd2ff63bdc201de908afccd5b6fa816a6b878"
+      },
+      {
+        "case": "routes-0018",
+        "engine": "webkit",
+        "version": "26.0",
+        "task": "COMP-A3FEADC6",
+        "visibleH1": "按题目结束边界，共同时响几次？ 想想题干中哪条条件能帮助你。",
+        "visibleH2": "从开始以后计时。每过一个完整的共同间隔，就记一起响一次。用总时长除以刚求出的共同间隔，只数完整间隔；结束时若恰好一起响，也计入。不数开始时刻。",
+        "noFinalSubmission": true,
+        "sourceSHA": "d3dcd2ff63bdc201de908afccd5b6fa816a6b878"
+      }
+    ],
+    "noAnswerLeakage": true,
+    "qaEntrySha256": "a1bf47381b08f9006b65a3336cd2bf9be54aadc375dc3461c33fb7a9178ac3a0",
+    "capturedParts": {
+      "65b928e2444f6e61935a0330d3cfb2c3163f4e92d21f4ce59f7a6676c5d65b94.json": "65b928e2444f6e61935a0330d3cfb2c3163f4e92d21f4ce59f7a6676c5d65b94"
+    }
+  },
+  "originalContractWholeDelta": 0,
+  "scopeNote": "Does not close the entire HINT10 contract. Previous release and prior launcher evidence not replayed."
+}
