@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-13",
+  "route": "D1",
+  "model": "GPT-6.2 Sol",
+  "reasoning": "max",
+  "originalContracts": [
+    {
+      "id": "R09",
+      "workbookRow": 341
+    },
+    {
+      "id": "V12-MATH-10",
+      "workbookRow": 385
+    }
+  ],
+  "scope": "Exact C03.04 learner-facing practice/completeness/explanation and new transfer entry, not all 179 skills and not a replacement for the original dated evidence.",
+  "observations": [
+    {
+      "case": "O-C03-04-1 structural control",
+      "release": "e29494af46af50d2499ff211c57fbc5dcd2963ec",
+      "officialHTMLSHA256": "6f5860ce0f3865ca8fa01753b14e924ff02ac79895847b97fcd85750975f28a4",
+      "engine": "Chromium 153.0.8010.0",
+      "startUTC": "2026-12-13T02:45:44.291510Z",
+      "endUTC": "2026-12-13T02:46:21.114449Z",
+      "prompt": "三人排队，安必须在第一位。摆卡记录全部符合条件的队列，剔除不合条件的记录，填写种数。",
+      "attempts": [
+        {
+          "count": 2,
+          "reason": "行数刚好等于心算答案",
+          "recordedInvalid": "贝 → 安 → 晨",
+          "duplicate": "安 → 贝 → 晨",
+          "accepted": false
+        },
+        {
+          "count": 2,
+          "reason": "每个首选择的可行后续都逐一检查",
+          "recordedInvalid": "贝 → 安 → 晨",
+          "duplicate": "安 → 贝 → 晨",
+          "accepted": false
+        }
+      ],
+      "literalFeedback": "逐个核对具体结果，不只看行数。按第一选择（无序组按名册最早成员）分组；每个可行结果恰好收录一次、无非法卡组，并按本题顺序和分支条件计数。"
+    },
+    {
+      "case": "O-C03-04-1 explanation control and transfer entry",
+      "release": "ab38c4085cda84a49ef574f122d07ddb20cf4121",
+      "officialHTMLSHA256": "bb37a1368cf4701c957e751e675c824d2933ea337a9cd9715c236c3516106d5f",
+      "engine": "Chromium 153.0.8010.0",
+      "startUTC": "2026-12-13T02:48:44.455208Z",
+      "endUTC": "2026-12-13T02:49:33.684127Z",
+      "actualResultSet": [
+        "安 → 贝 → 晨",
+        "安 → 晨 → 贝"
+      ],
+      "attempts": [
+        {
+          "count": 2,
+          "reason": "已有行数刚好等于心算答案，就不必检查具体结果",
+          "feedback": "这张依据卡不能说明你的做法，再看一遍题目。",
+          "accepted": false
+        },
+        {
+          "count": 2,
+          "reason": "每个首选择的可行后续都逐一检查，同一具体结果只留一次，并遵守本题顺序和限制",
+          "feedback": "答对了！安固定后，其余两人的顺序可交换，共2种。",
+          "accepted": true
+        }
+      ],
+      "transfer": {
+        "id": "T-C03-04-1",
+        "initialFirstSubmissions": 0,
+        "actualChange": "固定首位改指定二人相邻；需核块内两种顺序。",
+        "actualPrompt": "三人排队，甲乙必须相邻但先后不限，摆卡列全。",
+        "graded": false
+      }
+    }
+  ],
+  "evidence": "Isolated actual learner profile reached from official entry #math. No fake clock, no state injection, no demo or dated-test rerun. Marker before/after held for each exact observation; zero page/request errors. Raw JSON and screenshots preserved locally for batch evidence archive.",
+  "wholeContractDelta": 0
+}
