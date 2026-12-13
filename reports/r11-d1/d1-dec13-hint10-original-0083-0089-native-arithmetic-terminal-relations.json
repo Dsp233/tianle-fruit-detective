@@ -1,0 +1,140 @@
+{
+  "contract": "HINT10",
+  "canonicalPhysicalRow": 469,
+  "formalProduction": "6d05dd5813965336c957af61a74d92c682b974b5",
+  "markerStableBoth": true,
+  "qaEntrySHA256": "3433e882ed63d8296159eb99c5793003a9c346ba872c2cd97e924341623d4216",
+  "actual": {
+    "bothGenuineNativeEngines": {
+      "webkit": "26.0",
+      "chromium": "153.0.8010.0"
+    },
+    "validNegativeObservations": 14,
+    "realAfterHintsButNoTargetOrMainSubmission": true,
+    "replayedExistingActions": 0,
+    "previousZeroAction0083": "340065446d2986b5ff5e4259b8c61ea5032cf415 preserves two completely stopped #382-entry mismatches; this is first actual 0083 interaction, not duplicate.",
+    "sameGenericH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+    "nativeArchive": {
+      "libraryId": "libfile_50319880052c81919655eeea1bde803e",
+      "archiveSHA256": "cc2d4c6eb5a3ac0acae2212d4da6e08f248ccb2db59c03f465d61b1871e2632c",
+      "bytes": 1654103,
+      "rawJSONSHA256": "5d8e952a4c5201e86033bb9320d9118d8f6765950bdbefdb8f5de644786c2c1b"
+    }
+  },
+  "originals": [
+    {
+      "id": "routes-0083",
+      "family": "telescopingDifferences",
+      "config": "telescopingDifferences",
+      "fixture": "COMP-C1682453",
+      "revision": 3,
+      "seed": 1,
+      "route": "equal-differences",
+      "stage": "target",
+      "prompt": "每个差乘括号数量，合计多少？",
+      "actualAcceptedPrerequisites": {
+        "gap": 8,
+        "terms": 5
+      },
+      "increment": "Multiply one common difference by the count of adjacent intervals confirmed in the preceding stage, not count of endpoints; final 40 withheld."
+    },
+    {
+      "id": "routes-0084",
+      "family": "neighborProducts",
+      "config": "neighborProducts",
+      "fixture": "COMP-D66D79A1",
+      "revision": 3,
+      "seed": 1,
+      "route": "family-quantities",
+      "stage": "target",
+      "prompt": "比较这两种乘积，差是多少？",
+      "actualAcceptedPrerequisites": {
+        "square": 1681,
+        "neighbors": 1680
+      },
+      "increment": "Use first product minus second, with first being middle squared and neighboring factors on either side. Do not give the difference or a fully simplified equality giving it."
+    },
+    {
+      "id": "routes-0085",
+      "family": "fractionDifferentWholes",
+      "config": "fractionDifferentWholes",
+      "fixture": "COMP-D8747F62",
+      "revision": 3,
+      "seed": 1,
+      "route": "family-quantities",
+      "stage": "target",
+      "prompt": "各自整体下的取出量合计是多少？",
+      "actualAcceptedPrerequisites": {
+        "first-part": 12,
+        "second-part": 4
+      },
+      "increment": "Each fraction applies to its own whole, then add the two individual confirmed pieces, not the fractions or a blended whole."
+    },
+    {
+      "id": "routes-0086",
+      "family": "fractionSharedRemainder",
+      "config": "fractionSharedRemainder",
+      "fixture": "COMP-927E83C0",
+      "revision": 3,
+      "seed": 1,
+      "route": "family-quantities",
+      "stage": "target",
+      "prompt": "再按第一次所用整体还原最初数量。",
+      "actualAcceptedPrerequisites": {
+        "after-second": 72,
+        "before-return": 32
+      },
+      "increment": "After undoing the second operation and removing the returned 40, the known amount is the portion left after the first removal: one minus first removed fraction 1/3, of original. Divide by the first remaining fraction, not by 1/3 or the fraction on the second base. No final 48."
+    },
+    {
+      "id": "routes-0087",
+      "family": "discountOrder",
+      "config": "discountOrder",
+      "fixture": "COMP-112F9BBC",
+      "revision": 3,
+      "seed": 1,
+      "route": "family-quantities",
+      "stage": "target",
+      "prompt": "执行第二步后，实际价格是多少？",
+      "actualAcceptedPrerequisites": {
+        "decision-1": "先折扣，再用券",
+        "discounted": 880
+      },
+      "increment": "Subtract the fixed yuan amount from the already-percent-discounted yuan amount, not a second nominal percent or original-price adjustment. No final 870."
+    },
+    {
+      "id": "routes-0088",
+      "family": "percentRestore",
+      "config": "percentRestore",
+      "fixture": "COMP-C0997F14",
+      "revision": 3,
+      "seed": 1,
+      "route": "family-quantities",
+      "stage": "target",
+      "prompt": "这个差占当前基准的百分之几？填写精确百分数前的数。",
+      "actualAcceptedPrerequisites": {
+        "new-base": 150,
+        "difference": 50
+      },
+      "increment": "Divide the required reduction by the raised price (not the old base) then convert the fraction to percent, submit exact number before percent sign. Do not disclose 100/3."
+    },
+    {
+      "id": "routes-0089",
+      "family": "squareBounds",
+      "config": "squareBounds",
+      "fixture": "COMP-1E7C3350",
+      "revision": 3,
+      "seed": 1,
+      "route": "family-quantities",
+      "stage": "target",
+      "prompt": "回到目标，左侧最近整数是多少？",
+      "actualAcceptedPrerequisites": {
+        "lower-square": 144,
+        "upper-square": 169
+      },
+      "increment": "Take nonnegative roots of adjacent bracketing squares and select the lower bound for greatest integer not exceeding. Do not round to closest; no final 12."
+    }
+  ],
+  "disposition": "Seven bounded current defects sent to C subsequent exact group only. Do not alter existing grades/H1/early stages/history or give final responses. No duplicated candidate/public proofs from D1.",
+  "wholeContractSignoffDelta": 0
+}
