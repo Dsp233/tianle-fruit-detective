@@ -1,0 +1,513 @@
+{
+  "file": "AMC8_R11_D1_20261213_N0401_Native_Inverse_Reconstruct_Original_Separate_Raw.zip",
+  "rawZipSHA256": "23283259452a6f6f3c9761a4f7820dfeab9040e1907f122df6d8c6259350c4d7",
+  "contentSHA256": {
+    "d1-20261213-n0401-native-grouped-remainder-actual-untouched-transfer.json": "81ab18fdb0beb8849fd4385537acfa46d3d7694d9f3eed386c6aad8781a456a1",
+    "d1-20261213-n0401-native-inverse-unpack-from-three-groups-plus-two.json": "72674b99384542728aa9a4d4f31ad5edab5b82b74b3950fa08addef8154074ec",
+    "n0401_native_grouped_remainder_new_transfer_original_cold_only.py": "34be32d2d1dd710266b7737dbaecbb059b6c9fe67fb7132860ed06fc99fbf276",
+    "n0401_native_confirm_group_inverse_whole_vs_forget_loose.py": "8cd3e6b2e60940c07276e7d6c4c808dc14845c890b126585723aa08955ebf580"
+  },
+  "originalScope": "N04.01 changed T-N04-01-1 exact ordinary native inverse case version75, scoped R09/V12-MATH-10 and not historical aggregate N04 identity. Original positive and negative only; no repeated guided test.",
+  "model": "GPT-6.2 Sol Max native",
+  "wholeContractDelta": 0,
+  "wireEntrySha256": "b435f7474579182d9516367445577beae976f4decfba03038fcab023bca0b78f",
+  "formalProduct": "8e0f6d57be9a581876793be165680e167365b447",
+  "actuallyObservedMarkers": [
+    {
+      "mode": "release",
+      "sourceSha": "0cb035a2f3b7c62dea253e1b2187b0dc7a6131f1"
+    },
+    {
+      "mode": "release",
+      "sourceSha": "0cb035a2f3b7c62dea253e1b2187b0dc7a6131f1"
+    }
+  ],
+  "cold": {
+    "task": {
+      "id": "T-N04-01-1",
+      "v": 75,
+      "kind": "reconstruct",
+      "groups": null,
+      "per": null,
+      "context": "从商余恢复总数",
+      "prompt": "已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。"
+    },
+    "controls": [
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "打开第1组",
+        {
+          "action": "groupUnwrap",
+          "index": "0"
+        },
+        false,
+        null
+      ],
+      [
+        "打开第2组",
+        {
+          "action": "groupUnwrap",
+          "index": "1"
+        },
+        false,
+        null
+      ],
+      [
+        "打开第3组",
+        {
+          "action": "groupUnwrap",
+          "index": "2"
+        },
+        false,
+        null
+      ],
+      [
+        "-1",
+        {
+          "action": "groupWhole",
+          "delta": "-1"
+        },
+        false,
+        null
+      ],
+      [
+        "填0",
+        {
+          "action": "groupWhole",
+          "delta": "0"
+        },
+        false,
+        null
+      ],
+      [
+        "＋1",
+        {
+          "action": "groupWhole",
+          "delta": "1"
+        },
+        false,
+        null
+      ],
+      [
+        "＋5",
+        {
+          "action": "groupWhole",
+          "delta": "5"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ],
+    "keyNativeAX": [
+      "- heading \"已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。\" [level=2]",
+      "- button \"打开第1组 原组4颗\":",
+      "- img \"原组4颗\"",
+      "- button \"打开第2组 原组4颗\":",
+      "- img \"原组4颗\"",
+      "- button \"打开第3组 原组4颗\":",
+      "- img \"原组4颗\"",
+      "- text: 合回原盘",
+      "- img \"原盘2颗\"",
+      "- paragraph: 我的原总数：0"
+    ]
+  },
+  "threeNativeUnwraps": [
+    {
+      "task": {
+        "id": "T-N04-01-1",
+        "v": 75,
+        "kind": "reconstruct",
+        "groups": null,
+        "per": null,
+        "context": "从商余恢复总数",
+        "prompt": "已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。"
+      },
+      "controls": [
+        [
+          "检查当前操作 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "打开第2组",
+          {
+            "action": "groupUnwrap",
+            "index": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "打开第3组",
+          {
+            "action": "groupUnwrap",
+            "index": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "-1",
+          {
+            "action": "groupWhole",
+            "delta": "-1"
+          },
+          false,
+          null
+        ],
+        [
+          "填0",
+          {
+            "action": "groupWhole",
+            "delta": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "＋1",
+          {
+            "action": "groupWhole",
+            "delta": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "＋5",
+          {
+            "action": "groupWhole",
+            "delta": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ],
+      "keyNativeAX": [
+        "- heading \"已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。\" [level=2]",
+        "- button \"打开第2组 原组4颗\":",
+        "- img \"原组4颗\"",
+        "- button \"打开第3组 原组4颗\":",
+        "- img \"原组4颗\"",
+        "- text: 合回原盘",
+        "- img \"原盘6颗\"",
+        "- paragraph: 我的原总数：0"
+      ]
+    },
+    {
+      "task": {
+        "id": "T-N04-01-1",
+        "v": 75,
+        "kind": "reconstruct",
+        "groups": null,
+        "per": null,
+        "context": "从商余恢复总数",
+        "prompt": "已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。"
+      },
+      "controls": [
+        [
+          "检查当前操作 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "打开第3组",
+          {
+            "action": "groupUnwrap",
+            "index": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "-1",
+          {
+            "action": "groupWhole",
+            "delta": "-1"
+          },
+          false,
+          null
+        ],
+        [
+          "填0",
+          {
+            "action": "groupWhole",
+            "delta": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "＋1",
+          {
+            "action": "groupWhole",
+            "delta": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "＋5",
+          {
+            "action": "groupWhole",
+            "delta": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ],
+      "keyNativeAX": [
+        "- heading \"已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。\" [level=2]",
+        "- button \"打开第3组 原组4颗\":",
+        "- img \"原组4颗\"",
+        "- text: 合回原盘",
+        "- img \"原盘10颗\"",
+        "- paragraph: 我的原总数：0"
+      ]
+    },
+    {
+      "task": {
+        "id": "T-N04-01-1",
+        "v": 75,
+        "kind": "reconstruct",
+        "groups": null,
+        "per": null,
+        "context": "从商余恢复总数",
+        "prompt": "已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。"
+      },
+      "controls": [
+        [
+          "检查当前操作 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "-1",
+          {
+            "action": "groupWhole",
+            "delta": "-1"
+          },
+          false,
+          null
+        ],
+        [
+          "填0",
+          {
+            "action": "groupWhole",
+            "delta": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "＋1",
+          {
+            "action": "groupWhole",
+            "delta": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "＋5",
+          {
+            "action": "groupWhole",
+            "delta": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ],
+      "keyNativeAX": [
+        "- heading \"已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。\" [level=2]",
+        "- text: 合回原盘",
+        "- img \"原盘14颗\"",
+        "- paragraph: 我的原总数：0"
+      ]
+    }
+  ],
+  "wrongTyped12SamePhysical14": {
+    "task": {
+      "id": "T-N04-01-1",
+      "v": 75,
+      "kind": "reconstruct",
+      "groups": null,
+      "per": null,
+      "context": "从商余恢复总数",
+      "prompt": "已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。"
+    },
+    "controls": [
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "-1",
+        {
+          "action": "groupWhole",
+          "delta": "-1"
+        },
+        false,
+        null
+      ],
+      [
+        "填0",
+        {
+          "action": "groupWhole",
+          "delta": "0"
+        },
+        false,
+        null
+      ],
+      [
+        "＋1",
+        {
+          "action": "groupWhole",
+          "delta": "1"
+        },
+        false,
+        null
+      ],
+      [
+        "＋5",
+        {
+          "action": "groupWhole",
+          "delta": "5"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ],
+    "keyNativeAX": [
+      "- heading \"已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。\" [level=2]",
+      "- text: 合回原盘",
+      "- img \"原盘14颗\"",
+      "- paragraph: 我的原总数：12",
+      "- status: 每组相同数量；继续装到剩下不足一组，再核对余数、整除或奇偶。"
+    ]
+  },
+  "rightTyped14SamePhysical14": {
+    "task": {
+      "id": "T-N04-01-1",
+      "v": 75,
+      "kind": "reconstruct",
+      "groups": null,
+      "per": null,
+      "context": "从商余恢复总数",
+      "prompt": "已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。"
+    },
+    "controls": [
+      [
+        "-1",
+        {
+          "action": "groupWhole",
+          "delta": "-1"
+        },
+        false,
+        null
+      ],
+      [
+        "填0",
+        {
+          "action": "groupWhole",
+          "delta": "0"
+        },
+        false,
+        null
+      ],
+      [
+        "＋1",
+        {
+          "action": "groupWhole",
+          "delta": "1"
+        },
+        false,
+        null
+      ],
+      [
+        "＋5",
+        {
+          "action": "groupWhole",
+          "delta": "5"
+        },
+        false,
+        null
+      ]
+    ],
+    "keyNativeAX": [
+      "- heading \"已有3组，每组4颗，另有2颗散点。把原组逐个打开合回一盘，再写原总数。\" [level=2]",
+      "- text: 合回原盘",
+      "- img \"原盘14颗\"",
+      "- paragraph: 我的原总数：14",
+      "- status: 答对了！3×4＋2＝14，余数2小于4；只把原对象合回，不制造新点。"
+    ]
+  },
+  "nativeGrades": [
+    "incorrect",
+    "correct"
+  ],
+  "scopeMismatch": "Fully opening all original groups leads to a plate holding both their members and the original loose items. Incorrect total excludes the loose; current prompt to continue grouping is the opposite operation. Preserve good native explanation 答对了！3×4＋2＝14，余数2小于4；只把原对象合回，不制造新点。 Numeric behavior and all grade/attempt identities unchanged.",
+  "narrowCue": "Use only this completed reconstruction and exact wrong12 guard: 把每个整组打开以后，原盘里原来就有的散点也属于总数。请把组里合回的数量和盘里的原有散点一起数，不是再装袋。 No final value.",
+  "continuation": "T-N04-01-2 v75 active cold learner gate; separate subsequent run.",
+  "rawLibrary": "libfile_c7985e4038588191adec8e26841bc3f3"
+}
