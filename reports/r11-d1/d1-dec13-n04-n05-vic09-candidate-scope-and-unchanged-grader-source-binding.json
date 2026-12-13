@@ -1,0 +1,215 @@
+{
+  "role": "D1 source-binding only; not a re-execution of C cohort tests. Scope N04 historic authorized E4 alternate, N05 exact E4 and VIC09 whole assembly; pending official.",
+  "currentProspectiveQA": "970f982674ccac58fdcb6628efefe080ffaee69a9de1c9871f40f12749c0f738",
+  "olderExactFormal": "d22f02c1315ab52811a0ad2fcc4093708910e3fa",
+  "changedOnlyQaRows": [
+    7,
+    9,
+    10
+  ],
+  "unchangedOtherQaRows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    11,
+    12,
+    13
+  ],
+  "guardedFallbackFamilyscopeExact": {
+    "linearTable": {
+      "bad": "两台机器的先后次序相同吗",
+      "value": "保留题目给出的输入。按同一条机器规则先加原来的固定加数，所得结果再乘固定乘数；最后填的是输出。",
+      "check": "q.order==='add-then-multiply'&&q.input===p.target&&q.addition===p.b&&q.multiplier===p.k",
+      "goal": "output",
+      "main": [
+        "COMP-2B4E2DC1",
+        "33",
+        "先用两对已知的输入和输出来找同一个乘数、加数，再把题目给的新输入按原顺序代入；核对你提交的是输出。"
+      ]
+    },
+    "repeatedMachine": {
+      "bad": "两台机器的先后次序相同吗",
+      "value": "每通过这台机器一次都先加再乘。把第一次的输出当成第二次的输入，第二次仍用同一条规则。",
+      "check": "q.order==='add-then-multiply'&&q.repetitions===2&&q.input===p.x&&q.addition===p.b&&q.multiplier===p.a",
+      "goal": "output",
+      "main": [
+        "COMP-93D38916",
+        "14",
+        "从题给的最终输出倒着还原：每经过一次先减原来的加数，再除原来的乘数。最后把候选初始值按原规则正向运行两次核对。"
+      ]
+    },
+    "equalBags": {
+      "bad": "将候选因数相乘",
+      "value": "袋数要同时整除两种总数，才能让每种都平均分完。把所有符合的正整数袋数各列一次，再数有多少种，不只找最大的。",
+      "check": "q.objective==='count-all'&&Array.isArray(q.amounts)&&q.amounts.length===2&&q.amounts[0]===p.a&&q.amounts[1]===p.b&&p.a>0&&p.b>0",
+      "goal": "bag-count-options",
+      "main": [
+        "COMP-39B3487A",
+        "24",
+        "检查候选的袋数能否分别整除红糖和蓝糖的总量；两种都正好分完才合格，然后比较哪一种合格袋数最大。"
+      ]
+    },
+    "natural-tiles": {
+      "bad": "将候选因数相乘",
+      "value": "正方形砖的边长必须整除新地面的两边。选出最大的共同规格后，分别找出行数和每行砖数，用相乘来数整个方格阵列。",
+      "check": "q.allowCut===false&&q.w===2*p.w&&q.h===2*p.h&&q.side>0&&q.w%q.side===0&&q.h%q.side===0",
+      "goal": "minimum-tiles",
+      "main": [
+        "COMP-14B2E628",
+        "8",
+        "让方砖边长同时整除地面的两条边，并在合法边长中取最长。再分别算行数和每行砖数，相乘后才是总砖数。"
+      ]
+    },
+    "circleRingRatio": {
+      "bad": "你的角度对应哪个顶点或哪段弧？检查总角与题给比例是否同时成立。",
+      "value": "先用新半径分别表示大圆和小圆的面积，圆环面积只取两者的差；再与大圆面积相比。不要用半径比代替面积比。",
+      "check": "q.sample==='outer-disk'&&q.innerRadius===2*p.r1&&q.outerRadius===2*p.r2&&p.r1>0&&p.r2>p.r1",
+      "goal": "area-ratio",
+      "main": [
+        "COMP-FB91602C",
+        "84/121",
+        "圆环是大圆扣掉小圆。分母是题目指定的大圆面积，用两个半径的平方关系核对这个比。"
+      ]
+    },
+    "semicircleBoundary": {
+      "bad": "你的角度对应哪个顶点或哪段弧？检查总角与题给比例是否同时成立。",
+      "value": "沿拼好的图形外缘走一圈；拼接处的直线已经成为内部接边，不计进外周。按题给半径和圆周率核对实际外弧。",
+      "check": "q.joinedDiametersAreInternal===true&&q.radius===p.radius&&q.pi===3&&p.radius>0",
+      "goal": "outer-boundary",
+      "main": [
+        "COMP-393F7F01",
+        "54",
+        "半圆的边界有一段半圆弧和一条直径。按题给圆周率算弧长，再判断哪段直线也露在外面。"
+      ]
+    },
+    "lastDigit": {
+      "bad": "把事件标在时间轴上，核对周期以及开始、结束时刻是否计入。",
+      "value": "先按两个指数在个位循环中的位置分别找出对应的个位，再把这两个个位相加；只取和的个位。",
+      "check": "q.combine==='sum'&&q.base===p.base&&Array.isArray(q.exponents)&&q.exponents.length===2&&q.exponents[0]===p.exponent&&q.exponents[1]===p.exponent+1",
+      "goal": "units-digit",
+      "main": [
+        "COMP-1FD56004",
+        "6",
+        "只追踪幂的个位。先按指数顺序写到个位循环重复，再用题给的指数定位这一项。"
+      ]
+    },
+    "repeatedOnes": {
+      "bad": "把事件标在时间轴上，核对周期以及开始、结束时刻是否计入。",
+      "value": "末尾添一位相当于先让原数乘十，再加新末位。用原来的余数做同样变化，再按题给除数取余。",
+      "check": "q.digit===1&&q.length===p.n+1&&q.divisor===7",
+      "goal": "remainder",
+      "main": [
+        "COMP-C202F836",
+        "1",
+        "从首位开始，每添一位就把旧余数乘十，再加这一位，重新按题目除数取余。按实际位数做到末位。"
+      ]
+    },
+    "cyclicPosition": {
+      "bad": "把事件标在时间轴上，核对周期以及开始、结束时刻是否计入。",
+      "value": "从题目给定的原座位按新的方向走。完整一圈会回到起点，只按余下的步数移动；起点本身还不算走了一步。",
+      "check": "q.direction===-1&&q.start===p.start&&q.size===p.size&&q.steps===p.steps&&p.size>1",
+      "goal": "position",
+      "main": [
+        "COMP-19BC84EF",
+        "5",
+        "先按题意确定座位顺序和走的方向。从起点走完一圈仍回到起点，再按余步找停下的座位。"
+      ]
+    },
+    "menuBranches": {
+      "bad": "检查顺序是否重要、旋转是否算同一种，再核对重复与遗漏。",
+      "value": "米饭配菜与单选面是两个不重叠的午餐分支。每个合法午餐还能选饮料，分支内配对相乘，再把两个分支的结果相加。",
+      "check": "q.rice===p.rice&&q.dish===p.dish&&q.noodle===p.noodle&&q.drinks===3",
+      "goal": "menu-count",
+      "main": [
+        "COMP-9E79BC04",
+        "36",
+        "米饭配菜是一种搭配，先数每份饭可配多少道菜；单选面是另一分支，两种分支不重叠，最后相加。"
+      ]
+    },
+    "jointWork": {
+      "bad": "两段行程",
+      "value": "只有甲工作，总工作量不变。用相同的总量和甲一个人的每分钟效率核对所需时间，不把未参加的乙算进去。",
+      "check": "q.rate===p.a&&q.total===(p.a+p.b)*p.t&&p.a>0&&p.b>0&&p.t>0",
+      "goal": "time",
+      "mainAll": "两人同时工作，每分钟完成量要合在一起。先用共同的每分钟效率，再检查固定总量对应多少分钟；不把某一个人的效率当成两人的。"
+    },
+    "natural-offers": {
+      "bad": "前后变化能否回到题给价格",
+      "value": "用同一个正整数件数分别写两店整单费用，只给收配送费的一家加一次固定费。最后核对这个件数合格，而更小的件数不能。",
+      "check": "q.price===p.price&&q.fee===p.fee&&q.discountNumerator===3&&q.discountDenominator===4&&q.otherDiscountAmount===1&&q.quantityDomain==='positive-integer'",
+      "goal": "least-quantity",
+      "mainAll": "按同一购买件数分开算两店整单费用：该打折的一家先按它的折扣算商品费，再加一次配送费。另一家的价格规则单独算，最后比较两张账单。"
+    }
+  },
+  "rawFunctionalEquality": {
+    "contextNumericScoring": {
+      "same": true,
+      "shaOld": "dd689a1f71b8b1f186873ef5c49e6ad9098c05416376b187545003893ab6f65b",
+      "shaNew": "dd689a1f71b8b1f186873ef5c49e6ad9098c05416376b187545003893ab6f65b"
+    },
+    "isolationScopeStorage": {
+      "same": true,
+      "shaOld": "4e0b7ee4701176ebf6d3948a0f137f36c17fa8705dfc90a26ae3f89b36162420",
+      "shaNew": "4e0b7ee4701176ebf6d3948a0f137f36c17fa8705dfc90a26ae3f89b36162420"
+    },
+    "onlyRequestedHintsAndFigures": {
+      "same": true,
+      "shaOld": "e69d226b3fa8026fe012255993f4c1d85b4772a0f9dba75e5c52a41443e984e6",
+      "shaNew": "e69d226b3fa8026fe012255993f4c1d85b4772a0f9dba75e5c52a41443e984e6"
+    },
+    "verbatimNativeRequestPlan": {
+      "same": true,
+      "shaOld": "d0189663b5b45c74ea95ebdf75dda591ada8de42d921a683732af51b55999ccf",
+      "shaNew": "d0189663b5b45c74ea95ebdf75dda591ada8de42d921a683732af51b55999ccf"
+    },
+    "legitimateVariantHelpVisibleOnlyViaExistingState": {
+      "same": true,
+      "shaOld": "90008bcbec54ba99b3080244930bf1f85bec2b1a70d3cf88137e4ab457a73b47",
+      "shaNew": "90008bcbec54ba99b3080244930bf1f85bec2b1a70d3cf88137e4ab457a73b47"
+    },
+    "graphRenderer": {
+      "same": true,
+      "shaOld": "8e5e62447f7a6b4316a6e7097bf11fdefb918c495418d6e180d640ce4b6d7b54",
+      "shaNew": "8e5e62447f7a6b4316a6e7097bf11fdefb918c495418d6e180d640ce4b6d7b54"
+    },
+    "actualGraphScopeReducer": {
+      "same": true,
+      "shaOld": "454c4848b8ab1490e686e3fab5e24d215473003da14c72cd42b2e69039fa88b4",
+      "shaNew": "454c4848b8ab1490e686e3fab5e24d215473003da14c72cd42b2e69039fa88b4"
+    },
+    "actualVectorFigureRendering": {
+      "same": true,
+      "shaOld": "21b8f9c1b276162d6e39ae60e051fd736707aafc6e2d95f65470a2012e204d2c",
+      "shaNew": "21b8f9c1b276162d6e39ae60e051fd736707aafc6e2d95f65470a2012e204d2c"
+    }
+  },
+  "noQaBaseOrOptionalDataChanged": true,
+  "conditionalPredicateSourceSha256": "e7b2013bd925a4055c4303cbcca227aaad918c16a134464dcb714df484addf05",
+  "conditionalRulesVerified": [
+    "canonical default engine3/revision3 and no extra configuration",
+    "asked scope main target or actual variation scope typed method role",
+    "pattern only applied if previous actual bad template is present",
+    "seed17 score-gap authored single activated route separate from official HINT10 seed1"
+  ],
+  "sourcePredecessorScopedCandidateLinkage": {
+    "qaUnknownCandidatePrior": "be873730",
+    "latestQaExactSpecificWrong7Scoped": "970f9826",
+    "normalExactScopedDiffC": "28bbfa81",
+    "unchangedOperatorGrades": "Actual isolated known errors preserved, C runs inherited (not repeated)."
+  },
+  "knownProvenArchive": [
+    "c08d3f759ff76b14d0088eeab842e72219ba5514",
+    "766e6acfb82b30bf68d1a8b41feb7f660ddd83d8",
+    "2dcbed5b3643d94c7668b25148abdc70a02528a5",
+    "3dab3359d2930073e790b81a996b3b15b1068b24",
+    "503586a13b23b4cc1f8d28aef3eb35358f40e65a"
+  ],
+  "variantSampleMathScopeProof": "52fa04ef44710d27fca4053233914c4819088edf",
+  "provisionalNoScopeSignoff": true,
+  "wholeDelta": 0
+}
