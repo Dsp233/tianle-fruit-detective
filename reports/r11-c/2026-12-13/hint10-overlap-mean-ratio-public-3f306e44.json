@@ -1,0 +1,373 @@
+{
+  "scope": "Exact original routes-0024/0042/0007 terminal H2 on dual browsers, H1 unchanged, answer not leaked",
+  "baseline": "d3dcd2ff63bdc201de908afccd5b6fa816a6b878",
+  "publicSHA": "3f306e4499dc355b2e897e49696416f6e65605f4",
+  "results": [
+    {
+      "case": "routes-0024",
+      "familyId": "overlapSquares",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=overlapSquares&configuration=overlapSquares&seed=1&generatorRevision=3",
+      "taskId": "COMP-4DDFC326",
+      "engine": "chromium",
+      "engineVersion": "153.0.8010.0",
+      "startedUTC": "2026-12-13T03:06:59.394920+00:00",
+      "finishedUTC": "2026-12-13T03:07:48.656621+00:00",
+      "beforeH1": {
+        "task": "COMP-4DDFC326",
+        "topic": "overlapSquares",
+        "recipe": {
+          "engine": 3,
+          "familyId": "overlapSquares",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "n": 6,
+          "dx": 5,
+          "dy": 2
+        },
+        "prompt": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。",
+        "route": "new-strips",
+        "stage": "target",
+        "prerequisites": [
+          "upper-strip"
+        ],
+        "completed": {
+          "first-area": {
+            "input": "36",
+            "providedBy": "student",
+            "at": 1797131259829
+          },
+          "right-strip": {
+            "input": "30",
+            "providedBy": "student",
+            "at": 1797131260040
+          },
+          "upper-strip": {
+            "input": "2",
+            "providedBy": "student",
+            "at": 1797131260142
+          }
+        },
+        "h1": "三块互不重叠的区域合计覆盖多少面积？ 想想题干中哪条条件能帮助你。",
+        "h2": "把第一块正方形的面积、右侧新增条带的面积和剩下的上侧新增条带的面积相加。三块已经互不重叠，不要再减一次重叠面积。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "三块互不重叠的区域合计覆盖多少面积？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "把第一块正方形的面积、右侧新增条带的面积和剩下的上侧新增条带的面积相加。三块已经互不重叠，不要再减一次重叠面积。",
+      "noFinalSubmission": true,
+      "noLeak": true,
+      "unchangedSourceH1": true,
+      "runtime": {
+        "parts": {
+          "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+        }
+      },
+      "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0042",
+      "familyId": "missingAverage",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=missingAverage&configuration=missingAverage&seed=1&generatorRevision=3",
+      "taskId": "COMP-D1DCFF75",
+      "engine": "chromium",
+      "engineVersion": "153.0.8010.0",
+      "startedUTC": "2026-12-13T03:07:48.670555+00:00",
+      "finishedUTC": "2026-12-13T03:08:39.512294+00:00",
+      "beforeH1": {
+        "task": "COMP-D1DCFF75",
+        "topic": "missingAverage",
+        "recipe": {
+          "engine": 3,
+          "familyId": "missingAverage",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "count": 5,
+          "mean": 13,
+          "other": 11
+        },
+        "prompt": "5 个数的平均数是 13。删去其中一个后，其余 4 个数的平均数是 11。删去的数是多少？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "remaining-total"
+        ],
+        "completed": {
+          "whole-total": {
+            "input": "65",
+            "providedBy": "student",
+            "at": 1797131307749
+          },
+          "remaining-total": {
+            "input": "44",
+            "providedBy": "student",
+            "at": 1797131307954
+          }
+        },
+        "h1": "比较两种总和，被删掉的数是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "原来的总和比余下的总和多了被删去的那个数。用已求出的原来总和减去余下总和，不要直接用两个平均数相减。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "比较两种总和，被删掉的数是多少？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "原来的总和比余下的总和多了被删去的那个数。用已求出的原来总和减去余下总和，不要直接用两个平均数相减。",
+      "noFinalSubmission": true,
+      "noLeak": true,
+      "unchangedSourceH1": true,
+      "runtime": {
+        "parts": {
+          "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+        }
+      },
+      "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0007",
+      "familyId": "ratioEqualize",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=ratioEqualize&configuration=ratioEqualize&seed=1&generatorRevision=3",
+      "taskId": "COMP-F025D509",
+      "engine": "chromium",
+      "engineVersion": "153.0.8010.0",
+      "startedUTC": "2026-12-13T03:08:39.529074+00:00",
+      "finishedUTC": "2026-12-13T03:09:29.156931+00:00",
+      "beforeH1": {
+        "task": "COMP-F025D509",
+        "topic": "ratioEqualize",
+        "recipe": {
+          "engine": 3,
+          "familyId": "ratioEqualize",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "a": 2,
+          "b": 4,
+          "unit": 7
+        },
+        "prompt": "盒中红球与蓝球数量之比是 2:4。只加入 14 个红球后，两种球一样多。原来有多少个蓝球？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "one-part"
+        ],
+        "completed": {
+          "difference-parts": {
+            "input": "2",
+            "providedBy": "student",
+            "at": 1797131356707
+          },
+          "one-part": {
+            "input": "7",
+            "providedBy": "student",
+            "at": 1797131356946
+          }
+        },
+        "h1": "回到原来蓝球对应的份数，原有多少个蓝球？ 想想题干中哪条条件能帮助你。",
+        "h2": "从原来的红蓝比里找蓝球对应的份数，用它乘刚求出的一份的数量。加入红球的数量和两色的份数差都不等于原来的蓝球数。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "回到原来蓝球对应的份数，原有多少个蓝球？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "从原来的红蓝比里找蓝球对应的份数，用它乘刚求出的一份的数量。加入红球的数量和两色的份数差都不等于原来的蓝球数。",
+      "noFinalSubmission": true,
+      "noLeak": true,
+      "unchangedSourceH1": true,
+      "runtime": {
+        "parts": {
+          "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+        }
+      },
+      "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0024",
+      "familyId": "overlapSquares",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=overlapSquares&configuration=overlapSquares&seed=1&generatorRevision=3",
+      "taskId": "COMP-4DDFC326",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "startedUTC": "2026-12-13T03:06:59.512676+00:00",
+      "finishedUTC": "2026-12-13T03:07:48.655838+00:00",
+      "beforeH1": {
+        "task": "COMP-4DDFC326",
+        "topic": "overlapSquares",
+        "recipe": {
+          "engine": 3,
+          "familyId": "overlapSquares",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "n": 6,
+          "dx": 5,
+          "dy": 2
+        },
+        "prompt": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。",
+        "route": "new-strips",
+        "stage": "target",
+        "prerequisites": [
+          "upper-strip"
+        ],
+        "completed": {
+          "first-area": {
+            "input": "36",
+            "providedBy": "student",
+            "at": 1797131259929
+          },
+          "right-strip": {
+            "input": "30",
+            "providedBy": "student",
+            "at": 1797131260261
+          },
+          "upper-strip": {
+            "input": "2",
+            "providedBy": "student",
+            "at": 1797131260471
+          }
+        },
+        "h1": "三块互不重叠的区域合计覆盖多少面积？ 想想题干中哪条条件能帮助你。",
+        "h2": "把第一块正方形的面积、右侧新增条带的面积和剩下的上侧新增条带的面积相加。三块已经互不重叠，不要再减一次重叠面积。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "三块互不重叠的区域合计覆盖多少面积？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "把第一块正方形的面积、右侧新增条带的面积和剩下的上侧新增条带的面积相加。三块已经互不重叠，不要再减一次重叠面积。",
+      "noFinalSubmission": true,
+      "noLeak": true,
+      "unchangedSourceH1": true,
+      "runtime": {
+        "parts": {
+          "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+        }
+      },
+      "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0042",
+      "familyId": "missingAverage",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=missingAverage&configuration=missingAverage&seed=1&generatorRevision=3",
+      "taskId": "COMP-D1DCFF75",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "startedUTC": "2026-12-13T03:07:48.668053+00:00",
+      "finishedUTC": "2026-12-13T03:08:39.596008+00:00",
+      "beforeH1": {
+        "task": "COMP-D1DCFF75",
+        "topic": "missingAverage",
+        "recipe": {
+          "engine": 3,
+          "familyId": "missingAverage",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "count": 5,
+          "mean": 13,
+          "other": 11
+        },
+        "prompt": "5 个数的平均数是 13。删去其中一个后，其余 4 个数的平均数是 11。删去的数是多少？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "remaining-total"
+        ],
+        "completed": {
+          "whole-total": {
+            "input": "65",
+            "providedBy": "student",
+            "at": 1797131307918
+          },
+          "remaining-total": {
+            "input": "44",
+            "providedBy": "student",
+            "at": 1797131308267
+          }
+        },
+        "h1": "比较两种总和，被删掉的数是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "原来的总和比余下的总和多了被删去的那个数。用已求出的原来总和减去余下总和，不要直接用两个平均数相减。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "比较两种总和，被删掉的数是多少？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "原来的总和比余下的总和多了被删去的那个数。用已求出的原来总和减去余下总和，不要直接用两个平均数相减。",
+      "noFinalSubmission": true,
+      "noLeak": true,
+      "unchangedSourceH1": true,
+      "runtime": {
+        "parts": {
+          "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+        }
+      },
+      "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0007",
+      "familyId": "ratioEqualize",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=ratioEqualize&configuration=ratioEqualize&seed=1&generatorRevision=3",
+      "taskId": "COMP-F025D509",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "startedUTC": "2026-12-13T03:08:39.604069+00:00",
+      "finishedUTC": "2026-12-13T03:09:29.131448+00:00",
+      "beforeH1": {
+        "task": "COMP-F025D509",
+        "topic": "ratioEqualize",
+        "recipe": {
+          "engine": 3,
+          "familyId": "ratioEqualize",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "a": 2,
+          "b": 4,
+          "unit": 7
+        },
+        "prompt": "盒中红球与蓝球数量之比是 2:4。只加入 14 个红球后，两种球一样多。原来有多少个蓝球？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "one-part"
+        ],
+        "completed": {
+          "difference-parts": {
+            "input": "2",
+            "providedBy": "student",
+            "at": 1797131357200
+          },
+          "one-part": {
+            "input": "7",
+            "providedBy": "student",
+            "at": 1797131357501
+          }
+        },
+        "h1": "回到原来蓝球对应的份数，原有多少个蓝球？ 想想题干中哪条条件能帮助你。",
+        "h2": "从原来的红蓝比里找蓝球对应的份数，用它乘刚求出的一份的数量。加入红球的数量和两色的份数差都不等于原来的蓝球数。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "回到原来蓝球对应的份数，原有多少个蓝球？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "从原来的红蓝比里找蓝球对应的份数，用它乘刚求出的一份的数量。加入红球的数量和两色的份数差都不等于原来的蓝球数。",
+      "noFinalSubmission": true,
+      "noLeak": true,
+      "unchangedSourceH1": true,
+      "runtime": {
+        "parts": {
+          "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+        }
+      },
+      "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+      "pageErrors": []
+    }
+  ],
+  "elapsedSeconds": 150.457,
+  "result": "PASS_6_OF_6"
+}

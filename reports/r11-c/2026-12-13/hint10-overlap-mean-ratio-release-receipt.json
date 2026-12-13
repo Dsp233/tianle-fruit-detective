@@ -1,0 +1,152 @@
+{
+  "scope": "C third controlled release. Exact original HINT10 routes 0024, 0042, 0007 terminal only.",
+  "agent": {
+    "model": "gpt-6.2-sol",
+    "reasoningEffort": "max",
+    "tokenAndQuota": null
+  },
+  "productPR": 358,
+  "policyPR": 357,
+  "candidate": "290d057ba897190ca78e6b581fd1751f838fb636",
+  "mergeRelation": {
+    "action": "release",
+    "base": "2e265b75dcbd7b3af1be48622cf8e7c32d10ee27",
+    "head": "290d057ba897190ca78e6b581fd1751f838fb636",
+    "reference": "290d057ba897190ca78e6b581fd1751f838fb636",
+    "result": "PASS",
+    "target": "main",
+    "testMerge": "4ce5bf7a8e72b082b01e64a5504e0d147715684a",
+    "tree": "ce902f8f91a2edcd70c2651d413c3f62873616a4"
+  },
+  "releaseSHA": "3f306e4499dc355b2e897e49696416f6e65605f4",
+  "testedTree": "ce902f8f91a2edcd70c2651d413c3f62873616a4",
+  "gateRuns": {
+    "G1": 49059342247,
+    "Q0": 49059342007,
+    "W1": 49059341991
+  },
+  "releasedRuns": [
+    {
+      "id": 49059682514,
+      "n": "RC79 public focused verification",
+      "c": "success"
+    },
+    {
+      "id": 49059682493,
+      "n": "AMC8 controlled Pages delivery",
+      "c": "success"
+    },
+    {
+      "id": 49059682510,
+      "n": "W1 reading visual and language regression",
+      "c": "success"
+    }
+  ],
+  "independentlyEstablishedNegative": "5be17b7471fa534588210ee3c2f3531dedc518ca",
+  "candidateTargetedChecks": {
+    "result": "6/6",
+    "elapsed": 15.186,
+    "libraryId": "libfile_1f134de3f7ec8191b03ca960e799828e"
+  },
+  "public": {
+    "result": "6/6",
+    "elapsed": 150.457,
+    "rawSHA256": "deedc5547900c067d3be0d7eab79e544fe0988fd62c72aa79214122652187087",
+    "libraryId": "libfile_f30bac5bcf8881919b17bf668ae72879",
+    "unchangedH1": true,
+    "noAnswerLeak": true,
+    "actual": [
+      {
+        "case": "routes-0024",
+        "engine": "chromium",
+        "engineVersion": "153.0.8010.0",
+        "task": "COMP-4DDFC326",
+        "H1": "三块互不重叠的区域合计覆盖多少面积？ 想想题干中哪条条件能帮助你。",
+        "H2": "把第一块正方形的面积、右侧新增条带的面积和剩下的上侧新增条带的面积相加。三块已经互不重叠，不要再减一次重叠面积。",
+        "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+        "runtime": {
+          "parts": {
+            "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+          }
+        },
+        "noFinalSubmission": true
+      },
+      {
+        "case": "routes-0042",
+        "engine": "chromium",
+        "engineVersion": "153.0.8010.0",
+        "task": "COMP-D1DCFF75",
+        "H1": "比较两种总和，被删掉的数是多少？ 想想题干中哪条条件能帮助你。",
+        "H2": "原来的总和比余下的总和多了被删去的那个数。用已求出的原来总和减去余下总和，不要直接用两个平均数相减。",
+        "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+        "runtime": {
+          "parts": {
+            "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+          }
+        },
+        "noFinalSubmission": true
+      },
+      {
+        "case": "routes-0007",
+        "engine": "chromium",
+        "engineVersion": "153.0.8010.0",
+        "task": "COMP-F025D509",
+        "H1": "回到原来蓝球对应的份数，原有多少个蓝球？ 想想题干中哪条条件能帮助你。",
+        "H2": "从原来的红蓝比里找蓝球对应的份数，用它乘刚求出的一份的数量。加入红球的数量和两色的份数差都不等于原来的蓝球数。",
+        "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+        "runtime": {
+          "parts": {
+            "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+          }
+        },
+        "noFinalSubmission": true
+      },
+      {
+        "case": "routes-0024",
+        "engine": "webkit",
+        "engineVersion": "26.0",
+        "task": "COMP-4DDFC326",
+        "H1": "三块互不重叠的区域合计覆盖多少面积？ 想想题干中哪条条件能帮助你。",
+        "H2": "把第一块正方形的面积、右侧新增条带的面积和剩下的上侧新增条带的面积相加。三块已经互不重叠，不要再减一次重叠面积。",
+        "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+        "runtime": {
+          "parts": {
+            "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+          }
+        },
+        "noFinalSubmission": true
+      },
+      {
+        "case": "routes-0042",
+        "engine": "webkit",
+        "engineVersion": "26.0",
+        "task": "COMP-D1DCFF75",
+        "H1": "比较两种总和，被删掉的数是多少？ 想想题干中哪条条件能帮助你。",
+        "H2": "原来的总和比余下的总和多了被删去的那个数。用已求出的原来总和减去余下总和，不要直接用两个平均数相减。",
+        "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+        "runtime": {
+          "parts": {
+            "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+          }
+        },
+        "noFinalSubmission": true
+      },
+      {
+        "case": "routes-0007",
+        "engine": "webkit",
+        "engineVersion": "26.0",
+        "task": "COMP-F025D509",
+        "H1": "回到原来蓝球对应的份数，原有多少个蓝球？ 想想题干中哪条条件能帮助你。",
+        "H2": "从原来的红蓝比里找蓝球对应的份数，用它乘刚求出的一份的数量。加入红球的数量和两色的份数差都不等于原来的蓝球数。",
+        "entrySHA256": "e27b47f219ffe426263d005477749f5c2893c322a462f3a0e14c429585053384",
+        "runtime": {
+          "parts": {
+            "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467.json": "b42cefeab9e4982837b66a21dad7ee4db266ad5c6bf3bfeccc6c199e87092467"
+          }
+        },
+        "noFinalSubmission": true
+      }
+    ]
+  },
+  "contractDelta": 0
+}
