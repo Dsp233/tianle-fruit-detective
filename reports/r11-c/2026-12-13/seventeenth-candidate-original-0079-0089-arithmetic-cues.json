@@ -1,0 +1,312 @@
+{
+  "candidate": "721eefacbab535c95f67ba69f95d305160a31ebb",
+  "candidateTree": "9ba5552b871a4a254ee28419f09e682295621305",
+  "base": "05b715c2441105010ba92dced7f56740ea0f2a86",
+  "d1SourceRefs": [
+    "340065446d2986b5ff5e4259b8c61ea5032cf415",
+    "a622f4c0bf5cefcc13dc0057e05d6199b3ef7c39"
+  ],
+  "distinction": "0078 is explicitly useful and stays unchanged; relation scope only, current #384 0065–72/0074–77 neither replayed nor repeated.",
+  "physicalNativeObservations": 22,
+  "validNativeObservations": 22,
+  "model": "GPT-6.2 Sol",
+  "reasoning": "max",
+  "scopeStatus": "CANDIDATE_ONLY",
+  "details": {
+    "raw": {
+      "hint10-seventeenth-native.json": {
+        "libraryId": "libfile_1e237a2e06d48191aee4607265198149",
+        "sha256": "8129b9508494fdf87c65ca78be4d83183db2e018b62d636d6f0ee7a64ccb5b80",
+        "bytes": 54038
+      },
+      "hint10-seventeenth-composition.json": {
+        "libraryId": "libfile_e1f184656268819180aa74f600bf59c1",
+        "sha256": "8ad572244203989ccaaa4033440c84ee0599322ca0692a0254d120e62cf4ade9",
+        "bytes": 27249
+      }
+    },
+    "recordedElapsedSec": 39.035,
+    "scopes": [
+      "routes-0079",
+      "routes-0080",
+      "routes-0081",
+      "routes-0082",
+      "routes-0083",
+      "routes-0084",
+      "routes-0085",
+      "routes-0086",
+      "routes-0087",
+      "routes-0088",
+      "routes-0089"
+    ],
+    "actualPerCase": {
+      "routes-0079@chromium": {
+        "h2": "先列出把新数字插到原数字前面、中间、后面的合法数，原来两个数字的先后不能对调。比大小先看百位；百位相同再看十位，仍相同再看个位。不要靠数字和判断。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "digitInsert",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-BB6E9C1B",
+        "route": "family-quantities"
+      },
+      "routes-0080@chromium": {
+        "h2": "把原数移到十位再添个位，新数里有一个十倍的原数和新添的个位数字。题目给的是新数减原数的差，先从差里减掉新添的个位数字，再把剩下的差额除以你求出的净倍数。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "numberAppend",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-F73507B7",
+        "route": "family-quantities"
+      },
+      "routes-0081@chromium": {
+        "h2": "把一份数列正写，另一份倒写，对应位置的和相同。用这个配对和乘对应位置的个数，得到两份数列的和；题目只要原来一份，所以最后把两份的和平均分成两份。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "pairedSum",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-3F7E4F7B",
+        "route": "family-quantities"
+      },
+      "routes-0082@chromium": {
+        "h2": "把每一项相邻差展开，中间的数前后各出现一次，一次是加、一次是减，正好相互抵消。合计只剩最后一个被减数减去最先的减数，别把差写反。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "telescopingDifferences",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-C1682453",
+        "route": "family-quantities"
+      },
+      "routes-0083@chromium": {
+        "h2": "每个括号里都做相同大小的相邻差。用你已确认的每个差乘已经数过的括号个数。一个括号对应两个数之间的一段，不要把端点当作多出来的差。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "telescopingDifferences",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-C1682453",
+        "route": "equal-differences"
+      },
+      "routes-0084@chromium": {
+        "h2": "用中间数的平方减去已算的相邻两数乘积。相邻两数相对中间数分别缩小、增大相同的量，变化方向相反。比的是已确认的两个完整乘积，不是相邻数字之间的差。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "neighborProducts",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-D66D79A1",
+        "route": "family-quantities"
+      },
+      "routes-0085@chromium": {
+        "h2": "两处的分数所指的整体不同，各自只乘自己那盒的总数；不能把两个分数直接相加再乘一个整体。你已经得到两盒实际取出的数量，现在把这两个同单位的数量相加。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "fractionDifferentWholes",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-D8747F62",
+        "route": "family-quantities"
+      },
+      "routes-0086@chromium": {
+        "h2": "你已经还原到第一次取出后、放回之前。这个剩余量占的是最初整箱的剩下份额。先用整份减去第一次取走的比例，再用刚还原的剩余量除以这个剩下份额，别用第二次的比例。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "fractionSharedRemainder",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-927E83C0",
+        "route": "family-quantities"
+      },
+      "routes-0087@chromium": {
+        "h2": "先折扣得到的金额是用券前的应付额。再从这笔折后金额里减掉优惠券规定的固定金额，只扣一次；优惠券不是再打一个百分比折扣，也不是从原价直接扣。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "discountOrder",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-112F9BBC",
+        "route": "family-quantities"
+      },
+      "routes-0088@chromium": {
+        "h2": "降价的比例要从上涨后的价格起算。用已经确认的差额除以上涨后的价格，再把这个比值写成精确百分数。按题面要求，只填百分号前的数，不要先四舍五入。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "percentRestore",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-C0997F14",
+        "route": "family-quantities"
+      },
+      "routes-0089@chromium": {
+        "h2": "非负平方根越大，它的平方也越大。被开方数夹在你核对的两个相邻整数平方之间，平方根就夹在这两个平方对应的整数之间。题目要左边最近的整数，取较小的那个，不是四舍五入。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "squareBounds",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-1E7C3350",
+        "route": "family-quantities"
+      },
+      "routes-0079@webkit": {
+        "h2": "先列出把新数字插到原数字前面、中间、后面的合法数，原来两个数字的先后不能对调。比大小先看百位；百位相同再看十位，仍相同再看个位。不要靠数字和判断。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "digitInsert",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-BB6E9C1B",
+        "route": "family-quantities"
+      },
+      "routes-0080@webkit": {
+        "h2": "把原数移到十位再添个位，新数里有一个十倍的原数和新添的个位数字。题目给的是新数减原数的差，先从差里减掉新添的个位数字，再把剩下的差额除以你求出的净倍数。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "numberAppend",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-F73507B7",
+        "route": "family-quantities"
+      },
+      "routes-0081@webkit": {
+        "h2": "把一份数列正写，另一份倒写，对应位置的和相同。用这个配对和乘对应位置的个数，得到两份数列的和；题目只要原来一份，所以最后把两份的和平均分成两份。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "pairedSum",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-3F7E4F7B",
+        "route": "family-quantities"
+      },
+      "routes-0082@webkit": {
+        "h2": "把每一项相邻差展开，中间的数前后各出现一次，一次是加、一次是减，正好相互抵消。合计只剩最后一个被减数减去最先的减数，别把差写反。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "telescopingDifferences",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-C1682453",
+        "route": "family-quantities"
+      },
+      "routes-0083@webkit": {
+        "h2": "每个括号里都做相同大小的相邻差。用你已确认的每个差乘已经数过的括号个数。一个括号对应两个数之间的一段，不要把端点当作多出来的差。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "telescopingDifferences",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-C1682453",
+        "route": "equal-differences"
+      },
+      "routes-0084@webkit": {
+        "h2": "用中间数的平方减去已算的相邻两数乘积。相邻两数相对中间数分别缩小、增大相同的量，变化方向相反。比的是已确认的两个完整乘积，不是相邻数字之间的差。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "neighborProducts",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-D66D79A1",
+        "route": "family-quantities"
+      },
+      "routes-0085@webkit": {
+        "h2": "两处的分数所指的整体不同，各自只乘自己那盒的总数；不能把两个分数直接相加再乘一个整体。你已经得到两盒实际取出的数量，现在把这两个同单位的数量相加。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "fractionDifferentWholes",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-D8747F62",
+        "route": "family-quantities"
+      },
+      "routes-0086@webkit": {
+        "h2": "你已经还原到第一次取出后、放回之前。这个剩余量占的是最初整箱的剩下份额。先用整份减去第一次取走的比例，再用刚还原的剩余量除以这个剩下份额，别用第二次的比例。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "fractionSharedRemainder",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-927E83C0",
+        "route": "family-quantities"
+      },
+      "routes-0087@webkit": {
+        "h2": "先折扣得到的金额是用券前的应付额。再从这笔折后金额里减掉优惠券规定的固定金额，只扣一次；优惠券不是再打一个百分比折扣，也不是从原价直接扣。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "discountOrder",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-112F9BBC",
+        "route": "family-quantities"
+      },
+      "routes-0088@webkit": {
+        "h2": "降价的比例要从上涨后的价格起算。用已经确认的差额除以上涨后的价格，再把这个比值写成精确百分数。按题面要求，只填百分号前的数，不要先四舍五入。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "percentRestore",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-C0997F14",
+        "route": "family-quantities"
+      },
+      "routes-0089@webkit": {
+        "h2": "非负平方根越大，它的平方也越大。被开方数夹在你核对的两个相邻整数平方之间，平方根就夹在这两个平方对应的整数之间。题目要左边最近的整数，取较小的那个，不是四舍五入。",
+        "actualRecipe": {
+          "engine": 3,
+          "familyId": "squareBounds",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "task": "COMP-1E7C3350",
+        "route": "family-quantities"
+      }
+    },
+    "sourceInverseChecks": {
+      "checkedPayloadInverseBytes": true,
+      "checkedWrapperInverseBytes": true,
+      "syntaxCheckedPackets": 3,
+      "existingErrorSpecificHintBytes": {
+        "bb6d9d7fc952632faf03a9c6e3fabe4c75968b7f76bb52505e92df1edb558413": {
+          "legacyOrderedOrUnorderedAfterWrongSpecific": "edf6cdccea150adbe08c2840a4d4580d5f39785a2e02c3b2d042b7597caeadef",
+          "legacyUnionAndComplementAfterWrongSpecific": "8e864597d59f3dabd8981fcee40f4215c8baebc034d069f78e7773ec9b4c7c13",
+          "legacyOffersWrongAfterDiagnostic": "49fd1493b4e87f402ff7b5b813a680143249c7296fc8454f93d55fa9260c8c7e",
+          "legacyAngleWrongScopes": "6070ff439efe4289afe15169618269b210648ea887faee57b3bfc76f3bd5f191"
+        },
+        "242535c9974011839efefdfed55c6f37f91c940e8fb54b53f7a6d86005c3ba91": {
+          "legacyOrderedOrUnorderedAfterWrongSpecific": "edf6cdccea150adbe08c2840a4d4580d5f39785a2e02c3b2d042b7597caeadef",
+          "legacyUnionAndComplementAfterWrongSpecific": "8e864597d59f3dabd8981fcee40f4215c8baebc034d069f78e7773ec9b4c7c13",
+          "legacyOffersWrongAfterDiagnostic": "49fd1493b4e87f402ff7b5b813a680143249c7296fc8454f93d55fa9260c8c7e",
+          "legacyAngleWrongScopes": "6070ff439efe4289afe15169618269b210648ea887faee57b3bfc76f3bd5f191"
+        },
+        "62f7ea58dec56c2169e0c4636cc1d6de10e7fc3ee56ecc4d52311f38c78b52e3": {
+          "legacyOrderedOrUnorderedAfterWrongSpecific": "edf6cdccea150adbe08c2840a4d4580d5f39785a2e02c3b2d042b7597caeadef",
+          "legacyUnionAndComplementAfterWrongSpecific": "8e864597d59f3dabd8981fcee40f4215c8baebc034d069f78e7773ec9b4c7c13",
+          "legacyOffersWrongAfterDiagnostic": "49fd1493b4e87f402ff7b5b813a680143249c7296fc8454f93d55fa9260c8c7e",
+          "legacyAngleWrongScopes": "6070ff439efe4289afe15169618269b210648ea887faee57b3bfc76f3bd5f191"
+        }
+      }
+    }
+  }
+}
