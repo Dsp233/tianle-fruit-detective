@@ -1,0 +1,646 @@
+{
+  "file": "AMC8_R11_D1_20261213_R0405_Native_Percentage_Original_To_New_Base_Raw.zip",
+  "rawZipSHA256": "0ece751b930b2a3af2ef1ff43eddc89307bcd24e91a4dc1e87c8fd6bd6d30903",
+  "contents": {
+    "d1-20261213-r0405-native-sequential-percent-rebase-demo-and-unguided-opener.json": "8a2ad87ae0cc8f1c6e3c25d2ff2a8bfba0a733a3edf9ce476e849f5f50ed1fc8",
+    "d1-20261213-r0405-native-original-guided-new-base-vs-simple-cancellation.json": "777dd09e224b8055cd0d33b1c4b3489ed9931feb211c843b2efc339dfdb4f6e6",
+    "r0405_original_live_sequential_percent_rebase_demo.py": "4df9320ab8f44590731f0997d0a227bee1f59667683f20987cb2233e2919a3ec",
+    "r0405_original_guided_real_current_base_and_wrong_old_base.py": "bb682aabe4fdab1cff9c2f085b00fb28aa9c7a63e075694ee6e837a3ecfef8aa"
+  },
+  "actualModel": "GPT-6.2 Sol Max native",
+  "originalScope": "Original ordinary R04.05 exact D-v80 and O-v21, distinct from other ratio lessons. R09 and V12-MATH-10 narrower only.",
+  "wholeContractDelta": 0,
+  "entryWireSHA": "e9ffc5958a0558315bda85885ea547dddaba209b9c22a9791e26ef6bc3ad95f4",
+  "markerBefore": {
+    "mode": "release",
+    "sourceSha": "545079be93925645ed2c31343024be72aea22654"
+  },
+  "markerAfter": null,
+  "demoServedSHA": "e9ffc5958a0558315bda85885ea547dddaba209b9c22a9791e26ef6bc3ad95f4",
+  "demoMarkers": [
+    null,
+    {
+      "mode": "release",
+      "sourceSha": "545079be93925645ed2c31343024be72aea22654"
+    }
+  ],
+  "nativeDStepCount": 13,
+  "DExactStage": {
+    "before": {
+      "id": "D-R04-05-1",
+      "skill": "R04.05",
+      "mode": "scaleLab",
+      "kind": "change",
+      "prompt": "从300开始，先增加10%，再按新整体减少10%。动手表示，选最终量。",
+      "unit": null,
+      "interval": null,
+      "start": 300,
+      "multiplier": null,
+      "add": 30,
+      "remove": 33,
+      "contentVersion": 80
+    },
+    "after": {
+      "task": {
+        "id": "D-R04-05-1",
+        "skill": "R04.05",
+        "mode": "scaleLab",
+        "kind": "change",
+        "prompt": "从300开始，先增加10%，再按新整体减少10%。动手表示，选最终量。",
+        "unit": null,
+        "interval": null,
+        "start": 300,
+        "multiplier": null,
+        "add": 30,
+        "remove": 33,
+        "contentVersion": 80
+      },
+      "status": [
+        "- status: 先添30，新的整体为330；再从这个新基准拿走33，最后297。"
+      ],
+      "actualVisibleRelevant": [
+        [
+          "－ 拿走1颗",
+          {
+            "action": "percentRemove"
+          },
+          true,
+          null
+        ],
+        [
+          "300",
+          {
+            "action": "percentChoice",
+            "value": "300",
+            "optionId": "D-R04-05-1:v80:control:answer:300"
+          },
+          true,
+          null
+        ],
+        [
+          "297",
+          {
+            "action": "percentChoice",
+            "value": "297",
+            "optionId": "D-R04-05-1:v80:control:answer:297"
+          },
+          true,
+          null
+        ],
+        [
+          "267",
+          {
+            "action": "percentChoice",
+            "value": "267",
+            "optionId": "D-R04-05-1:v80:control:answer:267"
+          },
+          true,
+          null
+        ]
+      ],
+      "history": {
+        "submissions": 0,
+        "legacyExposure": false,
+        "modelViewed": false,
+        "hintEvents": [],
+        "displayOrders": {
+          "control:answer": [
+            "D-R04-05-1:v80:control:answer:300",
+            "D-R04-05-1:v80:control:answer:297",
+            "D-R04-05-1:v80:control:answer:267"
+          ]
+        },
+        "firstPrediction": null,
+        "motionPrediction": null,
+        "viewedAt": 1797143432564
+      }
+    },
+    "atFirstNewBase": [
+      "- text: 拿走的原点 已添 30 已拿走 0 现在 330",
+      "- status: 接下来换一个基准；原整体与剩余整体要分清。"
+    ]
+  },
+  "nativeOStem": {
+    "task": {
+      "id": "O-R04-05-1",
+      "v": 21,
+      "mode": "scaleLab",
+      "kind": "change",
+      "start": 100,
+      "add": 20,
+      "remove": 24,
+      "changeOrder": null,
+      "unit": null,
+      "prompt": "价格从100元先涨20%。逐元添到120；再按新价120元降20%，逐元拿走24，选最后价格。"
+    },
+    "status": [],
+    "actualVisibleRelevant": [
+      [
+        "检查操作与理由 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "＋ 添1颗",
+        {
+          "action": "percentAdd"
+        },
+        false,
+        null
+      ],
+      [
+        "以当前盘为基准，开始第二步",
+        {
+          "action": "percentPhase"
+        },
+        true,
+        null
+      ],
+      [
+        "76",
+        {
+          "action": "percentChoice",
+          "value": "76",
+          "optionId": "O-R04-05-1:v21:control:answer:76"
+        },
+        false,
+        null
+      ],
+      [
+        "96",
+        {
+          "action": "percentChoice",
+          "value": "96",
+          "optionId": "O-R04-05-1:v21:control:answer:96"
+        },
+        false,
+        null
+      ],
+      [
+        "100",
+        {
+          "action": "percentChoice",
+          "value": "100",
+          "optionId": "O-R04-05-1:v21:control:answer:100"
+        },
+        false,
+        null
+      ],
+      [
+        "第二次仍按原价100减少20元",
+        {
+          "action": "reason",
+          "index": "2",
+          "optionId": "O-R04-05-1:v21:reason:2"
+        },
+        false,
+        null
+      ],
+      [
+        "第二次20%以120为基准，减少24元",
+        {
+          "action": "reason",
+          "index": "0",
+          "optionId": "O-R04-05-1:v21:reason:0"
+        },
+        false,
+        null
+      ],
+      [
+        "两次20%一定互相抵消",
+        {
+          "action": "reason",
+          "index": "1",
+          "optionId": "O-R04-05-1:v21:reason:1"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ],
+    "history": {
+      "submissions": 0,
+      "legacyExposure": false,
+      "modelViewed": false,
+      "hintEvents": [],
+      "displayOrders": {
+        "control:answer": [
+          "O-R04-05-1:v21:control:answer:76",
+          "O-R04-05-1:v21:control:answer:96",
+          "O-R04-05-1:v21:control:answer:100"
+        ],
+        "reason": [
+          "O-R04-05-1:v21:reason:2",
+          "O-R04-05-1:v21:reason:0",
+          "O-R04-05-1:v21:reason:1"
+        ]
+      },
+      "teachingExposure": [],
+      "motionPrediction": null,
+      "priorMotionExposure": [],
+      "unverifiedMotionPrediction": null,
+      "viewedAt": 1797143434911,
+      "jointSignature": null,
+      "priorNativeExposure": false,
+      "priorJointExposure": [],
+      "firstPrediction": null
+    }
+  },
+  "nativeOComparisons": [
+    {
+      "task": {
+        "id": "O-R04-05-1",
+        "v": 21,
+        "mode": "scaleLab",
+        "kind": "change",
+        "start": 100,
+        "add": 20,
+        "remove": 24,
+        "changeOrder": null,
+        "unit": null,
+        "prompt": "价格从100元先涨20%。逐元添到120；再按新价120元降20%，逐元拿走24，选最后价格。"
+      },
+      "status": [
+        "- status: 核对整体、每步基准和原对象。"
+      ],
+      "actualVisibleRelevant": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "－ 拿走1颗",
+          {
+            "action": "percentRemove"
+          },
+          false,
+          null
+        ],
+        [
+          "76",
+          {
+            "action": "percentChoice",
+            "value": "76",
+            "optionId": "O-R04-05-1:v21:control:answer:76"
+          },
+          false,
+          null
+        ],
+        [
+          "96",
+          {
+            "action": "percentChoice",
+            "value": "96",
+            "optionId": "O-R04-05-1:v21:control:answer:96"
+          },
+          false,
+          null
+        ],
+        [
+          "100",
+          {
+            "action": "percentChoice",
+            "value": "100",
+            "optionId": "O-R04-05-1:v21:control:answer:100"
+          },
+          false,
+          null
+        ],
+        [
+          "第二次仍按原价100减少20元",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-R04-05-1:v21:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "第二次20%以120为基准，减少24元",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-R04-05-1:v21:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "两次20%一定互相抵消",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-R04-05-1:v21:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ],
+      "history": {
+        "submissions": 1,
+        "legacyExposure": false,
+        "modelViewed": false,
+        "hintEvents": [],
+        "displayOrders": {
+          "control:answer": [
+            "O-R04-05-1:v21:control:answer:76",
+            "O-R04-05-1:v21:control:answer:96",
+            "O-R04-05-1:v21:control:answer:100"
+          ],
+          "reason": [
+            "O-R04-05-1:v21:reason:2",
+            "O-R04-05-1:v21:reason:0",
+            "O-R04-05-1:v21:reason:1"
+          ]
+        },
+        "teachingExposure": [],
+        "motionPrediction": null,
+        "priorMotionExposure": [],
+        "unverifiedMotionPrediction": null,
+        "viewedAt": 1797143434911,
+        "jointSignature": null,
+        "priorNativeExposure": false,
+        "priorJointExposure": [],
+        "firstPrediction": null
+      }
+    },
+    {
+      "task": {
+        "id": "O-R04-05-1",
+        "v": 21,
+        "mode": "scaleLab",
+        "kind": "change",
+        "start": 100,
+        "add": 20,
+        "remove": 24,
+        "changeOrder": null,
+        "unit": null,
+        "prompt": "价格从100元先涨20%。逐元添到120；再按新价120元降20%，逐元拿走24，选最后价格。"
+      },
+      "status": [
+        "- status: 这张依据卡不能说明你的做法，再看一遍题目。"
+      ],
+      "actualVisibleRelevant": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "－ 拿走1颗",
+          {
+            "action": "percentRemove"
+          },
+          true,
+          null
+        ],
+        [
+          "76",
+          {
+            "action": "percentChoice",
+            "value": "76",
+            "optionId": "O-R04-05-1:v21:control:answer:76"
+          },
+          false,
+          null
+        ],
+        [
+          "96",
+          {
+            "action": "percentChoice",
+            "value": "96",
+            "optionId": "O-R04-05-1:v21:control:answer:96"
+          },
+          false,
+          null
+        ],
+        [
+          "100",
+          {
+            "action": "percentChoice",
+            "value": "100",
+            "optionId": "O-R04-05-1:v21:control:answer:100"
+          },
+          false,
+          null
+        ],
+        [
+          "第二次仍按原价100减少20元",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-R04-05-1:v21:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "第二次20%以120为基准，减少24元",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-R04-05-1:v21:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "两次20%一定互相抵消",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-R04-05-1:v21:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ],
+      "history": {
+        "submissions": 2,
+        "legacyExposure": false,
+        "modelViewed": false,
+        "hintEvents": [],
+        "displayOrders": {
+          "control:answer": [
+            "O-R04-05-1:v21:control:answer:76",
+            "O-R04-05-1:v21:control:answer:96",
+            "O-R04-05-1:v21:control:answer:100"
+          ],
+          "reason": [
+            "O-R04-05-1:v21:reason:2",
+            "O-R04-05-1:v21:reason:0",
+            "O-R04-05-1:v21:reason:1"
+          ]
+        },
+        "teachingExposure": [],
+        "motionPrediction": null,
+        "priorMotionExposure": [],
+        "unverifiedMotionPrediction": null,
+        "viewedAt": 1797143434911,
+        "jointSignature": null,
+        "priorNativeExposure": false,
+        "priorJointExposure": [],
+        "firstPrediction": null
+      }
+    },
+    {
+      "task": {
+        "id": "O-R04-05-1",
+        "v": 21,
+        "mode": "scaleLab",
+        "kind": "change",
+        "start": 100,
+        "add": 20,
+        "remove": 24,
+        "changeOrder": null,
+        "unit": null,
+        "prompt": "价格从100元先涨20%。逐元添到120；再按新价120元降20%，逐元拿走24，选最后价格。"
+      },
+      "status": [
+        "- status: 答对了！原价100涨20到120，新价120的20%是24，最后96元。"
+      ],
+      "actualVisibleRelevant": [
+        [
+          "－ 拿走1颗",
+          {
+            "action": "percentRemove"
+          },
+          true,
+          null
+        ],
+        [
+          "76",
+          {
+            "action": "percentChoice",
+            "value": "76",
+            "optionId": "O-R04-05-1:v21:control:answer:76"
+          },
+          false,
+          null
+        ],
+        [
+          "96",
+          {
+            "action": "percentChoice",
+            "value": "96",
+            "optionId": "O-R04-05-1:v21:control:answer:96"
+          },
+          false,
+          null
+        ],
+        [
+          "100",
+          {
+            "action": "percentChoice",
+            "value": "100",
+            "optionId": "O-R04-05-1:v21:control:answer:100"
+          },
+          false,
+          null
+        ],
+        [
+          "第二次仍按原价100减少20元",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-R04-05-1:v21:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "第二次20%以120为基准，减少24元",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-R04-05-1:v21:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "两次20%一定互相抵消",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-R04-05-1:v21:reason:1"
+          },
+          false,
+          null
+        ]
+      ],
+      "history": {
+        "submissions": 3,
+        "legacyExposure": false,
+        "modelViewed": false,
+        "hintEvents": [],
+        "displayOrders": {
+          "control:answer": [
+            "O-R04-05-1:v21:control:answer:76",
+            "O-R04-05-1:v21:control:answer:96",
+            "O-R04-05-1:v21:control:answer:100"
+          ],
+          "reason": [
+            "O-R04-05-1:v21:reason:2",
+            "O-R04-05-1:v21:reason:0",
+            "O-R04-05-1:v21:reason:1"
+          ]
+        },
+        "teachingExposure": [],
+        "motionPrediction": null,
+        "priorMotionExposure": [],
+        "unverifiedMotionPrediction": null,
+        "viewedAt": 1797143434911,
+        "jointSignature": null,
+        "priorNativeExposure": false,
+        "priorJointExposure": [],
+        "firstPrediction": null
+      }
+    }
+  ],
+  "OGradeSequence": [
+    "incorrect",
+    "incorrect",
+    "correct"
+  ],
+  "oracle": "Real demo starts300, first +30 makes330, second -33 gives297. Real guide starts100; 20 addition operations give120 and only then board permits explicitly switching base. Exactly twenty removals, numeric100 and reason index2 using original base reject; completing four more removes gives actual board96; same wrong reason alone still rejected; same board with reason index0 accepted. Weak mathematical and reason feedback only; amount, native grade and interpreted step sequence correct. Guided source intentionally discloses required moves, but not final numeric answer; no defect attributed merely to intentional guided scaffolding.",
+  "narrowNewCues": [
+    "Only exact O-v21 invalid native second round still at removals20 and choice100, point to current full price reached by first change then recompute second percentage. No arithmetic totals or final literal in cue.",
+    "For same completed correct board with the original-base wrong reason index2, explicitly contrast new base established by first step and original price; unchanged same correct grade and teacher-approved right explanation."
+  ],
+  "rawLibrary": "libfile_de340d04204881918c28b12f80f636d4"
+}
