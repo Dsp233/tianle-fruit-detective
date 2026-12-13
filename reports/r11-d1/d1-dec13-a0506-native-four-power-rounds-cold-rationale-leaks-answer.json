@@ -1,0 +1,54 @@
+{
+  "scope": "Original ordinary A05.06 only, R09/V12-MATH-10. Real guided activity 0–4 physical doubling rounds. Cold reason reveals numeric target, generic wrong-rationale feedback observed on actual same completed board. Neither independent assessment nor earlier demonstration re-run.",
+  "wholeContractDelta": 0,
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "official": {
+    "scope": "normal index.html#math",
+    "sourceBeforeAfter": "1a9c3efe73f4dab635a826d884f37c2662346a60",
+    "entrySHA256": "dad01d4153600268482bbda22ea22cd27b941a2189e046c9a21d7e3fb57ef4b4",
+    "engine": "Chromium 153.0.8010.0"
+  },
+  "task": {
+    "id": "O-A05-06-1",
+    "v": 13,
+    "kind": "power",
+    "base": 2,
+    "exponent": 4,
+    "exactPrompt": "从1张纸起，每轮变成原来的2倍。逐轮操作4轮，读出2⁴的结果。",
+    "initialActual": "已做0/4轮，当前1",
+    "literalEarlyReasonQuestion": "为什么结果是16？",
+    "literalEarlyCorrectCard": "连续四次乘2得到16",
+    "earlyWrongAnswerDisclosure": true,
+    "physicalActualStates": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "actualUI": "正常知识→A05→A05.06→练：自己动手, `integerMultiply` ×4; two genuine native validations on same physical state, reason2 (selected wrong addition) then reason0."
+  },
+  "wrong": {
+    "selectedReasonIndex": 2,
+    "exact": "四次加2从1开始得9",
+    "nativeGrade": "incorrect",
+    "actualNativeRecord": "1797142410869-ihqqvbamtz-1",
+    "actualFeedback": "这张依据卡不能说明你的做法，再看一遍题目。",
+    "candidateGuidance": "每轮都把当前数量乘2，不是每轮另加2。看一轮结束后的数量怎么作为下一轮的起点。"
+  },
+  "correct": {
+    "selectedReasonIndex": 0,
+    "exact": "连续四次乘2得到16",
+    "nativeGrade": "correct",
+    "actualNativeRecord": "1797142410869-ihqqvbamtz-2",
+    "actualFeedback": "答对了！1→2→4→8→16；2⁴是四个2相乘。"
+  },
+  "candidateBoundary": "Exact task only: neutral reason heading ‘怎样解释每一轮的复制规则？’; keep correct reason ID/index and meaning but remove target number ‘从1开始，每一轮把当前数量乘2，连续做四轮’; only reason2 after correct physical board gets targeted cue. Include ordinary read-aloud from same task field if warranted. Preserve correct result/explanation, task math, exact operation, other fields, and prior grading. Not published.",
+  "olderDistinctDemo": "51794e4a13d462e45f6364409c1be515e0d82fce (D ... v80, three rounds 1→8 single Next; separate scoped demonstration finding, not part of O)",
+  "raw": {
+    "Library": "libfile_e81d498beeac8191a3161542f91cbc1b",
+    "zipSHA256": "93af4a5e56dd8048fd59c4c1f377ef29494db95f280a79106a66669ed0703e8b",
+    "nativeJSONSHA256": "809a721a2df4017a182fb1897973ce1014fa251f098504dc8a9ccad016bd07ce"
+  }
+}
