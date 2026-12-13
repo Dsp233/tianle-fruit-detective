@@ -1,0 +1,142 @@
+{
+  "scope": "C sixth controlled release—exact original 0021 rectangle and 0041 chart alternatives only",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "source": "7b0e066432597857bb47e536c5fd34f714ff7bc7",
+  "policyPR": 363,
+  "productPR": 364,
+  "technicalGate": {
+    "action": "release",
+    "base": "7dfd63ad10d292eff472512fa1219da89cbb5b80",
+    "head": "5146fc5253eeb6d0c1b640e9138d1474e9fd6e96",
+    "reference": "5146fc5253eeb6d0c1b640e9138d1474e9fd6e96",
+    "result": "PASS",
+    "target": "main",
+    "testMerge": "657abbd6cdcb3566ee0c22727d247ada5575a30f",
+    "tree": "17c4119d5df2b707769117c68fc45042e8c0ccce"
+  },
+  "gates": {
+    "G1": 49061617431,
+    "Q0": 49061617382,
+    "W1": 49061617400,
+    "release": [
+      {
+        "id": 49061861966,
+        "name": "RC79 public focused verification",
+        "outcome": "success"
+      },
+      {
+        "id": 49061861992,
+        "name": "AMC8 controlled Pages delivery",
+        "outcome": "success"
+      },
+      {
+        "id": 49061861946,
+        "name": "W1 reading visual and language regression",
+        "outcome": "success"
+      }
+    ]
+  },
+  "originalExactNegative": "30a8b56b0ed1bed3995905d67810a058f9b0d35a",
+  "nativeCandidate": {
+    "result": "4/4",
+    "seconds": 8.568,
+    "raw": "libfile_fce7d1ef05b48191bab18de34f45421b"
+  },
+  "actualPublic": [
+    {
+      "name": "hint10-sixth-rectangle-public-7b0e0664.json",
+      "bytes": 5283,
+      "sha256": "cd78340570cdfcf3f2ab341b7bfd867f54749adbdfa01d5419ba8e78ac96018a",
+      "libraryId": "libfile_55a8626007d4819185ea407f9b5f5008",
+      "seconds": 52.898,
+      "rawProof": [
+        {
+          "case": "routes-0021",
+          "exactFamily": "fixedPerimeter",
+          "engine": "chromium",
+          "engineVersion": "153.0.8010.0",
+          "H1": "计算面积并检验周长。 想想题干中哪条条件能帮助你。",
+          "H2": "半周长是一条长加一条宽。用已经求出的半周长减去短边，得到另一条边；把两条边的长度相乘求面积。最后把长宽之和乘二，核对是否等于题给的周长。",
+          "noFinal": true,
+          "unchangedH1": true,
+          "noLeak": true,
+          "exactRuntime": {
+            "parts": {
+              "c7f9a834dde964ea39f3f4f75e1dd032a80f552353b27a3b5167ff21270b493a.json": "c7f9a834dde964ea39f3f4f75e1dd032a80f552353b27a3b5167ff21270b493a"
+            }
+          },
+          "entry": "0f0b5c67037da63b9b5773011ed69f8bc63fdba7e472d63d63f9a4517559961a"
+        },
+        {
+          "case": "routes-0021",
+          "exactFamily": "fixedPerimeter",
+          "engine": "webkit",
+          "engineVersion": "26.0",
+          "H1": "计算面积并检验周长。 想想题干中哪条条件能帮助你。",
+          "H2": "半周长是一条长加一条宽。用已经求出的半周长减去短边，得到另一条边；把两条边的长度相乘求面积。最后把长宽之和乘二，核对是否等于题给的周长。",
+          "noFinal": true,
+          "unchangedH1": true,
+          "noLeak": true,
+          "exactRuntime": {
+            "parts": {
+              "c7f9a834dde964ea39f3f4f75e1dd032a80f552353b27a3b5167ff21270b493a.json": "c7f9a834dde964ea39f3f4f75e1dd032a80f552353b27a3b5167ff21270b493a"
+            }
+          },
+          "entry": "0f0b5c67037da63b9b5773011ed69f8bc63fdba7e472d63d63f9a4517559961a"
+        }
+      ]
+    },
+    {
+      "name": "hint10-sixth-chart-public-7b0e0664.json",
+      "bytes": 5445,
+      "sha256": "0bd0e25872a7c6da82d3718d9193d7f921a946753ec9495b7bbb9f2019005b26",
+      "libraryId": "libfile_be325e9ba6e88191b1f046a8af10e166",
+      "seconds": 52.956,
+      "rawProof": [
+        {
+          "case": "routes-0041",
+          "exactFamily": "chartScale",
+          "engine": "chromium",
+          "engineVersion": "153.0.8010.0",
+          "H1": "甲人数乘这个倍率，乙丙合计多少人？ 想想题干中哪条条件能帮助你。",
+          "H2": "三根柱都从零开始，每一格代表的人数相同。乙丙合计柱高是甲的几倍，合计人数也就是甲人数的几倍。用甲的人数乘刚求出的柱高倍率，不要把合计格数直接当成人数。",
+          "noFinal": true,
+          "unchangedH1": true,
+          "noLeak": true,
+          "exactRuntime": {
+            "parts": {
+              "c7f9a834dde964ea39f3f4f75e1dd032a80f552353b27a3b5167ff21270b493a.json": "c7f9a834dde964ea39f3f4f75e1dd032a80f552353b27a3b5167ff21270b493a"
+            }
+          },
+          "entry": "0f0b5c67037da63b9b5773011ed69f8bc63fdba7e472d63d63f9a4517559961a"
+        },
+        {
+          "case": "routes-0041",
+          "exactFamily": "chartScale",
+          "engine": "webkit",
+          "engineVersion": "26.0",
+          "H1": "甲人数乘这个倍率，乙丙合计多少人？ 想想题干中哪条条件能帮助你。",
+          "H2": "三根柱都从零开始，每一格代表的人数相同。乙丙合计柱高是甲的几倍，合计人数也就是甲人数的几倍。用甲的人数乘刚求出的柱高倍率，不要把合计格数直接当成人数。",
+          "noFinal": true,
+          "unchangedH1": true,
+          "noLeak": true,
+          "exactRuntime": {
+            "parts": {
+              "c7f9a834dde964ea39f3f4f75e1dd032a80f552353b27a3b5167ff21270b493a.json": "c7f9a834dde964ea39f3f4f75e1dd032a80f552353b27a3b5167ff21270b493a"
+            }
+          },
+          "entry": "0f0b5c67037da63b9b5773011ed69f8bc63fdba7e472d63d63f9a4517559961a"
+        }
+      ]
+    }
+  ],
+  "cumulative": {
+    "released": 16,
+    "newConfirmed": 15,
+    "oneKnownPrior": true,
+    "nativeCandidate": 34,
+    "nativePublic": 34,
+    "wholeContractDeltaC": 0
+  }
+}
