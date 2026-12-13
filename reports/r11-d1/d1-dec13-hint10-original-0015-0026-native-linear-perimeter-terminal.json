@@ -1,0 +1,249 @@
+{
+  "contract": "HINT10",
+  "status": "TWO_EXACT_ORIGINAL_TERMINAL_HINT_GAPS_CONFIRMED",
+  "wholeContractDelta": 0,
+  "exactOriginalPriorProjection": "d75aab9c6e713a96c129ef2384ef76f134e2634ce8a291e54da8d2d856252a7b",
+  "baselineFirst": "f5fce81c780a2a37b870b990f56742b714778a63",
+  "baselineLatest": "2a9254e758fb47f8de35b499193ff377e4ae5966",
+  "firstMarkerAfter": {
+    "mode": "release",
+    "sourceSha": "2a9254e758fb47f8de35b499193ff377e4ae5966"
+  },
+  "latestMarkerAfter": {
+    "mode": "release",
+    "sourceSha": "2a9254e758fb47f8de35b499193ff377e4ae5966"
+  },
+  "boundary": "First three bodies changed release at preflight, before learner action. Same browser and task validated only once. 0015 WebKit scoped exact f5fce entry; Chrome and both 0026 engines exact new 2a9254e entries. Compare literal independent outcomes, not claim every record belongs to identical runtime. #366 target changes unrelated.",
+  "abortedBeforeUI": [
+    {
+      "engine": "webkit",
+      "route": "routes-0026",
+      "expectedFormal": "f5fce81c780a2a37b870b990f56742b714778a63",
+      "actual": "AssertionError((200, 'ee4824f6c2590801f9e1aca80960668f181539ef2f767c6347a6b5fad46cd25e', '0f0b5c67037da63b9b5773011ed69f8bc63fdba7e472d63d63f9a4517559961a'))"
+    },
+    {
+      "engine": "chromium",
+      "route": "routes-0015",
+      "expectedFormal": "f5fce81c780a2a37b870b990f56742b714778a63",
+      "actual": "AssertionError((200, 'ee4824f6c2590801f9e1aca80960668f181539ef2f767c6347a6b5fad46cd25e', '0f0b5c67037da63b9b5773011ed69f8bc63fdba7e472d63d63f9a4517559961a'))"
+    },
+    {
+      "engine": "chromium",
+      "route": "routes-0026",
+      "expectedFormal": "f5fce81c780a2a37b870b990f56742b714778a63",
+      "actual": "AssertionError((200, 'ee4824f6c2590801f9e1aca80960668f181539ef2f767c6347a6b5fad46cd25e', '0f0b5c67037da63b9b5773011ed69f8bc63fdba7e472d63d63f9a4517559961a'))"
+    }
+  ],
+  "observed": [
+    {
+      "engineVersion": "26.0",
+      "routeCaseId": "routes-0015",
+      "recipe": {
+        "familyId": "linearTable",
+        "configuration": "linearTable",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "fixtureId": "COMP-2B4E2DC1",
+      "boundQuestion": "一台机器对每个输入都用同一规则：先乘一个固定数，再加一个固定数。输入 2 时输出 11，输入 4 时输出 17。输入 10 时输出多少？ 🔊",
+      "prerequisites": [
+        {
+          "node": "input-gap",
+          "confirmation": {
+            "input": "2",
+            "providedBy": "student",
+            "at": 1797133352241
+          }
+        },
+        {
+          "node": "output-gap",
+          "confirmation": {
+            "input": "6",
+            "providedBy": "student",
+            "at": 1797133352548
+          }
+        },
+        {
+          "node": "multiplier",
+          "confirmation": {
+            "input": "3",
+            "providedBy": "student",
+            "at": 1797133352875
+          }
+        },
+        {
+          "node": "addition",
+          "confirmation": {
+            "input": "5",
+            "providedBy": "student",
+            "at": 1797133353076
+          }
+        }
+      ],
+      "targets": "Explicitly apply the student-confirmed fixed multiplier to the new input before adding the confirmed offset; not invert, not give final 35. I0056 is the opposite operation order in a separate variant and not tested.",
+      "targetNotSubmitted": true,
+      "screenshot": "routes-0015-webkit-h2.png",
+      "launchUtc": "2026-12-13T03:42:01.274832+00:00",
+      "endUtc": "2026-12-13T03:42:33.836461+00:00",
+      "engine": "webkit",
+      "boundFormal": "f5fce81c780a2a37b870b990f56742b714778a63",
+      "target": "将目标输入送入原规则。",
+      "stage": "target",
+      "route": "family-quantities",
+      "visibleH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+      "finalAttempts": 0
+    },
+    {
+      "engineVersion": "26.0",
+      "routeCaseId": "routes-0026",
+      "recipe": {
+        "familyId": "similarAreaPerimeter",
+        "configuration": "similarAreaPerimeter",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "fixtureId": "COMP-6CAE2E38",
+      "boundQuestion": "两个相似图形的面积之比是 9:25。较小图形的周长是 36，较大图形的周长是多少？ 🔊",
+      "prerequisites": [
+        {
+          "node": "area-ratio",
+          "confirmation": {
+            "input": "25/9",
+            "providedBy": "student",
+            "at": 1797133454271
+          }
+        },
+        {
+          "node": "length-ratio",
+          "confirmation": {
+            "input": "5/3",
+            "providedBy": "student",
+            "at": 1797133455348
+          }
+        }
+      ],
+      "targets": "Perimeter is the sum of corresponding lengths and scales by the confirmed length ratio, not the area ratio; multiply small known perimeter by that factor; no final 60.",
+      "targetNotSubmitted": true,
+      "screenshot": "routes-0026-webkit-h2.png",
+      "launchUtc": "2026-12-13T03:43:46.245328+00:00",
+      "endUtc": "2026-12-13T03:44:17.058614+00:00",
+      "engine": "webkit",
+      "boundFormal": "2a9254e758fb47f8de35b499193ff377e4ae5966",
+      "target": "对应周长也用这个倍率，所求周长是多少？",
+      "stage": "target",
+      "route": "family-quantities",
+      "visibleH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+      "finalAttempts": 0
+    },
+    {
+      "engineVersion": "153.0.8010.0",
+      "routeCaseId": "routes-0015",
+      "recipe": {
+        "familyId": "linearTable",
+        "configuration": "linearTable",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "fixtureId": "COMP-2B4E2DC1",
+      "boundQuestion": "一台机器对每个输入都用同一规则：先乘一个固定数，再加一个固定数。输入 2 时输出 11，输入 4 时输出 17。输入 10 时输出多少？ 🔊",
+      "prerequisites": [
+        {
+          "node": "input-gap",
+          "confirmation": {
+            "input": "2",
+            "providedBy": "student",
+            "at": 1797133452525
+          }
+        },
+        {
+          "node": "output-gap",
+          "confirmation": {
+            "input": "6",
+            "providedBy": "student",
+            "at": 1797133452898
+          }
+        },
+        {
+          "node": "multiplier",
+          "confirmation": {
+            "input": "3",
+            "providedBy": "student",
+            "at": 1797133453771
+          }
+        },
+        {
+          "node": "addition",
+          "confirmation": {
+            "input": "5",
+            "providedBy": "student",
+            "at": 1797133454559
+          }
+        }
+      ],
+      "targets": "Explicitly apply the student-confirmed fixed multiplier to the new input before adding the confirmed offset; not invert, not give final 35. I0056 is the opposite operation order in a separate variant and not tested.",
+      "targetNotSubmitted": true,
+      "screenshot": "routes-0015-chromium-h2.png",
+      "launchUtc": "2026-12-13T03:43:46.198926+00:00",
+      "endUtc": "2026-12-13T03:44:16.386410+00:00",
+      "engine": "chromium",
+      "boundFormal": "2a9254e758fb47f8de35b499193ff377e4ae5966",
+      "target": "将目标输入送入原规则。",
+      "stage": "target",
+      "route": "family-quantities",
+      "visibleH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+      "finalAttempts": 0
+    },
+    {
+      "engineVersion": "153.0.8010.0",
+      "routeCaseId": "routes-0026",
+      "recipe": {
+        "familyId": "similarAreaPerimeter",
+        "configuration": "similarAreaPerimeter",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "fixtureId": "COMP-6CAE2E38",
+      "boundQuestion": "两个相似图形的面积之比是 9:25。较小图形的周长是 36，较大图形的周长是多少？ 🔊",
+      "prerequisites": [
+        {
+          "node": "area-ratio",
+          "confirmation": {
+            "input": "25/9",
+            "providedBy": "student",
+            "at": 1797133483573
+          }
+        },
+        {
+          "node": "length-ratio",
+          "confirmation": {
+            "input": "5/3",
+            "providedBy": "student",
+            "at": 1797133483817
+          }
+        }
+      ],
+      "targets": "Perimeter is the sum of corresponding lengths and scales by the confirmed length ratio, not the area ratio; multiply small known perimeter by that factor; no final 60.",
+      "targetNotSubmitted": true,
+      "screenshot": "routes-0026-chromium-h2.png",
+      "launchUtc": "2026-12-13T03:44:16.397745+00:00",
+      "endUtc": "2026-12-13T03:44:44.199861+00:00",
+      "engine": "chromium",
+      "boundFormal": "2a9254e758fb47f8de35b499193ff377e4ae5966",
+      "target": "对应周长也用这个倍率，所求周长是多少？",
+      "stage": "target",
+      "route": "family-quantities",
+      "visibleH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+      "finalAttempts": 0
+    }
+  ],
+  "rawHashes": {
+    "d1-20261213-hint10-terminal-delta-linear-and-perimeter-terminal.json": "3b01681cfd0ac00352d3ad05c817181be41f6557b36175a647ee95d79036a35c",
+    "d1-20261213-hint10-terminal-delta-linear-and-perimeter-delta-after-release.json": "41aa767a28b8ad8a55bf54397b0b9ac8d14f320e9a2dfa3c8ade16ec6cff74f2"
+  },
+  "archive": {
+    "id": "libfile_5bc567aa51888191b5bfb361b83ce8d4",
+    "sha256": "1d8cebd3bd765405223b4ec62c8a958a2f43ca3ac9a5f4e5162d588a3a38b01e",
+    "bytes": 518227,
+    "outerName": "AMC8_R11_D1_20261213_Hint10_0015_0026_Ordered_Rate_And_Perimeter_Raw.zip"
+  }
+}
