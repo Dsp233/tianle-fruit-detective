@@ -1,0 +1,93 @@
+{
+  "purpose": "Exact repository and currently active read-only QA graph reverseDigits main target/second route. Confirm existing normal #278 was not a normal regression; no normal browser replay, no user answers/stage disclosures or modifications.",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "markerBefore": {
+    "mode": "release",
+    "sourceSha": "3be6f6c0a6669860e354f35770c1c2274eb7be18"
+  },
+  "sourceEntries": {
+    "index.html": {
+      "entrySHA256": "00174632a97c78d8486bde344fddc4212ed24874f2147e0371d992994e4a1417",
+      "reasoningSHA256": "07ac058f849713e344b2a417a7bd0db66b738dec95d91f127b9d058b6a44057d",
+      "oldNormalFixDigits": true,
+      "oldNormalFixPlaceValue": true
+    },
+    "qa/index.html": {
+      "entrySHA256": "09a9677b8b29b7c3e168b5ecfa7318b69e4c1bbd4bc9cd94f41f9c3692c4df71",
+      "reasoningSHA256": "54c8576a8a65bf4810496593356f05e23732a932e5b1522a470fafd11587ec25",
+      "oldNormalFixDigits": false,
+      "oldNormalFixPlaceValue": false
+    },
+    "qa/normal/index.html": {
+      "entrySHA256": "bf334a8a6d3dff9848402ab78295279ebad28826c8f021e804a77857eccda0ef",
+      "reasoningSHA256": "85bb7b6f9fe769a73a83161990732a647d70c5371d0965b913e59e112967ec8e",
+      "oldNormalFixDigits": false,
+      "oldNormalFixPlaceValue": false
+    }
+  },
+  "originalContractScope": "Muse604 physical row469 all 204 enabled original routes; old exact active ordinary proof plus current frozen QA route map. QA discrepancy does not undermine correct normal.",
+  "wholeContractDelta": 0,
+  "browserVersion": "153.0.8010.0",
+  "actualQAEntrySHA256": "09a9677b8b29b7c3e168b5ecfa7318b69e4c1bbd4bc9cd94f41f9c3692c4df71",
+  "actualRecipe": {
+    "familyId": "reverseDigits",
+    "configuration": "reverseDigits",
+    "seed": 1,
+    "generatorRevision": 3,
+    "taskId": "COMP-E3BFBF87"
+  },
+  "actualReadOnlyGraph": {
+    "fixture": "COMP-E3BFBF87",
+    "stem": "一个两位数的十位数字比个位数字大，两个数字的和是 11。把两个数字交换后，数比原来小 9。原来的数是多少？ 🔊",
+    "signature": "{\"engine\":1,\"topicIds\":[\"A01\"],\"family\":\"reverseDigits\",\"math\":{\"a\":6,\"b\":5}}",
+    "recipe": {
+      "engine": 3,
+      "familyId": "reverseDigits",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "noNative": [
+      "grade",
+      "hint",
+      "final"
+    ],
+    "attempts": 0,
+    "completed": 0,
+    "routes": [
+      [
+        "family-quantities",
+        {
+          "id": "target",
+          "pre": [
+            "larger-digit"
+          ],
+          "prompt": "按原来的位值合成两位数。",
+          "H1": "按原来的位值合成两位数。 想想题干中哪条条件能帮助你。",
+          "resolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。"
+        }
+      ],
+      [
+        "digit-pairs",
+        {
+          "id": "target",
+          "pre": [
+            "candidate-count"
+          ],
+          "prompt": "逐一交换核对原来的差，符合的是哪个两位数？",
+          "H1": "逐一交换核对原来的差，符合的是哪个两位数？ 想想题干中哪条条件能帮助你。",
+          "resolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。"
+        }
+      ]
+    ]
+  },
+  "markerAfter": {
+    "mode": "release",
+    "sourceSha": "3be6f6c0a6669860e354f35770c1c2274eb7be18"
+  },
+  "sameMarker": true,
+  "inheritance": "Ordinary exact #278 proof remains valid on earlier published normal c8fb2d38; new exact normal retains the two corrected literal/scope branches. Current compiled QA emulation is a separate prerequisite for frozen-path audit, not proof of regression in the user's normal competitor entry. C may keep as separate QA surface if required, no change to already correct normal.",
+  "olderOrdinaryProof": "16607175407d1af1967f0fef4a678199f2b3ec29:tools/r11-product/d-r11-d1-dec08-public-278-ordinary-routes-0002-target-h2.json",
+  "originalCaseRawMatrix": "26110868bb417011b61cdb96f85820a9c84a521f",
+  "originalCaptureSha": "9d6caf653ee6e36e0dd5ae5b07716f88ec95fee842c70cb16032e5111c4ec00a"
+}
