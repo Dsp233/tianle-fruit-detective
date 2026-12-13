@@ -1,0 +1,832 @@
+{
+  "scope": "22 exact older source-proven remaining steps in routes0003–0011, including two unresolved terminal and twenty before-target ones. No native replay/candidate/public claim. Preserve verified terminal fixes, preserve reverseDigits ordinary #278 and keep its QA divergence on a separate provenance ticket. H1/grade/real case unchanged.",
+  "readOnlyGraphWitness": "26110868bb417011b61cdb96f85820a9c84a521f",
+  "graphSource": "05b715c2441105010ba92dced7f56740ea0f2a86",
+  "nativeArchiveWorkflow": 47010482015,
+  "sourceGraphDigest": "8d3332dd6bb4a975411e97b524d82596b74f73877b6696a4804d24c2a6fdf1be",
+  "cases": [
+    {
+      "routeCaseId": "routes-0003",
+      "fixture": "COMP-D870504A",
+      "recipe": {
+        "configuration": "fractionBackwards",
+        "familyId": "fractionBackwards",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "after-first",
+      "archivedNativeBoth": [
+        "15674726389",
+        "15675220454"
+      ],
+      "stem": "小乐第一天用掉贴纸的 1/2，第二天用掉剩下贴纸的 1/3，最后还剩 20 枚。最初有多少枚？ 🔊",
+      "node": {
+        "id": "after-first",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "第一天结束还剩多少枚？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "第一天结束还剩多少枚？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "第一天结束还剩多少枚？",
+        "currentPrerequisiteIds": [
+          "second-remainder"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Correct inverse of remaining fraction after it was calculated; preserve already helpful second-remainder and target.",
+      "proposedScopedNoFinalH2": "最后剩下的贴纸占第一天余量的比例已经知道。要还原作为整体的第一天余量，用最后实际剩下的贴纸枚数除以这个比例；不要再用乘法取一部分。"
+    },
+    {
+      "routeCaseId": "routes-0004",
+      "fixture": "COMP-71C8D483",
+      "recipe": {
+        "configuration": "percentRoundTrip",
+        "familyId": "percentRoundTrip",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "raised",
+      "archivedNativeBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "stem": "一件商品原价 200 元，先涨价 20%，再按涨后的价格降价 20%。最后比原价便宜多少元？ 🔊",
+      "node": {
+        "id": "raised",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "第一次变化后，价格是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "第一次变化后，价格是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "第一次变化后，价格是多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "internalPedagogicalCheck": "rising original×p then add original.",
+      "proposedScopedNoFinalH2": "涨价增加的金额是把涨价比例作用在原价上。先算增加部分，再加回原价，得到下一阶段的价格。"
+    },
+    {
+      "routeCaseId": "routes-0004",
+      "fixture": "COMP-71C8D483",
+      "recipe": {
+        "configuration": "percentRoundTrip",
+        "familyId": "percentRoundTrip",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "decision-1",
+      "archivedNativeBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "stem": "一件商品原价 200 元，先涨价 20%，再按涨后的价格降价 20%。最后比原价便宜多少元？ 🔊",
+      "node": {
+        "id": "decision-1",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentFreshStateResolvedH2": "用一个小例子检验你的选择，看看是否满足全部条件。",
+        "currentDeclaredHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentPrompt": "第二次百分比作用于哪个价格？",
+        "currentPrerequisiteIds": [
+          "raised"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Second percentage applies to changed amount, not original; no exact selected-control string.",
+      "proposedScopedNoFinalH2": "第二次变化有自己的比较基准。看题干“再”后面指定的是哪个时点的整件价格，也就是图上进入降价步骤前对应的那一格。"
+    },
+    {
+      "routeCaseId": "routes-0004",
+      "fixture": "COMP-71C8D483",
+      "recipe": {
+        "configuration": "percentRoundTrip",
+        "familyId": "percentRoundTrip",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "final-price",
+      "archivedNativeBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "stem": "一件商品原价 200 元，先涨价 20%，再按涨后的价格降价 20%。最后比原价便宜多少元？ 🔊",
+      "node": {
+        "id": "final-price",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "第二次变化后的价格是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "第二次变化后的价格是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "第二次变化后的价格是多少？",
+        "currentPrerequisiteIds": [
+          "decision-1"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Percentage decline uses newly confirmed base.",
+      "proposedScopedNoFinalH2": "用刚确认的作为基准的价格乘降价比例，求要减少多少；再从同一个基准价格减掉这笔减少额。"
+    },
+    {
+      "routeCaseId": "routes-0004",
+      "fixture": "COMP-71C8D483",
+      "recipe": {
+        "configuration": "percentRoundTrip",
+        "familyId": "percentRoundTrip",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "target",
+      "archivedNativeBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "stem": "一件商品原价 200 元，先涨价 20%，再按涨后的价格降价 20%。最后比原价便宜多少元？ 🔊",
+      "node": {
+        "id": "target",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "回到题目所求，与原价比较差多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "回到题目所求，与原价比较差多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "回到题目所求，与原价比较差多少？",
+        "currentPrerequisiteIds": [
+          "final-price"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Original minus last; distinct denominator effect.",
+      "proposedScopedNoFinalH2": "这一步求的是比原价少的金额，不是变化后的商品价。用原价减去刚得到的最终价格；两次百分数同样大，基准却不同。"
+    },
+    {
+      "routeCaseId": "routes-0005",
+      "fixture": "COMP-F20B33CD",
+      "recipe": {
+        "configuration": "squareBorder",
+        "familyId": "squareBorder",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "outer-side",
+      "archivedNativeBoth": [
+        "15675125065",
+        "15674382498"
+      ],
+      "stem": "小方块排成每行 12 块、共 12 行的正方阵。在外面加一圈宽 1 块的边框，形成更大的正方阵。需要增加多少块？ 🔊",
+      "node": {
+        "id": "outer-side",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "新增一圈后，外方阵边长增加到多少块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "新增一圈后，外方阵边长增加到多少块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "新增一圈后，外方阵边长增加到多少块？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "internalPedagogicalCheck": "Add both ends of one original side.",
+      "proposedScopedNoFinalH2": "看新方阵的一整边：沿原来的一边从头数到尾，再把两个端点外各新加的一格算进去。这里不数整圈。"
+    },
+    {
+      "routeCaseId": "routes-0005",
+      "fixture": "COMP-F20B33CD",
+      "recipe": {
+        "configuration": "squareBorder",
+        "familyId": "squareBorder",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "all-cells",
+      "archivedNativeBoth": [
+        "15675125065",
+        "15674382498"
+      ],
+      "stem": "小方块排成每行 12 块、共 12 行的正方阵。在外面加一圈宽 1 块的边框，形成更大的正方阵。需要增加多少块？ 🔊",
+      "node": {
+        "id": "all-cells",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "外方阵共多少块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "外方阵共多少块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "外方阵共多少块？",
+        "currentPrerequisiteIds": [
+          "outer-side"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Large square area via equal rows and columns.",
+      "proposedScopedNoFinalH2": "外方阵每行块数与行数相同。刚确认的一边有几格，就把同样多的行各算这么多格；先求完整外方阵，不去掉中心。"
+    },
+    {
+      "routeCaseId": "routes-0005",
+      "fixture": "COMP-F20B33CD",
+      "recipe": {
+        "configuration": "squareBorder",
+        "familyId": "squareBorder",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "old-cells",
+      "archivedNativeBoth": [
+        "15675125065",
+        "15674382498"
+      ],
+      "stem": "小方块排成每行 12 块、共 12 行的正方阵。在外面加一圈宽 1 块的边框，形成更大的正方阵。需要增加多少块？ 🔊",
+      "node": {
+        "id": "old-cells",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "原方阵共多少块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "原方阵共多少块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "原方阵共多少块？",
+        "currentPrerequisiteIds": [
+          "all-cells"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Small square area.",
+      "proposedScopedNoFinalH2": "回到原方阵标出的行列。用原来每行块数乘原来的行数；这个小计只包括旧中心，不含任何新边框。"
+    },
+    {
+      "routeCaseId": "routes-0005",
+      "fixture": "COMP-F20B33CD",
+      "recipe": {
+        "configuration": "squareBorder",
+        "familyId": "squareBorder",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "target",
+      "archivedNativeBoth": [
+        "15675125065",
+        "15674382498"
+      ],
+      "stem": "小方块排成每行 12 块、共 12 行的正方阵。在外面加一圈宽 1 块的边框，形成更大的正方阵。需要增加多少块？ 🔊",
+      "node": {
+        "id": "target",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "移除原有部分，新增多少块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "移除原有部分，新增多少块？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "移除原有部分，新增多少块？",
+        "currentPrerequisiteIds": [
+          "old-cells"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Difference of squares, no corner duplicate.",
+      "proposedScopedNoFinalH2": "外方阵包含旧中心和新增边框。用前面确认的外方阵总块数减去旧方阵总块数，留下整圈新块；不需要再加角格。"
+    },
+    {
+      "routeCaseId": "routes-0006",
+      "fixture": "COMP-F20B33CD",
+      "recipe": {
+        "configuration": "squareBorder",
+        "familyId": "squareBorder",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "boundary-strips",
+      "exactStage": "top-bottom",
+      "archivedNativeBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "stem": "小方块排成每行 12 块、共 12 行的正方阵。在外面加一圈宽 1 块的边框，形成更大的正方阵。需要增加多少块？ 🔊",
+      "node": {
+        "id": "top-bottom",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "上边和下边合计新增多少格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "上边和下边合计新增多少格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "上边和下边合计新增多少格？",
+        "currentPrerequisiteIds": [
+          "outer-side"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Two complete boundary rows; precise no numeric result.",
+      "proposedScopedNoFinalH2": "上边和下边是长度相同的完整两行。用刚求出的一行块数乘边的条数；这两行已经包括角格。"
+    },
+    {
+      "routeCaseId": "routes-0006",
+      "fixture": "COMP-F20B33CD",
+      "recipe": {
+        "configuration": "squareBorder",
+        "familyId": "squareBorder",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "boundary-strips",
+      "exactStage": "left-right",
+      "archivedNativeBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "stem": "小方块排成每行 12 块、共 12 行的正方阵。在外面加一圈宽 1 块的边框，形成更大的正方阵。需要增加多少块？ 🔊",
+      "node": {
+        "id": "left-right",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "去掉已经计过的角格，左右两边合计多少格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "去掉已经计过的角格，左右两边合计多少格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "去掉已经计过的角格，左右两边合计多少格？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Two cut side strips each equal original row count.",
+      "proposedScopedNoFinalH2": "角格已经归到上下整行。任意一侧只数两条整行之间的格子，长度对应原方阵行数；左右两侧等长并且互不重叠。"
+    },
+    {
+      "routeCaseId": "routes-0007",
+      "fixture": "COMP-F025D509",
+      "recipe": {
+        "configuration": "ratioEqualize",
+        "familyId": "ratioEqualize",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "difference-parts",
+      "archivedNativeBoth": [
+        "15674505626",
+        "15674579055"
+      ],
+      "stem": "盒中红球与蓝球数量之比是 2:4。只加入 14 个红球后，两种球一样多。原来有多少个蓝球？ 🔊",
+      "node": {
+        "id": "difference-parts",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "两种原来相差几份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "两种原来相差几份？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "两种原来相差几份？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "internalPedagogicalCheck": "Equal-size ratio units difference; keep actual added amount distinct.",
+      "proposedScopedNoFinalH2": "红、蓝的每一份是同样多的球。只把蓝球原有的份数减去红球原有的份数，此时求的是差几份，不是差几颗球。"
+    },
+    {
+      "routeCaseId": "routes-0007",
+      "fixture": "COMP-F025D509",
+      "recipe": {
+        "configuration": "ratioEqualize",
+        "familyId": "ratioEqualize",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "one-part",
+      "archivedNativeBoth": [
+        "15674505626",
+        "15674579055"
+      ],
+      "stem": "盒中红球与蓝球数量之比是 2:4。只加入 14 个红球后，两种球一样多。原来有多少个蓝球？ 🔊",
+      "node": {
+        "id": "one-part",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "用实际差额确定一份的数量。 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "用实际差额确定一份的数量。 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "用实际差额确定一份的数量。",
+        "currentPrerequisiteIds": [
+          "difference-parts"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Real difference distributed over ratio difference, not sum.",
+      "proposedScopedNoFinalH2": "只给红球一方加到两边相等，因此加进去的球数就是原来的实际差额。把实际差额按刚核对的份数差平分，得到每一份球数。"
+    },
+    {
+      "routeCaseId": "routes-0008",
+      "fixture": "COMP-38ED6AF2",
+      "recipe": {
+        "configuration": "packPrice",
+        "familyId": "packPrice",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "decision-1",
+      "archivedNativeBoth": [
+        "15674675363",
+        "15674322754"
+      ],
+      "stem": "一种笔单支 6 元，3 支装每包 12 元。可以混合买，但必须恰好买 8 支。最少花多少元？ 🔊",
+      "node": {
+        "id": "decision-1",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentFreshStateResolvedH2": "用一个小例子检验你的选择，看看是否满足全部条件。",
+        "currentDeclaredHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentPrompt": "这题对购买数量有什么要求？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "internalPedagogicalCheck": "Exact vs at-least constraint; no direct option or final answer.",
+      "proposedScopedNoFinalH2": "先把整包和单支都换成笔的支数再核对要求。看题目是不是允许多出来；这一点决定哪些组合能拿来比较总价。"
+    },
+    {
+      "routeCaseId": "routes-0008",
+      "fixture": "COMP-38ED6AF2",
+      "recipe": {
+        "configuration": "packPrice",
+        "familyId": "packPrice",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "cost-0",
+      "archivedNativeBoth": [
+        "15674675363",
+        "15674322754"
+      ],
+      "stem": "一种笔单支 6 元，3 支装每包 12 元。可以混合买，但必须恰好买 8 支。最少花多少元？ 🔊",
+      "node": {
+        "id": "cost-0",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "检查合法方案：0包，其余单买，费用多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "检查合法方案：0包，其余单买，费用多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "检查合法方案：0包，其余单买，费用多少？",
+        "currentPrerequisiteIds": [
+          "decision-1"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Zero-pack legitimate cost only.",
+      "proposedScopedNoFinalH2": "没有选整包时，所需的笔全靠零买。把题目要求的支数乘单支价；不要在总价里加整包价。"
+    },
+    {
+      "routeCaseId": "routes-0008",
+      "fixture": "COMP-38ED6AF2",
+      "recipe": {
+        "configuration": "packPrice",
+        "familyId": "packPrice",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "cost-1",
+      "archivedNativeBoth": [
+        "15674675363",
+        "15674322754"
+      ],
+      "stem": "一种笔单支 6 元，3 支装每包 12 元。可以混合买，但必须恰好买 8 支。最少花多少元？ 🔊",
+      "node": {
+        "id": "cost-1",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "检查合法方案：1包，其余单买，费用多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "检查合法方案：1包，其余单买，费用多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "检查合法方案：1包，其余单买，费用多少？",
+        "currentPrerequisiteIds": [
+          "cost-0"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "One pack plus exact residual singles.",
+      "proposedScopedNoFinalH2": "先从总需求中减去一包已经买到的支数，剩下这些笔按单支价计算，再加一包的价格。"
+    },
+    {
+      "routeCaseId": "routes-0008",
+      "fixture": "COMP-38ED6AF2",
+      "recipe": {
+        "configuration": "packPrice",
+        "familyId": "packPrice",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "cost-2",
+      "archivedNativeBoth": [
+        "15674675363",
+        "15674322754"
+      ],
+      "stem": "一种笔单支 6 元，3 支装每包 12 元。可以混合买，但必须恰好买 8 支。最少花多少元？ 🔊",
+      "node": {
+        "id": "cost-2",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "检查合法方案：2包，其余单买，费用多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "检查合法方案：2包，其余单买，费用多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "检查合法方案：2包，其余单买，费用多少？",
+        "currentPrerequisiteIds": [
+          "cost-1"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Two packs plus singles, never quote final.",
+      "proposedScopedNoFinalH2": "先算两包一共提供多少支，再用单支补齐到题目规定的支数。总价把两包的价钱和补买的单支价钱相加。"
+    },
+    {
+      "routeCaseId": "routes-0009",
+      "fixture": "COMP-45276E23",
+      "recipe": {
+        "configuration": "equalDistanceSpeed",
+        "familyId": "equalDistanceSpeed",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "out-time",
+      "archivedNativeBoth": [
+        "15674580504",
+        "15674315920"
+      ],
+      "stem": "小乐沿同一路线往返，去程速度 11 千米/时，回程速度 22 千米/时。去、回路程相等，中途不停。整个往返的平均速度是多少千米/时？ 🔊",
+      "node": {
+        "id": "out-time",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "取单程 22 千米作代表，去程需几小时？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "取单程 22 千米作代表，去程需几小时？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "取单程 22 千米作代表，去程需几小时？",
+        "currentPrerequisiteIds": [
+          "decision-1"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Distance/going speed.",
+      "proposedScopedNoFinalH2": "选定的单程代表路程没有改变。要算去程用的时间，用这段路程除以去程的速度，注意结果单位是小时。"
+    },
+    {
+      "routeCaseId": "routes-0009",
+      "fixture": "COMP-45276E23",
+      "recipe": {
+        "configuration": "equalDistanceSpeed",
+        "familyId": "equalDistanceSpeed",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "back-time",
+      "archivedNativeBoth": [
+        "15674580504",
+        "15674315920"
+      ],
+      "stem": "小乐沿同一路线往返，去程速度 11 千米/时，回程速度 22 千米/时。去、回路程相等，中途不停。整个往返的平均速度是多少千米/时？ 🔊",
+      "node": {
+        "id": "back-time",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "同样 22 千米，回程需几小时？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "同样 22 千米，回程需几小时？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "同样 22 千米，回程需几小时？",
+        "currentPrerequisiteIds": [
+          "out-time"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Separate speed for same route.",
+      "proposedScopedNoFinalH2": "回程走的还是刚才同样长的一段路，却应使用回程速度。用同一段距离除以回程速度；别沿用去程的用时。"
+    },
+    {
+      "routeCaseId": "routes-0010",
+      "fixture": "COMP-7AFB9956",
+      "recipe": {
+        "configuration": "oppositeScale",
+        "familyId": "oppositeScale",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "length-ratio",
+      "archivedNativeBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "stem": "一个长方形的长变成原来的 5/3，面积保持不变。原来的宽是 20，新的宽是多少？ 🔊",
+      "node": {
+        "id": "length-ratio",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "长度变化后的倍率是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "长度变化后的倍率是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "长度变化后的倍率是多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "internalPedagogicalCheck": "New-to-original scale, avoid confusing change with total factor.",
+      "proposedScopedNoFinalH2": "题目要新长与原长的比，要把原长看作一个整体。求的是整个新长的倍率，不是只求超出原长的那一小部分。"
+    },
+    {
+      "routeCaseId": "routes-0010",
+      "fixture": "COMP-7AFB9956",
+      "recipe": {
+        "configuration": "oppositeScale",
+        "familyId": "oppositeScale",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "decision-1",
+      "archivedNativeBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "stem": "一个长方形的长变成原来的 5/3，面积保持不变。原来的宽是 20，新的宽是多少？ 🔊",
+      "node": {
+        "id": "decision-1",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentFreshStateResolvedH2": "用一个小例子检验你的选择，看看是否满足全部条件。",
+        "currentDeclaredHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentPrompt": "面积保持不变时，宽的倍率应怎样改变？",
+        "currentPrerequisiteIds": [
+          "length-ratio"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Product of dimension multipliers must be 1; no numerical option delivered.",
+      "proposedScopedNoFinalH2": "原来和后来都是长乘宽，面积不能改变，所以长、宽两个变化倍率合在一起应恢复到原大小。找一个和长度变化互相抵消的宽度变化。"
+    },
+    {
+      "routeCaseId": "routes-0011",
+      "fixture": "COMP-7AFB9956",
+      "recipe": {
+        "configuration": "oppositeScale",
+        "familyId": "oppositeScale",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "representative-area",
+      "exactStage": "new-length",
+      "archivedNativeBoth": [
+        "15675525062",
+        "15675750429"
+      ],
+      "stem": "一个长方形的长变成原来的 5/3，面积保持不变。原来的宽是 20，新的宽是多少？ 🔊",
+      "node": {
+        "id": "new-length",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "这个代表长方形变化后的长是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "这个代表长方形变化后的长是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "这个代表长方形变化后的长是多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "internalPedagogicalCheck": "Representative original length × length ratio; no whole target.",
+      "proposedScopedNoFinalH2": "已经选好一个便于按比例计算的原长。用这个原长乘题面给的长度倍率，得同一个代表矩形的新长；不要把面积倍率当长度倍率。"
+    }
+  ],
+  "wholeContractDelta": 0
+}
