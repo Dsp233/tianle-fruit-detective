@@ -1,0 +1,523 @@
+{
+  "baseline": "f4f664dd09e09c7cfc5e4054e58427eee222277d",
+  "model": "GPT-6.2 Sol",
+  "effort": "Max",
+  "sha": "a77a51b6d89976547b26ba021ce280fd446ea35b",
+  "tree": "d53d562754fd0e230ae188576d0342a5bf481984",
+  "scopes": [
+    "original HINT10 0008 exact pack comparison",
+    "original HINT10 0025 equal-arc shorter length",
+    "normal T-R01-01-1 v73 remainder after three otherwise matching bags"
+  ],
+  "independentNegatives": [
+    "ce35bb97f8950c29d94052e898f81680717121b6",
+    "178e6b1879be3ba57dac78f959429b13c755c5f3"
+  ],
+  "practicalCandidate": {
+    "actualScopedObservations": 6,
+    "exactHint10": 4,
+    "ordinaryR0101": 2,
+    "hintsSeconds": 16.414,
+    "ordinarySeconds": 11.089,
+    "thereIsNoPolicyOrGradeChange": true
+  },
+  "libraried": [
+    {
+      "name": "hint10-eleventh-composition.json",
+      "id": "libfile_30185a4ffe208191b5304382924328d8",
+      "sha256": "1c86e2339a98e08055b8766f0d15446455bfaf0059ce41ff41856f3f49f50ebb"
+    },
+    {
+      "name": "eleventh-geometry-qa-native.json",
+      "id": "libfile_dfc0156bbdbc8191ab3f8b1ce74874e4",
+      "sha256": "7a96cce2c4f51d7fc8534f74e28ddb7ecec0e5ecf4b0fa0c847f1357be859a42"
+    },
+    {
+      "name": "eleventh-r0101-native.json",
+      "id": "libfile_88974b304b04819184c71c32a34f3bfd",
+      "sha256": "f6dab5f4213c3733c39608e7dde6485b5c2ef3ffa5ba2b777562522376102d8d"
+    }
+  ],
+  "qaRows": [
+    {
+      "case": "routes-0008",
+      "engine": "chromium",
+      "stage": "target",
+      "H1": "完整比较合法方案，最少费用是多少？ 想想题干中哪条条件能帮助你。",
+      "H2": "只买恰好所需的数量。每多选一个整包，就用整包里的件数抵掉相同数量的散件；再加整包会超量时就停止。把剩下的数量用散件补齐，只比较已经确认的合法总价。",
+      "noAnswerLeak": true,
+      "noSubmission": true
+    },
+    {
+      "case": "routes-0025",
+      "engine": "chromium",
+      "stage": "target",
+      "H1": "比较两条弧，较短路程是多少？ 想想题干中哪条条件能帮助你。",
+      "H2": "每个小段都等长，先比较两条弧分别经过几个小段，选段数较少的。用整圈周长除以总段数得到每段长度，再乘所选弧的段数；段数本身不是路程。",
+      "noAnswerLeak": true,
+      "noSubmission": true
+    },
+    {
+      "case": "routes-0008",
+      "engine": "webkit",
+      "stage": "target",
+      "H1": "完整比较合法方案，最少费用是多少？ 想想题干中哪条条件能帮助你。",
+      "H2": "只买恰好所需的数量。每多选一个整包，就用整包里的件数抵掉相同数量的散件；再加整包会超量时就停止。把剩下的数量用散件补齐，只比较已经确认的合法总价。",
+      "noAnswerLeak": true,
+      "noSubmission": true
+    },
+    {
+      "case": "routes-0025",
+      "engine": "webkit",
+      "stage": "target",
+      "H1": "比较两条弧，较短路程是多少？ 想想题干中哪条条件能帮助你。",
+      "H2": "每个小段都等长，先比较两条弧分别经过几个小段，选段数较少的。用整圈周长除以总段数得到每段长度，再乘所选弧的段数；段数本身不是路程。",
+      "noAnswerLeak": true,
+      "noSubmission": true
+    }
+  ],
+  "r01Rows": [
+    {
+      "engine": "chromium",
+      "exact": "http://127.0.0.1:35525/index.html#math",
+      "countFirst": {
+        "perRed": 3,
+        "perBlue": 2,
+        "bags": 3,
+        "leftRed": 3,
+        "leftBlue": 2
+      },
+      "first": [
+        {
+          "id": "1797134826694-eopo1peju1-1",
+          "grade": "incorrect",
+          "work": {
+            "red": 0,
+            "blue": 0,
+            "groups": 0,
+            "copiesRed": 1,
+            "copiesBlue": 1,
+            "perRed": 3,
+            "perBlue": 2,
+            "bags": 3,
+            "leftRed": 3,
+            "leftBlue": 2,
+            "choice": "",
+            "moves": 8,
+            "log": [],
+            "bagIds": [
+              {
+                "red": [
+                  "R0",
+                  "R1",
+                  "R2"
+                ],
+                "blue": [
+                  "B0",
+                  "B1"
+                ]
+              },
+              {
+                "red": [
+                  "R3",
+                  "R4",
+                  "R5"
+                ],
+                "blue": [
+                  "B2",
+                  "B3"
+                ]
+              },
+              {
+                "red": [
+                  "R6",
+                  "R7",
+                  "R8"
+                ],
+                "blue": [
+                  "B4",
+                  "B5"
+                ]
+              }
+            ],
+            "redPool": [
+              "R9",
+              "R10",
+              "R11"
+            ],
+            "bluePool": [
+              "B6",
+              "B7"
+            ]
+          },
+          "taskVersion": 73
+        }
+      ],
+      "countFinal": {
+        "perRed": 3,
+        "perBlue": 2,
+        "bags": 4,
+        "leftRed": 0,
+        "leftBlue": 0
+      },
+      "after": [
+        {
+          "id": "1797134826694-eopo1peju1-1",
+          "grade": "incorrect",
+          "work": {
+            "red": 0,
+            "blue": 0,
+            "groups": 0,
+            "copiesRed": 1,
+            "copiesBlue": 1,
+            "perRed": 3,
+            "perBlue": 2,
+            "bags": 3,
+            "leftRed": 3,
+            "leftBlue": 2,
+            "choice": "",
+            "moves": 8,
+            "log": [],
+            "bagIds": [
+              {
+                "red": [
+                  "R0",
+                  "R1",
+                  "R2"
+                ],
+                "blue": [
+                  "B0",
+                  "B1"
+                ]
+              },
+              {
+                "red": [
+                  "R3",
+                  "R4",
+                  "R5"
+                ],
+                "blue": [
+                  "B2",
+                  "B3"
+                ]
+              },
+              {
+                "red": [
+                  "R6",
+                  "R7",
+                  "R8"
+                ],
+                "blue": [
+                  "B4",
+                  "B5"
+                ]
+              }
+            ],
+            "redPool": [
+              "R9",
+              "R10",
+              "R11"
+            ],
+            "bluePool": [
+              "B6",
+              "B7"
+            ]
+          },
+          "taskVersion": 73
+        },
+        {
+          "id": "1797134826694-eopo1peju1-2",
+          "grade": "correct",
+          "work": {
+            "red": 0,
+            "blue": 0,
+            "groups": 0,
+            "copiesRed": 1,
+            "copiesBlue": 1,
+            "perRed": 3,
+            "perBlue": 2,
+            "bags": 4,
+            "leftRed": 0,
+            "leftBlue": 0,
+            "choice": "",
+            "moves": 9,
+            "log": [],
+            "bagIds": [
+              {
+                "red": [
+                  "R0",
+                  "R1",
+                  "R2"
+                ],
+                "blue": [
+                  "B0",
+                  "B1"
+                ]
+              },
+              {
+                "red": [
+                  "R3",
+                  "R4",
+                  "R5"
+                ],
+                "blue": [
+                  "B2",
+                  "B3"
+                ]
+              },
+              {
+                "red": [
+                  "R6",
+                  "R7",
+                  "R8"
+                ],
+                "blue": [
+                  "B4",
+                  "B5"
+                ]
+              },
+              {
+                "red": [
+                  "R9",
+                  "R10",
+                  "R11"
+                ],
+                "blue": [
+                  "B6",
+                  "B7"
+                ]
+              }
+            ],
+            "redPool": [],
+            "bluePool": []
+          },
+          "taskVersion": 73
+        }
+      ],
+      "retainedOriginalFirstWrong": true,
+      "acceptedRationale": "蓝8颗对应4份，每份蓝2颗；红12颗对应同样4份，每份红3颗。",
+      "actualUniquePieces": 20
+    },
+    {
+      "engine": "webkit",
+      "exact": "http://127.0.0.1:35525/index.html#math",
+      "countFirst": {
+        "perRed": 3,
+        "perBlue": 2,
+        "bags": 3,
+        "leftRed": 3,
+        "leftBlue": 2
+      },
+      "first": [
+        {
+          "id": "1797134827915-efbd0xlp29s-1",
+          "grade": "incorrect",
+          "work": {
+            "red": 0,
+            "blue": 0,
+            "groups": 0,
+            "copiesRed": 1,
+            "copiesBlue": 1,
+            "perRed": 3,
+            "perBlue": 2,
+            "bags": 3,
+            "leftRed": 3,
+            "leftBlue": 2,
+            "choice": "",
+            "moves": 8,
+            "log": [],
+            "bagIds": [
+              {
+                "red": [
+                  "R0",
+                  "R1",
+                  "R2"
+                ],
+                "blue": [
+                  "B0",
+                  "B1"
+                ]
+              },
+              {
+                "red": [
+                  "R3",
+                  "R4",
+                  "R5"
+                ],
+                "blue": [
+                  "B2",
+                  "B3"
+                ]
+              },
+              {
+                "red": [
+                  "R6",
+                  "R7",
+                  "R8"
+                ],
+                "blue": [
+                  "B4",
+                  "B5"
+                ]
+              }
+            ],
+            "redPool": [
+              "R9",
+              "R10",
+              "R11"
+            ],
+            "bluePool": [
+              "B6",
+              "B7"
+            ]
+          },
+          "taskVersion": 73
+        }
+      ],
+      "countFinal": {
+        "perRed": 3,
+        "perBlue": 2,
+        "bags": 4,
+        "leftRed": 0,
+        "leftBlue": 0
+      },
+      "after": [
+        {
+          "id": "1797134827915-efbd0xlp29s-1",
+          "grade": "incorrect",
+          "work": {
+            "red": 0,
+            "blue": 0,
+            "groups": 0,
+            "copiesRed": 1,
+            "copiesBlue": 1,
+            "perRed": 3,
+            "perBlue": 2,
+            "bags": 3,
+            "leftRed": 3,
+            "leftBlue": 2,
+            "choice": "",
+            "moves": 8,
+            "log": [],
+            "bagIds": [
+              {
+                "red": [
+                  "R0",
+                  "R1",
+                  "R2"
+                ],
+                "blue": [
+                  "B0",
+                  "B1"
+                ]
+              },
+              {
+                "red": [
+                  "R3",
+                  "R4",
+                  "R5"
+                ],
+                "blue": [
+                  "B2",
+                  "B3"
+                ]
+              },
+              {
+                "red": [
+                  "R6",
+                  "R7",
+                  "R8"
+                ],
+                "blue": [
+                  "B4",
+                  "B5"
+                ]
+              }
+            ],
+            "redPool": [
+              "R9",
+              "R10",
+              "R11"
+            ],
+            "bluePool": [
+              "B6",
+              "B7"
+            ]
+          },
+          "taskVersion": 73
+        },
+        {
+          "id": "1797134827915-efbd0xlp29s-2",
+          "grade": "correct",
+          "work": {
+            "red": 0,
+            "blue": 0,
+            "groups": 0,
+            "copiesRed": 1,
+            "copiesBlue": 1,
+            "perRed": 3,
+            "perBlue": 2,
+            "bags": 4,
+            "leftRed": 0,
+            "leftBlue": 0,
+            "choice": "",
+            "moves": 9,
+            "log": [],
+            "bagIds": [
+              {
+                "red": [
+                  "R0",
+                  "R1",
+                  "R2"
+                ],
+                "blue": [
+                  "B0",
+                  "B1"
+                ]
+              },
+              {
+                "red": [
+                  "R3",
+                  "R4",
+                  "R5"
+                ],
+                "blue": [
+                  "B2",
+                  "B3"
+                ]
+              },
+              {
+                "red": [
+                  "R6",
+                  "R7",
+                  "R8"
+                ],
+                "blue": [
+                  "B4",
+                  "B5"
+                ]
+              },
+              {
+                "red": [
+                  "R9",
+                  "R10",
+                  "R11"
+                ],
+                "blue": [
+                  "B6",
+                  "B7"
+                ]
+              }
+            ],
+            "redPool": [],
+            "bluePool": []
+          },
+          "taskVersion": 73
+        }
+      ],
+      "retainedOriginalFirstWrong": true,
+      "acceptedRationale": "蓝8颗对应4份，每份蓝2颗；红12颗对应同样4份，每份红3颗。",
+      "actualUniquePieces": 20
+    }
+  ]
+}
