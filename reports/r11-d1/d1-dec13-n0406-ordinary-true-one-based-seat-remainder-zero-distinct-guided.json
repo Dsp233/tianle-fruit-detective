@@ -1,0 +1,933 @@
+{
+  "file": "AMC8_R11_D1_20261213_N0406_Actual_Seat_Remainder_Zero_Raw.zip",
+  "shaZIP": "8a9422deaa901971ad06d93f2bce7fadbf55862fb303664a823497af549322db",
+  "contents": {
+    "d1-20261213-n0406-original-unperformed-guided-cold-no-demo-replay.json": "7c2aef509516a2c97c31cd5410309b4e5dd6d07e2426129c00db395bb57a5c87",
+    "d1-20261213-n0406-native-one-based-15th-slot-and-remainder-zero-reason.json": "4f3f05d939dbac6db9e56014d72a4e10d6d5677c4f3d80bb5810d29c01d22cf9",
+    "n0406_original_cold_guided_no_prior_demo_or_transfer_replay.py": "4e5d10e9778aaea78c6eb60279b8179739353aec6cc9e10055d2c51f2312ecd4",
+    "n0406_native_one_based_remainder_zero_fifteenth_seat.py": "2290adabe7c702969919ee7f44c3e3be95205dbd96aae52002bf8da70adf6ad1"
+  },
+  "model": "GPT-6.2 Sol Max native",
+  "scope": "Exact original N04.06 only previously unresolved O-v37. Related R09/V12 lesson behavior; original old exact D/T native observations explicitly inherited, never re-run. No extra whole.",
+  "actualEntryWire": "c2c39fd6ac19bfcf13d388dc1d4f69a2b759a0da769d1113bb24cdb16e9f1626",
+  "knownExactPublicProduct": "9a4e8e0086d810bdb0385adb62b83f4354add99e",
+  "observedMarkers": [
+    null,
+    null
+  ],
+  "inheritedExactOldNotReplayed": [
+    "16607175407d1af1967f0fef4a678199f2b3ec29:tools/r11-product/d1-dec06-public-178-179-retest.json",
+    "16607175407d1af1967f0fef4a678199f2b3ec29:tools/r11-product/d-r11-d1-dec08-two-zero-index-cycle-native-transfers.json"
+  ],
+  "rawCold": {
+    "task": {
+      "id": "O-N04-06-1",
+      "v": 37,
+      "mode": "cycleLab",
+      "kind": "position",
+      "context": "整轮的最后位置",
+      "target": 15,
+      "unit": null,
+      "prompt": "每5个座位为一轮。从还没数第1位开始，实际数到第15位，再选择周期位置；余数0也要有真实座位。"
+    },
+    "relevantText": [
+      "- heading \"整轮的最后位置\" [level=3]",
+      "- paragraph: 从还没数第1项开始，已数 0 项：0整轮＋0项。",
+      "- button \"实际走完一整轮5项\"",
+      "- button \"不存在的第0位\"",
+      "- button \"当前整轮的最后一位\""
+    ],
+    "visibleIds": [
+      [
+        "检查操作与理由 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "实际走完一整轮5项",
+        {
+          "action": "cycleRound"
+        },
+        false,
+        null
+      ],
+      [
+        "第0位",
+        {
+          "action": "cycleChoice",
+          "value": "0"
+        },
+        false,
+        null
+      ],
+      [
+        "第1位 · 1号",
+        {
+          "action": "cycleChoice",
+          "value": "1"
+        },
+        false,
+        null
+      ],
+      [
+        "第2位 · 2号",
+        {
+          "action": "cycleChoice",
+          "value": "2"
+        },
+        false,
+        null
+      ],
+      [
+        "第3位 · 3号",
+        {
+          "action": "cycleChoice",
+          "value": "3"
+        },
+        false,
+        null
+      ],
+      [
+        "第4位 · 4号",
+        {
+          "action": "cycleChoice",
+          "value": "4"
+        },
+        false,
+        null
+      ],
+      [
+        "第5位 · 5号",
+        {
+          "action": "cycleChoice",
+          "value": "5"
+        },
+        false,
+        null
+      ],
+      [
+        "不存在的第0位",
+        {
+          "action": "reason",
+          "index": "1",
+          "optionId": "O-N04-06-1:v37:reason:1"
+        },
+        false,
+        null
+      ],
+      [
+        "当前整轮的最后一位",
+        {
+          "action": "reason",
+          "index": "0",
+          "optionId": "O-N04-06-1:v37:reason:0"
+        },
+        false,
+        null
+      ],
+      [
+        "下一轮第1位",
+        {
+          "action": "reason",
+          "index": "2",
+          "optionId": "O-N04-06-1:v37:reason:2"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "physicalThreeFullCycles": [
+    {
+      "task": {
+        "id": "O-N04-06-1",
+        "v": 37,
+        "mode": "cycleLab",
+        "kind": "position",
+        "context": "整轮的最后位置",
+        "target": 15,
+        "unit": null,
+        "prompt": "每5个座位为一轮。从还没数第1位开始，实际数到第15位，再选择周期位置；余数0也要有真实座位。"
+      },
+      "relevantText": [
+        "- heading \"整轮的最后位置\" [level=3]",
+        "- paragraph: 从还没数第1项开始，已数 5 项：1整轮＋0项。",
+        "- img \"周期5，当前5号，周期第5位\": 1号 1位 2号 2位 3号 3位 4号 4位 5号 5位 5/15 已经数的项数",
+        "- button \"实际走完一整轮5项\"",
+        "- button \"不存在的第0位\"",
+        "- button \"当前整轮的最后一位\""
+      ],
+      "visibleIds": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "实际走完一整轮5项",
+          {
+            "action": "cycleRound"
+          },
+          false,
+          null
+        ],
+        [
+          "第0位",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "第1位 · 1号",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "第2位 · 2号",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "第3位 · 3号",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "第4位 · 4号",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "第5位 · 5号",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "不存在的第0位",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-06-1:v37:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "当前整轮的最后一位",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-06-1:v37:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "下一轮第1位",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-06-1:v37:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    {
+      "task": {
+        "id": "O-N04-06-1",
+        "v": 37,
+        "mode": "cycleLab",
+        "kind": "position",
+        "context": "整轮的最后位置",
+        "target": 15,
+        "unit": null,
+        "prompt": "每5个座位为一轮。从还没数第1位开始，实际数到第15位，再选择周期位置；余数0也要有真实座位。"
+      },
+      "relevantText": [
+        "- heading \"整轮的最后位置\" [level=3]",
+        "- paragraph: 从还没数第1项开始，已数 10 项：2整轮＋0项。",
+        "- img \"周期5，当前5号，周期第5位\": 1号 1位 2号 2位 3号 3位 4号 4位 5号 5位 10/15 已经数的项数",
+        "- button \"实际走完一整轮5项\"",
+        "- button \"不存在的第0位\"",
+        "- button \"当前整轮的最后一位\""
+      ],
+      "visibleIds": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "实际走完一整轮5项",
+          {
+            "action": "cycleRound"
+          },
+          false,
+          null
+        ],
+        [
+          "第0位",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "第1位 · 1号",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "第2位 · 2号",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "第3位 · 3号",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "第4位 · 4号",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "第5位 · 5号",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "不存在的第0位",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-06-1:v37:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "当前整轮的最后一位",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-06-1:v37:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "下一轮第1位",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-06-1:v37:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    {
+      "task": {
+        "id": "O-N04-06-1",
+        "v": 37,
+        "mode": "cycleLab",
+        "kind": "position",
+        "context": "整轮的最后位置",
+        "target": 15,
+        "unit": null,
+        "prompt": "每5个座位为一轮。从还没数第1位开始，实际数到第15位，再选择周期位置；余数0也要有真实座位。"
+      },
+      "relevantText": [
+        "- heading \"整轮的最后位置\" [level=3]",
+        "- paragraph: 从还没数第1项开始，已数 15 项：3整轮＋0项。",
+        "- img \"周期5，当前5号，周期第5位\": 1号 1位 2号 2位 3号 3位 4号 4位 5号 5位 15/15 已经数的项数",
+        "- button \"实际走完一整轮5项\" [disabled]",
+        "- button \"不存在的第0位\"",
+        "- button \"当前整轮的最后一位\""
+      ],
+      "visibleIds": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "实际走完一整轮5项",
+          {
+            "action": "cycleRound"
+          },
+          true,
+          null
+        ],
+        [
+          "第0位",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "第1位 · 1号",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "第2位 · 2号",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "第3位 · 3号",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "第4位 · 4号",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "第5位 · 5号",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "不存在的第0位",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-06-1:v37:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "当前整轮的最后一位",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-06-1:v37:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "下一轮第1位",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-06-1:v37:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ]
+    }
+  ],
+  "physicalTreatment": [
+    {
+      "task": {
+        "id": "O-N04-06-1",
+        "v": 37,
+        "mode": "cycleLab",
+        "kind": "position",
+        "context": "整轮的最后位置",
+        "target": 15,
+        "unit": null,
+        "prompt": "每5个座位为一轮。从还没数第1位开始，实际数到第15位，再选择周期位置；余数0也要有真实座位。"
+      },
+      "relevantText": [
+        "- heading \"整轮的最后位置\" [level=3]",
+        "- paragraph: 从还没数第1项开始，已数 15 项：3整轮＋0项。",
+        "- img \"周期5，当前5号，周期第5位\": 1号 1位 2号 2位 3号 3位 4号 4位 5号 5位 15/15 已经数的项数",
+        "- button \"实际走完一整轮5项\" [disabled]",
+        "- button \"不存在的第0位\"",
+        "- button \"当前整轮的最后一位\" [pressed]",
+        "- status: 按题目起点实际走到指定计数；第k项从第1项之前起数，过k天从今天0天起走，一基序号余0停末位，零基编号余0回编号0。"
+      ],
+      "visibleIds": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "实际走完一整轮5项",
+          {
+            "action": "cycleRound"
+          },
+          true,
+          null
+        ],
+        [
+          "第0位",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "第1位 · 1号",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "第2位 · 2号",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "第3位 · 3号",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "第4位 · 4号",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "第5位 · 5号",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "不存在的第0位",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-06-1:v37:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "当前整轮的最后一位",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-06-1:v37:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "下一轮第1位",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-06-1:v37:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    {
+      "task": {
+        "id": "O-N04-06-1",
+        "v": 37,
+        "mode": "cycleLab",
+        "kind": "position",
+        "context": "整轮的最后位置",
+        "target": 15,
+        "unit": null,
+        "prompt": "每5个座位为一轮。从还没数第1位开始，实际数到第15位，再选择周期位置；余数0也要有真实座位。"
+      },
+      "relevantText": [
+        "- heading \"整轮的最后位置\" [level=3]",
+        "- paragraph: 从还没数第1项开始，已数 15 项：3整轮＋0项。",
+        "- img \"周期5，当前5号，周期第5位\": 1号 1位 2号 2位 3号 3位 4号 4位 5号 5位 15/15 已经数的项数",
+        "- button \"实际走完一整轮5项\" [disabled]",
+        "- button \"第5位 · 5号\" [pressed]",
+        "- button \"不存在的第0位\" [pressed]",
+        "- button \"当前整轮的最后一位\"",
+        "- status: 这张依据卡不能说明你的做法，再看一遍题目。"
+      ],
+      "visibleIds": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "实际走完一整轮5项",
+          {
+            "action": "cycleRound"
+          },
+          true,
+          null
+        ],
+        [
+          "第0位",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "第1位 · 1号",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "第2位 · 2号",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "第3位 · 3号",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "第4位 · 4号",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "第5位 · 5号",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "不存在的第0位",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-06-1:v37:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "当前整轮的最后一位",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-06-1:v37:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "下一轮第1位",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-06-1:v37:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    {
+      "task": {
+        "id": "O-N04-06-1",
+        "v": 37,
+        "mode": "cycleLab",
+        "kind": "position",
+        "context": "整轮的最后位置",
+        "target": 15,
+        "unit": null,
+        "prompt": "每5个座位为一轮。从还没数第1位开始，实际数到第15位，再选择周期位置；余数0也要有真实座位。"
+      },
+      "relevantText": [
+        "- heading \"整轮的最后位置\" [level=3]",
+        "- paragraph: 从还没数第1项开始，已数 15 项：3整轮＋0项。",
+        "- img \"周期5，当前5号，周期第5位\": 1号 1位 2号 2位 3号 3位 4号 4位 5号 5位 15/15 已经数的项数",
+        "- button \"实际走完一整轮5项\" [disabled]",
+        "- button \"第5位 · 5号\" [pressed]",
+        "- button \"不存在的第0位\"",
+        "- button \"当前整轮的最后一位\" [pressed]",
+        "- status: 答对了！15恰好3整轮，停在第三轮第5位；余数0表示轮末位，不存在第0号。"
+      ],
+      "visibleIds": [
+        [
+          "实际走完一整轮5项",
+          {
+            "action": "cycleRound"
+          },
+          true,
+          null
+        ],
+        [
+          "第0位",
+          {
+            "action": "cycleChoice",
+            "value": "0"
+          },
+          false,
+          null
+        ],
+        [
+          "第1位 · 1号",
+          {
+            "action": "cycleChoice",
+            "value": "1"
+          },
+          false,
+          null
+        ],
+        [
+          "第2位 · 2号",
+          {
+            "action": "cycleChoice",
+            "value": "2"
+          },
+          false,
+          null
+        ],
+        [
+          "第3位 · 3号",
+          {
+            "action": "cycleChoice",
+            "value": "3"
+          },
+          false,
+          null
+        ],
+        [
+          "第4位 · 4号",
+          {
+            "action": "cycleChoice",
+            "value": "4"
+          },
+          false,
+          null
+        ],
+        [
+          "第5位 · 5号",
+          {
+            "action": "cycleChoice",
+            "value": "5"
+          },
+          false,
+          null
+        ],
+        [
+          "不存在的第0位",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-06-1:v37:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "当前整轮的最后一位",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-06-1:v37:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "下一轮第1位",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-06-1:v37:reason:2"
+          },
+          false,
+          null
+        ]
+      ]
+    }
+  ],
+  "nativeGrades": [
+    "incorrect",
+    "incorrect",
+    "correct"
+  ],
+  "wholeContractDelta": 0,
+  "adjudication": "When starting before the first item, 15 real moves close three groups of5 and settle at actual position5, not a non-existent position0. Wrong numeric choice0 already gets an actionable general line explicitly stating one-based divisible symbols stop at the last position, preserve it operationally. Cold heading discloses the answer to its separate reason question “整轮的最后位置”. Correct position with wrong reason index1 has no explanation specific to the confusion. Replacing heading by “整轮后的座位” and only adding feedback at wrong reason index1 should preserve the valid numeric controls, actual correct reason identity, and three grades.",
+  "onlyProposedCue": "余数0表示整轮完成后没有多出来的步，不是刚数到的那个座位不存在。看实际最后一次停到了哪里。 No final seat number.",
+  "rawLibrary": "libfile_d3475909688481919265747db3b97e6b"
+}
