@@ -1,0 +1,216 @@
+{
+  "formal": "78594df4222d21713c7433e32fdaae251ead400e",
+  "gitQAEntrySHA256": "4e9d0d175bba831068c39df508e3e8d0932215c8d1d0ec5ae05f1cbcbfd368cf",
+  "originalArchiveSHA256": "d75aab9c6e713a96c129ef2384ef76f134e2634ce8a291e54da8d2d856252a7b",
+  "markerBefore": {
+    "mode": "release",
+    "sourceSha": "78594df4222d21713c7433e32fdaae251ead400e"
+  },
+  "scope": "D1 HINT10 NEW original route terminal nodes 0008 exact-pack and 0025 length-circle only; independent semantic progress before target grade, no later or previous variant sample; no #354 or bells rechecks; real no-final-submission browser interactions; source pin and retained post-publication marker",
+  "wholeContractDelta": 0,
+  "markerAfter": {
+    "mode": "release",
+    "sourceSha": "78594df4222d21713c7433e32fdaae251ead400e"
+  },
+  "stablePublicationMarker": true,
+  "cases": {
+    "chromium": [
+      {
+        "recipe": {
+          "familyId": "packPrice",
+          "configuration": "packPrice",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "fixtureId": "COMP-38ED6AF2",
+        "engineVersion": "153.0.8010.0",
+        "routeCaseId": "routes-0008",
+        "prerequisites": [
+          {
+            "node": "decision-1",
+            "confirmation": {
+              "input": "必须恰好",
+              "providedBy": "student",
+              "at": 1797134468380
+            }
+          },
+          {
+            "node": "cost-0",
+            "confirmation": {
+              "input": "48",
+              "providedBy": "student",
+              "at": 1797134468676
+            }
+          },
+          {
+            "node": "cost-1",
+            "confirmation": {
+              "input": "42",
+              "providedBy": "student",
+              "at": 1797134468822
+            }
+          },
+          {
+            "node": "cost-2",
+            "confirmation": {
+              "input": "36",
+              "providedBy": "student",
+              "at": 1797134469583
+            }
+          }
+        ],
+        "targets": "exhaustively compare only pack counts that do not overshoot exact quantity; after each count use singles to make exactly eight and choose lower total. No 36 directly in student hint.",
+        "boundQuestion": "一种笔单支 6 元，3 支装每包 12 元。可以混合买，但必须恰好买 8 支。最少花多少元？ 🔊",
+        "screenshot": "routes-0008-chromium-h2.png",
+        "launchUtc": "2026-12-13T04:00:38.272294+00:00",
+        "endUtc": "2026-12-13T04:01:11.382192+00:00",
+        "stage": "target",
+        "route": "family-quantities",
+        "targetPrompt": "完整比较合法方案，最少费用是多少？",
+        "visibleHintText": [
+          "完整比较合法方案，最少费用是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "mainAttempts": 0
+      },
+      {
+        "recipe": {
+          "familyId": "circleRoute",
+          "configuration": "circleRoute",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "fixtureId": "COMP-912DA62A",
+        "engineVersion": "153.0.8010.0",
+        "routeCaseId": "routes-0025",
+        "prerequisites": [
+          {
+            "node": "other-arc",
+            "confirmation": {
+              "input": "11",
+              "providedBy": "student",
+              "at": 1797134506018
+            }
+          }
+        ],
+        "targets": "turn circumference and total equal segments into one arc length. Compare the two arc counts, choose smaller and only then multiply; no 3 explicitly as final.",
+        "boundQuestion": "圆形跑道长 36 米，被标记点分成 12 段等长的弧。从 A 顺时针经过 1 段弧到 B。沿跑道从 A 到 B 的较短路线长多少米？ 🔊",
+        "screenshot": "routes-0025-chromium-h2.png",
+        "launchUtc": "2026-12-13T04:01:11.394906+00:00",
+        "endUtc": "2026-12-13T04:01:46.526030+00:00",
+        "stage": "target",
+        "route": "family-quantities",
+        "targetPrompt": "比较两条弧，较短路程是多少？",
+        "visibleHintText": [
+          "比较两条弧，较短路程是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "mainAttempts": 0
+      }
+    ],
+    "webkit": [
+      {
+        "recipe": {
+          "familyId": "packPrice",
+          "configuration": "packPrice",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "fixtureId": "COMP-38ED6AF2",
+        "engineVersion": "26.0",
+        "routeCaseId": "routes-0008",
+        "prerequisites": [
+          {
+            "node": "decision-1",
+            "confirmation": {
+              "input": "必须恰好",
+              "providedBy": "student",
+              "at": 1797134470329
+            }
+          },
+          {
+            "node": "cost-0",
+            "confirmation": {
+              "input": "48",
+              "providedBy": "student",
+              "at": 1797134471145
+            }
+          },
+          {
+            "node": "cost-1",
+            "confirmation": {
+              "input": "42",
+              "providedBy": "student",
+              "at": 1797134471663
+            }
+          },
+          {
+            "node": "cost-2",
+            "confirmation": {
+              "input": "36",
+              "providedBy": "student",
+              "at": 1797134472049
+            }
+          }
+        ],
+        "targets": "exhaustively compare only pack counts that do not overshoot exact quantity; after each count use singles to make exactly eight and choose lower total. No 36 directly in student hint.",
+        "boundQuestion": "一种笔单支 6 元，3 支装每包 12 元。可以混合买，但必须恰好买 8 支。最少花多少元？ 🔊",
+        "screenshot": "routes-0008-webkit-h2.png",
+        "launchUtc": "2026-12-13T04:00:38.379351+00:00",
+        "endUtc": "2026-12-13T04:01:12.736570+00:00",
+        "stage": "target",
+        "route": "family-quantities",
+        "targetPrompt": "完整比较合法方案，最少费用是多少？",
+        "visibleHintText": [
+          "完整比较合法方案，最少费用是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "mainAttempts": 0
+      },
+      {
+        "recipe": {
+          "familyId": "circleRoute",
+          "configuration": "circleRoute",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "fixtureId": "COMP-912DA62A",
+        "engineVersion": "26.0",
+        "routeCaseId": "routes-0025",
+        "prerequisites": [
+          {
+            "node": "other-arc",
+            "confirmation": {
+              "input": "11",
+              "providedBy": "student",
+              "at": 1797134506075
+            }
+          }
+        ],
+        "targets": "turn circumference and total equal segments into one arc length. Compare the two arc counts, choose smaller and only then multiply; no 3 explicitly as final.",
+        "boundQuestion": "圆形跑道长 36 米，被标记点分成 12 段等长的弧。从 A 顺时针经过 1 段弧到 B。沿跑道从 A 到 B 的较短路线长多少米？ 🔊",
+        "screenshot": "routes-0025-webkit-h2.png",
+        "launchUtc": "2026-12-13T04:01:12.742363+00:00",
+        "endUtc": "2026-12-13T04:01:46.949090+00:00",
+        "stage": "target",
+        "route": "family-quantities",
+        "targetPrompt": "比较两条弧，较短路程是多少？",
+        "visibleHintText": [
+          "比较两条弧，较短路程是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "mainAttempts": 0
+      }
+    ]
+  },
+  "contract": "HINT10",
+  "status": "TWO_EXACT_ORIGINAL_TERMINAL_DEFICIENCIES_AFTER_LEARNER_PREREQUISITES",
+  "rawSHA256": "cbb00fd93fc78f34e7f64bbe74afa0fe837442348df5fc4cc67dda1b8dfdd238",
+  "rawFile": "d1-20261213-hint10-terminal-delta-exact-packs-and-circle-arcs.json",
+  "qualification": "Both engine pairs same official product entry and marker before/after, no whole signoff. Original routes-0008 is not ordinary misconception case 0008 tile area; routes-0025 not weighted/complement misconception 0025.",
+  "archive": {
+    "libraryId": "libfile_051950d511248191a539a56d666b69ab",
+    "sha256": "83722709789dab9fa1f4c12aa932481a78558d8761ef91128b3a18779a21af23",
+    "bytes": 507771
+  }
+}
