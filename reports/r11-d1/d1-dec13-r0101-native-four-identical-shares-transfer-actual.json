@@ -1,0 +1,76 @@
+{
+  "schema": "amc8-r11-d1-scoped-acceptance-v1",
+  "runDate": "2026-12-13",
+  "models": {
+    "D1": {
+      "model": "GPT-6.2 Sol",
+      "reasoningEffort": "max"
+    }
+  },
+  "originalContracts": [
+    "R09",
+    "V12-MATH-10"
+  ],
+  "nativeStartUTC": "2026-12-13T04:03:09.687865Z",
+  "nativeEndUTC": "2026-12-13T04:03:57.911673Z",
+  "elapsedSeconds": 48.223808,
+  "scope": "R01.01 T-R01-01-1 v73; exact original unit-share transfer behavior and separate negative immediate-feedback scope only",
+  "publicVersion": {
+    "sha": "78594df4222d21713c7433e32fdaae251ead400e",
+    "entry": "index.html#math, normal learner navigation",
+    "entrySHA256": "461ef32995eff8d08de64ee5c7b6702e557d6d425fedab0c7ac6f7dc6c504e58",
+    "entryBytesVerifiedAgainstGit": true,
+    "endMarker": "Network socket hang up when reading deployment marker after the completed interaction. No end marker is asserted; one exact already loaded learner entry was used for both actions."
+  },
+  "engine": "Actual Chromium 153.0.8010.0. No claim of this exact original negative in WebKit.",
+  "observations": [
+    {
+      "submission": 1,
+      "perGroup": {
+        "red": 3,
+        "blue": 2
+      },
+      "actualCompletedGroups": 3,
+      "requiredGroups": 4,
+      "leftRed": 3,
+      "leftBlue": 2,
+      "nativeResult": "incorrect",
+      "visibleFeedback": "分别核对两种量。占整体的分母包括两色；只有两色按同一倍数改变，原配比才保持。",
+      "pedagogy": "The unmatched constraint is completing all four equal shares and exhausting the inventory; whole-ratio denominator and scale factor are not the error. Sent to C, do not change score and do not leak the final values."
+    },
+    {
+      "submission": 2,
+      "perGroup": {
+        "red": 3,
+        "blue": 2
+      },
+      "actualCompletedGroups": 4,
+      "requiredGroups": 4,
+      "leftRed": 0,
+      "leftBlue": 0,
+      "nativeResult": "correct",
+      "expectedPieceIdentities": "Twelve distinct red and eight distinct blue IDs exactly assigned once.",
+      "visibleFeedback": "答对了！蓝8颗对应4份，每份蓝2颗；红12颗对应同样4份，每份红3颗。"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "name": "complete raw native UI MPA",
+      "libraryFileId": "libfile_36428909a2f48191ab84d7822ca8af96",
+      "sha256": "63df911bae1f4c8503ceefacaedc00bd5bd21847d1d40f00794e7e4859333943"
+    },
+    {
+      "name": "normal-site screenshot with completed 4-bag operation",
+      "libraryFileId": "libfile_1881ce1c65588191b8dd628a1b2fe504",
+      "sha256": "51a043c33c26a04a53dd052cb5920b11c53495f19a10509f218f2951f47d6aea"
+    }
+  ],
+  "wholeContractDelta": 0,
+  "notEstablished": [
+    "separate independent first-attempt correctness",
+    "another transfer version",
+    "original real 24h rerun (not due or repeated)",
+    "all six phases",
+    "precise defect repair (pending in C)"
+  ]
+}
