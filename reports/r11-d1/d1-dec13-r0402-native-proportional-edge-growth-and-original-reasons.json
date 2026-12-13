@@ -1,0 +1,780 @@
+{
+  "file": "AMC8_R11_D1_20261213_R0402_Ordinary_Linear_Corresponding_Edges_Raw.zip",
+  "rawZipSHA256": "de41d30e6275ff745e25d89d6e0fd5fc9d9c916c339f84206591df5348f91b33",
+  "rawParts": {
+    "d1-20261213-r0402-native-two-linear-sides-and-plain-cold-guided.json": "84dfba15c0832bd16e982e3977be7301bc51b5dde3b23eaa8b054183e2346c77",
+    "d1-20261213-r0402-native-ordinary-linear-unequal-multipliers-and-same-board-reason.json": "6b4558859dd48f5d16f6f2b5610a16ae54e9f5aa620dc3b74e8bcfa87b32bd96",
+    "r0402_actual_both_linear_sides_same_factor_demo_and_cold_o.py": "7963859391f7232736952c7ba172c1541d66ac2bba533904286964770980b68c",
+    "r0402_native_linear_both_increased_but_only_one_target_factor.py": "f11ef529d1652ed4b786072c0d124f7f5217dc2c41bf92b6dda186368370a227"
+  },
+  "model": "GPT-6.2 Sol Max native",
+  "originalScope": "Exact new original R04.02 ordinary D and O only, not R04.03 area, map scale R04.04, nor earlier competition HINT10. Taken under R09/V12-MATH-10 scoped current behavior, insufficient for whole.",
+  "wholeContractDelta": 0,
+  "D": {
+    "exactWire": "c2c39fd6ac19bfcf13d388dc1d4f69a2b759a0da769d1113bb24cdb16e9f1626",
+    "actuallyReadMarkers": [
+      null,
+      null
+    ],
+    "before": {
+      "task": {
+        "id": "D-R04-02-1",
+        "skill": "R04.02",
+        "mode": "scaleLab",
+        "kind": "length",
+        "prompt": "长方形两种边长为2、5，同时扩大2倍。",
+        "unit": null,
+        "interval": null,
+        "start": null,
+        "multiplier": null,
+        "add": null,
+        "remove": null,
+        "contentVersion": 80
+      },
+      "nativeParts": [
+        "- img \"短边当前2格\"",
+        "- img \"长边当前5格\"",
+        "- status: 这是另一道例子。一起观察对象怎么改变。"
+      ],
+      "exactControls": [
+        [
+          "两边各放大一份",
+          {
+            "action": "scaleBoth"
+          },
+          true,
+          null
+        ],
+        [
+          "只放大短边",
+          {
+            "action": "scaleSide",
+            "side": "short"
+          },
+          true,
+          null
+        ],
+        [
+          "只放大长边",
+          {
+            "action": "scaleSide",
+            "side": "long"
+          },
+          true,
+          null
+        ]
+      ]
+    },
+    "after": {
+      "task": {
+        "id": "D-R04-02-1",
+        "skill": "R04.02",
+        "mode": "scaleLab",
+        "kind": "length",
+        "prompt": "长方形两种边长为2、5，同时扩大2倍。",
+        "unit": null,
+        "interval": null,
+        "start": null,
+        "multiplier": null,
+        "add": null,
+        "remove": null,
+        "contentVersion": 80
+      },
+      "nativeParts": [
+        "- img \"短边当前4格\"",
+        "- img \"长边当前10格\"",
+        "- status: 对应的两种量同时乘2，关系保持不变。"
+      ],
+      "exactControls": [
+        [
+          "两边各放大一份",
+          {
+            "action": "scaleBoth"
+          },
+          true,
+          null
+        ],
+        [
+          "只放大短边",
+          {
+            "action": "scaleSide",
+            "side": "short"
+          },
+          true,
+          null
+        ],
+        [
+          "只放大长边",
+          {
+            "action": "scaleSide",
+            "side": "long"
+          },
+          true,
+          null
+        ]
+      ]
+    },
+    "disposition": "Correct two linear quantities and reason, no candidate change."
+  },
+  "O": {
+    "exactWire": "c2c39fd6ac19bfcf13d388dc1d4f69a2b759a0da769d1113bb24cdb16e9f1626",
+    "officialProductFromBytes": "9a4e8e0086d810bdb0385adb62b83f4354add99e",
+    "actualMarkers": [
+      null,
+      {
+        "mode": "release",
+        "sourceSha": "9a4e8e0086d810bdb0385adb62b83f4354add99e"
+      }
+    ],
+    "nativeCold": {
+      "task": {
+        "id": "O-R04-02-1",
+        "v": 21,
+        "mode": "scaleLab",
+        "kind": "length",
+        "context": "长方形边框",
+        "short": 2,
+        "long": 4,
+        "factor": 3,
+        "unit": null,
+        "prompt": "短边2格、长边4格。把每条边都放大到原来的3倍，观察新边长。"
+      },
+      "nativeParts": [
+        "- img \"短边当前2格\"",
+        "- img \"长边当前4格\""
+      ],
+      "exactControls": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ],
+        [
+          "两边各放大一份",
+          {
+            "action": "scaleBoth"
+          },
+          false,
+          null
+        ],
+        [
+          "只放大短边",
+          {
+            "action": "scaleSide",
+            "side": "short"
+          },
+          false,
+          null
+        ],
+        [
+          "只放大长边",
+          {
+            "action": "scaleSide",
+            "side": "long"
+          },
+          false,
+          null
+        ],
+        [
+          "只把长边乘3",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-R04-02-1:v21:reason:1"
+          },
+          false,
+          null
+        ],
+        [
+          "短边与长边同时乘3",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-R04-02-1:v21:reason:0"
+          },
+          false,
+          null
+        ],
+        [
+          "把两边都加3就一定同形",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-R04-02-1:v21:reason:2"
+          },
+          false,
+          null
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false,
+          null
+        ]
+      ]
+    },
+    "threeActualPhysicalMoves": [
+      {
+        "task": {
+          "id": "O-R04-02-1",
+          "v": 21,
+          "mode": "scaleLab",
+          "kind": "length",
+          "context": "长方形边框",
+          "short": 2,
+          "long": 4,
+          "factor": 3,
+          "unit": null,
+          "prompt": "短边2格、长边4格。把每条边都放大到原来的3倍，观察新边长。"
+        },
+        "nativeParts": [
+          "- img \"短边当前4格\"",
+          "- img \"长边当前8格\""
+        ],
+        "exactControls": [
+          [
+            "检查操作与理由 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ],
+          [
+            "两边各放大一份",
+            {
+              "action": "scaleBoth"
+            },
+            false,
+            null
+          ],
+          [
+            "只放大短边",
+            {
+              "action": "scaleSide",
+              "side": "short"
+            },
+            false,
+            null
+          ],
+          [
+            "只放大长边",
+            {
+              "action": "scaleSide",
+              "side": "long"
+            },
+            false,
+            null
+          ],
+          [
+            "只把长边乘3",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-R04-02-1:v21:reason:1"
+            },
+            false,
+            null
+          ],
+          [
+            "短边与长边同时乘3",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-R04-02-1:v21:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "把两边都加3就一定同形",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-R04-02-1:v21:reason:2"
+            },
+            false,
+            null
+          ],
+          [
+            "检查答案 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ]
+        ]
+      },
+      {
+        "task": {
+          "id": "O-R04-02-1",
+          "v": 21,
+          "mode": "scaleLab",
+          "kind": "length",
+          "context": "长方形边框",
+          "short": 2,
+          "long": 4,
+          "factor": 3,
+          "unit": null,
+          "prompt": "短边2格、长边4格。把每条边都放大到原来的3倍，观察新边长。"
+        },
+        "nativeParts": [
+          "- img \"短边当前6格\"",
+          "- img \"长边当前8格\""
+        ],
+        "exactControls": [
+          [
+            "检查操作与理由 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ],
+          [
+            "两边各放大一份",
+            {
+              "action": "scaleBoth"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大短边",
+            {
+              "action": "scaleSide",
+              "side": "short"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大长边",
+            {
+              "action": "scaleSide",
+              "side": "long"
+            },
+            false,
+            null
+          ],
+          [
+            "只把长边乘3",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-R04-02-1:v21:reason:1"
+            },
+            false,
+            null
+          ],
+          [
+            "短边与长边同时乘3",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-R04-02-1:v21:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "把两边都加3就一定同形",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-R04-02-1:v21:reason:2"
+            },
+            false,
+            null
+          ],
+          [
+            "检查答案 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ]
+        ]
+      },
+      {
+        "task": {
+          "id": "O-R04-02-1",
+          "v": 21,
+          "mode": "scaleLab",
+          "kind": "length",
+          "context": "长方形边框",
+          "short": 2,
+          "long": 4,
+          "factor": 3,
+          "unit": null,
+          "prompt": "短边2格、长边4格。把每条边都放大到原来的3倍，观察新边长。"
+        },
+        "nativeParts": [
+          "- img \"短边当前6格\"",
+          "- img \"长边当前12格\"",
+          "- button \"短边与长边同时乘3\" [pressed]"
+        ],
+        "exactControls": [
+          [
+            "检查操作与理由 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ],
+          [
+            "两边各放大一份",
+            {
+              "action": "scaleBoth"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大短边",
+            {
+              "action": "scaleSide",
+              "side": "short"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大长边",
+            {
+              "action": "scaleSide",
+              "side": "long"
+            },
+            true,
+            null
+          ],
+          [
+            "只把长边乘3",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-R04-02-1:v21:reason:1"
+            },
+            false,
+            null
+          ],
+          [
+            "短边与长边同时乘3",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-R04-02-1:v21:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "把两边都加3就一定同形",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-R04-02-1:v21:reason:2"
+            },
+            false,
+            null
+          ],
+          [
+            "检查答案 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ]
+        ]
+      }
+    ],
+    "threeNativeGrades": [
+      {
+        "task": {
+          "id": "O-R04-02-1",
+          "v": 21,
+          "mode": "scaleLab",
+          "kind": "length",
+          "context": "长方形边框",
+          "short": 2,
+          "long": 4,
+          "factor": 3,
+          "unit": null,
+          "prompt": "短边2格、长边4格。把每条边都放大到原来的3倍，观察新边长。"
+        },
+        "nativeParts": [
+          "- img \"短边当前6格\"",
+          "- img \"长边当前8格\"",
+          "- button \"短边与长边同时乘3\" [pressed]",
+          "- status: 核对各对应量的倍数。只变一边会改变比或形状；面积用实际行数乘列数。"
+        ],
+        "exactControls": [
+          [
+            "检查操作与理由 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ],
+          [
+            "两边各放大一份",
+            {
+              "action": "scaleBoth"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大短边",
+            {
+              "action": "scaleSide",
+              "side": "short"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大长边",
+            {
+              "action": "scaleSide",
+              "side": "long"
+            },
+            false,
+            null
+          ],
+          [
+            "只把长边乘3",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-R04-02-1:v21:reason:1"
+            },
+            false,
+            null
+          ],
+          [
+            "短边与长边同时乘3",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-R04-02-1:v21:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "把两边都加3就一定同形",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-R04-02-1:v21:reason:2"
+            },
+            false,
+            null
+          ],
+          [
+            "检查答案 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ]
+        ]
+      },
+      {
+        "task": {
+          "id": "O-R04-02-1",
+          "v": 21,
+          "mode": "scaleLab",
+          "kind": "length",
+          "context": "长方形边框",
+          "short": 2,
+          "long": 4,
+          "factor": 3,
+          "unit": null,
+          "prompt": "短边2格、长边4格。把每条边都放大到原来的3倍，观察新边长。"
+        },
+        "nativeParts": [
+          "- img \"短边当前6格\"",
+          "- img \"长边当前12格\"",
+          "- button \"把两边都加3就一定同形\" [pressed]",
+          "- status: 这张依据卡不能说明你的做法，再看一遍题目。"
+        ],
+        "exactControls": [
+          [
+            "检查操作与理由 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ],
+          [
+            "两边各放大一份",
+            {
+              "action": "scaleBoth"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大短边",
+            {
+              "action": "scaleSide",
+              "side": "short"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大长边",
+            {
+              "action": "scaleSide",
+              "side": "long"
+            },
+            true,
+            null
+          ],
+          [
+            "只把长边乘3",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-R04-02-1:v21:reason:1"
+            },
+            false,
+            null
+          ],
+          [
+            "短边与长边同时乘3",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-R04-02-1:v21:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "把两边都加3就一定同形",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-R04-02-1:v21:reason:2"
+            },
+            false,
+            null
+          ],
+          [
+            "检查答案 ✓",
+            {
+              "action": "check"
+            },
+            false,
+            null
+          ]
+        ]
+      },
+      {
+        "task": {
+          "id": "O-R04-02-1",
+          "v": 21,
+          "mode": "scaleLab",
+          "kind": "length",
+          "context": "长方形边框",
+          "short": 2,
+          "long": 4,
+          "factor": 3,
+          "unit": null,
+          "prompt": "短边2格、长边4格。把每条边都放大到原来的3倍，观察新边长。"
+        },
+        "nativeParts": [
+          "- img \"短边当前6格\"",
+          "- img \"长边当前12格\"",
+          "- button \"短边与长边同时乘3\" [pressed]",
+          "- status: 答对了！短边6格、长边12格；两条长度都乘3。"
+        ],
+        "exactControls": [
+          [
+            "两边各放大一份",
+            {
+              "action": "scaleBoth"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大短边",
+            {
+              "action": "scaleSide",
+              "side": "short"
+            },
+            true,
+            null
+          ],
+          [
+            "只放大长边",
+            {
+              "action": "scaleSide",
+              "side": "long"
+            },
+            true,
+            null
+          ],
+          [
+            "只把长边乘3",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-R04-02-1:v21:reason:1"
+            },
+            false,
+            null
+          ],
+          [
+            "短边与长边同时乘3",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-R04-02-1:v21:reason:0"
+            },
+            false,
+            null
+          ],
+          [
+            "把两边都加3就一定同形",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-R04-02-1:v21:reason:2"
+            },
+            false,
+            null
+          ]
+        ]
+      }
+    ],
+    "actualGradeSequence": [
+      "incorrect",
+      "incorrect",
+      "correct"
+    ]
+  },
+  "adjudication": "Guided D text correctly says both direct lengths grow by the same factor. O intended ratio3 and initial short2,long4. Both grow in first wrong board so one-side-only and area comments are not valid descriptions of this particular learner result; old grader properly rejects. On right physical uniform board short6,long12, wrong rationale about equal additions is independently rejected but generic. Correct reason then accepts with existing explanation. No problem with original given factor or correct reason demonstrating the method.",
+  "minimalProposedCueChanges": [
+    "Exact O-v21 physical board short6/long8 and right reason0: 将每条新边和它自己的旧边比较，分别核对扩大倍数。两条都变长，并不意味着它们用了同一个倍数。 No numeric final edges.",
+    "Exact O-v21 right board and wrong reason index2: 两边加同样的格数只保留了长度的差，不保证比例相同；分别比较每条对应边的新值与旧值。 Keep same valid rationale, grade and board."
+  ],
+  "rawLibrary": "libfile_788d8b11e65481918a579dcd7262ea43"
+}
