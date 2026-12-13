@@ -1,0 +1,61 @@
+{
+  "scope": "N04/N05 original distinct variant-immediate diagnosis only, no duplicate visual/grading/prompt/H1/H2 verification and no whole signoff",
+  "countIn604": false,
+  "exactCurrent": "d466bc3e9af7dca43e92874540542fdec062cf07",
+  "stateReader": "Handoff actual unmodified project extension state through isolated exact official QA, no learner record affected",
+  "observations": [
+    {
+      "original": "M72-I0371",
+      "fixture": "COMP-93D38916",
+      "variant": "condition-transfer",
+      "engine": 3,
+      "seed": 1,
+      "revision": 3,
+      "family": "repeatedMachine",
+      "configurationAbsent": true,
+      "variantMath": {
+        "input": 12,
+        "addition": 6,
+        "multiplier": 3,
+        "order": "add-then-multiply",
+        "repetitions": 2
+      },
+      "testValue": "132",
+      "correctVariantValue": "180",
+      "realResult": "rejected correctly, immediate cue wrong uses two machines and candidate as input",
+      "existingH1H2Preserve": true
+    },
+    {
+      "original": "M72-I0431",
+      "fixture": "COMP-39B3487A",
+      "variant": "condition-transfer",
+      "engine": 3,
+      "seed": 1,
+      "revision": 3,
+      "family": "equalBags",
+      "configurationAbsent": true,
+      "variantMath": {
+        "amounts": [
+          66,
+          44
+        ],
+        "commonDivisor": 22,
+        "objective": "count-all"
+      },
+      "testValue": "22",
+      "correctVariantValue": "4",
+      "realResult": "rejected correctly, immediate cue wrongly asks to multiply factors; count feasible positive common divisors",
+      "existingH1H2Preserve": true
+    }
+  ],
+  "actualMainGrades": 0,
+  "wholeContractsSigned": 0,
+  "raw": {
+    "filename": "n04n05-exact-variant-i0371-i0431-current-feedback.json.gz",
+    "rawBytes": 94459,
+    "rawSHA256": "e61041b02ad7593a7061739f74f9837b8d47abe730574bf676b87f5fba9d5fa4",
+    "bytes": 10732,
+    "sha256": "1885b69f5fc73a6300122afcec27423709fdacc4cc8256de967b0f37fb62aa0a"
+  },
+  "currentNext": "C owns minimal variant-only cue fix and controlled release; D2/D1 do not retest existing positives."
+}
