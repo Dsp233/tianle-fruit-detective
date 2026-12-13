@@ -1,0 +1,155 @@
+{
+  "schema": "amc8-r11-original-hint10-native-evidence-v1",
+  "originalContract": "RC72-CASE-M72-H-HINT-10",
+  "workbookPhysicalRow": 469,
+  "sourceOriginalRun": 47010482015,
+  "date": "2026-12-13",
+  "model": "GPT-6.2 Sol",
+  "effort": "max",
+  "actualRelease": {
+    "sha": "bf1a65b3635c9375eedef48a884fb52df6144fbb",
+    "beforeAfterStable": true,
+    "exactQAEntrySHA256": "a411d2a4ee94a1c56568bc79082479a465403171a427924694940fe3b5dae269",
+    "browsers": [
+      "Chromium 153.0.8010.0",
+      "WebKit 26.0"
+    ],
+    "actualLongestLaneSec": 112.660266
+  },
+  "originalCases": [
+    {
+      "id": "routes-0045",
+      "case": "COMP-93ABBDD4",
+      "family": "foldHoles",
+      "configuration": "foldHoles",
+      "seed": 1,
+      "generatorRevision": 3,
+      "route": "family-quantities",
+      "node": "target",
+      "literal": "按位置分类合计总孔数。",
+      "parameters": "horizontal and vertical midline folds, four layers; interior cutout count2, one-fold-line cutout count2, intersection cutout count1; disjoint, no sheet-edge holes",
+      "actualAcceptedPlayerPrerequisites": [
+        [
+          "inside-copies",
+          "4"
+        ],
+        [
+          "edge-copies",
+          "2"
+        ],
+        [
+          "center-copies",
+          "1"
+        ]
+      ],
+      "needed": "Weight copy counts by actual original holes in each location class, then sum disjointly; no direct numeric answer."
+    },
+    {
+      "id": "routes-0046",
+      "case": "COMP-24B6A101",
+      "family": "checkerDomino",
+      "configuration": "checkerDomino",
+      "seed": 1,
+      "generatorRevision": 3,
+      "route": "family-quantities",
+      "node": "target",
+      "literal": "构造放满所有黑格并达到颜色上界，最多多少块？",
+      "parameters": "12 columns ×4 rows, same black parity upper-left/lower-right corners removed; each domino covers orthogonally adjacent cells and cannot overlap",
+      "actualAcceptedPlayerPrerequisites": [
+        [
+          "remaining",
+          "46"
+        ],
+        [
+          "decision-1",
+          "一个黑格和一个白格"
+        ],
+        [
+          "limiting-color",
+          "22"
+        ],
+        [
+          "first-row",
+          "5"
+        ],
+        [
+          "middle-rows",
+          "12"
+        ],
+        [
+          "last-row",
+          "5"
+        ]
+      ],
+      "needed": "Combine the nonoverlapping top/middle/bottom constructions and compare to accepted color cap; attaining that exact cap demonstrates maximum, no direct numeric answer."
+    },
+    {
+      "id": "routes-0047",
+      "case": "COMP-30D489A8",
+      "family": "natural-weighted",
+      "configuration": "natural-weighted",
+      "seed": 1,
+      "generatorRevision": 5,
+      "route": "family-quantities",
+      "node": "target",
+      "literal": "合计总分再按人数均分，平均是多少？",
+      "parameters": "red:blue people 1:3; scores per person red3/blue11",
+      "actualAcceptedPlayerPrerequisites": [
+        [
+          "people-parts",
+          "4"
+        ],
+        [
+          "red-total",
+          "3"
+        ],
+        [
+          "blue-total",
+          "33"
+        ]
+      ],
+      "needed": "Add weighted totals and divide by all representative people, not two groups. Scope before incorrect terminal submission; preserve already shipped wrong-5 diagnostic precedence in D2."
+    },
+    {
+      "id": "routes-0048",
+      "case": "COMP-30D489A8",
+      "family": "natural-weighted",
+      "configuration": "natural-weighted",
+      "seed": 1,
+      "generatorRevision": 5,
+      "route": "baseline-difference",
+      "node": "target",
+      "literal": "在红队基准分上加每份差额，平均分是多少？",
+      "parameters": "red:blue 1:3 people; red3/blue11 scores",
+      "actualAcceptedPlayerPrerequisites": [
+        [
+          "score-gap",
+          "8"
+        ],
+        [
+          "extra-total",
+          "24"
+        ],
+        [
+          "people-parts",
+          "4"
+        ],
+        [
+          "extra-average",
+          "6"
+        ]
+      ],
+      "needed": "Old red score is everyone’s assumed baseline, plus accepted average extra once, not average two teams."
+    }
+  ],
+  "actualH2InAllEight": "把涉及同一量的条件放在一起；先只核对当前目标。",
+  "countActualNativeNegative": 8,
+  "mainAndTargetSubmissions": 0,
+  "wholeContractDelta": 0,
+  "raw": {
+    "archiveLibraryFileId": "libfile_bcdb29dc6db881919a0396442b5781bf",
+    "archiveSHA256": "47b66f2a469750184898810ea01be43fa709f183217079a067bd49a2737bd58e",
+    "actualNativeJSONSHA256": "ee07076056b989d0829ba7b21975e27d360bee51913998fe5bf86c31a4c2512d"
+  },
+  "directHandoff": "C ACK for separate next packet after already frozen larger compatible batch. No C/other grade repeater. D1 resumed separate actual matured delayed native scopes."
+}
