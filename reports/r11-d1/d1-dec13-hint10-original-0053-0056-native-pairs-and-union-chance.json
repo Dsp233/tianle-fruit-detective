@@ -1,0 +1,130 @@
+{
+  "schema": "amc8-r11-original-hint10-native-evidence-v1",
+  "originalContract": "RC72-CASE-M72-H-HINT-10",
+  "workbookPhysicalRow": 469,
+  "date": "2026-12-13",
+  "model": "GPT-6.2 Sol",
+  "effort": "max",
+  "scope": "Four previously untouched original pre-wrong terminal steps for pair probability and group union probability. Different from HINT06/D2/N05 similarly numbered wrong trails and existing grade-state snippets.",
+  "exactOfficial": {
+    "sha": "f3bec3debe2a109451a300321002c145b9e5d051",
+    "entrySHA256": "911f137e33eac66e96b2882cb5385352e296349043256d559587d86fc5d41e03",
+    "stableBeforeAndAfter": true,
+    "browsers": [
+      "Chromium 153.0.8010.0",
+      "WebKit 26.0"
+    ],
+    "longestSec": 111.029963
+  },
+  "newScopes": [
+    {
+      "case": "routes-0053",
+      "fixture": "COMP-84783FDD",
+      "family": "natural-pairChance",
+      "route": "family-quantities",
+      "prompt": "两球都是红色的概率是多少？",
+      "params": "3 red, 3 blue, two without replacement, equal unordered physical pairs",
+      "exactNativeAccepted": [
+        [
+          "all-pairs",
+          "15"
+        ],
+        [
+          "red-pairs",
+          "3"
+        ]
+      ],
+      "missingCue": "Use confirmed favorable unordered red pairs over all unordered pairs, not number of balls. Maintain same convention, no final."
+    },
+    {
+      "case": "routes-0054",
+      "fixture": "COMP-84783FDD",
+      "family": "natural-pairChance",
+      "route": "ordered-draws",
+      "prompt": "有序红红结果占有序全体的概率是多少？",
+      "params": "3 red, 3 blue, two without replacement",
+      "exactNativeAccepted": [
+        [
+          "all-first",
+          "6"
+        ],
+        [
+          "all-second",
+          "5"
+        ],
+        [
+          "all-ordered",
+          "30"
+        ],
+        [
+          "red-first",
+          "3"
+        ],
+        [
+          "red-second",
+          "2"
+        ],
+        [
+          "red-ordered",
+          "6"
+        ]
+      ],
+      "missingCue": "Both numerator and denominator are ordered results. Each physical unordered pair gives two orders, with both counters expanding equally, no numeric ratio."
+    },
+    {
+      "case": "routes-0055",
+      "fixture": "COMP-2F11A408",
+      "family": "natural-unionChance",
+      "route": "family-quantities",
+      "prompt": "目标人数占全体几分之几？",
+      "params": "14 total, red5/blue6/overlap2, at least one",
+      "exactNativeAccepted": [
+        [
+          "attendance",
+          "11"
+        ],
+        [
+          "union",
+          "9"
+        ]
+      ],
+      "missingCue": "Use union of distinct qualifying people with intersection counted once. Denominator still all randomly selectable people (not group attendance), no final."
+    },
+    {
+      "case": "routes-0056",
+      "fixture": "COMP-2F11A408",
+      "family": "natural-unionChance",
+      "route": "disjoint-regions",
+      "prompt": "按题目规定的全体人数，求目标概率。",
+      "params": "14 total, red5/blue6/overlap2, at least one",
+      "exactNativeAccepted": [
+        [
+          "only-red",
+          "3"
+        ],
+        [
+          "only-blue",
+          "4"
+        ],
+        [
+          "region-total",
+          "9"
+        ]
+      ],
+      "missingCue": "At least one is the sum of only-red, both, only-blue, each once; all includes neither too. Do not reveal final ratio."
+    }
+  ],
+  "uniformRecipe": "configuration=familyId, original seed1/rev3, each exact nodeId target",
+  "actualH2All": "把涉及同一量的条件放在一起；先只核对当前目标。",
+  "negativeOriginalScopeCount": 4,
+  "nativeObservedNegatives": 8,
+  "terminalSubmissions": 0,
+  "mainSubmissions": 0,
+  "wholeContractDelta": 0,
+  "raw": {
+    "fileId": "libfile_a5f8935373008191874fa76bc9c86ca5",
+    "archiveSHA256": "dc9a0fa46fbf58687abc6dbf736bab1564c04a64f5c7af8b66f47e37b1876161",
+    "rawNativeJSONSHA256": "1029d51153cbef50be308908bba01a5aa44409fa63d8fbeae47d03ed9cb18a0f"
+  },
+  "handoff": "C ACK next separate compatible packet after exact frozen seven. D1 not to replay these observations or the public fixes."
+}
