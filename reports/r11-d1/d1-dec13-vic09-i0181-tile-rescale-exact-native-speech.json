@@ -1,0 +1,51 @@
+{
+  "schema": "amc8-r11-vic-native-utterance-v1",
+  "scope": "V13-VIC-09 exact original M72-I0181 changed-variant native software utterance only, supplements VIC-08",
+  "date": "2026-12-13",
+  "originalContractRow": 520,
+  "model": "GPT-6.2 Sol",
+  "reasoning": "max",
+  "fixture": {
+    "id": "M72-I0181",
+    "taskId": "COMP-14B2E628",
+    "family": "natural-tiles",
+    "configuration": "natural-tiles",
+    "seed": 1,
+    "generatorRevision": 3,
+    "original": "4 m × 10 m, max integral uncut square",
+    "variant": "8 m × 20 m, again permits max integral uncut square",
+    "priorVisual": "tools/r11-product/d1-dec08-vis-var-original-case-closure.json, exact M72-I0181 figure scope only"
+  },
+  "public": {
+    "formal": "6155740373fc0246ccb2736afd51fc58f049edc8",
+    "qaEntrySHA256": "aa517d32a7078ee08181f157dfcfa7302ed3f4d897876dbe6c3c55b86f59bc27",
+    "markerStable": true
+  },
+  "actualSpoken": [
+    {
+      "stage": "changed variant",
+      "text": "地面尺寸都变为两倍，并且允许重新选择最大的整块正方形砖。最少需要多少块砖？"
+    },
+    {
+      "stage": "H1",
+      "text": "地面尺寸改变后，重新找允许整铺的正方形砖边长。"
+    },
+    {
+      "stage": "H2",
+      "text": "用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。"
+    }
+  ],
+  "currentIndependentCheck": "Largest square side changes 2→4 because gcd(4,10)=2 and gcd(8,20)=4; tile count remains (2×5)=10 but requires recomputing the largest admissible tile. Current actual SVG labels 8/20, unspecified side, explicitly schematic; utterance gives no numeric result and uses changed size.",
+  "actualBrowserObservations": {
+    "webkit": "26.0 exact matching 3 zh-CN scripts + start/end per script, 4 local voices available",
+    "chromium": "153.0.8010.0 three matching zh-CN scripts forwarded by actual API, zero installed voices/synthesis-failed, app visibly offers read fallback; not acoustic evidence",
+    "mainAndVariantGradeDelta": 0
+  },
+  "preflightBoundaries": "One pre-language observer guard did not recognize '都变为两倍' and the next pre-entry probe straddled #374; no speech action or grade occurred under those failures; not product failures or counted tests.",
+  "limitations": "Distinct QA natural-tiles original. Does not overtake D2 ordinary tile routes or certify all variants. No previous approved figure scope or isolated mathematical grade counted as new.",
+  "raw": {
+    "libraryFileId": "libfile_03b682673ef081919058978a9af8a971",
+    "sha256": "9a5f0496bf1bd25cd41910e00877e1dbccad6668455892c860dd1503c999ba04"
+  },
+  "wholeContractDelta": 0
+}
