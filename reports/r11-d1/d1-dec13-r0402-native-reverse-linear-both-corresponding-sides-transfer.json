@@ -1,0 +1,195 @@
+{
+  "file": "AMC8_R11_D1_20261213_R0402_Reverse_Linear_Actual_Transfer_Raw.zip",
+  "ZIPsha256": "251c3feedff13ffcf97483d1657a884d4e567d8003b3d810197237c44fa9daef",
+  "rawContents": {
+    "d1-20261213-r0402-native-genuine-cold-transfer-after-uniform-sides.json": "a240592e7631fd689617d87758c842eb16b1495851e4d0435c95c5b5c4b26a12",
+    "d1-20261213-r0402-native-halving-two-sides-or-missing-one-transfer.json": "a54f0ed059ebd044a184a70bac4460adf6158cb3414f94322a2278a8bd438660",
+    "r0402_original_cold_native_changed_transfer_after_o.py": "ce141ec8e9da239dec6fd45f408ca86c7d597b088637081450dc2367d7a11e55",
+    "r0402_actual_legitimate_halving_both_edges_with_missing_one_control.py": "bb690ba4a4ff53ea818c5f7e972062ba3e0c2aacf4c2ead05e56fa47ef7a5843"
+  },
+  "model": "GPT-6.2 Sol Max native",
+  "scope": "Current original R04.02 T-v73 changed half factor. No prior assessments repeated; separate from exact O-v21 improvement and ongoing firsts.",
+  "wholeContractDelta": 0,
+  "entryWire": "c2c39fd6ac19bfcf13d388dc1d4f69a2b759a0da769d1113bb24cdb16e9f1626",
+  "productKnownByBytes": "9a4e8e0086d810bdb0385adb62b83f4354add99e",
+  "markersActuallyObserved": [
+    null,
+    null
+  ],
+  "nativeCold": {
+    "task": {
+      "id": "T-R04-02-1",
+      "v": 73,
+      "kind": "length",
+      "short": 6,
+      "long": 10,
+      "factor": 2,
+      "context": "反向缩小",
+      "prompt": "原图两边长6格和10格。把两条边都缩为原来的一半，观察对应长度。"
+    },
+    "AXparts": [
+      "- heading \"原图两边长6格和10格。把两条边都缩为原来的一半，观察对应长度。\" [level=2]",
+      "- img \"短边当前6格\"",
+      "- img \"长边当前10格\""
+    ],
+    "nativeControls": [
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "两边各缩为一半",
+        {
+          "action": "scaleBoth"
+        },
+        false,
+        null
+      ],
+      [
+        "只缩小短边",
+        {
+          "action": "scaleSide",
+          "side": "short"
+        },
+        false,
+        null
+      ],
+      [
+        "只缩小长边",
+        {
+          "action": "scaleSide",
+          "side": "long"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "mismatch": {
+    "task": {
+      "id": "T-R04-02-1",
+      "v": 73,
+      "kind": "length",
+      "short": 6,
+      "long": 10,
+      "factor": 2,
+      "context": "反向缩小",
+      "prompt": "原图两边长6格和10格。把两条边都缩为原来的一半，观察对应长度。"
+    },
+    "AXparts": [
+      "- heading \"原图两边长6格和10格。把两条边都缩为原来的一半，观察对应长度。\" [level=2]",
+      "- img \"短边当前3格\"",
+      "- img \"长边当前10格\"",
+      "- status: 核对各对应量的倍数。只变一边会改变比或形状；面积用实际行数乘列数。"
+    ],
+    "nativeControls": [
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "两边各缩为一半",
+        {
+          "action": "scaleBoth"
+        },
+        true,
+        null
+      ],
+      [
+        "只缩小短边",
+        {
+          "action": "scaleSide",
+          "side": "short"
+        },
+        true,
+        null
+      ],
+      [
+        "只缩小长边",
+        {
+          "action": "scaleSide",
+          "side": "long"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "accepted": {
+    "task": {
+      "id": "T-R04-02-1",
+      "v": 73,
+      "kind": "length",
+      "short": 6,
+      "long": 10,
+      "factor": 2,
+      "context": "反向缩小",
+      "prompt": "原图两边长6格和10格。把两条边都缩为原来的一半，观察对应长度。"
+    },
+    "AXparts": [
+      "- heading \"原图两边长6格和10格。把两条边都缩为原来的一半，观察对应长度。\" [level=2]",
+      "- img \"短边当前3格\"",
+      "- img \"长边当前5格\"",
+      "- status: 答对了！6÷2＝3、10÷2＝5，两边都减为一半，3:5仍等于6:10。"
+    ],
+    "nativeControls": [
+      [
+        "两边各缩为一半",
+        {
+          "action": "scaleBoth"
+        },
+        true,
+        null
+      ],
+      [
+        "只缩小短边",
+        {
+          "action": "scaleSide",
+          "side": "short"
+        },
+        true,
+        null
+      ],
+      [
+        "只缩小长边",
+        {
+          "action": "scaleSide",
+          "side": "long"
+        },
+        true,
+        null
+      ]
+    ]
+  },
+  "actualNativeGrades": [
+    "incorrect",
+    "correct"
+  ],
+  "oracle": "Short6 alone becomes3, long10 unchanged; native rejection explicitly says altering only one side changes ratio, a useful specific diagnosis here. After legitimate long10 becomes5, native accepted both 3/5 and correctly says 3:5 equals 6:10. No scoped fix to T needed; the unrelated generic trailing area reminder does not negate the exact first repair direction. Only O remains exact separate repair.",
+  "next": "Original independent first T-R04-02-2 v73, locked fields from genuine untouched stage when handled.",
+  "rawLibrary": "libfile_6225aa869108819197bc48c69a943ba3"
+}
