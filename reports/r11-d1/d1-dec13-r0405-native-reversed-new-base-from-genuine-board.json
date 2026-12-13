@@ -1,0 +1,496 @@
+{
+  "file": "AMC8_R11_D1_20261213_R0405_True_Reverse_Rate_Transfer_Raw.zip",
+  "rawZipSHA256": "e08bc55055af3f93e4ffecb5ea0e93cb11c768071d826f17fe9ec189d8894770",
+  "contents": {
+    "d1-20261213-r0405-native-real-reverse-order-on-new-base-and-next-cold.json": "e3055f9647f577a6b7a75f1b10b371a4fecd7a0c84779aa3f4785e274d4973a9",
+    "d1-20261213-r0405-native-changed-order-cold-actual-entry.json": "81a241b737a1a92b0077512015b35d1442e8d311aa1ad0b8e1e1f29d96a4662e",
+    "r0405_original_changed_order_native_cold_only.py": "1afa3826a158b6dce6f568a46392e8039635c14d907300e425cb5a1da1830d13",
+    "r0405_native_reverse_order_known_current_base_vs_fake_cancellation.py": "1eb6e90f599ea29932faccca5bd26069a87951f698618e0b725105a928867a4b"
+  },
+  "originalScope": "R04.05 T-R04-05-1 v72, reversed first decrease then increase, exact original changed transfer; distinct from O-R04-05-1 and D-R04-04-* or map lessons. No broader signature.",
+  "model": "GPT-6.2 Sol Max native",
+  "wholeContractDelta": 0,
+  "exactWireSHA": "e9ffc5958a0558315bda85885ea547dddaba209b9c22a9791e26ef6bc3ad95f4",
+  "verifiedOnWireProduct": "545079be93925645ed2c31343024be72aea22654",
+  "actuallyObservedMarkers": [
+    null,
+    null
+  ],
+  "knownRuntime": "This byte digest binds the #398 product; #399 only registry, unobserved before and after markers not fabricated.",
+  "visibleReversedTask": {
+    "t": {
+      "id": "T-R04-05-1",
+      "v": 72,
+      "kind": "change",
+      "start": 100,
+      "add": 16,
+      "remove": 20,
+      "changeOrder": "removeFirst",
+      "unit": null,
+      "context": null,
+      "prompt": "原量100，先减少20%，再按当前量增加20%。完成模型并判断最终量。"
+    },
+    "nativeStatuses": [
+      "- text: 拿走的原点 已添 0 已拿走 0 现在 100"
+    ],
+    "history": {
+      "submissions": 0,
+      "legacyExposure": false,
+      "modelViewed": false,
+      "hintEvents": [],
+      "displayOrders": {
+        "control:answer": [
+          "T-R04-05-1:v72:control:answer:100",
+          "T-R04-05-1:v72:control:answer:96",
+          "T-R04-05-1:v72:control:answer:104"
+        ]
+      },
+      "teachingExposure": [],
+      "motionPrediction": null,
+      "priorMotionExposure": [],
+      "unverifiedMotionPrediction": null,
+      "viewedAt": 1797143669340,
+      "jointSignature": null,
+      "priorNativeExposure": false,
+      "priorJointExposure": [],
+      "firstPrediction": null
+    },
+    "controlIds": [
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "－ 拿走1颗",
+        {
+          "action": "percentRemove"
+        },
+        false,
+        null
+      ],
+      [
+        "以当前盘为基准，开始第二步",
+        {
+          "action": "percentPhase"
+        },
+        true,
+        null
+      ],
+      [
+        "100",
+        {
+          "action": "percentChoice",
+          "value": "100",
+          "optionId": "T-R04-05-1:v72:control:answer:100"
+        },
+        false,
+        null
+      ],
+      [
+        "96",
+        {
+          "action": "percentChoice",
+          "value": "96",
+          "optionId": "T-R04-05-1:v72:control:answer:96"
+        },
+        false,
+        null
+      ],
+      [
+        "104",
+        {
+          "action": "percentChoice",
+          "value": "104",
+          "optionId": "T-R04-05-1:v72:control:answer:104"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "realNewBase80": {
+    "t": {
+      "id": "T-R04-05-1",
+      "v": 72,
+      "kind": "change",
+      "start": 100,
+      "add": 16,
+      "remove": 20,
+      "changeOrder": "removeFirst",
+      "unit": null,
+      "context": null,
+      "prompt": "原量100，先减少20%，再按当前量增加20%。完成模型并判断最终量。"
+    },
+    "nativeStatuses": [
+      "- text: 拿走的原点 已添 0 已拿走 20 现在 80"
+    ],
+    "history": {
+      "submissions": 0,
+      "legacyExposure": false,
+      "modelViewed": false,
+      "hintEvents": [],
+      "displayOrders": {
+        "control:answer": [
+          "T-R04-05-1:v72:control:answer:100",
+          "T-R04-05-1:v72:control:answer:96",
+          "T-R04-05-1:v72:control:answer:104"
+        ]
+      },
+      "teachingExposure": [],
+      "motionPrediction": null,
+      "priorMotionExposure": [],
+      "unverifiedMotionPrediction": null,
+      "viewedAt": 1797143669340,
+      "jointSignature": null,
+      "priorNativeExposure": false,
+      "priorJointExposure": [],
+      "firstPrediction": null
+    },
+    "controlIds": [
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "＋ 添1颗",
+        {
+          "action": "percentAdd"
+        },
+        false,
+        null
+      ],
+      [
+        "100",
+        {
+          "action": "percentChoice",
+          "value": "100",
+          "optionId": "T-R04-05-1:v72:control:answer:100"
+        },
+        false,
+        null
+      ],
+      [
+        "96",
+        {
+          "action": "percentChoice",
+          "value": "96",
+          "optionId": "T-R04-05-1:v72:control:answer:96"
+        },
+        false,
+        null
+      ],
+      [
+        "104",
+        {
+          "action": "percentChoice",
+          "value": "104",
+          "optionId": "T-R04-05-1:v72:control:answer:104"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "actualCorrectModel96": {
+    "t": {
+      "id": "T-R04-05-1",
+      "v": 72,
+      "kind": "change",
+      "start": 100,
+      "add": 16,
+      "remove": 20,
+      "changeOrder": "removeFirst",
+      "unit": null,
+      "context": null,
+      "prompt": "原量100，先减少20%，再按当前量增加20%。完成模型并判断最终量。"
+    },
+    "nativeStatuses": [
+      "- text: 拿走的原点 已添 16 已拿走 20 现在 96"
+    ],
+    "history": {
+      "submissions": 0,
+      "legacyExposure": false,
+      "modelViewed": false,
+      "hintEvents": [],
+      "displayOrders": {
+        "control:answer": [
+          "T-R04-05-1:v72:control:answer:100",
+          "T-R04-05-1:v72:control:answer:96",
+          "T-R04-05-1:v72:control:answer:104"
+        ]
+      },
+      "teachingExposure": [],
+      "motionPrediction": null,
+      "priorMotionExposure": [],
+      "unverifiedMotionPrediction": null,
+      "viewedAt": 1797143669340,
+      "jointSignature": null,
+      "priorNativeExposure": false,
+      "priorJointExposure": [],
+      "firstPrediction": null
+    },
+    "controlIds": [
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "＋ 添1颗",
+        {
+          "action": "percentAdd"
+        },
+        true,
+        null
+      ],
+      [
+        "100",
+        {
+          "action": "percentChoice",
+          "value": "100",
+          "optionId": "T-R04-05-1:v72:control:answer:100"
+        },
+        false,
+        null
+      ],
+      [
+        "96",
+        {
+          "action": "percentChoice",
+          "value": "96",
+          "optionId": "T-R04-05-1:v72:control:answer:96"
+        },
+        false,
+        null
+      ],
+      [
+        "104",
+        {
+          "action": "percentChoice",
+          "value": "104",
+          "optionId": "T-R04-05-1:v72:control:answer:104"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "wrong100SameModel": {
+    "t": {
+      "id": "T-R04-05-1",
+      "v": 72,
+      "kind": "change",
+      "start": 100,
+      "add": 16,
+      "remove": 20,
+      "changeOrder": "removeFirst",
+      "unit": null,
+      "context": null,
+      "prompt": "原量100，先减少20%，再按当前量增加20%。完成模型并判断最终量。"
+    },
+    "nativeStatuses": [
+      "- text: 拿走的原点 已添 16 已拿走 20 现在 96",
+      "- status: 核对整体、每步基准和原对象。"
+    ],
+    "history": {
+      "submissions": 1,
+      "legacyExposure": false,
+      "modelViewed": false,
+      "hintEvents": [],
+      "displayOrders": {
+        "control:answer": [
+          "T-R04-05-1:v72:control:answer:100",
+          "T-R04-05-1:v72:control:answer:96",
+          "T-R04-05-1:v72:control:answer:104"
+        ]
+      },
+      "teachingExposure": [],
+      "motionPrediction": null,
+      "priorMotionExposure": [],
+      "unverifiedMotionPrediction": null,
+      "viewedAt": 1797143669340,
+      "jointSignature": null,
+      "priorNativeExposure": false,
+      "priorJointExposure": [],
+      "firstPrediction": null
+    },
+    "controlIds": [
+      [
+        "检查当前操作 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ],
+      [
+        "＋ 添1颗",
+        {
+          "action": "percentAdd"
+        },
+        true,
+        null
+      ],
+      [
+        "100",
+        {
+          "action": "percentChoice",
+          "value": "100",
+          "optionId": "T-R04-05-1:v72:control:answer:100"
+        },
+        false,
+        null
+      ],
+      [
+        "96",
+        {
+          "action": "percentChoice",
+          "value": "96",
+          "optionId": "T-R04-05-1:v72:control:answer:96"
+        },
+        false,
+        null
+      ],
+      [
+        "104",
+        {
+          "action": "percentChoice",
+          "value": "104",
+          "optionId": "T-R04-05-1:v72:control:answer:104"
+        },
+        false,
+        null
+      ],
+      [
+        "检查答案 ✓",
+        {
+          "action": "check"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "right96SameModel": {
+    "t": {
+      "id": "T-R04-05-1",
+      "v": 72,
+      "kind": "change",
+      "start": 100,
+      "add": 16,
+      "remove": 20,
+      "changeOrder": "removeFirst",
+      "unit": null,
+      "context": null,
+      "prompt": "原量100，先减少20%，再按当前量增加20%。完成模型并判断最终量。"
+    },
+    "nativeStatuses": [
+      "- text: 拿走的原点 已添 16 已拿走 20 现在 96",
+      "- status: 答对了！100×0.8×1.2＝96；相同百分比对应不同实际增减量。"
+    ],
+    "history": {
+      "submissions": 2,
+      "legacyExposure": false,
+      "modelViewed": false,
+      "hintEvents": [],
+      "displayOrders": {
+        "control:answer": [
+          "T-R04-05-1:v72:control:answer:100",
+          "T-R04-05-1:v72:control:answer:96",
+          "T-R04-05-1:v72:control:answer:104"
+        ]
+      },
+      "teachingExposure": [],
+      "motionPrediction": null,
+      "priorMotionExposure": [],
+      "unverifiedMotionPrediction": null,
+      "viewedAt": 1797143669340,
+      "jointSignature": null,
+      "priorNativeExposure": false,
+      "priorJointExposure": [],
+      "firstPrediction": null
+    },
+    "controlIds": [
+      [
+        "＋ 添1颗",
+        {
+          "action": "percentAdd"
+        },
+        true,
+        null
+      ],
+      [
+        "100",
+        {
+          "action": "percentChoice",
+          "value": "100",
+          "optionId": "T-R04-05-1:v72:control:answer:100"
+        },
+        false,
+        null
+      ],
+      [
+        "96",
+        {
+          "action": "percentChoice",
+          "value": "96",
+          "optionId": "T-R04-05-1:v72:control:answer:96"
+        },
+        false,
+        null
+      ],
+      [
+        "104",
+        {
+          "action": "percentChoice",
+          "value": "104",
+          "optionId": "T-R04-05-1:v72:control:answer:104"
+        },
+        false,
+        null
+      ]
+    ]
+  },
+  "nativeGrades": [
+    "incorrect",
+    "correct"
+  ],
+  "oracle": "Remove 100×20%=20; second base80; add80×20%=16; native same complete board exact chosen100 rejected, chosen96 accepted with correct original explanation. Generic incorrect cue fails to compare bases on exactly this condition. Next independent legitimately offered, downstream separate.",
+  "narrowProposedOnly": "For exact v72 complete reverse board with 100 chosen, prompt comparison of the origin for step1 and the changed base for step2; equal percentages need not change the same actual amount. No final value, existing right grade intact.",
+  "rawLibrary": "libfile_8cdc32543fac8191b7e69fdac6662bfa"
+}
