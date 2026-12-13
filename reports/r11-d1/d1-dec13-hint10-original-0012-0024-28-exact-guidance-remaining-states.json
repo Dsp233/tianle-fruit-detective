@@ -1,0 +1,1025 @@
+{
+  "scope": "28 exact original preserved HINT10 stage-level adjudications (24 before final and four unrelated default targets), no fresh learner run. Preserve successful older targets 0012/0013/0015/0018/0019/0020/0021/0022/0024 and reverse recurrence 0014, preserve 0023 exact union code. Candidate must avoid answer disclosures and use current precise guard, do not replay already useful siblings.",
+  "graphOriginalJoin": "26110868bb417011b61cdb96f85820a9c84a521f",
+  "graphSHA256": "8d3332dd6bb4a975411e97b524d82596b74f73877b6696a4804d24c2a6fdf1be",
+  "archivedOriginalActionsWorkflow": 47010482015,
+  "cases": [
+    {
+      "routeCaseId": "routes-0012",
+      "case": "COMP-8EB0A25B",
+      "recipe": {
+        "configuration": "balanceCancel",
+        "familyId": "balanceCancel",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "decision-1",
+      "oldNativeBoth": [
+        "15675785222",
+        "15672584756"
+      ],
+      "sourceStem": "天平左边有 4 个相同盒子和 2 克砝码，右边有 3 个同样的盒子和 14 克砝码，天平平衡。每个盒子重多少克？ 🔊",
+      "sourceNode": {
+        "id": "decision-1",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentFreshStateResolvedH2": "用一个小例子检验你的选择，看看是否满足全部条件。",
+        "currentDeclaredHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentPrompt": "水平天平两边有相同盒子，可以怎样做？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "天平原来两边一样重。考虑从两边减去一份完全相同的重量，比较等量关系是否还成立；盒子也要按两边共同拥有的部分处理。"
+    },
+    {
+      "routeCaseId": "routes-0013",
+      "case": "COMP-1F75801C",
+      "recipe": {
+        "configuration": "tickets",
+        "familyId": "tickets",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "baseline",
+      "oldNativeBoth": [
+        "15673972921",
+        "15675105686"
+      ],
+      "sourceStem": "16 人买票，每人一张。成人票 9 元，儿童票 6 元，共付 114 元。成人有多少人？ 🔊",
+      "sourceNode": {
+        "id": "baseline",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "若全部按儿童票计算，总价是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "若全部按儿童票计算，总价是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "若全部按儿童票计算，总价是多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "先暂时把每个人都当成按儿童票价买了一张。用总人数乘这个统一票价，得到一个与实际付款可比较的基准。"
+    },
+    {
+      "routeCaseId": "routes-0013",
+      "case": "COMP-1F75801C",
+      "recipe": {
+        "configuration": "tickets",
+        "familyId": "tickets",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "difference",
+      "oldNativeBoth": [
+        "15673972921",
+        "15675105686"
+      ],
+      "sourceStem": "16 人买票，每人一张。成人票 9 元，儿童票 6 元，共付 114 元。成人有多少人？ 🔊",
+      "sourceNode": {
+        "id": "difference",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "实际总价比这个基准多多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "实际总价比这个基准多多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "实际总价比这个基准多多少？",
+        "currentPrerequisiteIds": [
+          "baseline"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "把实际付的钱和刚算的全买儿童票的金额对比。用实际金额减去基准，得到后来换成成人票所增加的总钱数，不是人数。"
+    },
+    {
+      "routeCaseId": "routes-0013",
+      "case": "COMP-1F75801C",
+      "recipe": {
+        "configuration": "tickets",
+        "familyId": "tickets",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "per-change",
+      "oldNativeBoth": [
+        "15673972921",
+        "15675105686"
+      ],
+      "sourceStem": "16 人买票，每人一张。成人票 9 元，儿童票 6 元，共付 114 元。成人有多少人？ 🔊",
+      "sourceNode": {
+        "id": "per-change",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "把一张儿童票换为成人票，增加多少钱？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "把一张儿童票换为成人票，增加多少钱？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "把一张儿童票换为成人票，增加多少钱？",
+        "currentPrerequisiteIds": [
+          "difference"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "每换一张，少买一张儿童票并多买一张成人票。用成人票价减去被替换的儿童票价，只数一张增加的差额。"
+    },
+    {
+      "routeCaseId": "routes-0015",
+      "case": "COMP-2B4E2DC1",
+      "recipe": {
+        "configuration": "linearTable",
+        "familyId": "linearTable",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "input-gap",
+      "oldNativeBoth": [
+        "15674726389",
+        "15675220454"
+      ],
+      "sourceStem": "一台机器对每个输入都用同一规则：先乘一个固定数，再加一个固定数。输入 2 时输出 11，输入 4 时输出 17。输入 10 时输出多少？ 🔊",
+      "sourceNode": {
+        "id": "input-gap",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "两个已知输入相差多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "两个已知输入相差多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "两个已知输入相差多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "取表中两个已知输入，不用题目待求的输入。按从较早输入到较大输入的顺序，求输入增加多少。"
+    },
+    {
+      "routeCaseId": "routes-0015",
+      "case": "COMP-2B4E2DC1",
+      "recipe": {
+        "configuration": "linearTable",
+        "familyId": "linearTable",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "output-gap",
+      "oldNativeBoth": [
+        "15674726389",
+        "15675220454"
+      ],
+      "sourceStem": "一台机器对每个输入都用同一规则：先乘一个固定数，再加一个固定数。输入 2 时输出 11，输入 4 时输出 17。输入 10 时输出多少？ 🔊",
+      "sourceNode": {
+        "id": "output-gap",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "对应输出相差多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "对应输出相差多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "对应输出相差多少？",
+        "currentPrerequisiteIds": [
+          "input-gap"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "沿输入差相同的行顺序，用这两行对应的输出相减。不要把某个输出直接减去同一行的输入。"
+    },
+    {
+      "routeCaseId": "routes-0015",
+      "case": "COMP-2B4E2DC1",
+      "recipe": {
+        "configuration": "linearTable",
+        "familyId": "linearTable",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "multiplier",
+      "oldNativeBoth": [
+        "15674726389",
+        "15675220454"
+      ],
+      "sourceStem": "一台机器对每个输入都用同一规则：先乘一个固定数，再加一个固定数。输入 2 时输出 11，输入 4 时输出 17。输入 10 时输出多少？ 🔊",
+      "sourceNode": {
+        "id": "multiplier",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "固定乘数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "固定乘数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "固定乘数是多少？",
+        "currentPrerequisiteIds": [
+          "output-gap"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "两个输出都加过同一个固定数，相减时这部分抵消。把刚求的输出增加量除以输入增加量，得到每增加一单位输入带来的乘数。"
+    },
+    {
+      "routeCaseId": "routes-0015",
+      "case": "COMP-2B4E2DC1",
+      "recipe": {
+        "configuration": "linearTable",
+        "familyId": "linearTable",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "addition",
+      "oldNativeBoth": [
+        "15674726389",
+        "15675220454"
+      ],
+      "sourceStem": "一台机器对每个输入都用同一规则：先乘一个固定数，再加一个固定数。输入 2 时输出 11，输入 4 时输出 17。输入 10 时输出多少？ 🔊",
+      "sourceNode": {
+        "id": "addition",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "扣掉乘法部分，固定加数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "扣掉乘法部分，固定加数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "扣掉乘法部分，固定加数是多少？",
+        "currentPrerequisiteIds": [
+          "multiplier"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "代入任意一组已知输入和输出，先算该输入乘固定乘数的部分，再用对应输出减它。剩下的就是固定加数。"
+    },
+    {
+      "routeCaseId": "routes-0016",
+      "case": "COMP-D273E687",
+      "recipe": {
+        "configuration": "divisibleDigits",
+        "familyId": "divisibleDigits",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "decision-1",
+      "oldNativeBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "sourceStem": "四位数 2□5□ 能同时被 9 和 5 整除。符合条件的最大四位数是多少？ 🔊",
+      "sourceNode": {
+        "id": "decision-1",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentFreshStateResolvedH2": "用一个小例子检验你的选择，看看是否满足全部条件。",
+        "currentDeclaredHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentPrompt": "被5整除对个位有什么限制？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "只观察整个数的最后一个数字：十位以上每一项都含有十的倍数，不改变被五除时的余数。再比较个位选项。"
+    },
+    {
+      "routeCaseId": "routes-0016",
+      "case": "COMP-D273E687",
+      "recipe": {
+        "configuration": "divisibleDigits",
+        "familyId": "divisibleDigits",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "candidate-count",
+      "oldNativeBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "sourceStem": "四位数 2□5□ 能同时被 9 和 5 整除。符合条件的最大四位数是多少？ 🔊",
+      "sourceNode": {
+        "id": "candidate-count",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "同时检查被9整除条件，合法四位数共有几个？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "同时检查被9整除条件，合法四位数共有几个？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "同时检查被9整除条件，合法四位数共有几个？",
+        "currentPrerequisiteIds": [
+          "decision-1"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "按刚确定的每个合法个位分别尝试缺少的百位。与题给的两个固定数字一起求数位和，只保留数位和满足被九整除的候选。"
+    },
+    {
+      "routeCaseId": "routes-0016",
+      "case": "COMP-D273E687",
+      "recipe": {
+        "configuration": "divisibleDigits",
+        "familyId": "divisibleDigits",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "target",
+      "oldNativeBoth": [
+        "15672539926",
+        "15674467440"
+      ],
+      "sourceStem": "四位数 2□5□ 能同时被 9 和 5 整除。符合条件的最大四位数是多少？ 🔊",
+      "sourceNode": {
+        "id": "target",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "比较合法候选，最大的数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "比较合法候选，最大的数是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "比较合法候选，最大的数是多少？",
+        "currentPrerequisiteIds": [
+          "candidate-count"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "先排除不同时满足两条整除要求的候选。对合法候选从最高位向低位逐位比较；最高的不同数位先决定大小，不能只看末位。"
+    },
+    {
+      "routeCaseId": "routes-0017",
+      "case": "COMP-F251E298",
+      "recipe": {
+        "configuration": "factorBalance",
+        "familyId": "factorBalance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "pairs",
+      "oldNativeBoth": [
+        "15675125065",
+        "15674382498"
+      ],
+      "sourceStem": "两个正整数的乘积是 63。它们的和最小是多少？ 🔊",
+      "sourceNode": {
+        "id": "pairs",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "交换顺序不算新对，合法正整数因数对有几对？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "交换顺序不算新对，合法正整数因数对有几对？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "交换顺序不算新对，合法正整数因数对有几对？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "只挑较小因数尝试，能整除给定积时才配上相应的大因数。较小因数不能超过同积正方形的边；一对因数交换位置不另计。"
+    },
+    {
+      "routeCaseId": "routes-0017",
+      "case": "COMP-F251E298",
+      "recipe": {
+        "configuration": "factorBalance",
+        "familyId": "factorBalance",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "target",
+      "oldNativeBoth": [
+        "15675125065",
+        "15674382498"
+      ],
+      "sourceStem": "两个正整数的乘积是 63。它们的和最小是多少？ 🔊",
+      "sourceNode": {
+        "id": "target",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "完整比较因数对，最小和是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "完整比较因数对，最小和是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "完整比较因数对，最小和是多少？",
+        "currentPrerequisiteIds": [
+          "sum-2"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "只比较已检验乘积相同、两数为正整数的各对。每对先确认和，再找最小；因数接近可以帮助判断趋势，但不能漏掉合法对。"
+    },
+    {
+      "routeCaseId": "routes-0018",
+      "case": "COMP-A3FEADC6",
+      "recipe": {
+        "configuration": "bells",
+        "familyId": "bells",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "decision-1",
+      "oldNativeBoth": [
+        "15674165940",
+        "15675245638"
+      ],
+      "sourceStem": "两只铃在开始时同时响，之后分别每 4 分钟和每 8 分钟响一次。在随后 47 分钟内（包括结束时刻，不算开始时刻），同时响了几次？ 🔊",
+      "sourceNode": {
+        "id": "decision-1",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentFreshStateResolvedH2": "用一个小例子检验你的选择，看看是否满足全部条件。",
+        "currentDeclaredHints": [
+          "题目限制了哪些条件？分别检查每一种说法。",
+          "用一个小例子检验你的选择，看看是否满足全部条件。"
+        ],
+        "currentPrompt": "题目是否计入开始时刻？",
+        "currentPrerequisiteIds": [
+          "joint-period"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "把起点时刻和计时开始后的时刻分开看。一起响的起点是零分钟，是否把这次计入，要看题干特意给出的计数边界。"
+    },
+    {
+      "routeCaseId": "routes-0019",
+      "case": "COMP-1FD56004",
+      "recipe": {
+        "configuration": "lastDigit",
+        "familyId": "lastDigit",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "cycle-size",
+      "oldNativeBoth": [
+        "15674505626",
+        "15674579055"
+      ],
+      "sourceStem": "3 的 69 次方的个位数字是多少？ 🔊",
+      "sourceNode": {
+        "id": "cycle-size",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "从一次方开始，个位循环有几个位置？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "从一次方开始，个位循环有几个位置？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "从一次方开始，个位循环有几个位置？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "从一次方的个位开始，每次乘同一个底数以后只留个位。相同的个位接下来会产生相同的序列，从第一次回到开头处判断一轮长度。"
+    },
+    {
+      "routeCaseId": "routes-0019",
+      "case": "COMP-1FD56004",
+      "recipe": {
+        "configuration": "lastDigit",
+        "familyId": "lastDigit",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "position",
+      "oldNativeBoth": [
+        "15674505626",
+        "15674579055"
+      ],
+      "sourceStem": "3 的 69 次方的个位数字是多少？ 🔊",
+      "sourceNode": {
+        "id": "position",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "将指数对齐到循环，从1计的位置是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "将指数对齐到循环，从1计的位置是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "将指数对齐到循环，从1计的位置是多少？",
+        "currentPrerequisiteIds": [
+          "cycle-size"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "把指数按每轮的项数分组，只看剩下几项。标号从一次方开始；如果恰好分完整轮，就对应这一轮的最后一项，不填第零项。"
+    },
+    {
+      "routeCaseId": "routes-0020",
+      "case": "COMP-B7741EA1",
+      "recipe": {
+        "configuration": "fixedPerimeter",
+        "familyId": "fixedPerimeter",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "pairs",
+      "exactStage": "half-perimeter",
+      "oldNativeBoth": [
+        "15674675363",
+        "15674322754"
+      ],
+      "sourceStem": "长方形的长和宽都是正整数，周长是 30。它的面积最大是多少？ 🔊",
+      "sourceNode": {
+        "id": "half-perimeter",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "一条长加一条宽等于多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "一条长加一条宽等于多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "一条长加一条宽等于多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "一周由两条长和两条宽组成，同样的“长加宽”出现两次。把已知周长平分，留下其中一组。"
+    },
+    {
+      "routeCaseId": "routes-0021",
+      "case": "COMP-B7741EA1",
+      "recipe": {
+        "configuration": "fixedPerimeter",
+        "familyId": "fixedPerimeter",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "move-one",
+      "exactStage": "nearest-gap",
+      "oldNativeBoth": [
+        "15674580504",
+        "15674315920"
+      ],
+      "sourceStem": "长方形的长和宽都是正整数，周长是 30。它的面积最大是多少？ 🔊",
+      "sourceNode": {
+        "id": "nearest-gap",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "正整数边尽量靠近时，两边之差最小是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "正整数边尽量靠近时，两边之差最小是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "正整数边尽量靠近时，两边之差最小是多少？",
+        "currentPrerequisiteIds": [
+          "half-perimeter"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "固定总和时，有条件的话把一小段从较长边移给较短边，面积会上升。要找两边最接近的正整数；总和是奇数时，它们不可能相等。"
+    },
+    {
+      "routeCaseId": "routes-0021",
+      "case": "COMP-B7741EA1",
+      "recipe": {
+        "configuration": "fixedPerimeter",
+        "familyId": "fixedPerimeter",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "move-one",
+      "exactStage": "short-side",
+      "oldNativeBoth": [
+        "15674580504",
+        "15674315920"
+      ],
+      "sourceStem": "长方形的长和宽都是正整数，周长是 30。它的面积最大是多少？ 🔊",
+      "sourceNode": {
+        "id": "short-side",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "这个合法形状的短边是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "这个合法形状的短边是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "这个合法形状的短边是多少？",
+        "currentPrerequisiteIds": [
+          "nearest-gap"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "半周长是一长一短之和。先从这个总和扣掉长边比短边多的那一段，余下两份相同，都等于短边；再平分。"
+    },
+    {
+      "routeCaseId": "routes-0022",
+      "case": "COMP-BA0EDF2F",
+      "recipe": {
+        "configuration": "outsideAngle",
+        "familyId": "outsideAngle",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "other-sum",
+      "oldNativeBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "sourceStem": "等腰三角形的顶角是 54°。把一条腰经过底角的顶点向外延长，形成与这个底角相邻的外角。这个外角是多少度？ 🔊",
+      "sourceNode": {
+        "id": "other-sum",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "两底角合计多少度？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "两底角合计多少度？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "两底角合计多少度？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "三角形三个内角合起来是一个平角。先从这个总角度减去顶角，余下就是两个底角的合计。"
+    },
+    {
+      "routeCaseId": "routes-0022",
+      "case": "COMP-BA0EDF2F",
+      "recipe": {
+        "configuration": "outsideAngle",
+        "familyId": "outsideAngle",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "base-angle",
+      "oldNativeBoth": [
+        "15675195179",
+        "15675031641"
+      ],
+      "sourceStem": "等腰三角形的顶角是 54°。把一条腰经过底角的顶点向外延长，形成与这个底角相邻的外角。这个外角是多少度？ 🔊",
+      "sourceNode": {
+        "id": "base-angle",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "等腰使一个底角是多少度？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "等腰使一个底角是多少度？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "等腰使一个底角是多少度？",
+        "currentPrerequisiteIds": [
+          "other-sum"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "等腰三角形的两个底角相等。把刚确认的合计平均分给两个底角，此步不要把合计直接当成相邻的一个内角。"
+    },
+    {
+      "routeCaseId": "routes-0023",
+      "case": "COMP-4DDFC326",
+      "recipe": {
+        "configuration": "overlapSquares",
+        "familyId": "overlapSquares",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "overlap-width",
+      "oldNativeBoth": [
+        "15675525062",
+        "15675750429"
+      ],
+      "sourceStem": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+      "sourceNode": {
+        "id": "overlap-width",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "交叠区域的宽是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "交叠区域的宽是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "交叠区域的宽是多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "沿横向比较两块正方形，第二块向右移出的距离不和第一块重叠。用原边长减去横向偏移；竖直偏移不用于求宽。"
+    },
+    {
+      "routeCaseId": "routes-0023",
+      "case": "COMP-4DDFC326",
+      "recipe": {
+        "configuration": "overlapSquares",
+        "familyId": "overlapSquares",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "overlap-height",
+      "oldNativeBoth": [
+        "15675525062",
+        "15675750429"
+      ],
+      "sourceStem": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+      "sourceNode": {
+        "id": "overlap-height",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "交叠区域的高是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "交叠区域的高是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "交叠区域的高是多少？",
+        "currentPrerequisiteIds": [
+          "overlap-width"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "这次看竖直方向，上移的一段不再重叠。用原边长减去这次上移的距离，不要沿用刚求过的横向宽度。"
+    },
+    {
+      "routeCaseId": "routes-0023",
+      "case": "COMP-4DDFC326",
+      "recipe": {
+        "configuration": "overlapSquares",
+        "familyId": "overlapSquares",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "intersection",
+      "oldNativeBoth": [
+        "15675525062",
+        "15675750429"
+      ],
+      "sourceStem": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+      "sourceNode": {
+        "id": "intersection",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "交叠面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "交叠面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "交叠面积是多少？",
+        "currentPrerequisiteIds": [
+          "overlap-height"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "刚得到的是同一个重叠矩形的宽和高。把这两段相乘得到重叠的面积；此步暂不算两张纸的总覆盖。"
+    },
+    {
+      "routeCaseId": "routes-0023",
+      "case": "COMP-4DDFC326",
+      "recipe": {
+        "configuration": "overlapSquares",
+        "familyId": "overlapSquares",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "family-quantities",
+      "exactStage": "target",
+      "oldNativeBoth": [
+        "15675525062",
+        "15675750429"
+      ],
+      "sourceStem": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+      "sourceNode": {
+        "id": "target",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "回到题目所求的覆盖面积。 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "回到题目所求的覆盖面积。 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "回到题目所求的覆盖面积。",
+        "currentPrerequisiteIds": [
+          "union"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "前一步已经让交叠只留一份，结果就是至少被一块覆盖的面积。只读这个已核实的覆盖量，不要把交叠再减一次。"
+    },
+    {
+      "routeCaseId": "routes-0024",
+      "case": "COMP-4DDFC326",
+      "recipe": {
+        "configuration": "overlapSquares",
+        "familyId": "overlapSquares",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "new-strips",
+      "exactStage": "first-area",
+      "oldNativeBoth": [
+        "15675785222",
+        "15672584756"
+      ],
+      "sourceStem": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+      "sourceNode": {
+        "id": "first-area",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "第一块正方形的面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "第一块正方形的面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "第一块正方形的面积是多少？",
+        "currentPrerequisiteIds": [],
+        "oldNativeVisibleFigureCount": 0
+      },
+      "proposedStageH2WithoutFinalAnswer": "第一块是两边一样长的正方形，不管第二块怎么移动它都仍完整保留。用第一块一边的长度乘另一边。"
+    },
+    {
+      "routeCaseId": "routes-0024",
+      "case": "COMP-4DDFC326",
+      "recipe": {
+        "configuration": "overlapSquares",
+        "familyId": "overlapSquares",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "new-strips",
+      "exactStage": "right-strip",
+      "oldNativeBoth": [
+        "15675785222",
+        "15672584756"
+      ],
+      "sourceStem": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+      "sourceNode": {
+        "id": "right-strip",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "第二块右侧新增条带宽 5、高 6，面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "第二块右侧新增条带宽 5、高 6，面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "第二块右侧新增条带宽 5、高 6，面积是多少？",
+        "currentPrerequisiteIds": [
+          "first-area"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "右面新增的是一条长方形而不是一条边。用题里本阶段给的右条带宽度乘竖直高度，不乘横移量两次。"
+    },
+    {
+      "routeCaseId": "routes-0024",
+      "case": "COMP-4DDFC326",
+      "recipe": {
+        "configuration": "overlapSquares",
+        "familyId": "overlapSquares",
+        "generatorRevision": 3,
+        "seed": 1
+      },
+      "routeId": "new-strips",
+      "exactStage": "upper-strip",
+      "oldNativeBoth": [
+        "15675785222",
+        "15672584756"
+      ],
+      "sourceStem": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+      "sourceNode": {
+        "id": "upper-strip",
+        "samePromptPrereqUnitScope": true,
+        "hintsByteEqual": true,
+        "oldNativeHints": [
+          "扣去右侧条带后，新增上条带宽 1、高 2，面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentFreshStateResolvedH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+        "currentDeclaredHints": [
+          "扣去右侧条带后，新增上条带宽 1、高 2，面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "currentPrompt": "扣去右侧条带后，新增上条带宽 1、高 2，面积是多少？",
+        "currentPrerequisiteIds": [
+          "right-strip"
+        ],
+        "oldNativeVisibleFigureCount": 2
+      },
+      "proposedStageH2WithoutFinalAnswer": "右条带已经包括右上那部分。只取扣去右条带剩下的上条带，用它现在的宽和高相乘，和右面不会重复。"
+    }
+  ],
+  "wholeContractDelta": 0
+}
