@@ -1,0 +1,44 @@
+{
+  "scope": [
+    "N04/N05 limited current analogue",
+    "HINT10 routes-0117 exact stage only"
+  ],
+  "officialBothMarkers": "05b715c2441105010ba92dced7f56740ea0f2a86",
+  "qaEntrySHA256": "9fed1fcf3f204edd5b8d3691bf49f0ff5823771d81e01a9db56c30a57aa72913",
+  "case": {
+    "id": "COMP-92EE1CC7",
+    "family": "divisibleEleven",
+    "configuration": "divisibleEleven",
+    "seed": 1,
+    "generatorRevision": 3,
+    "route": "family-quantities",
+    "node": "target",
+    "prompt": "四位数 2□5□ 能同时被11和5整除。这样的数中最大的是多少？",
+    "targetPrompt": "合法列表中最大四位数是多少？",
+    "actualPrerequisites": {
+      "decision-1": "0或5",
+      "candidate-count": 2
+    }
+  },
+  "actual": {
+    "versions": [
+      "Chromium 153.0.8010.0",
+      "WebKit 26.0"
+    ],
+    "structuredWrong2255RejectedBoth": true,
+    "actualImmediate": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+    "actualH1": "合法列表中最大四位数是多少？ 想想题干中哪条条件能帮助你。",
+    "actualH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+    "structuredCorrect2750AcceptedStudentBoth": true,
+    "mainGradedAttempts": 0
+  },
+  "mathIndependent": "2255/11=205 and 2255/5=451; candidate 2255 is genuinely divisible by both. Allowed final digit 0 or5 and alternating sum needs tens complement -> only 2750 and 2255 fit the exact written pattern; 2750 is larger. Do not put either result/number in the learner hint.",
+  "smallChange": "Exact error2255 distinguishes valid from maximal, rejects correctly, asks comparing the first differing place of all valid candidates; default pre-wrong may teach left-to-right valid candidates comparison without disclosure. Keep grade/records/H1, untouched unrelated exact errors.",
+  "nativeRaw": {
+    "lib": "libfile_738391a72ef48191af0f4a71e4c3c596",
+    "archiveSHA256": "432dcb0dcad78bbd3914f2d51cb815f9e0a5c481bc56d543569c9340591ed0ce",
+    "bytes": 235409,
+    "nativeJSON_SHA256": "fc3f7a0bc61974872876e0d4503ab774f68c72a81cdd37b368e1201ffd656619"
+  },
+  "wholeSignoffDelta": 0
+}
