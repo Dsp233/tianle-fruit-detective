@@ -1,0 +1,433 @@
+{
+  "contract": "V13-VIC-09, rerun current variant independently, VIC01–08 evidence, not automatic main pass",
+  "referenceWorkbookOriginalRow": 520,
+  "coverage": "Seven frozen original residual sample cases + 3 already-mapped exact follow-up variants, not 151-wide completion. VIC01–05 and VIC08 use actual existing native scopes and current production pure rendering/projections (no new browser interaction or grade); VIC06 rederived independent mathematics; VIC07 single observed valid method per sample with no claims of non-existent route selectors.",
+  "oldActualSeven": "16607175407d1af1967f0fef4a678199f2b3ec29:tools/r11-product/d1-dec07-vic09-exact-variant-residual-join.json",
+  "actualSpeechAndVariantRoles": [
+    "bba186c7ccbb3b0e319295890435c83ac0869e73",
+    "a425daed6e6e4bb2e882d070a6f76b9566a287b8",
+    "b6e7992ddc6cf60858065d0b05010d2f1cc0e8a7"
+  ],
+  "currentModelAndRendererFormal": "08445d482fb5431cf2712e8c4ba39ca1c53b1c3f",
+  "rawSha256": "95ca073fc793ced8c339374cf06aae25cbd6e59cc8f92322a09732d569f4b2b4",
+  "currentBoundSample": {
+    "I0031": {
+      "fixture": "COMP-45276E23",
+      "recipe": {
+        "engine": 3,
+        "familyId": "equalDistanceSpeed",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "equalDistanceSpeed:variation:mean-speed",
+        "name": "mean-speed",
+        "unit": "千米/时"
+      },
+      "h2": "用各段速度乘相同的时间得到两段路程，再用总路程除以总时间。",
+      "initialPrompt": "两段速度不变，改为在两个方向行走同样长的时间，平均速度是多少？",
+      "independentExactMath": "33/2",
+      "independentMethod": "Take 1h in each direction: 11+22 km over 2h; different from harmonic mean for same distances.",
+      "exactGraphics": {
+        "speedLabels": [
+          11,
+          22
+        ],
+        "unit": "千米/时",
+        "timeWeightMatch": true
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "这次权重是相同时间，两个速度可以等权平均；原题是相同路程，不能照搬。"
+      },
+      "materialRemaining": null
+    },
+    "I0056": {
+      "fixture": "COMP-2B4E2DC1",
+      "recipe": {
+        "engine": 3,
+        "familyId": "linearTable",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "linearTable:variation:output",
+        "name": "output",
+        "unit": ""
+      },
+      "h2": "先加再乘时，加上的量也会被乘；每次按新顺序更新输出，若要重复就把该输出送入下一次。",
+      "initialPrompt": "把每次规则改为先加原来的固定加数、再乘原来的固定乘数，输入 10 的输出是多少？",
+      "independentExactMath": "45",
+      "independentMethod": "Table 2→11,4→17 gives slope3 and intercept5; evaluate added first, then multiply. Inline output remains unknown until work.",
+      "exactGraphics": {
+        "sequence": [
+          "10",
+          "+5",
+          "×3",
+          "?"
+        ]
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "先由两个已知对应求乘数和加数，再按新顺序计算；两个步骤不可任意交换。"
+      },
+      "materialRemaining": "Separate N04 actionable wrong35 feedback (not H1/H2 or math) queued to C 074b0c75."
+    },
+    "I0091": {
+      "fixture": "COMP-4DDFC326",
+      "recipe": {
+        "engine": 3,
+        "familyId": "overlapSquares",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "overlapSquares:variation:colored-area",
+        "name": "colored-area",
+        "unit": "面积单位"
+      },
+      "h2": "两张纸的面积相加会重复数重叠区域；这次目标只保留恰好覆盖一次的区域，想想应怎样扣除。",
+      "initialPrompt": "改为只给恰好被一张纸覆盖的部分上色，面积是多少？",
+      "independentExactMath": "64",
+      "independentMethod": "Integer unit squares and symmetric difference instead of union; overlap is four squares seen twice.",
+      "exactGraphics": {
+        "terms": [
+          36,
+          36,
+          4
+        ],
+        "sameVisualDirections": [
+          5,
+          2
+        ]
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "两张面积相加后，重叠中的每一点出现两次；现在两次都要扣除。"
+      },
+      "materialRemaining": null
+    },
+    "I0116": {
+      "fixture": "COMP-F9A262F3",
+      "recipe": {
+        "engine": 3,
+        "familyId": "exactlyOneSet",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "exactlyOneSet:variation:exactly-one-count",
+        "name": "exactly-one-count",
+        "unit": "人"
+      },
+      "h2": "原人数不变，按照这一次成员移动更新三类人数，再合计恰好在一组的两类。",
+      "initialPrompt": "有一个原来只在棋类组的人又加入球类组，总人数不变。此后恰好参加一组的人数是多少？",
+      "independentExactMath": "4",
+      "independentMethod": "Move chess-only actor into both groups, preserve union of 19. The count in exactly one group is the actual symmetric difference.",
+      "exactGraphics": {
+        "counts": [
+          15,
+          19,
+          15
+        ],
+        "currentGraphNames": [
+          "甲组",
+          "乙组"
+        ]
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "棋类不变，球类与交集各增1；只有这一个人由恰好一组变为两组。"
+      },
+      "materialRemaining": "VIC01/VIC09 actual visible labels need named correspondence 棋类组 and 球类组 on same diagram; pending 074b0c75."
+    },
+    "I0156": {
+      "fixture": "COMP-93ABBDD4",
+      "recipe": {
+        "engine": 3,
+        "familyId": "foldHoles",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "foldHoles:variation:unfolded-count",
+        "name": "unfolded-count",
+        "unit": "个"
+      },
+      "h2": "分别画出原位置和新位置在两次展开中的对应孔，核对其他孔的数量不变后求新总数。",
+      "initialPrompt": "把其中一个位于单条折痕边的孔移到内部，其余孔不变。展开后总孔数是多少？",
+      "independentExactMath": "15",
+      "independentMethod": "Explicit reflection in both independent axes of 3 interior, one axis and one intersection punch: distinct images only.",
+      "exactGraphics": {
+        "interiorsEdgesIntersection": [
+          3,
+          1,
+          1
+        ]
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "该孔由两个镜像位置变成四个位置，增加2；不是一律乘4或总数加4。"
+      },
+      "materialRemaining": null
+    },
+    "I0181": {
+      "fixture": "COMP-14B2E628",
+      "recipe": {
+        "engine": 3,
+        "familyId": "natural-tiles",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "natural-tiles:variation:minimum-tiles",
+        "name": "minimum-tiles",
+        "unit": "块"
+      },
+      "h2": "用新地面两边的共同因数确定最大规格；分别计算两方向砖数，再合起来。",
+      "initialPrompt": "地面尺寸都变为两倍，并且允许重新选择最大的整块正方形砖。最少需要多少块砖？",
+      "independentExactMath": "10",
+      "independentMethod": "Enumerate valid side divisors; largest gives two rows of five equivalent tiles (do not add the two counts).",
+      "exactGraphics": {
+        "dimensions": [
+          8,
+          20
+        ],
+        "unknownTileSideLabelNotResult": "同规格正方形砖铺满，不切砖；先找最大整数边长"
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "长宽的最大公因数也变为两倍；砖面积与地面面积同时变为四倍，所以最少块数不变。"
+      },
+      "materialRemaining": "Exact wording fix on QA candidate ed34b418, pending release; latest known ordinary after-wrong 7 is a separate N05 cue, not post-grade variant math."
+    },
+    "I0361": {
+      "fixture": "COMP-2A4BA95B",
+      "recipe": {
+        "engine": 3,
+        "familyId": "scaleAreaReverse",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "scaleAreaReverse:variation:area",
+        "name": "area",
+        "unit": "面积单位"
+      },
+      "h2": "面积由两个长度方向共同决定，按第一次长度倍率的平方更新面积，不再应用第二次缩放。",
+      "initialPrompt": "若只完成第一次放大，面积是多少？",
+      "independentExactMath": "972",
+      "independentMethod": "Reverse both original linear scalings to get area27, apply just first length multiplier to both dimensions.",
+      "exactGraphics": {
+        "scaleNodeOrder": [
+          "原面积?",
+          "长放大6倍",
+          "面积?"
+        ]
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "第一次的面积倍率是 36，原面积乘它。"
+      },
+      "materialRemaining": null
+    },
+    "I0401": {
+      "fixture": "COMP-7C20C20D",
+      "recipe": {
+        "engine": 3,
+        "familyId": "machineOrder",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "machineOrder:variation:absolute-output-difference",
+        "name": "absolute-output-difference",
+        "unit": ""
+      },
+      "h2": "分别列出两条运算链并比较它们的输出差；看看含输入的部分是否抵消。",
+      "initialPrompt": "原输入改为原来两倍，两种顺序的结果相差多少？",
+      "independentExactMath": "32",
+      "independentMethod": "Evaluate independently both actual affine chains at doubled input16. Same x term cancels (18x), so the fixed difference does not double.",
+      "exactGraphics": {
+        "actualUnknownBothOutputs": [
+          {
+            "name": "先甲后乙",
+            "nodes": [
+              16,
+              "×6+4",
+              "×3+8",
+              "?"
+            ]
+          },
+          {
+            "name": "先乙后甲",
+            "nodes": [
+              16,
+              "×3+8",
+              "×6+4",
+              "?"
+            ]
+          }
+        ]
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "输入共同部分一起改变，差只来自加数被乘的不同方式，所以不变。"
+      },
+      "materialRemaining": null
+    },
+    "I0481": {
+      "fixture": "COMP-61869D89",
+      "recipe": {
+        "engine": 3,
+        "familyId": "crossArea",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "crossArea:variation:area",
+        "name": "area",
+        "unit": "面积单位"
+      },
+      "h2": "找出两条带交叉区域的两条对应边长，再用它们建立所求面积，不计只被一条带覆盖的部分。",
+      "initialPrompt": "只在交叉处涂色，其面积是多少？",
+      "independentExactMath": "117",
+      "independentMethod": "Enumerate rectangle of just crossed band widths; exclude region covered only by one band.",
+      "exactGraphics": {
+        "stripWidths": [
+          13,
+          9
+        ],
+        "unchangedOuter": [
+          19,
+          11
+        ],
+        "intersectionOnly": true
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "交叉的两边长为 13 与 9，只需计算这块面积。"
+      },
+      "materialRemaining": null
+    },
+    "I0656": {
+      "fixture": "COMP-251266BC",
+      "recipe": {
+        "engine": 3,
+        "familyId": "stepwiseRoute",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "stageTarget": {
+        "id": "stepwiseRoute:variation:through-point-probability",
+        "name": "through-point-probability",
+        "unit": ""
+      },
+      "h2": "数所有合法完整路线，再数经过P的完整路线；用新的等可能样本空间形成概率，不沿用逐路口权重。",
+      "initialPrompt": "改为先列出所有从A到B的合法完整路线，再等概率抽一条。经过同一个P的概率是多少？",
+      "independentExactMath": "2/3",
+      "independentMethod": "Independent explicit complete path enumeration; optional complement by exactly two extreme orders (both right first or both up first) is genuinely different from A→P path counts × P→B path counts.",
+      "exactGraphics": {
+        "rectangle": [
+          2,
+          2
+        ],
+        "targetP": [
+          1,
+          1
+        ],
+        "mutuallyExclusiveExtremeRoutes": [
+          "RRUU",
+          "UURR"
+        ]
+      },
+      "initialAndHintAndSolutionState": {
+        "ungradedAvailableWithoutResult": true,
+        "currentMainStateUnchanged": true,
+        "hintCounts": [
+          1,
+          2
+        ],
+        "scopedH1H2SoftwareRequestParity": true,
+        "variantFrameCount": 1,
+        "declaredAlternateProductMethods": 0,
+        "solutionText": "这次计数时在起点记1，每个点写左边和下边的路线数之和，得到A到B共 6 条、A到P共 2 条。从P同样逐点计数到B，共 2 条。前后配对得 4 条经过P。完整路线等可能，所以概率 2/3；不要沿用原来的岔口概率。"
+      },
+      "materialRemaining": "One actually authored DP solution present; previously requested optional exact after-grade second complement can be supported without changing pre-answer scope; C owns handling."
+    }
+  },
+  "notAClaimOfHumanAudibleSound": true,
+  "wholeContractDelta": 0
+}
