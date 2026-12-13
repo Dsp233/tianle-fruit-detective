@@ -1,0 +1,47 @@
+{
+  "scope": "R09/V12-MATH-10 exact O-N04-03-1 guided physical cycle plus rationale. Not previous zero-index native transfers and not whole.",
+  "model": {
+    "id": "gpt-6.2-sol",
+    "effort": "max"
+  },
+  "native": {
+    "formalLoaded": "45ff36a869003a86f5e5796201b6e486cf809e1b",
+    "verifiedOrdinaryIndexSHA256": "3a2cb0fa7996f218d2de06000fc1cbeba6a3a4e1689b27f561f4454cae5d74bf",
+    "ui": "index.html#math → knowledge → network N04 → networkSkill N04.03 → cycle with code N04.03 → cycleRound twice → cycleAdvance once → cycleChoice value 1 → real reason card → `检查操作与理由 ✓`",
+    "task": "O-N04-03-1",
+    "version": 37,
+    "prompt": "红蓝蓝按三格一轮循环。环上从“还没数第1格”开始，实际走整轮和余步，定位第7格，再选它的周期位置。",
+    "actualMoves": [
+      "已数3项，1整轮＋0项",
+      "已数6项，2整轮＋0项",
+      "已数7项，2整轮＋1项"
+    ],
+    "selected": "第1位 · 红",
+    "unchangedCircleSHA256": "0275ff64364c291a22928c43083ae625c347296eb7c3ff5c69fbb2cf48ac0bb5",
+    "wrong": {
+      "id": "O-N04-03-1:v37:reason:1",
+      "label": "余1就从第1位再走1到第2位",
+      "actualFeedback": "这张依据卡不能说明你的做法，再看一遍题目。",
+      "submission": 1,
+      "rejected": true
+    },
+    "correct": {
+      "id": "O-N04-03-1:v37:reason:0",
+      "label": "先走两整轮，再数下一轮第1位",
+      "actualFeedback": "答对了！7＝2×3＋1，第7格是新轮的第1位，红色。",
+      "submission": 2,
+      "accepted": true
+    },
+    "lateMarker": "After completed all observed steps, explicit GET timeout; no after-marker stability claim. One pinned entry and learner document for physical and both grades."
+  },
+  "objective": "Rationale feedback is generic rather than correcting one-based off-by-one; grader is correct. Add only exact wrong reason 1 contextual reminder about starting to count the leftover from the next cycle's first item, without numbers/color/answer. Retain all original choices, expected order, state and scoring.",
+  "alternateUse": "Prior native T zero-index transfer retained `16607175407d1af1967f0fef4a678199f2b3ec29:tools/r11-product/d-r11-d1-dec08-two-zero-index-cycle-native-transfers.json`; no recurrence, time change or exposure claim.",
+  "raw": {
+    "id": "libfile_03df08f7958081919e9e1db524e500c7",
+    "bytes": 226677,
+    "zipSHA256": "9f72617ad4bdd3535fe3e8aef4d9606a9d517fcf7d26b76c1a18e5ea62003400",
+    "exactRealRawSHA256": "42bc0ff0d0b47d085ad311c0f71adb2cf1239bb13425f81bb1409d082ec20543",
+    "coldNativeSHA256": "3711b6097325203dd25d612dd1db6867c94ecb0c2e0382111884fef150c42019"
+  },
+  "wholeContractDelta": 0
+}
