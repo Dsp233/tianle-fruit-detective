@@ -1,0 +1,122 @@
+{
+  "evidence": "HINT10 original routes-0065 to 0068 deployed native scoped observation (new stage-specific H2 failures)",
+  "status": "PRODUCT_HANDOFF_NO_WHOLE_SIGNATURE",
+  "ledgerOriginalRow": 469,
+  "branchEvidenceOnly": true,
+  "recipe": {
+    "seed": 1,
+    "rev": 3
+  },
+  "native": {
+    "genuine": 8,
+    "chromium": 4,
+    "webkit": 4,
+    "ignoredZeroActionPreflights": 5,
+    "terminalOrMainSubmissions": 0,
+    "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+    "exactJoinedRaw": {
+      "library": "libfile_eaceb75a0d408191afbcfa72ed4f3535",
+      "sha256": "64a55534d0017810e764fa7edb629209dd54fbe9acdda7a144b7ba11ddd17bca",
+      "bytes": 974658
+    },
+    "split": [
+      {
+        "routeEngine": "0065 both, 0066 WebKit only",
+        "observedMarkerBefore": "c6135bc3e95a2057579859ffc00a9458c59f4f0c",
+        "gitApplicantBytes": "911f137e33eac66e96b2882cb5385352e296349043256d559587d86fc5d41e03",
+        "observedMarkerAfter": "23ea8a2d3ac3529d58a70da511288dac620de45d",
+        "meaning": "policy #379 moved to #380 while eight were started. Only 3 passing entry-identity preflights performed real actions; 5 stopped before any interaction. Scope was unchanged in #380 and all performed rows preserve actual bytes.",
+        "rawSHA256": "fecf31e89730db89a083db59d388039a1174647e2c75168dc6e9fc44d7379bdd"
+      },
+      {
+        "routeEngine": "0066 Chromium only",
+        "source": "23ea8a2d3ac3529d58a70da511288dac620de45d",
+        "entrySHA256": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268",
+        "rawSHA256": "bf72978299a242623a4985c41ef9a2bef869a58db07f3220eecead8aeb878976"
+      },
+      {
+        "routeEngine": "0067/0068 both",
+        "source": "23ea8a2d3ac3529d58a70da511288dac620de45d",
+        "entrySHA256": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268",
+        "rawSHA256": "b78d6d9b2b66a0d8b8faa9921d256034748b849975944e1a855102a622f4ea36"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "routes-0065",
+      "question": "COMP-F54A89FC",
+      "family": "natural-distinctDigitCount",
+      "route": "remainder-groups",
+      "stage": "target",
+      "prompt": "合并三个互不重叠的有序分支，总共有几个合法两位数？",
+      "actualAcceptedPrerequisites": {
+        "group-0": 2,
+        "group-1": 1,
+        "group-2": 1,
+        "pairs-00": 2,
+        "pairs-12": 1,
+        "pairs-21": 1
+      },
+      "requestedH2": "Sum disjoint ordered branches. For remainder 0+0 the two actual digits may differ (6 and 9), but an actual digit cannot be reused; swapped distinct digits preserve order as distinct. Withhold final 4."
+    },
+    {
+      "id": "routes-0066",
+      "question": "COMP-F955DDAA",
+      "family": "natural-coordinateDistance",
+      "route": "family-quantities",
+      "stage": "target",
+      "prompt": "用直角边求直线距离。",
+      "actualAcceptedPrerequisites": {
+        "x-gap": 3,
+        "y-gap": 4,
+        "decision-1": "直线距离"
+      },
+      "requestedH2": "The verified horizontal and vertical differences are perpendicular legs; square and add, then take the square root for the straight segment, not horizontal plus vertical. Withhold final 5; preserve earlier exact after-wrong priority."
+    },
+    {
+      "id": "routes-0067",
+      "question": "COMP-7BA9FB3D",
+      "family": "routeProbability",
+      "route": "family-quantities",
+      "stage": "target",
+      "prompt": "合法路线占全体路线的概率是多少？",
+      "actualAcceptedPrerequisites": {
+        "decision-1": "完整路线等可能",
+        "all-routes": 20,
+        "allowed-routes": 8
+      },
+      "requestedH2": "The uniform outcomes are complete routes rather than next local turns. Form the ratio of valid complete routes to all complete routes; do not disclose 2/5."
+    },
+    {
+      "id": "routes-0068",
+      "question": "COMP-7BA9FB3D",
+      "family": "routeProbability",
+      "route": "direct-route-count",
+      "stage": "target",
+      "prompt": "避开P的完整路线占全部路线的概率是多少？",
+      "actualAcceptedPrerequisites": {
+        "sampling-rule": "完整路线等可能",
+        "all-routes": 20,
+        "ways-0-0": 1,
+        "ways-1-0": 1,
+        "ways-2-0": 1,
+        "ways-3-0": 1,
+        "ways-0-1": 1,
+        "ways-1-1": 2,
+        "ways-2-1": 3,
+        "ways-3-1": 4,
+        "ways-0-2": 1,
+        "ways-1-2": 3,
+        "ways-2-2": 0,
+        "ways-3-2": 4,
+        "ways-0-3": 1,
+        "ways-1-3": 4,
+        "ways-2-3": 4,
+        "ways-3-3": 8
+      },
+      "requestedH2": "Use valid complete routes actually counted at B as numerator and all unrestricted complete routes as denominator; preserve existing exact wrong 5/8 priority; do not disclose 2/5."
+    }
+  ],
+  "excluded": "No final grades or broad family/whole signatures. D1 must not repeat prior or C post-fix tests; C may change only exact failing nodes and preserve grading, record/history and all existing effective H1 and error-specific precedence."
+}
