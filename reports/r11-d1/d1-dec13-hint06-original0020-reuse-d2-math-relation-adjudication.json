@@ -1,0 +1,36 @@
+{
+  "contract": "RC72-CASE-M72-H-HINT-06, original row463; exact 0020",
+  "sharedScope": "N05 recognized/unrecognized and ambiguity example only; not associated with historical F1 10",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "source": "rc73-comparison.zip ledgers/misconceptions-64.csv row21",
+  "currentFormal": "c11e160f8396afa4929d95ed2b7cffb52f90c1bb",
+  "exportedD2Evidence": "8c98ad172458c01eaaf1fe3568f7095122ebada7",
+  "evidencePath": "verification/r11-d2/2026-12-13-v12math04-original-0001-0020-0049-0057-native-recovery.json",
+  "rawProof": {
+    "retainedActualCaption": "十位与个位有序；数字和须被3整除",
+    "note": "Previously captured native viewer after real same-task reload; not labelled new before-hint test",
+    "rawReceiptSHA256": "1d7ab289b8a1d7c9b9c957dd139c05cb473cd24dbd3b43d7c16dd2a755e114e4",
+    "nativeSameFixtureReconstituted": "EXACT_TWO_NATIVE_RECORDS_AND_VISIBLE_CORRECT_STATE_RESTORED",
+    "scope": "V12-MATH-04"
+  },
+  "taskId": "COMP-8B79DF58",
+  "actualWrongFeedback": "这次还没答对。你得到的是 8。把得到的数放回每个数位，检查顺序、是否允许重复和全部数位条件。",
+  "actualHints": [
+    {
+      "stage": "H1",
+      "text": "十位和个位是否有顺序？"
+    },
+    {
+      "stage": "H2",
+      "text": "十位为 1 时，符合全部限制的个位有几个？"
+    }
+  ],
+  "independentMath": {
+    "wrong8OnePlaceAlternatives": "Checking units only gives 4×2=8; independently, checking tens only gives 2×4=8. Input 8 alone cannot uniquely diagnose which place was used.",
+    "necessaryRule": "3 divides tens+ones. Residues mod3 are [1,2,0,0]. There is one 1↔2 pair in each direction and two-by-two zero pairs, total 6. When tens is 1, among 1,2,6,9 only ones digit 2 yields an eligible sum; no full key stated in the hint."
+  },
+  "scopedDecision": "On the exact retained same-version observation the visible H1/H2 plus figure give an actionable next step (test one tens row and apply digit-sum relation). No false diagnosis or key leakage in those statements. Immediate grade feedback alone is generic, not proof of precise error attribution. Figure observed in same-task native retained view; not a new pre-hint timing claim.",
+  "nativeTrialsNew": 0,
+  "wholeContractDelta": 0
+}
