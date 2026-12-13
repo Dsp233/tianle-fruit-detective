@@ -1,0 +1,471 @@
+{
+  "scope": "Exact 0012, 0013, 0019 and 0022 original terminal H2 on dual browsers, no historical repeat",
+  "baseline": "c11e160f8396afa4929d95ed2b7cffb52f90c1bb",
+  "publicSHA": "ab38c4085cda84a49ef574f122d07ddb20cf4121",
+  "results": [
+    {
+      "case": "routes-0012",
+      "familyId": "balanceCancel",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=balanceCancel&configuration=balanceCancel&seed=1&generatorRevision=3",
+      "taskId": "COMP-8EB0A25B",
+      "engine": "chromium",
+      "engineVersion": "153.0.8010.0",
+      "startedUTC": "2026-12-13T02:48:29.450054+00:00",
+      "finishedUTC": "2026-12-13T02:49:22.705290+00:00",
+      "beforeH1": {
+        "task": "COMP-8EB0A25B",
+        "topic": "balanceCancel",
+        "recipe": {
+          "engine": 3,
+          "familyId": "balanceCancel",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "x": 12,
+          "a": 3,
+          "b": 2
+        },
+        "prompt": "天平左边有 4 个相同盒子和 2 克砝码，右边有 3 个同样的盒子和 14 克砝码，天平平衡。每个盒子重多少克？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "extra-boxes"
+        ],
+        "completed": {
+          "decision-1": {
+            "input": "两边同时移去相同盒子",
+            "providedBy": "student",
+            "at": 1797130143524
+          },
+          "extra-boxes": {
+            "input": "1",
+            "providedBy": "student",
+            "at": 1797130143671
+          }
+        },
+        "h1": "留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "移去同样多的盒子后，只多出一个盒子。比较两边留下的砝码：用较重的一边减去较轻的一边，这个重量差正好等于剩下一个盒子的重量。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "移去同样多的盒子后，只多出一个盒子。比较两边留下的砝码：用较重的一边减去较轻的一边，这个重量差正好等于剩下一个盒子的重量。",
+      "noFinalSubmission": true,
+      "runtime": {
+        "parts": {
+          "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6.json": "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6"
+        }
+      },
+      "entrySHA256": "d7463d12028c37bfa0d2a338eca2d33c0a01502929e34d1046997a2b65ef8c64",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0013",
+      "familyId": "tickets",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=tickets&configuration=tickets&seed=1&generatorRevision=3",
+      "taskId": "COMP-1F75801C",
+      "engine": "chromium",
+      "engineVersion": "153.0.8010.0",
+      "startedUTC": "2026-12-13T02:49:22.735512+00:00",
+      "finishedUTC": "2026-12-13T02:50:19.719194+00:00",
+      "beforeH1": {
+        "task": "COMP-1F75801C",
+        "topic": "tickets",
+        "recipe": {
+          "engine": 3,
+          "familyId": "tickets",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "child": 6,
+          "adult": 9,
+          "people": 16,
+          "adults": 6
+        },
+        "prompt": "16 人买票，每人一张。成人票 9 元，儿童票 6 元，共付 114 元。成人有多少人？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "per-change"
+        ],
+        "completed": {
+          "baseline": {
+            "input": "96",
+            "providedBy": "student",
+            "at": 1797130208495
+          },
+          "difference": {
+            "input": "18",
+            "providedBy": "student",
+            "at": 1797130208737
+          },
+          "per-change": {
+            "input": "3",
+            "providedBy": "student",
+            "at": 1797130208836
+          }
+        },
+        "h1": "用差额确定成人票数量。 想想题干中哪条条件能帮助你。",
+        "h2": "用实际总价比全买儿童票多出的那笔钱，除以每换一张成人票增加的钱。每一份差额只对应一张成人票。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "用差额确定成人票数量。 想想题干中哪条条件能帮助你。",
+      "visibleH2": "用实际总价比全买儿童票多出的那笔钱，除以每换一张成人票增加的钱。每一份差额只对应一张成人票。",
+      "noFinalSubmission": true,
+      "runtime": {
+        "parts": {
+          "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6.json": "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6"
+        }
+      },
+      "entrySHA256": "d7463d12028c37bfa0d2a338eca2d33c0a01502929e34d1046997a2b65ef8c64",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0019",
+      "familyId": "lastDigit",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=lastDigit&configuration=lastDigit&seed=1&generatorRevision=3",
+      "taskId": "COMP-1FD56004",
+      "engine": "chromium",
+      "engineVersion": "153.0.8010.0",
+      "startedUTC": "2026-12-13T02:50:19.741621+00:00",
+      "finishedUTC": "2026-12-13T02:51:33.326751+00:00",
+      "beforeH1": {
+        "task": "COMP-1FD56004",
+        "topic": "lastDigit",
+        "recipe": {
+          "engine": 3,
+          "familyId": "lastDigit",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "base": 3,
+          "exponent": 69
+        },
+        "prompt": "3 的 69 次方的个位数字是多少？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "position"
+        ],
+        "completed": {
+          "cycle-size": {
+            "input": "4",
+            "providedBy": "student",
+            "at": 1797130270099
+          },
+          "position": {
+            "input": "1",
+            "providedBy": "student",
+            "at": 1797130270298
+          }
+        },
+        "h1": "该位置对应的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "从底数的一次方开始，逐次乘底数并记下个位，直到循环回到开头。按已确认的循环位置读取对应的个位；位置编号不是答案。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "该位置对应的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "从底数的一次方开始，逐次乘底数并记下个位，直到循环回到开头。按已确认的循环位置读取对应的个位；位置编号不是答案。",
+      "noFinalSubmission": true,
+      "runtime": {
+        "parts": {
+          "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6.json": "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6"
+        }
+      },
+      "entrySHA256": "d7463d12028c37bfa0d2a338eca2d33c0a01502929e34d1046997a2b65ef8c64",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0022",
+      "familyId": "outsideAngle",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=outsideAngle&configuration=outsideAngle&seed=1&generatorRevision=3",
+      "taskId": "COMP-BA0EDF2F",
+      "engine": "chromium",
+      "engineVersion": "153.0.8010.0",
+      "startedUTC": "2026-12-13T02:51:33.338054+00:00",
+      "finishedUTC": "2026-12-13T02:52:47.081813+00:00",
+      "beforeH1": {
+        "task": "COMP-BA0EDF2F",
+        "topic": "outsideAngle",
+        "recipe": {
+          "engine": 3,
+          "familyId": "outsideAngle",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "apex": 54
+        },
+        "prompt": "等腰三角形的顶角是 54°。把一条腰经过底角的顶点向外延长，形成与这个底角相邻的外角。这个外角是多少度？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "base-angle"
+        ],
+        "completed": {
+          "other-sum": {
+            "input": "126",
+            "providedBy": "student",
+            "at": 1797130356387
+          },
+          "base-angle": {
+            "input": "63",
+            "providedBy": "student",
+            "at": 1797130356643
+          }
+        },
+        "h1": "沿外角与内角关系，所求外角是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "这个外角和相邻的底角拼成一个平角。用平角的度数减去这个底角的度数，不是减去两个底角之和。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "沿外角与内角关系，所求外角是多少？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "这个外角和相邻的底角拼成一个平角。用平角的度数减去这个底角的度数，不是减去两个底角之和。",
+      "noFinalSubmission": true,
+      "runtime": {
+        "parts": {
+          "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6.json": "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6"
+        }
+      },
+      "entrySHA256": "d7463d12028c37bfa0d2a338eca2d33c0a01502929e34d1046997a2b65ef8c64",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0012",
+      "familyId": "balanceCancel",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=balanceCancel&configuration=balanceCancel&seed=1&generatorRevision=3",
+      "taskId": "COMP-8EB0A25B",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "startedUTC": "2026-12-13T02:48:29.543058+00:00",
+      "finishedUTC": "2026-12-13T02:49:22.740124+00:00",
+      "beforeH1": {
+        "task": "COMP-8EB0A25B",
+        "topic": "balanceCancel",
+        "recipe": {
+          "engine": 3,
+          "familyId": "balanceCancel",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "x": 12,
+          "a": 3,
+          "b": 2
+        },
+        "prompt": "天平左边有 4 个相同盒子和 2 克砝码，右边有 3 个同样的盒子和 14 克砝码，天平平衡。每个盒子重多少克？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "extra-boxes"
+        ],
+        "completed": {
+          "decision-1": {
+            "input": "两边同时移去相同盒子",
+            "providedBy": "student",
+            "at": 1797130143991
+          },
+          "extra-boxes": {
+            "input": "1",
+            "providedBy": "student",
+            "at": 1797130144364
+          }
+        },
+        "h1": "留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "移去同样多的盒子后，只多出一个盒子。比较两边留下的砝码：用较重的一边减去较轻的一边，这个重量差正好等于剩下一个盒子的重量。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "留下的重量差对应单盒重量，是多少？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "移去同样多的盒子后，只多出一个盒子。比较两边留下的砝码：用较重的一边减去较轻的一边，这个重量差正好等于剩下一个盒子的重量。",
+      "noFinalSubmission": true,
+      "runtime": {
+        "parts": {
+          "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6.json": "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6"
+        }
+      },
+      "entrySHA256": "d7463d12028c37bfa0d2a338eca2d33c0a01502929e34d1046997a2b65ef8c64",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0013",
+      "familyId": "tickets",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=tickets&configuration=tickets&seed=1&generatorRevision=3",
+      "taskId": "COMP-1F75801C",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "startedUTC": "2026-12-13T02:49:22.753084+00:00",
+      "finishedUTC": "2026-12-13T02:50:19.704486+00:00",
+      "beforeH1": {
+        "task": "COMP-1F75801C",
+        "topic": "tickets",
+        "recipe": {
+          "engine": 3,
+          "familyId": "tickets",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "child": 6,
+          "adult": 9,
+          "people": 16,
+          "adults": 6
+        },
+        "prompt": "16 人买票，每人一张。成人票 9 元，儿童票 6 元，共付 114 元。成人有多少人？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "per-change"
+        ],
+        "completed": {
+          "baseline": {
+            "input": "96",
+            "providedBy": "student",
+            "at": 1797130208156
+          },
+          "difference": {
+            "input": "18",
+            "providedBy": "student",
+            "at": 1797130208600
+          },
+          "per-change": {
+            "input": "3",
+            "providedBy": "student",
+            "at": 1797130208997
+          }
+        },
+        "h1": "用差额确定成人票数量。 想想题干中哪条条件能帮助你。",
+        "h2": "用实际总价比全买儿童票多出的那笔钱，除以每换一张成人票增加的钱。每一份差额只对应一张成人票。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "用差额确定成人票数量。 想想题干中哪条条件能帮助你。",
+      "visibleH2": "用实际总价比全买儿童票多出的那笔钱，除以每换一张成人票增加的钱。每一份差额只对应一张成人票。",
+      "noFinalSubmission": true,
+      "runtime": {
+        "parts": {
+          "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6.json": "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6"
+        }
+      },
+      "entrySHA256": "d7463d12028c37bfa0d2a338eca2d33c0a01502929e34d1046997a2b65ef8c64",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0019",
+      "familyId": "lastDigit",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=lastDigit&configuration=lastDigit&seed=1&generatorRevision=3",
+      "taskId": "COMP-1FD56004",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "startedUTC": "2026-12-13T02:50:19.735071+00:00",
+      "finishedUTC": "2026-12-13T02:51:33.246602+00:00",
+      "beforeH1": {
+        "task": "COMP-1FD56004",
+        "topic": "lastDigit",
+        "recipe": {
+          "engine": 3,
+          "familyId": "lastDigit",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "base": 3,
+          "exponent": 69
+        },
+        "prompt": "3 的 69 次方的个位数字是多少？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "position"
+        ],
+        "completed": {
+          "cycle-size": {
+            "input": "4",
+            "providedBy": "student",
+            "at": 1797130269940
+          },
+          "position": {
+            "input": "1",
+            "providedBy": "student",
+            "at": 1797130270344
+          }
+        },
+        "h1": "该位置对应的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "从底数的一次方开始，逐次乘底数并记下个位，直到循环回到开头。按已确认的循环位置读取对应的个位；位置编号不是答案。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "该位置对应的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "从底数的一次方开始，逐次乘底数并记下个位，直到循环回到开头。按已确认的循环位置读取对应的个位；位置编号不是答案。",
+      "noFinalSubmission": true,
+      "runtime": {
+        "parts": {
+          "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6.json": "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6"
+        }
+      },
+      "entrySHA256": "d7463d12028c37bfa0d2a338eca2d33c0a01502929e34d1046997a2b65ef8c64",
+      "pageErrors": []
+    },
+    {
+      "case": "routes-0022",
+      "familyId": "outsideAngle",
+      "exactRoute": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=outsideAngle&configuration=outsideAngle&seed=1&generatorRevision=3",
+      "taskId": "COMP-BA0EDF2F",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "startedUTC": "2026-12-13T02:51:33.252296+00:00",
+      "finishedUTC": "2026-12-13T02:52:47.101094+00:00",
+      "beforeH1": {
+        "task": "COMP-BA0EDF2F",
+        "topic": "outsideAngle",
+        "recipe": {
+          "engine": 3,
+          "familyId": "outsideAngle",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "math": {
+          "apex": 54
+        },
+        "prompt": "等腰三角形的顶角是 54°。把一条腰经过底角的顶点向外延长，形成与这个底角相邻的外角。这个外角是多少度？",
+        "route": "family-quantities",
+        "stage": "target",
+        "prerequisites": [
+          "base-angle"
+        ],
+        "completed": {
+          "other-sum": {
+            "input": "126",
+            "providedBy": "student",
+            "at": 1797130356263
+          },
+          "base-angle": {
+            "input": "63",
+            "providedBy": "student",
+            "at": 1797130356628
+          }
+        },
+        "h1": "沿外角与内角关系，所求外角是多少？ 想想题干中哪条条件能帮助你。",
+        "h2": "这个外角和相邻的底角拼成一个平角。用平角的度数减去这个底角的度数，不是减去两个底角之和。",
+        "hintVisible": null,
+        "finalAttempts": 0
+      },
+      "visibleH1": "沿外角与内角关系，所求外角是多少？ 想想题干中哪条条件能帮助你。",
+      "visibleH2": "这个外角和相邻的底角拼成一个平角。用平角的度数减去这个底角的度数，不是减去两个底角之和。",
+      "noFinalSubmission": true,
+      "runtime": {
+        "parts": {
+          "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6.json": "fa14868e48ef5639d2e7a87fdc48707a810fc371692d64170581927e45ddb1d6"
+        }
+      },
+      "entrySHA256": "d7463d12028c37bfa0d2a338eca2d33c0a01502929e34d1046997a2b65ef8c64",
+      "pageErrors": []
+    }
+  ],
+  "elapsedSeconds": 258.26,
+  "result": "PASS_8_OF_8"
+}
