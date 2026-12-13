@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "formal": "e63a96b3699307e2bb808277429a03ab16020007",
+  "entrySHA256": "bb37a1368cf4701c957e751e675c824d2933ea337a9cd9715c236c3516106d5f",
+  "runtime": [
+    "2026-12-13T02:55:27.650435+00:00",
+    "2026-12-13T02:56:02.606837+00:00"
+  ],
+  "markers": [
+    {
+      "mode": "release",
+      "sourceSha": "e63a96b3699307e2bb808277429a03ab16020007"
+    },
+    {
+      "mode": "release",
+      "sourceSha": "e63a96b3699307e2bb808277429a03ab16020007"
+    }
+  ],
+  "markerCoherent": true,
+  "engine": "chromium",
+  "browserVersion": "153.0.8010.0",
+  "pageErrors": [],
+  "requestFailures": [],
+  "exactTask": "T-C03-04-1",
+  "prompt": "三人排队，甲乙必须相邻但先后不限，摆卡列全。",
+  "scopeChange": [
+    "本题改变：固定首位改指定二人相邻；需核块内两种顺序。"
+  ],
+  "witnesses": [
+    "甲 → 乙 → 丙",
+    "乙 → 甲 → 丙",
+    "丙 → 甲 → 乙",
+    "丙 → 乙 → 甲"
+  ],
+  "counter": [
+    "我的不同结果总数 4"
+  ],
+  "visibleGrade": [
+    "答对了！甲乙作为相邻块，两种内部顺序与丙左右位置共4个队列。"
+  ],
+  "actualStageTaskHistoryBefore": {
+    "submissions": 0,
+    "legacyExposure": false,
+    "modelViewed": false,
+    "hintEvents": [],
+    "displayOrders": {},
+    "firstPrediction": null,
+    "motionPrediction": null,
+    "viewedAt": 1797130551367
+  },
+  "actualStageTaskHistoryAfter": {
+    "submissions": 1,
+    "legacyExposure": false,
+    "modelViewed": false,
+    "hintEvents": [],
+    "displayOrders": {},
+    "firstPrediction": null,
+    "motionPrediction": null,
+    "viewedAt": 1797130551367
+  },
+  "rawSHA256": "a6842ccefe4858ba47a74d844678c818e181fafbc0295cfd01964221eb831310",
+  "afterGradeObserverBoundary": "AssertionError(('learn', {'code': 'C03.04'}, 0))",
+  "screens": [
+    "c0304-actual-graded-transfer-chromium.png"
+  ],
+  "independentOracle": "Four orders use adjacent AB with A/B internal order two, and third child on either side two, thus 2×2. Learner recorded each separately via the normal UI.",
+  "outcome": "Exact transfer grading assertion passed on one actual first submit (not a live 24-hour check or complete six-stage behavior). Fixture T-C03-04-1 differs from practice task O-C03-04-1. Initial generic locator retained a prior observer with zero submissions. The later navigation selector didn't match separate post-grade UI (not treated as failing grade or an independent-stage test). No retry of already-passed transfer grading.",
+  "namedOriginals": [
+    "R09",
+    "V12-MATH-10"
+  ],
+  "inheritedSameConceptPracticeReceipt": "98cbdb2bc691847afee61cd7e5963b541822b111",
+  "wholeContractDelta": 0
+}
