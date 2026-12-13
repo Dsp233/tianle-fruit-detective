@@ -1,0 +1,119 @@
+{
+  "schema": "amc8-r11-original-hint10-native-evidence-v1",
+  "originalContract": "RC72-CASE-M72-H-HINT-10",
+  "physicalRow": 469,
+  "proofSource": "Archive run 47010482015 exact original recipe and route definitions, raw projection SHA256 d75aab9c6e713a96c129ef2384ef76f134e2634ce8a291e54da8d2d856252a7b",
+  "model": "GPT-6.2 Sol",
+  "reasoningEffort": "max",
+  "liveFormal": "f4f664dd09e09c7cfc5e4054e58427eee222277d",
+  "markerStableBeforeAfter": true,
+  "qaEntryGitSHA256": "ee1bc5b0c121af4d6b9c33240312cf1c4818f78f567cf0902b8f47a8aaaaeb7d",
+  "trialMaxLaneSeconds": 62.62,
+  "qaFamily": {
+    "id": "COMP-0C71AABB",
+    "recipe": {
+      "familyId": "gridDetour",
+      "configuration": "gridDetour",
+      "seed": 1,
+      "generatorRevision": 3
+    },
+    "bindings": {
+      "right": 3,
+      "up": 3,
+      "forbiddenP": {
+        "rightFromA": 2,
+        "upFromA": 2
+      }
+    },
+    "entry": "approved normal QA recipe using distinct isolated actual Chromium 153.0.8010.0 and WebKit 26.0; ordinary controls only"
+  },
+  "caseFindings": [
+    {
+      "routeCaseId": "routes-0032",
+      "route": "subtract-through",
+      "stage": "target",
+      "exactOutcome": "generic H1+H2, no incremental instruction before answer",
+      "learnerAcceptedBefore": [
+        [
+          "all-routes",
+          "20"
+        ],
+        [
+          "to-P",
+          "6"
+        ],
+        [
+          "from-P",
+          "2"
+        ],
+        [
+          "through-P",
+          "12"
+        ]
+      ],
+      "fixScope": "State total valid paths = unrestricted total minus the complete paths through P once. Do not restate either earlier partial segment as the count to exclude; no numeric final."
+    },
+    {
+      "routeCaseId": "routes-0033",
+      "route": "direct-grid",
+      "stage": "cell-3-2",
+      "exactOutcome": "generic H2 repeats no use of exact neighboring zero",
+      "learnerAcceptedBefore": [
+        [
+          "cell-0-0",
+          "1"
+        ],
+        [
+          "cell-1-0",
+          "1"
+        ],
+        [
+          "cell-2-0",
+          "1"
+        ],
+        [
+          "cell-3-0",
+          "1"
+        ],
+        [
+          "cell-0-1",
+          "1"
+        ],
+        [
+          "cell-1-1",
+          "2"
+        ],
+        [
+          "cell-2-1",
+          "3"
+        ],
+        [
+          "cell-3-1",
+          "4"
+        ],
+        [
+          "cell-0-2",
+          "1"
+        ],
+        [
+          "cell-1-2",
+          "3"
+        ],
+        [
+          "cell-2-2",
+          "0"
+        ]
+      ],
+      "fixScope": "Name prohibited left predecessor P=(2,2), zero; retain actual below predecessor (3,1). No current cell or final number."
+    }
+  ],
+  "actualScope": "4/4 observed negatives across the two original scoped nodes. Only input to true prerequisites; no target/final submissions or grade; both H1/H2 visible in correct order. The earlier N05 all-routes text fallback was not re-tested.",
+  "artifact": {
+    "libraryFileId": "libfile_38ff157bcf948191b2e867f67721e596",
+    "zipSHA256": "b194e772add7df00a39d1d88ad44c8e1617f91f01a6255aa4a34430e7cdcecb2",
+    "rawJsonSHA256": "e7bf528cabe38936a47d9f9ec77fcd9c7c56cd92fe03c91b6bc62e95f9e164a3",
+    "paths": "one full native JSON and four screenshots, 17 captured fetched assets per flow"
+  },
+  "disposition": "handed directly to C for later compatible package after #374; no direct edits by D1",
+  "wholeContractDelta": 0
+}
