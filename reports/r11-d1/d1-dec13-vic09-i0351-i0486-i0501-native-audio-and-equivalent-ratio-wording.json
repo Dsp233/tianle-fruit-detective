@@ -1,0 +1,60 @@
+{
+  "scope": "VIC09 distinct original I0351, I0486, I0501 actual native variant-only prompt+H1/H2 software speech; I0301 stopped before any speech and excluded.",
+  "model": {
+    "id": "gpt-6.2-sol",
+    "effort": "max"
+  },
+  "formal": {
+    "entrySHA256": "9d7b62e3baa1651a24c46f9430b04588877b6e7fef014fd27347b903bdd2191d",
+    "before": "45ff36a869003a86f5e5796201b6e486cf809e1b",
+    "after": "234930a7412227606e359b475453d3294eece5ee",
+    "markerNote": "Intervening #389 registry-only; all eight observed entry responses match same exact QA bytes, six completed speech cases. No stable marker assertion."
+  },
+  "observed": {
+    "caseBrowserPairs": 6,
+    "exactNewZhCNPayloads": 18,
+    "nativeWebKitStartAndEnd": 9,
+    "chromiumNoLocalVoicesAndVisibleFallback": 9,
+    "wrongOrFinalSubmission": 0,
+    "noAcousticListeningClaim": true
+  },
+  "covered": [
+    {
+      "case": "M72-I0351",
+      "fixture": "COMP-FFCA4854",
+      "scope": "no river current, use same speed for both original distances and add times",
+      "verdict": "Same displayed native prompt/H1/H2 and teaching scope correct"
+    },
+    {
+      "case": "M72-I0486",
+      "fixture": "COMP-393F7F01",
+      "scope": "rejoin semicircles, two straight diameter edges become internal, both arcs full perimeter",
+      "verdict": "Same displayed native prompt/H1/H2 and teaching scope correct; π=3 spoken as π等于3"
+    },
+    {
+      "case": "M72-I0501",
+      "fixture": "COMP-F570B4BE",
+      "exactRecipe": {
+        "familyId": "parallelTriangle",
+        "configuration": "parallelTriangle",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "fromMainVisible": "小三角形的边长是原来对应边的 2/4。原面积 112，下方梯形的面积是多少？",
+      "actualVisibleSpeech": "若线段改为对应边长度的一半，下方梯形占原面积的几分之几？",
+      "actualH1": "小三角形的对应边现在为原来的一半。题目问的是小三角形还是剩余梯形？",
+      "actualH2": "先用对应边倍率建立小三角形面积与原面积的比例，再从完整原面积中扣除相应部分。",
+      "verdict": "Both native speech calls faithfully mirror displayed wording. Pedagogical translation of original condition is misleading: 2/4=1/2, so the ratio is unchanged; only quantity requested shifts from absolute area to fraction. Domain math and geometry are not incorrect.",
+      "repairBound": "Exact variant prompt and H1 wording in the existing source, same visible/voice mapping; preserve learner ID/revision, geometry, chart, original stem/stages, actual H2, grading and answer. Suggested prompt: 小三角形的对应边仍是原来的一半。现在改求下方梯形占原三角形面积的几分之几。 H1 help treats ratio as unchanged and targets which region to keep. No numeric answer.",
+      "ui": "competitionIndependentVariation; competitionReadExtension reads native prompt; [data-action=competitionHint][data-scope=variation:condition-transfer]; competitionReadHint in same scope data-index=0; competitionHintMore then same index=1.",
+      "archivedGeometry": "16607175407d1af1967f0fef4a678199f2b3ec29:tools/r11-product/d1-dec06-var04-shard2-final-22-variant-rows.json"
+    }
+  ],
+  "raw": {
+    "id": "libfile_25d579f2250081919a4f68803fa89a6c",
+    "zipSHA256": "b46d0f09dd881f093d7c993733628576fa39b4e236998a5166ed4a8bd9dbb2e7",
+    "bytes": 617034,
+    "nativeRawSHA256": "34f183a91eeacab68652d0725eb6af71f43a00b76470aea9a61841ae9f673d1d"
+  },
+  "wholeContractDelta": 0
+}
