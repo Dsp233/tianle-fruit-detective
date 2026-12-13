@@ -1,0 +1,59 @@
+{
+  "scope": "Original ordinary N04.05 guided positive-exponent last digit R09/V12-MATH-10. Actual multiplication and removal of tens, proof of shortest cycle, exact fifth real position and both rationale outcomes. No independent grade or same demo replay.",
+  "wholeContractDelta": 0,
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "official": {
+    "beforeAfter": "1a9c3efe73f4dab635a826d884f37c2662346a60",
+    "normalEngine": "Chromium 153.0.8010.0",
+    "normalEntrySHA256": "dad01d4153600268482bbda22ea22cd27b941a2189e046c9a21d7e3fb57ef4b4"
+  },
+  "target": {
+    "id": "O-N04-05-1",
+    "v": 37,
+    "factor": 2,
+    "period": 4,
+    "power": 5,
+    "actualColdGenerationCount": 0,
+    "actualColdReason": "为什么2⁵的末位回到2？",
+    "coldTargetAlreadyGiven": true,
+    "actualGuided": "index.html#math→知识→N04→N04.05→练：自己动手",
+    "nativeControls": "cycleMultiply,cycleUnits,cycleCommit each repeated five times, then cyclePeriod value4, cycleMake, cycleAdvance five times, cycleChoice value1."
+  },
+  "native": {
+    "actualDigits": [
+      2,
+      4,
+      8,
+      6,
+      2
+    ],
+    "actualOneBasedFifth": "after 1 full+1 residual, circle current digit2 at the first ring position",
+    "wrong": {
+      "reasonIndex": 2,
+      "reason": "看到两种个位就说明周期2",
+      "sameBoard": true,
+      "actualRecord": "1797142717300-x9o1sxsph3o-1",
+      "grade": "incorrect",
+      "feedback": "这张依据卡不能说明你的做法，再看一遍题目。"
+    },
+    "correct": {
+      "reasonIndex": 0,
+      "reason": "末位周期4，第5项是下一轮第1位",
+      "sameBoard": true,
+      "actualRecord": "1797142717300-x9o1sxsph3o-2",
+      "grade": "correct",
+      "feedback": "答对了！末位2、4、8、6、2，最短周期4；第5项回到周期第1位，末位2。"
+    }
+  },
+  "recommendedExactOnly": {
+    "reasonStem": "怎样用找到的最短周期定位第5项的末位？",
+    "targetedWrong2Cue": "前两个末位不同并不能证明以后每两项就重复。继续生成，直到首项再次出现，先核对完整一轮怎么排，再去找题目问的那一项。",
+    "boundary": "Preserve grade/choices/IDs and correct reveal semantics; only stem/narration before actual operations and wrong-period reasoning after the correct board. Does not touch O-N04-03-1 or authored other cycles. No current publication claim."
+  },
+  "raw": {
+    "Library": "libfile_fa663bcd8f808191843858fc09242fde",
+    "zipSHA256": "ab9682939122ba56eb9407be29e91c25692a2947e1f9c01dca261ef21299c389",
+    "actualJSON_SHA256": "41c65867287b8ca88572783d8cfbccbf50152023c61478245b56e47df669f316"
+  }
+}
