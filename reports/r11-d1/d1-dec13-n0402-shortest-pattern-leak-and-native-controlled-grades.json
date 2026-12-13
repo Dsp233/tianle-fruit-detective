@@ -1,0 +1,948 @@
+{
+  "file": "AMC8_R11_D1_20261213_N0402_Native_Shortest_Period_Reason_Cue_Raw.zip",
+  "rawZipSHA256": "3033958890ca05daed17bfa52678659e2f63d6908bf198ccc04ed9072946d012",
+  "files": {
+    "d1-20261213-n0402-native-shortest-cycle-demo-and-real-cold-original.json": "b43894444982c6196578bb9f90699ec63469573ab622ff7c837a79fae82b7181",
+    "d1-20261213-n0402-original-native-shortest-three-vs-repeat-six-and-reason.json": "32e81321350297635a215fdbc95684504c375438a41019cd7e64313c92909595",
+    "n0402_original_shortest_period_demo_and_cold_guided.py": "499e254ea10247a3075ad7f7b19effa9e69a70487a10d2301118585af8f23881",
+    "n0402_native_true_pattern_contrast_longer_same_series.py": "0d73c178b9bef755fac80236b1bbf99a1ed261621ec5bf6721320bee49392870"
+  },
+  "lane": "D1 genuine GPT-6.2 Sol Max native",
+  "originalScope": "Exact original N04.02 period length within R09/V12-MATH-10, not a whole signoff. Two normal wheels have independent product bytes and only authentic UI actions.",
+  "wholeContractDelta": 0,
+  "D_source": {
+    "wire": "e9ffc5958a0558315bda85885ea547dddaba209b9c22a9791e26ef6bc3ad95f4",
+    "markers": [
+      {
+        "mode": "release",
+        "sourceSha": "6884b303a374e364fd32111d205c5ee331e93759"
+      },
+      null
+    ],
+    "physicalFrames": {
+      "id": "D-N04-02-1",
+      "skill": "N04.02",
+      "mode": "patternLab",
+      "kind": "period",
+      "prompt": "观察重复图案，圈出能从头生成整个图案的最短一组，再续接。",
+      "unit": null,
+      "interval": null,
+      "start": null,
+      "multiplier": null,
+      "add": null,
+      "remove": null,
+      "contentVersion": 80
+    },
+    "finalNative": "- main:\n  - paragraph: 学 · 另一道例子\n  - heading \"周期长度\" [level=1]\n  - button \"← 返回\"\n  - article:\n    - heading \"观察重复图案，圈出能从头生成整个图案的最短一组，再续接。\" [level=2]\n    - button \"← 上一步\"\n    - button \"下一步 →\" [disabled]\n    - button \"▶ 连续看\" [disabled]\n    - button \"↩ 回放\"\n    - text: 第2/2步\n    - heading \"周期长度 · 原串\" [level=3]\n    - text: ● ■ ▲ ◆ ■ ● ■ ▲ ◆ ■ ● ■ ▲ ◆ ■\n    - paragraph: 圈开头几格做重复块：\n    - button \"1格\" [disabled]\n    - button \"2格\" [disabled]\n    - button \"3格\" [disabled]\n    - button \"4格\" [disabled]\n    - button \"5格\" [disabled] [pressed]\n    - button \"6格\" [disabled]\n    - button \"7格\" [disabled]\n    - button \"8格\" [disabled]\n    - button \"9格\" [disabled]\n    - button \"10格\" [disabled]\n    - button \"用这块重复\" [disabled]\n    - button \"↩ 撤回\" [disabled]\n    - paragraph: 圈出的块：\n    - text: ● ■ ▲ ◆ ■\n    - paragraph: 复制出的整串：\n    - text: ● ■ ▲ ◆ ■ ● ■ ▲ ◆ ■ ● ■ ▲ ◆ ■\n    - status: 最短周期是●、■、▲、◆、■，周期长5；只圈一部分不能生成整串。\n    - button \"🔊 听例题\"\n    - button \"🔊 听这一步\"\n    - button \"🔊 听当前状态\"\n    - button \"轮到我动手 →\"\n    - status\n  - complementary:\n    - group: 家长说明",
+    "math": "Period five verified by visible native first block and rebuilding all 15 things. Anyone could read “只圈一部分不能生成整串” as any proper prefix, contradicting actual five-element prefix. Optional exact display clarification only: 比这一块更短的开头块不能从头重复生成整串。 No reason to edit the math or general renderer."
+  },
+  "O_source": {
+    "wire": "b435f7474579182d9516367445577beae976f4decfba03038fcab023bca0b78f",
+    "markers": [
+      {
+        "mode": "release",
+        "sourceSha": "8e0f6d57be9a581876793be165680e167365b447"
+      },
+      null
+    ],
+    "cold": {
+      "task": {
+        "id": "O-N04-02-1",
+        "v": 37,
+        "mode": "patternLab",
+        "kind": "period",
+        "pattern": null,
+        "unit": null,
+        "prompt": "彩带红蓝蓝反复排列。圈出最短的一组，并实际重复这组验证整串。"
+      },
+      "screenEssential": [
+        "- heading \"三格彩带 · 原串\" [level=3]",
+        "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+        "- paragraph: 为什么周期是3？",
+        "- button \"三格能生成全串，1或2格不能\""
+      ],
+      "controls": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false
+        ],
+        [
+          "1格",
+          {
+            "action": "patternLength",
+            "value": "1"
+          },
+          false
+        ],
+        [
+          "2格",
+          {
+            "action": "patternLength",
+            "value": "2"
+          },
+          false
+        ],
+        [
+          "3格",
+          {
+            "action": "patternLength",
+            "value": "3"
+          },
+          false
+        ],
+        [
+          "4格",
+          {
+            "action": "patternLength",
+            "value": "4"
+          },
+          false
+        ],
+        [
+          "5格",
+          {
+            "action": "patternLength",
+            "value": "5"
+          },
+          false
+        ],
+        [
+          "6格",
+          {
+            "action": "patternLength",
+            "value": "6"
+          },
+          false
+        ],
+        [
+          "用这块重复",
+          {
+            "action": "patternCopy"
+          },
+          true
+        ],
+        [
+          "🔊 听理由题",
+          {
+            "action": "speakReasonPrompt"
+          },
+          false
+        ],
+        [
+          "只看首尾是否同色",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-02-1:v37:reason:2"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "2"
+          },
+          false
+        ],
+        [
+          "三格能生成全串，1或2格不能",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-02-1:v37:reason:0"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "0"
+          },
+          false
+        ],
+        [
+          "因为有两种颜色所以一定是2",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-02-1:v37:reason:1"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "1"
+          },
+          false
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false
+        ]
+      ]
+    },
+    "twoSameNativeSeries": {
+      "six": {
+        "task": {
+          "id": "O-N04-02-1",
+          "v": 37,
+          "mode": "patternLab",
+          "kind": "period",
+          "pattern": null,
+          "unit": null,
+          "prompt": "彩带红蓝蓝反复排列。圈出最短的一组，并实际重复这组验证整串。"
+        },
+        "screenEssential": [
+          "- heading \"三格彩带 · 原串\" [level=3]",
+          "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+          "- button \"6格\" [pressed]",
+          "- text: 红 蓝 蓝 红 蓝 蓝",
+          "- paragraph: 复制出的整串：",
+          "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+          "- paragraph: 为什么周期是3？",
+          "- button \"三格能生成全串，1或2格不能\""
+        ],
+        "controls": [
+          [
+            "检查操作与理由 ✓",
+            {
+              "action": "check"
+            },
+            false
+          ],
+          [
+            "1格",
+            {
+              "action": "patternLength",
+              "value": "1"
+            },
+            false
+          ],
+          [
+            "2格",
+            {
+              "action": "patternLength",
+              "value": "2"
+            },
+            false
+          ],
+          [
+            "3格",
+            {
+              "action": "patternLength",
+              "value": "3"
+            },
+            false
+          ],
+          [
+            "4格",
+            {
+              "action": "patternLength",
+              "value": "4"
+            },
+            false
+          ],
+          [
+            "5格",
+            {
+              "action": "patternLength",
+              "value": "5"
+            },
+            false
+          ],
+          [
+            "6格",
+            {
+              "action": "patternLength",
+              "value": "6"
+            },
+            false
+          ],
+          [
+            "用这块重复",
+            {
+              "action": "patternCopy"
+            },
+            false
+          ],
+          [
+            "🔊 听理由题",
+            {
+              "action": "speakReasonPrompt"
+            },
+            false
+          ],
+          [
+            "只看首尾是否同色",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-N04-02-1:v37:reason:2"
+            },
+            false
+          ],
+          [
+            "🔊",
+            {
+              "action": "speakReasonCard",
+              "index": "2"
+            },
+            false
+          ],
+          [
+            "三格能生成全串，1或2格不能",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-N04-02-1:v37:reason:0"
+            },
+            false
+          ],
+          [
+            "🔊",
+            {
+              "action": "speakReasonCard",
+              "index": "0"
+            },
+            false
+          ],
+          [
+            "因为有两种颜色所以一定是2",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-N04-02-1:v37:reason:1"
+            },
+            false
+          ],
+          [
+            "🔊",
+            {
+              "action": "speakReasonCard",
+              "index": "1"
+            },
+            false
+          ],
+          [
+            "检查答案 ✓",
+            {
+              "action": "check"
+            },
+            false
+          ]
+        ]
+      },
+      "three": {
+        "task": {
+          "id": "O-N04-02-1",
+          "v": 37,
+          "mode": "patternLab",
+          "kind": "period",
+          "pattern": null,
+          "unit": null,
+          "prompt": "彩带红蓝蓝反复排列。圈出最短的一组，并实际重复这组验证整串。"
+        },
+        "screenEssential": [
+          "- heading \"三格彩带 · 原串\" [level=3]",
+          "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+          "- button \"3格\" [pressed]",
+          "- text: 红 蓝 蓝",
+          "- paragraph: 复制出的整串：",
+          "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+          "- paragraph: 为什么周期是3？",
+          "- button \"三格能生成全串，1或2格不能\" [pressed]"
+        ],
+        "controls": [
+          [
+            "检查操作与理由 ✓",
+            {
+              "action": "check"
+            },
+            false
+          ],
+          [
+            "1格",
+            {
+              "action": "patternLength",
+              "value": "1"
+            },
+            false
+          ],
+          [
+            "2格",
+            {
+              "action": "patternLength",
+              "value": "2"
+            },
+            false
+          ],
+          [
+            "3格",
+            {
+              "action": "patternLength",
+              "value": "3"
+            },
+            false
+          ],
+          [
+            "4格",
+            {
+              "action": "patternLength",
+              "value": "4"
+            },
+            false
+          ],
+          [
+            "5格",
+            {
+              "action": "patternLength",
+              "value": "5"
+            },
+            false
+          ],
+          [
+            "6格",
+            {
+              "action": "patternLength",
+              "value": "6"
+            },
+            false
+          ],
+          [
+            "用这块重复",
+            {
+              "action": "patternCopy"
+            },
+            false
+          ],
+          [
+            "🔊 听理由题",
+            {
+              "action": "speakReasonPrompt"
+            },
+            false
+          ],
+          [
+            "只看首尾是否同色",
+            {
+              "action": "reason",
+              "index": "2",
+              "optionId": "O-N04-02-1:v37:reason:2"
+            },
+            false
+          ],
+          [
+            "🔊",
+            {
+              "action": "speakReasonCard",
+              "index": "2"
+            },
+            false
+          ],
+          [
+            "三格能生成全串，1或2格不能",
+            {
+              "action": "reason",
+              "index": "0",
+              "optionId": "O-N04-02-1:v37:reason:0"
+            },
+            false
+          ],
+          [
+            "🔊",
+            {
+              "action": "speakReasonCard",
+              "index": "0"
+            },
+            false
+          ],
+          [
+            "因为有两种颜色所以一定是2",
+            {
+              "action": "reason",
+              "index": "1",
+              "optionId": "O-N04-02-1:v37:reason:1"
+            },
+            false
+          ],
+          [
+            "🔊",
+            {
+              "action": "speakReasonCard",
+              "index": "1"
+            },
+            false
+          ],
+          [
+            "检查答案 ✓",
+            {
+              "action": "check"
+            },
+            false
+          ]
+        ]
+      }
+    },
+    "gradeSequence": [
+      "incorrect",
+      "incorrect",
+      "correct"
+    ],
+    "wrongSix": {
+      "task": {
+        "id": "O-N04-02-1",
+        "v": 37,
+        "mode": "patternLab",
+        "kind": "period",
+        "pattern": null,
+        "unit": null,
+        "prompt": "彩带红蓝蓝反复排列。圈出最短的一组，并实际重复这组验证整串。"
+      },
+      "screenEssential": [
+        "- heading \"三格彩带 · 原串\" [level=3]",
+        "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+        "- button \"6格\" [pressed]",
+        "- text: 红 蓝 蓝 红 蓝 蓝",
+        "- paragraph: 复制出的整串：",
+        "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+        "- paragraph: 为什么周期是3？",
+        "- button \"三格能生成全串，1或2格不能\" [pressed]",
+        "- status: 先用同一个规则实际生成或涂出整个模型；短周期要排除更短的重复块。"
+      ],
+      "controls": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false
+        ],
+        [
+          "1格",
+          {
+            "action": "patternLength",
+            "value": "1"
+          },
+          false
+        ],
+        [
+          "2格",
+          {
+            "action": "patternLength",
+            "value": "2"
+          },
+          false
+        ],
+        [
+          "3格",
+          {
+            "action": "patternLength",
+            "value": "3"
+          },
+          false
+        ],
+        [
+          "4格",
+          {
+            "action": "patternLength",
+            "value": "4"
+          },
+          false
+        ],
+        [
+          "5格",
+          {
+            "action": "patternLength",
+            "value": "5"
+          },
+          false
+        ],
+        [
+          "6格",
+          {
+            "action": "patternLength",
+            "value": "6"
+          },
+          false
+        ],
+        [
+          "用这块重复",
+          {
+            "action": "patternCopy"
+          },
+          false
+        ],
+        [
+          "🔊 听理由题",
+          {
+            "action": "speakReasonPrompt"
+          },
+          false
+        ],
+        [
+          "只看首尾是否同色",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-02-1:v37:reason:2"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "2"
+          },
+          false
+        ],
+        [
+          "三格能生成全串，1或2格不能",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-02-1:v37:reason:0"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "0"
+          },
+          false
+        ],
+        [
+          "因为有两种颜色所以一定是2",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-02-1:v37:reason:1"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "1"
+          },
+          false
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false
+        ]
+      ]
+    },
+    "wrongCountColorsOnly": {
+      "task": {
+        "id": "O-N04-02-1",
+        "v": 37,
+        "mode": "patternLab",
+        "kind": "period",
+        "pattern": null,
+        "unit": null,
+        "prompt": "彩带红蓝蓝反复排列。圈出最短的一组，并实际重复这组验证整串。"
+      },
+      "screenEssential": [
+        "- heading \"三格彩带 · 原串\" [level=3]",
+        "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+        "- button \"3格\" [pressed]",
+        "- text: 红 蓝 蓝",
+        "- paragraph: 复制出的整串：",
+        "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+        "- paragraph: 为什么周期是3？",
+        "- button \"三格能生成全串，1或2格不能\"",
+        "- status: 这张依据卡不能说明你的做法，再看一遍题目。"
+      ],
+      "controls": [
+        [
+          "检查操作与理由 ✓",
+          {
+            "action": "check"
+          },
+          false
+        ],
+        [
+          "1格",
+          {
+            "action": "patternLength",
+            "value": "1"
+          },
+          false
+        ],
+        [
+          "2格",
+          {
+            "action": "patternLength",
+            "value": "2"
+          },
+          false
+        ],
+        [
+          "3格",
+          {
+            "action": "patternLength",
+            "value": "3"
+          },
+          false
+        ],
+        [
+          "4格",
+          {
+            "action": "patternLength",
+            "value": "4"
+          },
+          false
+        ],
+        [
+          "5格",
+          {
+            "action": "patternLength",
+            "value": "5"
+          },
+          false
+        ],
+        [
+          "6格",
+          {
+            "action": "patternLength",
+            "value": "6"
+          },
+          false
+        ],
+        [
+          "用这块重复",
+          {
+            "action": "patternCopy"
+          },
+          false
+        ],
+        [
+          "🔊 听理由题",
+          {
+            "action": "speakReasonPrompt"
+          },
+          false
+        ],
+        [
+          "只看首尾是否同色",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-02-1:v37:reason:2"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "2"
+          },
+          false
+        ],
+        [
+          "三格能生成全串，1或2格不能",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-02-1:v37:reason:0"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "0"
+          },
+          false
+        ],
+        [
+          "因为有两种颜色所以一定是2",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-02-1:v37:reason:1"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "1"
+          },
+          false
+        ],
+        [
+          "检查答案 ✓",
+          {
+            "action": "check"
+          },
+          false
+        ]
+      ]
+    },
+    "correct": {
+      "task": {
+        "id": "O-N04-02-1",
+        "v": 37,
+        "mode": "patternLab",
+        "kind": "period",
+        "pattern": null,
+        "unit": null,
+        "prompt": "彩带红蓝蓝反复排列。圈出最短的一组，并实际重复这组验证整串。"
+      },
+      "screenEssential": [
+        "- heading \"三格彩带 · 原串\" [level=3]",
+        "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+        "- button \"3格\" [pressed]",
+        "- text: 红 蓝 蓝",
+        "- paragraph: 复制出的整串：",
+        "- text: 红 蓝 蓝 红 蓝 蓝 红 蓝 蓝",
+        "- paragraph: 为什么周期是3？",
+        "- button \"三格能生成全串，1或2格不能\" [pressed]",
+        "- status: 答对了！最短节是红蓝蓝三格，两格不能生成整串。"
+      ],
+      "controls": [
+        [
+          "1格",
+          {
+            "action": "patternLength",
+            "value": "1"
+          },
+          false
+        ],
+        [
+          "2格",
+          {
+            "action": "patternLength",
+            "value": "2"
+          },
+          false
+        ],
+        [
+          "3格",
+          {
+            "action": "patternLength",
+            "value": "3"
+          },
+          false
+        ],
+        [
+          "4格",
+          {
+            "action": "patternLength",
+            "value": "4"
+          },
+          false
+        ],
+        [
+          "5格",
+          {
+            "action": "patternLength",
+            "value": "5"
+          },
+          false
+        ],
+        [
+          "6格",
+          {
+            "action": "patternLength",
+            "value": "6"
+          },
+          false
+        ],
+        [
+          "用这块重复",
+          {
+            "action": "patternCopy"
+          },
+          false
+        ],
+        [
+          "🔊 听理由题",
+          {
+            "action": "speakReasonPrompt"
+          },
+          false
+        ],
+        [
+          "只看首尾是否同色",
+          {
+            "action": "reason",
+            "index": "2",
+            "optionId": "O-N04-02-1:v37:reason:2"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "2"
+          },
+          false
+        ],
+        [
+          "三格能生成全串，1或2格不能",
+          {
+            "action": "reason",
+            "index": "0",
+            "optionId": "O-N04-02-1:v37:reason:0"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "0"
+          },
+          false
+        ],
+        [
+          "因为有两种颜色所以一定是2",
+          {
+            "action": "reason",
+            "index": "1",
+            "optionId": "O-N04-02-1:v37:reason:1"
+          },
+          false
+        ],
+        [
+          "🔊",
+          {
+            "action": "speakReasonCard",
+            "index": "1"
+          },
+          false
+        ]
+      ]
+    }
+  },
+  "scopedJudgment": "O-v37 before any learner action three separate cold labels reveal length (heading 三格彩带, exact reason question cites 3, correct choice card gives 3 and exclusions); native grading correctly rejects length6 even with same true sequence and includes an actionable shortest-cycle cue, so preserve that. With correct three-length native model plus only wrong number-of-colors rationale (index1), generic explanation offers no distinction; exact reason-specific cue is the only feedback branch to change. Existing same reason option index0 remains required, numerical grading and records stay unchanged.",
+  "recommendations": [
+    "Use “彩带图案 · 原串” on exact O-v37 context; “怎样核对圈出的这块是不是最短的？” and correct same option0 “从头用这个块反复续接，逐格核对整串，再检查更短的块能否办到。” No result digits. Keep real authored fixed prompt and grade.",
+    "Only when wrong O reason index1 on real correct board: 颜色种类不是重复块里位置的个数；把选出的开头块重复，逐格核对，并检查它还能不能更短。 No final count. Leave six-choice already actionable and both grade semantics intact.",
+    "D-v80 teaching clarification only if verified by authoring; correct diagram, selected five and three repetitions unchanged."
+  ],
+  "rawLibrary": "libfile_b6ddc69e30b88191bf102a4bb9510c84"
+}
