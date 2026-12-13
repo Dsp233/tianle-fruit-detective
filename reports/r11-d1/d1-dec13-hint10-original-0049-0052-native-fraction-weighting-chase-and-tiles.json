@@ -1,0 +1,139 @@
+{
+  "schema": "amc8-r11-original-hint10-native-evidence-v1",
+  "originalContract": "RC72-CASE-M72-H-HINT-10",
+  "physicalWorkbookRow": 469,
+  "date": "2026-12-13",
+  "model": "GPT-6.2 Sol",
+  "effort": "max",
+  "scope": "Four new actual original before-wrong terminal cue observations in both engines. Existing after-wrong specialist scope not repeated. Three deficits, and exact current positive sibling retained. Eight observations, no terminal or main submission, no whole signoff.",
+  "live": {
+    "formal": "f3bec3debe2a109451a300321002c145b9e5d051",
+    "markerStableBeforeAfter": true,
+    "qaEntrySHA256": "911f137e33eac66e96b2882cb5385352e296349043256d559587d86fc5d41e03",
+    "actualEngines": [
+      "Chromium 153.0.8010.0",
+      "WebKit 26.0"
+    ],
+    "longestEngineSec": 108.453383
+  },
+  "actualRepairedControl": {
+    "case": "routes-0049",
+    "fixture": "COMP-B23A1596",
+    "family": "natural-fractionWeighted",
+    "configuration": "natural-fractionWeighted",
+    "seed": 1,
+    "generatorRevision": 3,
+    "route": "family-quantities",
+    "node": "target",
+    "accepted": [
+      [
+        "people-parts",
+        "4"
+      ],
+      [
+        "red-total",
+        "3"
+      ],
+      [
+        "blue-total",
+        "24"
+      ]
+    ],
+    "actualVisibleH2": "先核对人数份和每人得分属于同一队：人数较多的是蓝队，蓝队的人数份要乘蓝队每人的得分。把两队各自的小计相加，再用合计人数份均分。",
+    "adjudication": "PASS exact prior valid behavior; no product change, don't give new quality-defect credit or rerun."
+  },
+  "negative": [
+    {
+      "case": "routes-0050",
+      "fixture": "COMP-B23A1596",
+      "family": "natural-fractionWeighted",
+      "configuration": "natural-fractionWeighted",
+      "seed": 1,
+      "generatorRevision": 3,
+      "route": "baseline-difference",
+      "node": "target",
+      "prompt": "在红队基准分上加每份差额，平均分是多少？",
+      "literalMath": "1:3 red:blue, red3 score and blue8 score",
+      "nativeAccepted": [
+        [
+          "score-gap",
+          "5"
+        ],
+        [
+          "extra-total",
+          "15"
+        ],
+        [
+          "people-parts",
+          "4"
+        ],
+        [
+          "extra-average",
+          "15/4"
+        ]
+      ],
+      "needed": "Average increment above originally counting every person at the red score; add once to red baseline, retain exact fraction, no final number."
+    },
+    {
+      "case": "routes-0051",
+      "fixture": "COMP-960705B6",
+      "family": "natural-catch",
+      "configuration": "natural-catch",
+      "seed": 1,
+      "generatorRevision": 3,
+      "route": "lead-gap",
+      "node": "target",
+      "prompt": "从后者出发起，要多久追上？",
+      "literalMath": "leader 2m/min for first 3 min; follower 3m/min starts at same origin",
+      "nativeAccepted": [
+        [
+          "lead",
+          "6"
+        ],
+        [
+          "gap-speed",
+          "1"
+        ]
+      ],
+      "needed": "Divide verified initial distance by verified relative closure rate from follower’s start; not either whole speed, not time including head start, no final number."
+    },
+    {
+      "case": "routes-0052",
+      "fixture": "COMP-14B2E628",
+      "family": "natural-tiles",
+      "configuration": "natural-tiles",
+      "seed": 1,
+      "generatorRevision": 3,
+      "route": "family-quantities",
+      "node": "target",
+      "prompt": "合计铺多少块？",
+      "literalMath": "4×10 rectangular floor, largest integral square, no cutting",
+      "nativeAccepted": [
+        [
+          "largest-side",
+          "2"
+        ],
+        [
+          "along-width",
+          "2"
+        ],
+        [
+          "along-height",
+          "5"
+        ]
+      ],
+      "needed": "Multiply actual tile counts along perpendicular sides as tiles per row × rows, not sum or simply divide the lengths. Respect published #360 distinct after-wrong diagnostic branches."
+    }
+  ],
+  "defaultGenericInAllSixNegative": "把涉及同一量的条件放在一起；先只核对当前目标。",
+  "actualNegativeOriginalScopes": 3,
+  "actualNegativeTests": 6,
+  "actualPositiveTests": 2,
+  "wholeContractDelta": 0,
+  "custody": {
+    "archiveLibraryFileId": "libfile_61640783ebb08191be34e224e70695b4",
+    "archiveSHA256": "d0dad15d9594df165aa7537e394465e6af5f64c71571f8b821579110eda64e67",
+    "nativeJSONSHA256": "9bac0d612693701a3c1350c1e185a156c9a4599a728395c1930ac9b71ce1640e"
+  },
+  "handoff": "C accepted solely 0050/51/52, compatible combined later four 0045–48 already scoped verified candidate, old D2 wrong-specific tests not redriven."
+}
