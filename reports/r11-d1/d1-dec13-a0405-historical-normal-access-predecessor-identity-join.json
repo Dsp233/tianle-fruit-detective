@@ -1,0 +1,45 @@
+{
+  "contractScope": [
+    "R09",
+    "V12-MATH-10"
+  ],
+  "narrowStatus": "EXACT_HISTORICAL_SOLVED_MATH_IDENTITY_AND_STAGE_ACCESS_RULE",
+  "existingMate": "e07a90855d58517ac2e80e27426a996125bb6007:reports/r11-d1/d1-dec13-a0405-i2-i4-exact-historical-task-lineage.json",
+  "entryBindings": [
+    {
+      "formalRef": "1a4d0a9ececcc806b836d0e39dc3f003a2352dcc",
+      "actualOrdinaryAuthoredScript": "assets/final-integration/e06810e8b61d2dae27331f2502d3439a6ece4a05478a800c0a24c21143420e3a.json",
+      "actualOrdinaryScriptSHA256": "78eabfc194664e831bb677bac5626026734d645fee27c332e0d2177b9d1b8c86",
+      "exactStageAccessBodySHA256": "44d3bff3942e40740ba3157dd63d1c9d495f3624786bab690baa5a9e6294005f"
+    },
+    {
+      "formalRef": "254f436a68bd9a01c4fac1308bcd8ead9e4abc52",
+      "actualOrdinaryAuthoredScript": "assets/final-integration/1df474168022d8f930d77203c352ce3fbc8808d9220c234398d41ed628ce7346.json",
+      "actualOrdinaryScriptSHA256": "ba484be9b6c68d45f669d49f1658b0cdfbbd5f9d3e5b0c019c4d01f13d35133c",
+      "exactStageAccessBodySHA256": "44d3bff3942e40740ba3157dd63d1c9d495f3624786bab690baa5a9e6294005f"
+    },
+    {
+      "formalRef": "c11e160f8396afa4929d95ed2b7cffb52f90c1bb",
+      "actualOrdinaryAuthoredScript": "assets/final-integration/1df474168022d8f930d77203c352ce3fbc8808d9220c234398d41ed628ce7346.json",
+      "actualOrdinaryScriptSHA256": "ba484be9b6c68d45f669d49f1658b0cdfbbd5f9d3e5b0c019c4d01f13d35133c",
+      "exactStageAccessBodySHA256": "44d3bff3942e40740ba3157dd63d1c9d495f3624786bab690baa5a9e6294005f"
+    },
+    {
+      "formalRef": "4e36cfdc4c939fa76e1ef6d309dac983143faaca",
+      "actualOrdinaryAuthoredScript": "assets/final-integration/982c18800c4b36ae0f0bc93b02f587eb7be9c115ccca2be0aa7b9c2c18b1ab72.json",
+      "actualOrdinaryScriptSHA256": "168acfac9c7a40309106fe1ffdf1f8b0f63c200595c78571ee28085deae78597",
+      "exactStageAccessBodySHA256": "44d3bff3942e40740ba3157dd63d1c9d495f3624786bab690baa5a9e6294005f"
+    },
+    {
+      "formalRef": "d22f02c1315ab52811a0ad2fcc4093708910e3fa",
+      "actualOrdinaryAuthoredScript": "assets/final-integration/e6d38313e4c280bb47abdf2a82243b10e4f8ce71de2108bd6f1b238377a795af.json",
+      "actualOrdinaryScriptSHA256": "8a7e072381e2383ec336c906f9296864e3ceb1927eec0ec4b560c9ace20830da",
+      "exactStageAccessBodySHA256": "44d3bff3942e40740ba3157dd63d1c9d495f3624786bab690baa5a9e6294005f"
+    }
+  ],
+  "source": "The compiled production stageAccess exact same body in all five formal samples. Transfer prerequisite first. Numbered independent can open only after the preceding independent stage tried flag or a real historical attempt in that stage; I3 requires prior I2, I4 requires prior I3 on the normal sequential fresh path. Correctness of earlier attempt is not required for that transition, incompatible with calling I4 an unexposed first numerical case when the earlier I2 and I4 math are identical.",
+  "qualifier": "This proves identical deployed normal-access logic, not every historic external/imported/custom account path or any actual account's grade/access outcome. Keep archived v72 performances true. D2's fresh isolated behavior and raw opt-in legacy-impact counterfactual remain separate. No need to repeat grade, simulation or publication test.",
+  "bodyHash": "44d3bff3942e40740ba3157dd63d1c9d495f3624786bab690baa5a9e6294005f",
+  "gatesExactActorRule": "function stageAccess(skillId,kind){\n const tasks=STAGED_TASKS[skillId];if(!tasks?.[kind])return {allowed:false,reason:'此技能暂无该实例。'};\n if(kind==='transfer')return {allowed:true};\n const progress=saved.skillStage[skillId]||{};\n if(!progress.transferPassed)return {allowed:false,reason:'先完成另一种情境或表示。'};\n if(kind.startsWith('independent')){\n  const number=Number(kind.replace('independent','')||1),prior=number===2?'independent':`independent${number-1}`;\n  if(number===1||progress[prior+'Tried']||taskHistory(tasks[prior]).submissions>0)return {allowed:true};\n  return {allowed:false,reason:'先提交上一道独立新题，再试备用题。'};\n }\n const qualifying=assessmentStageProgress(progress,tasks,saved.attempts);\n if(!qualifying.independentQualifiedAt)return {allowed:false,reason:`需要${ASSESSMENT_RULES.independentSuccesses}道不同新题的无提示首答正确记录。同题重试不会增加独立证据；可以回到操作练习。`};\n const delay=kind==='delayed7'?7:kind==='delayed21'?21:1;\n const dueAt=qualifying.independentQualifiedAt+delay*REVIEW_DELAY_MS;\n return Date.now()>=dueAt?{allowed:true,dueAt}:{allowed:false,dueAt,reason:'回访新实例尚未到期。'};\n}",
+  "wholeContractDelta": 0
+}
