@@ -1,0 +1,133 @@
+{
+  "scope": "N05 current original E4/FB-01–02: old known source natural-fractionWeighted seed17 only exact structured current route and a distinct exact known wrong tile variation; no current learner grading, no historical cohort invented.",
+  "formal": "d466bc3e9af7dca43e92874540542fdec062cf07",
+  "entry": "cdbb24763b20c5e45c80ec048d851309bdefa6741c4a3cd8b44115572828447a",
+  "oldNativeSeed17": "16607175407d1af1967f0fef4a678199f2b3ec29:tools/r11-product/d1-dec10-n05-e4-baseline-difference-fallback-control.json",
+  "notSameAsFinal204": true,
+  "work": {
+    "n05E4OriginalSeed17": {
+      "task": "COMP-6E510D44",
+      "recipe": {
+        "engine": 3,
+        "familyId": "natural-fractionWeighted",
+        "seed": 17,
+        "generatorRevision": 3
+      },
+      "math": {
+        "red": 1,
+        "blue": 2,
+        "redScore": 3,
+        "blueScore": 6,
+        "den": 1,
+        "total": 3
+      },
+      "route": "baseline-difference",
+      "stage": {
+        "id": "score-gap",
+        "prompt": "蓝队每人比红队每人多多少分？",
+        "prereq": [],
+        "actualConfirmedAnswer": "3",
+        "unit": "分"
+      },
+      "mathDescription": "红队与蓝队人数比为 1:2。红队每人得 3 分，蓝队每人得 6 分。所有队员的平均分是多少？",
+      "alreadyObservedCasesCheckedReadOnlyThroughActualCode": [
+        {
+          "input": "9",
+          "pass": false,
+          "noCompletion": true,
+          "feedback": {
+            "ok": false,
+            "text": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+            "help": true,
+            "unverified": false
+          },
+          "h1": "蓝队每人比红队每人多多少分？ 想想题干中哪条条件能帮助你。",
+          "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "route": "baseline-difference",
+          "active": "score-gap"
+        },
+        {
+          "input": "11",
+          "pass": false,
+          "noCompletion": true,
+          "feedback": {
+            "ok": false,
+            "text": "这个数代表哪个量？把它代回当前使用的条件，再核对单位。",
+            "help": true,
+            "unverified": false
+          },
+          "h1": "蓝队每人比红队每人多多少分？ 想想题干中哪条条件能帮助你。",
+          "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+          "route": "baseline-difference",
+          "active": "score-gap"
+        }
+      ]
+    },
+    "n05TileVariantRecognizableRowsAndCols": {
+      "task": "COMP-14B2E628",
+      "recipe": {
+        "engine": 3,
+        "familyId": "natural-tiles",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "scope": "variation:condition-transfer",
+      "goal": "natural-tiles:variation:minimum-tiles",
+      "math": {
+        "w": 8,
+        "h": 20,
+        "allowCut": false,
+        "side": 4
+      },
+      "answer": {
+        "kind": "exact-rational",
+        "value": "10",
+        "unit": "块",
+        "allowApproximation": false,
+        "assumptions": []
+      },
+      "mark": {
+        "ok": false,
+        "status": "needs_revision",
+        "recordAttempt": true,
+        "outcome": "needs_revision",
+        "scopeId": "variation:condition-transfer",
+        "goalId": "natural-tiles:variation:minimum-tiles",
+        "confidence": "not_applicable",
+        "diagnosticRuleId": null
+      },
+      "response": {
+        "ok": false,
+        "status": "needs_revision",
+        "outcome": "needs_revision",
+        "text": "条件已经改变。将候选因数相乘，检查积和因数个数；所有合法分组都检查了吗？",
+        "scopeId": "variation:condition-transfer",
+        "goalId": "natural-tiles:variation:minimum-tiles",
+        "modelId": "factor-constraints",
+        "diagnosticRuleId": "natural-tiles:variation:condition-check",
+        "confidence": "suggested_check",
+        "recordAttempt": true
+      }
+    },
+    "zeroLearnerGrade": [
+      0,
+      0
+    ]
+  },
+  "rawSha256": "3c9b9e31286569c7c7946798d1cd957534bf264831531679a51dc6d2a8225279",
+  "exactOrthogonalCandidateChanges": {
+    "E4_original_seed17": {
+      "unchanged": "Known positive 3 was already real official. No main or native exercise regrade. Only exact current score-gap guidance, family seed17/rev3, red1 blue2 and individual scores 3/6, just one node. Does not intersect HINT10 original cohort seed1.",
+      "wrong9Hypothesis": "9 equals the sum of two per-person scores; a number suggests a check, not a private reasoning cause.",
+      "wrong9Cue": "如果把两队每人的分数加在一起，得到的是各取一人的合计。这里要的是每人分差，用蓝队每人的得分减去红队每人的得分。",
+      "unrecognized11Cue": "这里不求两队总分。先把两队每人的得分放在一起，找较高分和较低分；分差不能超过较高的那个人均分。",
+      "defaultH2": "比较的是每人的分差。先让两个量都表示每人得分，再从较高的蓝队每人得分里扣去红队每人得分，不乘人数。"
+    },
+    "I0181_original_variant": {
+      "reason": "Result 7 can arise by adding two dimension tile counts; actual output should count all tiles in the complete rectangular array. Do not infer the learner’s intent.",
+      "wrong7Cue": "如果把两个方向各数出的砖块数相加，只会得到两个方向各一排的计数。先把它们分别看成行数和每行块数，再算行列铺满后的总块数。",
+      "unchanged": "Separate prior H2 wording correction already in ed34b418. Immediate wrong 7 only; original main grading, variant grade/figures/hints unchanged."
+    }
+  },
+  "originalSafety": "No historical F1 identities inferred. Unknown numeric 11 must not be assigned a fabricated mistake."
+}
