@@ -1,0 +1,120 @@
+{
+  "scope": "VIC-08/09 exact remaining WebKit-only evidence for original I0236/I0626. Chromium prior evidence separately retained, not rerun. No grade/figure replay or acoustic evidence.",
+  "formalBeforeAndAfter": "05b715c2441105010ba92dced7f56740ea0f2a86",
+  "qaEntrySHA256": "9fed1fcf3f204edd5b8d3691bf49f0ff5823771d81e01a9db56c30a57aa72913",
+  "elapsedActualBrowserWallSeconds": 28.659,
+  "model": "GPT-6.2 Sol",
+  "effort": "Max",
+  "verifiedWebKitCases": 2,
+  "exactVisibleNativePairs": 6,
+  "priorChromiumProof": {
+    "ref": "16607175407d1af1967f0fef4a678199f2b3ec29",
+    "path": "tools/r11-product/d1-dec06-vic09-variant-native-utterance-boundary.json",
+    "limit": "Prior logs positive but not replayed/upgraded to full historical utterance body."
+  },
+  "semanticRuling": {
+    "I0236": "Current prompt restricts first square and overlapping area, H1 compares old vs new sample boundary, H2 uses first-square denominator and actual two-dimensional overlap; no 1/9 leakage.",
+    "I0626": "Current task changes left area by one when P moves right; target is right triangle; H1/H2 use opposite triangles’ bases/heights and the rectangle side, not old bottom target; neither new numeric answer nor old one spoken."
+  },
+  "actual": [
+    {
+      "id": "M72-I0236",
+      "actualTaskId": "COMP-D23D937A",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "formalOnWire": "9fed1fcf3f204edd5b8d3691bf49f0ff5823771d81e01a9db56c30a57aa72913",
+      "conditionVariantScope": "variation:condition-transfer",
+      "stages": [
+        {
+          "stage": "changed_variant_prompt",
+          "visible": "改为只在第一张正方形的区域中等可能选点，落在重叠区域的概率是多少？",
+          "actualNative": "改为只在第一张正方形的区域中等可能选点，落在重叠区域的概率是多少？",
+          "lang": "zh-CN",
+          "nativeCallbackEventsAtCapture": [
+            "start",
+            "end"
+          ],
+          "actualOriginalAPI": true,
+          "voiceCount": 4
+        },
+        {
+          "stage": "separately_opened_variant_H1",
+          "visible": "等可能选点的范围从两张纸覆盖的范围改成哪里？",
+          "actualNative": "等可能选点的范围从两张纸覆盖的范围改成哪里？",
+          "lang": "zh-CN",
+          "nativeCallbackEventsAtCapture": [
+            "start",
+            "end"
+          ],
+          "actualOriginalAPI": true,
+          "voiceCount": 4
+        },
+        {
+          "stage": "separately_opened_variant_H2",
+          "visible": "用第一张正方形的面积作为新样本总面积；由两方向的实际重叠长度求有利面积。",
+          "actualNative": "用第一张正方形的面积作为新样本总面积；由两方向的实际重叠长度求有利面积。",
+          "lang": "zh-CN",
+          "nativeCallbackEventsAtCapture": [
+            "start",
+            "end"
+          ],
+          "actualOriginalAPI": true,
+          "voiceCount": 4
+        }
+      ],
+      "bothMainGradesAndVariantAttemptsRemainZero": true
+    },
+    {
+      "id": "M72-I0626",
+      "actualTaskId": "COMP-42F8DB57",
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "formalOnWire": "9fed1fcf3f204edd5b8d3691bf49f0ff5823771d81e01a9db56c30a57aa72913",
+      "conditionVariantScope": "variation:condition-transfer",
+      "stages": [
+        {
+          "stage": "changed_variant_prompt",
+          "visible": "把P只向右移动，使左边三角形面积增加1，P仍在长方形内部。右边三角形的新面积是多少？",
+          "actualNative": "把P只向右移动，使左边三角形面积增加1，P仍在长方形内部。右边三角形的新面积是多少？",
+          "lang": "zh-CN",
+          "nativeCallbackEventsAtCapture": [
+            "start"
+          ],
+          "actualOriginalAPI": true,
+          "voiceCount": 4
+        },
+        {
+          "stage": "separately_opened_variant_H1",
+          "visible": "P移动后，分别找相对三角形的底和高。",
+          "actualNative": "P移动后，分别找相对三角形的底和高。",
+          "lang": "zh-CN",
+          "nativeCallbackEventsAtCapture": [
+            "start"
+          ],
+          "actualOriginalAPI": true,
+          "voiceCount": 4
+        },
+        {
+          "stage": "separately_opened_variant_H2",
+          "visible": "把相对三角形的高相加，与长方形对应边比较，再判断所求面积。",
+          "actualNative": "把相对三角形的高相加，与长方形对应边比较，再判断所求面积。",
+          "lang": "zh-CN",
+          "nativeCallbackEventsAtCapture": [
+            "start",
+            "end"
+          ],
+          "actualOriginalAPI": true,
+          "voiceCount": 4
+        }
+      ],
+      "bothMainGradesAndVariantAttemptsRemainZero": true
+    }
+  ],
+  "wholeContractDelta": 0,
+  "canonicalRaw": {
+    "sizeBytes": 32036,
+    "sha256": "04f11ef2995b37c6683aaea806cd282a2ee64bde35881b6b7c73fbf54182e5f6",
+    "gzipSHA256": "77119d8cf072a1999e1e057a3d874cc7863c02a86ee7b21b76935a6cfb3aa71b",
+    "base64Gzip": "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"
+  }
+}
