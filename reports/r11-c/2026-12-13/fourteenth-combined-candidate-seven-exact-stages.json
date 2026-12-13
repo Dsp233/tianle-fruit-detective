@@ -1,0 +1,382 @@
+{
+  "candidate": "9578c7c8a1a4596a14dd96119a0e0870feaeda7e",
+  "candidateTree": "cc5d5c689fe649de65f3c6380a3f936dc75cdc8f",
+  "parent": "f3bec3debe2a109451a300321002c145b9e5d051",
+  "verifiedEightActualOld": "e513500e2d901e23350d57bfff3f89f344273abd",
+  "D1ActualDenialRefs": [
+    "22bd84d4b384fbc2301b6fda54775123b7b55d90",
+    "8d572dc62b27f9ef14acadd19140d0211faf3bfb"
+  ],
+  "actualOriginalScope": [
+    "0045",
+    "0046",
+    "0047",
+    "0048",
+    "0050",
+    "0051",
+    "0052"
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "max",
+  "performedActualCandidateChecks": 14,
+  "netNewAfterCombination": 6,
+  "olderEightPreservedByByteReverse": true,
+  "olderProductionImmediateErrorChecksRetainedWithoutReplays": [
+    "wrong5 natural-weighted",
+    "wrong6/5 natural-catch",
+    "wrong5/2 and wrong20 natural-tiles"
+  ],
+  "unchangedAlreadyPassingProactive0049": true,
+  "raw": {
+    "raw": {
+      "hint10-fourteenth-combined-composition.json": {
+        "libraryId": "libfile_4a9533793540819196b08aeca704bf51",
+        "sha256": "ea5ee9afc4e4d209ac4c01945583d9dfa07d1584fb929239c28616277e8772fa",
+        "bytes": 14864
+      },
+      "hint10-fourteenth-combined-only-new-native.json": {
+        "libraryId": "libfile_65ad50b9a218819186e33486bb8100a3",
+        "sha256": "baec9a4aaf5ea6c1d63b694510c4a0bc374d967acbe4ca41b663990ca32d4c99",
+        "bytes": 16012
+      }
+    },
+    "map": {
+      "routes-0045": {
+        "stage": "target",
+        "seed": 1,
+        "actualNegativePublic": "bf1a65b3635c9375eedef48a884fb52df6144fbb",
+        "case": "routes-0045",
+        "familyId": "foldHoles",
+        "taskId": "COMP-93ABBDD4",
+        "route": "family-quantities",
+        "revision": 3,
+        "params": {
+          "interior": 2,
+          "edge": 2,
+          "center": 1
+        },
+        "prereqs": [
+          [
+            "inside-copies",
+            "4"
+          ],
+          [
+            "edge-copies",
+            "2"
+          ],
+          [
+            "center-copies",
+            "1"
+          ]
+        ],
+        "terminalPrereqs": [
+          "center-copies"
+        ],
+        "prompt": "按位置分类合计总孔数。",
+        "answer": "13",
+        "spokenAnswer": "十三",
+        "text": "每类位置的孔，展开后的重复次数不一样。用这类原先剪的孔数乘刚求出的每孔展开数，再把不同位置的结果相加。不要把所有孔都按同一种位置算。",
+        "d1Source": "22bd84d4b384fbc2301b6fda54775123b7b55d90"
+      },
+      "routes-0046": {
+        "stage": "target",
+        "seed": 1,
+        "actualNegativePublic": "bf1a65b3635c9375eedef48a884fb52df6144fbb",
+        "case": "routes-0046",
+        "familyId": "checkerDomino",
+        "taskId": "COMP-24B6A101",
+        "route": "family-quantities",
+        "revision": 3,
+        "params": {
+          "w": 12,
+          "h": 4
+        },
+        "prereqs": [
+          [
+            "remaining",
+            "46"
+          ],
+          [
+            "decision-1",
+            "一个黑格和一个白格"
+          ],
+          [
+            "limiting-color",
+            "22"
+          ],
+          [
+            "first-row",
+            "5"
+          ],
+          [
+            "middle-rows",
+            "12"
+          ],
+          [
+            "last-row",
+            "5"
+          ]
+        ],
+        "terminalPrereqs": [
+          "last-row"
+        ],
+        "prompt": "构造放满所有黑格并达到颜色上界，最多多少块？",
+        "answer": "22",
+        "spokenAnswer": "二十二",
+        "text": "每块骨牌都要用一个黑格和一个白格，所以较少的那种颜色给出了最多能放多少块的上界。把已经核对、互不重叠的各段摆法相加；若恰好达到这个上界，就不可能再多放。",
+        "d1Source": "22bd84d4b384fbc2301b6fda54775123b7b55d90"
+      },
+      "routes-0047": {
+        "stage": "target",
+        "seed": 1,
+        "actualNegativePublic": "bf1a65b3635c9375eedef48a884fb52df6144fbb",
+        "familyId": "natural-weighted",
+        "taskId": "COMP-30D489A8",
+        "revision": 5,
+        "params": {
+          "red": 1,
+          "blue": 3,
+          "redScore": 3,
+          "blueScore": 11,
+          "den": 1
+        },
+        "answer": "9",
+        "spokenAnswer": "九",
+        "case": "routes-0047",
+        "route": "family-quantities",
+        "prereqs": [
+          [
+            "people-parts",
+            "4"
+          ],
+          [
+            "red-total",
+            "3"
+          ],
+          [
+            "blue-total",
+            "33"
+          ]
+        ],
+        "terminalPrereqs": [
+          "people-parts",
+          "red-total",
+          "blue-total"
+        ],
+        "prompt": "合计总分再按人数均分，平均是多少？",
+        "text": "把你已经求出的红队和蓝队代表总分相加，再除以两队代表人数的总份数。人数份不同，不能把两队的每人分数当成等权重，也不能除以队伍数。",
+        "d1Source": "22bd84d4b384fbc2301b6fda54775123b7b55d90"
+      },
+      "routes-0048": {
+        "stage": "target",
+        "seed": 1,
+        "actualNegativePublic": "bf1a65b3635c9375eedef48a884fb52df6144fbb",
+        "familyId": "natural-weighted",
+        "taskId": "COMP-30D489A8",
+        "revision": 5,
+        "params": {
+          "red": 1,
+          "blue": 3,
+          "redScore": 3,
+          "blueScore": 11,
+          "den": 1
+        },
+        "answer": "9",
+        "spokenAnswer": "九",
+        "case": "routes-0048",
+        "route": "baseline-difference",
+        "prereqs": [
+          [
+            "score-gap",
+            "8"
+          ],
+          [
+            "extra-total",
+            "24"
+          ],
+          [
+            "people-parts",
+            "4"
+          ],
+          [
+            "extra-average",
+            "6"
+          ]
+        ],
+        "terminalPrereqs": [
+          "extra-average"
+        ],
+        "prompt": "在红队基准分上加每份差额，平均分是多少？",
+        "text": "先把全体每人的分数都看作红队基准。蓝队多出的总分已经在全体人数份里均摊，现在只要给基准加上这个人均差额一次，不要再按蓝队人数份乘一次。",
+        "d1Source": "22bd84d4b384fbc2301b6fda54775123b7b55d90"
+      },
+      "routes-0050": {
+        "case": "routes-0050",
+        "stage": "target",
+        "familyId": "natural-fractionWeighted",
+        "taskId": "COMP-B23A1596",
+        "route": "baseline-difference",
+        "seed": 1,
+        "revision": 3,
+        "params": {
+          "red": 1,
+          "blue": 3,
+          "redScore": 3,
+          "blueScore": 8,
+          "den": 1
+        },
+        "prereqs": [
+          [
+            "score-gap",
+            "5"
+          ],
+          [
+            "extra-total",
+            "15"
+          ],
+          [
+            "people-parts",
+            "4"
+          ],
+          [
+            "extra-average",
+            "15/4"
+          ]
+        ],
+        "terminalPrereqs": [
+          "extra-average"
+        ],
+        "prompt": "在红队基准分上加每份差额，平均分是多少？",
+        "answer": "27/4",
+        "spokenAnswer": "四分之二十七",
+        "text": "把红队每人的得分当作全体的基准。你求出的人均差额已经按全体人数平摊，把它给基准加一次就够了。差额是分数时先通分再相加，不要提前舍入，也不要再按蓝队人数放大。",
+        "actualNegativePublic": "f3bec3debe2a109451a300321002c145b9e5d051"
+      },
+      "routes-0051": {
+        "case": "routes-0051",
+        "stage": "target",
+        "familyId": "natural-catch",
+        "taskId": "COMP-960705B6",
+        "route": "lead-gap",
+        "seed": 1,
+        "revision": 3,
+        "params": {
+          "slow": 2,
+          "fast": 3,
+          "delay": 3
+        },
+        "prereqs": [
+          [
+            "lead",
+            "6"
+          ],
+          [
+            "gap-speed",
+            "1"
+          ]
+        ],
+        "terminalPrereqs": [
+          "lead",
+          "gap-speed"
+        ],
+        "prompt": "从后者出发起，要多久追上？",
+        "answer": "6",
+        "spokenAnswer": "六",
+        "text": "用刚确认的领先距离，除以后出发的人每分钟缩小的距离。得到的是从后者出发起的用时，不要再把前者先走的时间加进去。",
+        "actualNegativePublic": "f3bec3debe2a109451a300321002c145b9e5d051"
+      },
+      "routes-0052": {
+        "case": "routes-0052",
+        "stage": "target",
+        "familyId": "natural-tiles",
+        "taskId": "COMP-14B2E628",
+        "route": "family-quantities",
+        "seed": 1,
+        "revision": 3,
+        "params": {
+          "w": 4,
+          "h": 10,
+          "side": 2
+        },
+        "prereqs": [
+          [
+            "largest-side",
+            "2"
+          ],
+          [
+            "along-width",
+            "2"
+          ],
+          [
+            "along-height",
+            "5"
+          ]
+        ],
+        "terminalPrereqs": [
+          "along-width",
+          "along-height"
+        ],
+        "prompt": "合计铺多少块？",
+        "answer": "10",
+        "spokenAnswer": "十",
+        "text": "一个方向数出每排有多少块，垂直的方向数出共有多少排。各排块数一样，把已经确认的每排块数和排数相乘；相加只把两个方向各数了一遍，并没有数完整个地面。",
+        "actualNegativePublic": "f3bec3debe2a109451a300321002c145b9e5d051"
+      }
+    },
+    "newElapsed": 12.866,
+    "oldCandidate": "1b6b7d52cde0599ce02c2e7e26a0e3e2c169c5c8",
+    "verifiedPriorHints": {
+      "2e56ea6a4ffa1c930f77ca8afd6b485c2278ccec8c3afe8ac4fe9eb8c21b8a32": {
+        "hintDispatchSHA256": "fec0842c335e7691f2d0dc3a1fd4f92b892b1a0fcc22129a1595036dabd46d2f",
+        "unchangedAlreadyPassing0049": "733c31e549c41be46db8ea567973ad9366c3958ffb9fd50aeed14b299d408f41",
+        "unchangedCatchWrong6Over5": "77abf5e7f04bef36a522eb0f4a54da3bd243599b2ac59d7edf3a0998ed3c7d4b",
+        "unchangedTilesWrongFiveOverTwoAndTwenty": "334cef61999f6d59be455b5497721913821abce1a6edc5134d8fc1c03b5cd2a1"
+      },
+      "26101fcb002b29f0c2b7e0bd70f9cee784e8c104d28d774936a375b3465dcccf": {
+        "hintDispatchSHA256": "fec0842c335e7691f2d0dc3a1fd4f92b892b1a0fcc22129a1595036dabd46d2f",
+        "unchangedAlreadyPassing0049": "733c31e549c41be46db8ea567973ad9366c3958ffb9fd50aeed14b299d408f41",
+        "unchangedCatchWrong6Over5": "77abf5e7f04bef36a522eb0f4a54da3bd243599b2ac59d7edf3a0998ed3c7d4b",
+        "unchangedTilesWrongFiveOverTwoAndTwenty": "334cef61999f6d59be455b5497721913821abce1a6edc5134d8fc1c03b5cd2a1"
+      },
+      "b6a0af2877d19c639f646c189009f8dc172cb02bc848117b2a178b5d989f74c8": {
+        "hintDispatchSHA256": "fec0842c335e7691f2d0dc3a1fd4f92b892b1a0fcc22129a1595036dabd46d2f",
+        "unchangedAlreadyPassing0049": "733c31e549c41be46db8ea567973ad9366c3958ffb9fd50aeed14b299d408f41",
+        "unchangedCatchWrong6Over5": "77abf5e7f04bef36a522eb0f4a54da3bd243599b2ac59d7edf3a0998ed3c7d4b",
+        "unchangedTilesWrongFiveOverTwoAndTwenty": "334cef61999f6d59be455b5497721913821abce1a6edc5134d8fc1c03b5cd2a1"
+      }
+    },
+    "actualNewNative": {
+      "routes-0050@chromium": {
+        "h2": "把红队每人的得分当作全体的基准。你求出的人均差额已经按全体人数平摊，把它给基准加一次就够了。差额是分数时先通分再相加，不要提前舍入，也不要再按蓝队人数放大。",
+        "noLeak": true,
+        "entrySHA": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268"
+      },
+      "routes-0051@chromium": {
+        "h2": "用刚确认的领先距离，除以后出发的人每分钟缩小的距离。得到的是从后者出发起的用时，不要再把前者先走的时间加进去。",
+        "noLeak": true,
+        "entrySHA": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268"
+      },
+      "routes-0052@chromium": {
+        "h2": "一个方向数出每排有多少块，垂直的方向数出共有多少排。各排块数一样，把已经确认的每排块数和排数相乘；相加只把两个方向各数了一遍，并没有数完整个地面。",
+        "noLeak": true,
+        "entrySHA": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268"
+      },
+      "routes-0050@webkit": {
+        "h2": "把红队每人的得分当作全体的基准。你求出的人均差额已经按全体人数平摊，把它给基准加一次就够了。差额是分数时先通分再相加，不要提前舍入，也不要再按蓝队人数放大。",
+        "noLeak": true,
+        "entrySHA": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268"
+      },
+      "routes-0051@webkit": {
+        "h2": "用刚确认的领先距离，除以后出发的人每分钟缩小的距离。得到的是从后者出发起的用时，不要再把前者先走的时间加进去。",
+        "noLeak": true,
+        "entrySHA": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268"
+      },
+      "routes-0052@webkit": {
+        "h2": "一个方向数出每排有多少块，垂直的方向数出共有多少排。各排块数一样，把已经确认的每排块数和排数相乘；相加只把两个方向各数了一遍，并没有数完整个地面。",
+        "noLeak": true,
+        "entrySHA": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268"
+      }
+    }
+  },
+  "status": "CANDIDATE_ONLY_UNTIL_EXACT_G1_AND_PUBLIC"
+}
