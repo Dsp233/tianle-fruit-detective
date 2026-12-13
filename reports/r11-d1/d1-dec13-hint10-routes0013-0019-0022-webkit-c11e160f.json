@@ -1,0 +1,178 @@
+{
+  "formal": "c11e160f8396afa4929d95ed2b7cffb52f90c1bb",
+  "gitQAEntrySHA256": "6bdf3339ea26be3bee3d182422b179f9680c8ab19b92b5102ff442050d02e68b",
+  "originalArchiveSHA256": "d75aab9c6e713a96c129ef2384ef76f134e2634ce8a291e54da8d2d856252a7b",
+  "markerBefore": {
+    "mode": "release",
+    "sourceSha": "c11e160f8396afa4929d95ed2b7cffb52f90c1bb"
+  },
+  "markerAfter": {
+    "mode": "release",
+    "sourceSha": "c11e160f8396afa4929d95ed2b7cffb52f90c1bb"
+  },
+  "scope": "D1 HINT10 exact archived route terminal semantic H2 delta only, no published repairs or 0012 candidate rerun",
+  "wholeContractDelta": 0,
+  "records": [
+    {
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "routeCaseId": "routes-0013",
+      "recipe": {
+        "familyId": "tickets",
+        "configuration": "tickets",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "fixtureId": "COMP-1F75801C",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=tickets&configuration=tickets&seed=1&generatorRevision=3",
+      "boundQuestion": "16 人买票，每人一张。成人票 9 元，儿童票 6 元，共付 114 元。成人有多少人？ 🔊",
+      "prerequisites": [
+        {
+          "node": "baseline",
+          "confirmation": {
+            "input": "96",
+            "providedBy": "student",
+            "at": 1797129514609
+          }
+        },
+        {
+          "node": "difference",
+          "confirmation": {
+            "input": "18",
+            "providedBy": "student",
+            "at": 1797129515002
+          }
+        },
+        {
+          "node": "per-change",
+          "confirmation": {
+            "input": "3",
+            "providedBy": "student",
+            "at": 1797129515261
+          }
+        }
+      ],
+      "targets": "actual total minus all-child baseline gives excess; divide excess by increase per replacement; no final 6 adults",
+      "oldTargetH1H2": [
+        "用差额确定成人票数量。 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "launchUtc": "2026-12-13T02:38:10.540646+00:00",
+      "endUtc": "2026-12-13T02:38:36.034379+00:00",
+      "targetNotSubmitted": true,
+      "requestFailures": [],
+      "pageErrors": [],
+      "h1": "用差额确定成人票数量。 想想题干中哪条条件能帮助你。",
+      "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+      "before": "我的数量关系\n\n\n若全部按儿童票计算，总价是多少？（你的确认）\n96 元\n实际总价比这个基准多多少？（你的确认）\n18 元\n把一张儿童票换为成人票，增加多少钱？（你的确认）\n3 元\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n用差额确定成人票数量。\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "h2Visible": "我的数量关系\n\n\n若全部按儿童票计算，总价是多少？（你的确认）\n96 元\n实际总价比这个基准多多少？（你的确认）\n18 元\n把一张儿童票换为成人票，增加多少钱？（你的确认）\n3 元\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n用差额确定成人票数量。\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "sha256Screenshot": "309b2f6e60f00a936c731a68c5db3bb52f6ee69ad60a7bb5ea40692f5ded53f4",
+      "verdict": "FAIL_REQUIRED_MATHEMATICAL_INCREMENT_GENERIC_H2"
+    },
+    {
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "routeCaseId": "routes-0019",
+      "recipe": {
+        "familyId": "lastDigit",
+        "configuration": "lastDigit",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "fixtureId": "COMP-1FD56004",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=lastDigit&configuration=lastDigit&seed=1&generatorRevision=3",
+      "boundQuestion": "3 的 69 次方的个位数字是多少？ 🔊",
+      "prerequisites": [
+        {
+          "node": "cycle-size",
+          "confirmation": {
+            "input": "4",
+            "providedBy": "student",
+            "at": 1797129570138
+          }
+        },
+        {
+          "node": "position",
+          "confirmation": {
+            "input": "1",
+            "providedBy": "student",
+            "at": 1797129570443
+          }
+        }
+      ],
+      "targets": "map one-based position back to the first power cycle, do not answer 3",
+      "oldTargetH1H2": [
+        "该位置对应的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "launchUtc": "2026-12-13T02:39:02.732697+00:00",
+      "endUtc": "2026-12-13T02:39:31.168346+00:00",
+      "targetNotSubmitted": true,
+      "requestFailures": [],
+      "pageErrors": [],
+      "h1": "该位置对应的个位数字是多少？ 想想题干中哪条条件能帮助你。",
+      "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+      "before": "我的数量关系\n\n\n从一次方开始，个位循环有几个位置？（你的确认）\n4\n将指数对齐到循环，从1计的位置是多少？（你的确认）\n1\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n该位置对应的个位数字是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "h2Visible": "我的数量关系\n\n\n从一次方开始，个位循环有几个位置？（你的确认）\n4\n将指数对齐到循环，从1计的位置是多少？（你的确认）\n1\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n该位置对应的个位数字是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "sha256Screenshot": "db37712b6cd36090925f9448797ab49a82249dab3ea8b250bf60bcd83f017e01",
+      "verdict": "FAIL_REQUIRED_MATHEMATICAL_INCREMENT_GENERIC_H2"
+    },
+    {
+      "engine": "webkit",
+      "engineVersion": "26.0",
+      "routeCaseId": "routes-0022",
+      "recipe": {
+        "familyId": "outsideAngle",
+        "configuration": "outsideAngle",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "fixtureId": "COMP-BA0EDF2F",
+      "url": "https://dsp233.github.io/tianle-fruit-detective/qa/?familyId=outsideAngle&configuration=outsideAngle&seed=1&generatorRevision=3",
+      "boundQuestion": "等腰三角形的顶角是 54°。把一条腰经过底角的顶点向外延长，形成与这个底角相邻的外角。这个外角是多少度？ 🔊",
+      "prerequisites": [
+        {
+          "node": "other-sum",
+          "confirmation": {
+            "input": "126",
+            "providedBy": "student",
+            "at": 1797129596424
+          }
+        },
+        {
+          "node": "base-angle",
+          "confirmation": {
+            "input": "63",
+            "providedBy": "student",
+            "at": 1797129596647
+          }
+        }
+      ],
+      "targets": "the new adjacent exterior fills a straight angle with the base interior, or is the sum of two remote interiors; no final 117",
+      "oldTargetH1H2": [
+        "沿外角与内角关系，所求外角是多少？ 想想题干中哪条条件能帮助你。",
+        "把涉及同一量的条件放在一起；先只核对当前目标。"
+      ],
+      "launchUtc": "2026-12-13T02:39:31.174451+00:00",
+      "endUtc": "2026-12-13T02:39:57.299561+00:00",
+      "targetNotSubmitted": true,
+      "requestFailures": [],
+      "pageErrors": [],
+      "h1": "沿外角与内角关系，所求外角是多少？ 想想题干中哪条条件能帮助你。",
+      "h2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+      "before": "我的数量关系\n\n\n两底角合计多少度？（你的确认）\n126 度\n等腰使一个底角是多少度？（你的确认）\n63 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n沿外角与内角关系，所求外角是多少？\n确认这一步\n给当前步骤一点提示\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "h2Visible": "我的数量关系\n\n\n两底角合计多少度？（你的确认）\n126 度\n等腰使一个底角是多少度？（你的确认）\n63 度\n已确认的量与条件依赖；尚未确认的量留空\n选择另一个目标 / 修改已确认关系\n沿外角与内角关系，所求外角是多少？\n确认这一步\n提示已用完\n🔊 听当前目标\n暂停 / 继续朗读\n停止\n把涉及同一量的条件放在一起；先只核对当前目标。\n\n可以看这一步示范、保留草稿，或跳过。\n\n看这一步示范\n这一步与条件一致。\n\n重新建图收起，保留草稿",
+      "sha256Screenshot": "faa0fc84714f30f7036285a2316b6b6cb1ea3584f83f5987ea83da8cca01e202",
+      "verdict": "FAIL_REQUIRED_MATHEMATICAL_INCREMENT_GENERIC_H2"
+    }
+  ],
+  "rawRunNote": "One incomplete 0018 setup outcome not counted; its terminal required separate actual choice. One Chromium wrapper runs without configured Chromium executable, not a product result. Replacement runtime observation separate. This is a native three-node WebKit result, not whole HINT10 signoff.",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "max",
+  "branchBaseline": "16607175407d1af1967f0fef4a678199f2b3ec29",
+  "caseScope": "Muse604 row467 RC72-CASE-M72-H-HINT-10",
+  "exactRetained": [
+    "16607175407d1af1967f0fef4a678199f2b3ec29",
+    "ea884195e4523e689a01457714d6f22c1cb9a97f"
+  ]
+}
