@@ -1,0 +1,51 @@
+{
+  "scope": "Original normal A05.04 actual changed transfer for R09/V12-MATH-10. Distinguish tile count from real area while keeping same physical 3×3 tile board and authentic no-hint grade sequence. No repeat of ordinary guided or demo.",
+  "model": "gpt-6.2-sol",
+  "effort": "max",
+  "wholeContractDelta": 0,
+  "actualEnvironment": {
+    "browser": "Chromium 153.0.8010.0",
+    "normalMarkerBeforeAfter": "0bcf36ac7485361a56bb477cd6b19f523a65ad6c",
+    "normalEntrySHA256": "84a897d119896f0560fa619ad1538d7238be8c4fd6fe5add4dbd11043977e3fd",
+    "contentParity": "Registry-only after #394; served exact #394 learner bytes; both measured."
+  },
+  "fixedTask": {
+    "id": "T-A05-04-1",
+    "v": 73,
+    "kind": "square",
+    "sideTiles": 3,
+    "tileSideMetres": 2,
+    "exactPrompt": "每块方砖边长2米。铺出3行、每行3块的正方形，再写实际面积。"
+  },
+  "actualPath": "Normal A05.04→测：换一种题; `integerRow(delta=1)` ×3; `integerAmount +10,-1` enters 9, one rejected check; `integerAmount +10,+10,+5,+1,+1` changes to 36, one accepted check. Same actual physical board preserved throughout.",
+  "proofWrong": {
+    "actualValue": 9,
+    "unit": "平方米",
+    "nativeRows": 3,
+    "grade": "incorrect",
+    "id": "1797142147086-nug17bhn0n-1",
+    "actualFeedback": "核对起点、方向、每格距离，以及方格的行列或每一轮相乘的次数。"
+  },
+  "proofCorrect": {
+    "actualValue": 36,
+    "unit": "平方米",
+    "nativeRows": 3,
+    "grade": "correct",
+    "id": "1797142147086-nug17bhn0n-2",
+    "actualFeedback": "答对了！9块方砖，每块4平方米，总面积36平方米；9是块数。"
+  },
+  "conclusion": "Grading correct. After a complete differentiated 3×3 board and exact wrong amount=9 with unitSize2, generic text gives unrelated direction and multiplication-round checks. Recommended exact bounded cue only: ‘你数出的是铺了多少块砖，不是平方米。先想一块方砖的边长怎样变成它的面积，再按已铺砖数合起来。’ Preserve grading, labels/inputs and other square tasks; don’t reveal 36 or any newly claimed official publication.",
+  "next": {
+    "id": "T-A05-04-2",
+    "v": 70,
+    "state": "native I1 revealed before action: prediction Area=0, no previous submission; no hidden access. Actually processing separately.",
+    "noReplay": "If resuming, exact stored library JSON authenticColdI1Synthetic, do not replay T grade."
+  },
+  "priorOriginalGuided": "b46a4f4429f9d0d663f730717c4c858872994d13",
+  "raw": {
+    "library": "libfile_63901236cbd88191b34816c23cc9b8bc",
+    "zipSHA256": "40ea779118edf88cb8785c45227fbd91e80bd3345ff59f8fb3f6f975f93186a8",
+    "actualJSONSHA256": "4daab9663a59bd02ba1a564dde5ce1c9472a99eb5e56ceaad3de80ced2e22d38",
+    "separateZeroActionTransportBoundary": true
+  }
+}
