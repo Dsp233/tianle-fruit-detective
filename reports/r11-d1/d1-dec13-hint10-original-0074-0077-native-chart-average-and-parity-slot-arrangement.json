@@ -1,0 +1,117 @@
+{
+  "evidence": "Original chart average forward/baseline methods and both literal original parity recipes; not separate transfer variant instruction.",
+  "ledgerOriginalRow": 469,
+  "sourceBothBeforeAfter": "23ea8a2d3ac3529d58a70da511288dac620de45d",
+  "qaEntrySHA256": "2eb52f7a0bfc759f95eeb96c321863cae296055249d88381184242c9e115e268",
+  "actualOriginalArchiveSHA256": "d75aab9c6e713a96c129ef2384ef76f134e2634ce8a291e54da8d2d856252a7b",
+  "actualNative": {
+    "observations": 8,
+    "engines": {
+      "chromium": "153.0.8010.0",
+      "webkit": "26.0"
+    },
+    "withheldTerminalOrMainGrades": true,
+    "actualH2": "把涉及同一量的条件放在一起；先只核对当前目标。",
+    "h1WasVisibleBeforeH2": true,
+    "studentCompletedPrerequisitesOnly": true,
+    "trueRawJSONSHA256": "53a8f7a03a2c4c321149c7dca292183ecef159bfdc2d82afd2ebe3c23162480d",
+    "rawCustodyArchive": {
+      "library_id": "libfile_9b48befaa44881919ad1695edf86ac63",
+      "sha256": "e79dddf20d04aa3964f8e5c22fb28c2198abd2b3d106dd9f03723b4680430d88",
+      "size": 1030473
+    },
+    "unwidenedOriginalStages": [
+      {
+        "routeCase": "routes-0074",
+        "fixture": "COMP-7874A589",
+        "family": "chartAverage",
+        "route": "family-quantities",
+        "config": "chartAverage",
+        "seed": 1,
+        "rev": 3,
+        "stage": "target",
+        "prompt": "按全体人数平均，结果是多少？",
+        "accepted": {
+          "count": 12,
+          "score-total": 42
+        },
+        "action": "Use points weighted by actual people; divide verified total score by total verified persons, not by the count of 3 score values. No 7/2."
+      },
+      {
+        "routeCase": "routes-0075",
+        "fixture": "COMP-7874A589",
+        "family": "chartAverage",
+        "route": "mean-baseline",
+        "config": "chartAverage",
+        "seed": 1,
+        "rev": 3,
+        "stage": "target",
+        "prompt": "实际总分按总人数平均是多少？",
+        "accepted": {
+          "people": 12,
+          "baseline-total": 48,
+          "low-deficit": 10,
+          "high-surplus": 4,
+          "total": 42
+        },
+        "action": "Deficit/surplus changed the numerator only; use corrected actual total score and the same headcount, not the baseline. No 7/2."
+      },
+      {
+        "routeCase": "routes-0076",
+        "fixture": "COMP-78FB3602",
+        "family": "parityPermutations",
+        "route": "family-quantities",
+        "config": "parityPermutations",
+        "seed": 1,
+        "rev": 3,
+        "stage": "target",
+        "prompt": "每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？",
+        "accepted": {
+          "odd-count": 4,
+          "odd-choice-1": 4,
+          "odd-choice-2": 3,
+          "odd-choice-3": 2,
+          "odd-choice-4": 1,
+          "odd-orders": 24,
+          "gaps": 5,
+          "gap-selection": 5,
+          "even-choice-1": 4,
+          "even-choice-2": 3,
+          "even-choice-3": 2,
+          "even-choice-4": 1,
+          "even-orders": 24
+        },
+        "action": "Within each odd ordering choose distinct insertion gaps for the evens (consecutive gap positions are allowed and separated by an odd); independently arrange the even order and multiply those three confirmed counts. No 2880."
+      },
+      {
+        "routeCase": "routes-0077",
+        "fixture": "COMP-229AE65B",
+        "family": "parityPermutations",
+        "route": "family-quantities",
+        "config": "first-odd-transfer",
+        "seed": 1,
+        "rev": 4,
+        "stage": "target",
+        "prompt": "每个奇数顺序、空隙选择和偶数顺序一一配对，总共有多少种？",
+        "accepted": {
+          "odd-count": 4,
+          "odd-choice-1": 4,
+          "odd-choice-2": 3,
+          "odd-choice-3": 2,
+          "odd-choice-4": 1,
+          "odd-orders": 24,
+          "gaps": 5,
+          "gap-selection": 5,
+          "even-choice-1": 4,
+          "even-choice-2": 3,
+          "even-choice-3": 2,
+          "even-choice-4": 1,
+          "even-orders": 24
+        },
+        "action": "Literal original question still only no adjacent evens and does not require the first digit odd. Use each legal distinct gap set, with even assignment independent of the odd order; multiply counts. Do not add a first-odd constraint or disclose 2880."
+      }
+    ]
+  },
+  "wholeDelta": 0,
+  "disposition": "EXACT_CURRENT_NEGATIVE_C_PRODUCT_HANDOFF"
+}
