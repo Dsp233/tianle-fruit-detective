@@ -1,0 +1,239 @@
+{
+  "formal": "30cc6b693e404bbaef9d82bb5142e1bcf2a43bb2",
+  "gitQAEntrySHA256": "49a2849a8b6b5bbe946475f6fa97b4745904af705e5426886c11fa3ed6cccc27",
+  "originalArchiveSHA256": "d75aab9c6e713a96c129ef2384ef76f134e2634ce8a291e54da8d2d856252a7b",
+  "markerBefore": {
+    "mode": "release",
+    "sourceSha": "30cc6b693e404bbaef9d82bb5142e1bcf2a43bb2"
+  },
+  "scope": "D1 HINT10 NEW original route terminal nodes 0023 union before entering it and 0006 boundary-strips target only; independent semantic progress before target grade, no later or previous variant sample; no #354 or bells rechecks; real no-final-submission browser interactions; source pin and retained post-publication marker",
+  "wholeContractDelta": 0,
+  "markerAfter": {
+    "mode": "release",
+    "sourceSha": "30cc6b693e404bbaef9d82bb5142e1bcf2a43bb2"
+  },
+  "stablePublicationMarker": true,
+  "cases": {
+    "webkit": [
+      {
+        "recipe": {
+          "familyId": "overlapSquares",
+          "configuration": "overlapSquares",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "fixtureId": "COMP-4DDFC326",
+        "engineVersion": "26.0",
+        "routeCaseId": "routes-0023",
+        "prerequisites": [
+          {
+            "node": "overlap-width",
+            "confirmation": {
+              "input": "1",
+              "providedBy": "student",
+              "at": 1797134305016
+            }
+          },
+          {
+            "node": "overlap-height",
+            "confirmation": {
+              "input": "4",
+              "providedBy": "student",
+              "at": 1797134305352
+            }
+          },
+          {
+            "node": "intersection",
+            "confirmation": {
+              "input": "4",
+              "providedBy": "student",
+              "at": 1797134305718
+            }
+          }
+        ],
+        "targets": "sum each whole square area then subtract the confirmed common overlap once because it was counted twice; do not give final 68.",
+        "boundQuestion": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+        "screenshot": "routes-0023-webkit-h2.png",
+        "launchUtc": "2026-12-13T03:57:57.081269+00:00",
+        "endUtc": "2026-12-13T03:58:26.484264+00:00",
+        "stage": "union",
+        "route": "family-quantities",
+        "targetPrompt": "至少一张覆盖的不同面积是多少？",
+        "visibleHintText": [
+          "至少一张覆盖的不同面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "mainAttempts": 0
+      },
+      {
+        "recipe": {
+          "familyId": "squareBorder",
+          "configuration": "squareBorder",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "fixtureId": "COMP-F20B33CD",
+        "engineVersion": "26.0",
+        "routeCaseId": "routes-0006",
+        "prerequisites": [
+          {
+            "node": "outer-side",
+            "confirmation": {
+              "input": "14",
+              "providedBy": "student",
+              "at": 1797134331362
+            }
+          },
+          {
+            "node": "top-bottom",
+            "confirmation": {
+              "input": "28",
+              "providedBy": "student",
+              "at": 1797134331863
+            }
+          },
+          {
+            "node": "left-right",
+            "confirmation": {
+              "input": "24",
+              "providedBy": "student",
+              "at": 1797134332244
+            }
+          }
+        ],
+        "targets": "top and bottom strips already contain corners, side strips count only middle length; add disjoint strip subtotals once, do not give final 52.",
+        "boundQuestion": "小方块排成每行 12 块、共 12 行的正方阵。在外面加一圈宽 1 块的边框，形成更大的正方阵。需要增加多少块？ 🔊",
+        "screenshot": "routes-0006-webkit-h2.png",
+        "launchUtc": "2026-12-13T03:58:26.495526+00:00",
+        "endUtc": "2026-12-13T03:58:53.256193+00:00",
+        "stage": "target",
+        "route": "boundary-strips",
+        "targetPrompt": "合并四条互不重叠的边，新增多少格？",
+        "visibleHintText": [
+          "合并四条互不重叠的边，新增多少格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "mainAttempts": 0
+      }
+    ],
+    "chromium": [
+      {
+        "recipe": {
+          "familyId": "overlapSquares",
+          "configuration": "overlapSquares",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "fixtureId": "COMP-4DDFC326",
+        "engineVersion": "153.0.8010.0",
+        "routeCaseId": "routes-0023",
+        "prerequisites": [
+          {
+            "node": "overlap-width",
+            "confirmation": {
+              "input": "1",
+              "providedBy": "student",
+              "at": 1797134305160
+            }
+          },
+          {
+            "node": "overlap-height",
+            "confirmation": {
+              "input": "4",
+              "providedBy": "student",
+              "at": 1797134305405
+            }
+          },
+          {
+            "node": "intersection",
+            "confirmation": {
+              "input": "4",
+              "providedBy": "student",
+              "at": 1797134305969
+            }
+          }
+        ],
+        "targets": "sum each whole square area then subtract the confirmed common overlap once because it was counted twice; do not give final 68.",
+        "boundQuestion": "两个边长都为 6 的正方形，边互相平行。第二个比第一个向右移 5、向上移 2。两块正方形合起来覆盖的面积是多少？重叠部分只算一次。 🔊",
+        "screenshot": "routes-0023-chromium-h2.png",
+        "launchUtc": "2026-12-13T03:57:56.994298+00:00",
+        "endUtc": "2026-12-13T03:58:27.319471+00:00",
+        "stage": "union",
+        "route": "family-quantities",
+        "targetPrompt": "至少一张覆盖的不同面积是多少？",
+        "visibleHintText": [
+          "至少一张覆盖的不同面积是多少？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "mainAttempts": 0
+      },
+      {
+        "recipe": {
+          "familyId": "squareBorder",
+          "configuration": "squareBorder",
+          "seed": 1,
+          "generatorRevision": 3
+        },
+        "fixtureId": "COMP-F20B33CD",
+        "engineVersion": "153.0.8010.0",
+        "routeCaseId": "routes-0006",
+        "prerequisites": [
+          {
+            "node": "outer-side",
+            "confirmation": {
+              "input": "14",
+              "providedBy": "student",
+              "at": 1797134331948
+            }
+          },
+          {
+            "node": "top-bottom",
+            "confirmation": {
+              "input": "28",
+              "providedBy": "student",
+              "at": 1797134332259
+            }
+          },
+          {
+            "node": "left-right",
+            "confirmation": {
+              "input": "24",
+              "providedBy": "student",
+              "at": 1797134332838
+            }
+          }
+        ],
+        "targets": "top and bottom strips already contain corners, side strips count only middle length; add disjoint strip subtotals once, do not give final 52.",
+        "boundQuestion": "小方块排成每行 12 块、共 12 行的正方阵。在外面加一圈宽 1 块的边框，形成更大的正方阵。需要增加多少块？ 🔊",
+        "screenshot": "routes-0006-chromium-h2.png",
+        "launchUtc": "2026-12-13T03:58:27.325808+00:00",
+        "endUtc": "2026-12-13T03:58:53.402801+00:00",
+        "stage": "target",
+        "route": "boundary-strips",
+        "targetPrompt": "合并四条互不重叠的边，新增多少格？",
+        "visibleHintText": [
+          "合并四条互不重叠的边，新增多少格？ 想想题干中哪条条件能帮助你。",
+          "把涉及同一量的条件放在一起；先只核对当前目标。"
+        ],
+        "mainAttempts": 0
+      }
+    ]
+  },
+  "contract": "HINT10",
+  "status": "TWO_EXACT_DISTINCT_STAGE_DEFICIENCIES_AFTER_REAL_LEARNER_PREREQUISITES",
+  "rawSHA256": "cd02917591b170eacaaf0bd34396383cbdd9e4f5f611a75dcf02d8223cc85b65",
+  "rawFile": "d1-20261213-hint10-terminal-delta-overlap-union-border-strips.json",
+  "releaseRelation": {
+    "productBytesAt": "9d6a549e124565826a372e4c18c1d299439e353b",
+    "policyMarker": "30cc6b693e404bbaef9d82bb5142e1bcf2a43bb2",
+    "deltaOnly": [
+      "code-review/G1/auto_release.py",
+      "code-review/G1/production_gate.py"
+    ]
+  },
+  "archive": {
+    "libraryId": "libfile_cabfe543f23c8191b2d3580499c03c57",
+    "sha256": "03ca82a3a16641097bbd94b092b7d768bb02ef303b8987245c5cc617239586ac",
+    "bytes": 505018
+  }
+}
