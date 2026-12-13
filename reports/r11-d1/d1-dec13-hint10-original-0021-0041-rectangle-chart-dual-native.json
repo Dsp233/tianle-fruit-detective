@@ -1,0 +1,233 @@
+{
+  "formal": "b47e8ac6d13a120ab3382c6d74eec04cb830a758",
+  "gitQAEntrySHA256": "6d074ffb73184eabd1e5fa4184f3939d8cd07cc2620cf2b05e7d7aa59890214f",
+  "originalArchiveSHA256": "d75aab9c6e713a96c129ef2384ef76f134e2634ce8a291e54da8d2d856252a7b",
+  "markerBefore": {
+    "mode": "release",
+    "sourceSha": "b47e8ac6d13a120ab3382c6d74eec04cb830a758"
+  },
+  "scope": "D1 HINT10 NEW original route terminal nodes 0021 and 0041 only; independent semantic progress before target grade, no later or previous variant sample; no #354 or bells rechecks; real no-final-submission browser interactions; source pin and retained post-publication marker",
+  "wholeContractDelta": 0,
+  "markerAfter": {
+    "mode": "release",
+    "sourceSha": "b47e8ac6d13a120ab3382c6d74eec04cb830a758"
+  },
+  "stablePublicationMarker": true,
+  "contract": "HINT10",
+  "sourceOrdinalZeroBased": 467,
+  "status": "TWO_MATH_SPECIFIC_TERMINAL_H2_DEFICIENCIES_AWAITING_C",
+  "qualification": "Tested both honest route inputs before answer, zero final submissions; two exact original cases, no full contract signature, no unrelated source changes.",
+  "rawJson": "d1-20261213-hint10-terminal-delta-rectangle-and-chart-terminal.json",
+  "rawSHA256": "0ceec3b55be3037c2220736fcc644a0e6f1d9aa7d4c9ebed6493a73e0763aff5",
+  "engines": {
+    "webkit": {
+      "start": "2026-12-13T03:22:27.830172+00:00",
+      "end": "2026-12-13T03:23:27.582358+00:00",
+      "records": [
+        {
+          "engineVersion": "26.0",
+          "routeCaseId": "routes-0021",
+          "recipe": {
+            "familyId": "fixedPerimeter",
+            "configuration": "fixedPerimeter",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "fixtureId": "COMP-B7741EA1",
+          "boundQuestion": "长方形的长和宽都是正整数，周长是 30。它的面积最大是多少？ 🔊",
+          "prerequisites": [
+            {
+              "node": "half-perimeter",
+              "confirmation": {
+                "input": "15",
+                "providedBy": "student",
+                "at": 1797132180202
+              }
+            },
+            {
+              "node": "nearest-gap",
+              "confirmation": {
+                "input": "1",
+                "providedBy": "student",
+                "at": 1797132180620
+              }
+            },
+            {
+              "node": "short-side",
+              "confirmation": {
+                "input": "7",
+                "providedBy": "student",
+                "at": 1797132181002
+              }
+            }
+          ],
+          "targets": "use fixed long-plus-short to infer the other side; multiply to obtain area only after checking double the sum keeps the intended perimeter, preserve positivity and integer gap; no 56",
+          "targetNotSubmitted": true,
+          "screenshot": "routes-0021-webkit-h2.png",
+          "launchUtc": "2026-12-13T03:22:28.443554+00:00",
+          "endUtc": "2026-12-13T03:23:01.813073+00:00",
+          "routeId": "move-one",
+          "targetId": "target",
+          "targetPrompt": "计算面积并检验周长。",
+          "observedH1H2": [
+            "计算面积并检验周长。 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "adjudication": "FAIL_H2_GENERIC_NO_ROUTE_SPECIFIC_NEXT_REASONING_STEP",
+          "finalAttempts": 0
+        },
+        {
+          "engineVersion": "26.0",
+          "routeCaseId": "routes-0041",
+          "recipe": {
+            "familyId": "chartScale",
+            "configuration": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "fixtureId": "COMP-DB1CDB74",
+          "boundQuestion": "下面的柱状图从 0 起，每一横格代表相同人数。甲柱高 3 格，表示 9 人；乙柱高 3 格，丙柱高 5 格。乙、丙两组共有多少人？ 🔊",
+          "prerequisites": [
+            {
+              "node": "combined-height",
+              "confirmation": {
+                "input": "8",
+                "providedBy": "student",
+                "at": 1797132205506
+              }
+            },
+            {
+              "node": "height-ratio",
+              "confirmation": {
+                "input": "8/3",
+                "providedBy": "student",
+                "at": 1797132206107
+              }
+            }
+          ],
+          "targets": "same vertical scale maps prototype A bar height and counts; apply the combined relative height to the known whole A count, not unit=one person; no 24",
+          "targetNotSubmitted": true,
+          "screenshot": "routes-0041-webkit-h2.png",
+          "launchUtc": "2026-12-13T03:23:01.821859+00:00",
+          "endUtc": "2026-12-13T03:23:27.487024+00:00",
+          "routeId": "proportional-heights",
+          "targetId": "target",
+          "targetPrompt": "甲人数乘这个倍率，乙丙合计多少人？",
+          "observedH1H2": [
+            "甲人数乘这个倍率，乙丙合计多少人？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "adjudication": "FAIL_H2_GENERIC_NO_ROUTE_SPECIFIC_NEXT_REASONING_STEP",
+          "finalAttempts": 0
+        }
+      ]
+    },
+    "chromium": {
+      "start": "2026-12-13T03:22:27.828502+00:00",
+      "end": "2026-12-13T03:23:27.776932+00:00",
+      "records": [
+        {
+          "engineVersion": "153.0.8010.0",
+          "routeCaseId": "routes-0021",
+          "recipe": {
+            "familyId": "fixedPerimeter",
+            "configuration": "fixedPerimeter",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "fixtureId": "COMP-B7741EA1",
+          "boundQuestion": "长方形的长和宽都是正整数，周长是 30。它的面积最大是多少？ 🔊",
+          "prerequisites": [
+            {
+              "node": "half-perimeter",
+              "confirmation": {
+                "input": "15",
+                "providedBy": "student",
+                "at": 1797132179641
+              }
+            },
+            {
+              "node": "nearest-gap",
+              "confirmation": {
+                "input": "1",
+                "providedBy": "student",
+                "at": 1797132179956
+              }
+            },
+            {
+              "node": "short-side",
+              "confirmation": {
+                "input": "7",
+                "providedBy": "student",
+                "at": 1797132180095
+              }
+            }
+          ],
+          "targets": "use fixed long-plus-short to infer the other side; multiply to obtain area only after checking double the sum keeps the intended perimeter, preserve positivity and integer gap; no 56",
+          "targetNotSubmitted": true,
+          "screenshot": "routes-0021-chromium-h2.png",
+          "launchUtc": "2026-12-13T03:22:28.330883+00:00",
+          "endUtc": "2026-12-13T03:23:00.542823+00:00",
+          "routeId": "move-one",
+          "targetId": "target",
+          "targetPrompt": "计算面积并检验周长。",
+          "observedH1H2": [
+            "计算面积并检验周长。 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "adjudication": "FAIL_H2_GENERIC_NO_ROUTE_SPECIFIC_NEXT_REASONING_STEP",
+          "finalAttempts": 0
+        },
+        {
+          "engineVersion": "153.0.8010.0",
+          "routeCaseId": "routes-0041",
+          "recipe": {
+            "familyId": "chartScale",
+            "configuration": "chartScale",
+            "seed": 1,
+            "generatorRevision": 3
+          },
+          "fixtureId": "COMP-DB1CDB74",
+          "boundQuestion": "下面的柱状图从 0 起，每一横格代表相同人数。甲柱高 3 格，表示 9 人；乙柱高 3 格，丙柱高 5 格。乙、丙两组共有多少人？ 🔊",
+          "prerequisites": [
+            {
+              "node": "combined-height",
+              "confirmation": {
+                "input": "8",
+                "providedBy": "student",
+                "at": 1797132206111
+              }
+            },
+            {
+              "node": "height-ratio",
+              "confirmation": {
+                "input": "8/3",
+                "providedBy": "student",
+                "at": 1797132206393
+              }
+            }
+          ],
+          "targets": "same vertical scale maps prototype A bar height and counts; apply the combined relative height to the known whole A count, not unit=one person; no 24",
+          "targetNotSubmitted": true,
+          "screenshot": "routes-0041-chromium-h2.png",
+          "launchUtc": "2026-12-13T03:23:00.550042+00:00",
+          "endUtc": "2026-12-13T03:23:27.744581+00:00",
+          "routeId": "proportional-heights",
+          "targetId": "target",
+          "targetPrompt": "甲人数乘这个倍率，乙丙合计多少人？",
+          "observedH1H2": [
+            "甲人数乘这个倍率，乙丙合计多少人？ 想想题干中哪条条件能帮助你。",
+            "把涉及同一量的条件放在一起；先只核对当前目标。"
+          ],
+          "adjudication": "FAIL_H2_GENERIC_NO_ROUTE_SPECIFIC_NEXT_REASONING_STEP",
+          "finalAttempts": 0
+        }
+      ]
+    }
+  },
+  "rawArchive": {
+    "libraryFileID": "libfile_475dd7b3f5d081919aa969c9f9fd19a4",
+    "sha256": "35be5d00f4140972873cc74ed0c2fe3c502a11c6bd1bbcc53b71f6af95a4be48",
+    "bytes": 487758
+  }
+}
