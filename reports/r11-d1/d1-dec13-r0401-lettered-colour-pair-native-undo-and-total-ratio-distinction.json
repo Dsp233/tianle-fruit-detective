@@ -1,0 +1,80 @@
+{
+  "scope": "Exact ordinary R04.01 O-v21 true red/blue ratios and reason-only narrow gap. No made-up alternate same-total physical test or changed grading. D sound, no patch; separate from R04.02.",
+  "model": "GPT-6.2 Sol Max native",
+  "wholeDelta": 0,
+  "actualGrades": [
+    "incorrect",
+    "incorrect",
+    "correct"
+  ],
+  "libraryRaw": {
+    "name": "AMC8_R11_D1_20261213_R0401_Ratio_Guided_Color_Copy_And_Reason_Raw.zip",
+    "SHA256": "02abb0e67d9373b022f6a60535c21c9831a2223813b93e527cffc5ea6192db5f",
+    "physicalBytes": 19214,
+    "zipCRCVerifiedLocally": true,
+    "libraryState": "PENDING_HTTP429_UPLOAD_PROTECTION_WAIT_AT_LEAST_30_MINUTES_NO_REPLAY"
+  },
+  "currentNormalEntrySHA256": "61651bd1b9734604c8f18e893069265c74d25db2b40cc87d2ba8bc24b071de76",
+  "formalKnown": "b478c3a7b93ed42f243fbcc4295b1fde18c17623",
+  "actuallyObservedMarkers": [
+    null,
+    {
+      "mode": "release",
+      "sourceSha": "b478c3a7b93ed42f243fbcc4295b1fde18c17623"
+    }
+  ],
+  "task": {
+    "id": "O-R04-01-1",
+    "v": 21,
+    "mode": "scaleLab",
+    "kind": "pair",
+    "context": "花束配色",
+    "red": 2,
+    "blue": 3,
+    "factor": 3,
+    "unit": null,
+    "prompt": "每束红2朵、蓝3朵。把两色一起复制到3束，比较红蓝关系；也可以试单独复制一色后撤回。"
+  },
+  "Dactual": [
+    [
+      "- text: 红 2 朵 · 1份",
+      "- text: 蓝 1 朵 · 1份",
+      "- status: 这是另一道例子。一起观察对象怎么改变。"
+    ],
+    [
+      "- text: 红 4 朵 · 2份",
+      "- text: 蓝 1 朵 · 1份",
+      "- status: 复制或缩放完整的一组，核对所有对应的量。"
+    ],
+    [
+      "- text: 红 4 朵 · 2份",
+      "- text: 蓝 2 朵 · 2份",
+      "- status: 对应的两种量同时乘2，关系保持不变。"
+    ]
+  ],
+  "nativePhysicalActions": [
+    "scaleCopy(side=red) twice to 6 red/3 blue; third extra was unavailable, not a product defect",
+    "correct reason index0 and actual ratio mismatch rejected with already useful one-color cue",
+    "native scaleUndo twice restored 2 red/3 blue",
+    "scaleCopy(side=both) twice restored right true recipe 6 red/9 blue",
+    "wrong reason index2 rejected generically, right reason index0 accepted without physical changes"
+  ],
+  "actualStageObservations": [
+    [
+      "- text: 红 6 朵 · 3份",
+      "- text: 蓝 3 朵 · 1份",
+      "- status: 核对各对应量的倍数。只变一边会改变比或形状；面积用实际行数乘列数。"
+    ],
+    [
+      "- text: 红 6 朵 · 3份",
+      "- text: 蓝 9 朵 · 3份",
+      "- status: 这张依据卡不能说明你的做法，再看一遍题目。"
+    ],
+    [
+      "- text: 红 6 朵 · 3份",
+      "- text: 蓝 9 朵 · 3份",
+      "- status: 答对了！红6蓝9，两色都乘3，仍是2:3。"
+    ]
+  ],
+  "cueCandidate": "Only exact correct-color board and wrong reason index2. 两种花合起来同样多，不表示红蓝之间的关系一样。分别比较红花、蓝花各自的新旧数量，再看每种颜色的复制倍数是否相同。 No final quantities, preserve true grades, previous numerical feedback and option identities."
+}
