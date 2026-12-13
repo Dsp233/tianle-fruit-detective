@@ -1,0 +1,68 @@
+{
+  "schema": "amc8-r11-d1-scoped-acceptance-v1",
+  "runDate": "2026-12-13",
+  "originalContracts": [
+    "R09",
+    "V12-MATH-10"
+  ],
+  "originalWorkbook": "Muse604 physical rows 343 and 387 / 技能179 row 104 G02.04",
+  "model": "GPT-6.2 Sol",
+  "effort": "max",
+  "entry": "normal public index.html#math → knowledge → G02 → G02.04 → 换情境或表示",
+  "exactTask": {
+    "id": "T-G02-04-1",
+    "contentVersion": 42,
+    "assessmentType": "guided-transfer",
+    "originalPrereqSkill": "G02.03",
+    "math": "a convex hexagon, split by nonadjacent diagonals from B; visible actual geometry & 4 × 180°"
+  },
+  "exactRelease": {
+    "sha": "f4f664dd09e09c7cfc5e4054e58427eee222277d",
+    "sha256Entry": "802a16412b54a29681458db4de49db8a7c5fe23665f62dff7e394c15fbb42cbf",
+    "markerStableBeforeAfter": true
+  },
+  "nativeChromium": "153.0.8010.0",
+  "elapsedSecs": 30.360269,
+  "proof": [
+    {
+      "diagonals": [
+        "B–D",
+        "B–E"
+      ],
+      "enteredTriangles": 4,
+      "enteredAngleDegrees": 720,
+      "native": "incorrect",
+      "visible": "已画2条对角线；我数得4个三角形，内角和720°。",
+      "feedback": "The actual response recommends drawing valid diagonal(s) and using the same anchor. It could be narrower, but doesn't give a wrong mathematical procedure and was not escalated."
+    },
+    {
+      "diagonals": [
+        "B–D",
+        "B–E",
+        "B–F"
+      ],
+      "enteredTriangles": 4,
+      "enteredAngleDegrees": 720,
+      "native": "correct",
+      "visible": "已画3条对角线；我数得4个三角形，内角和720°。",
+      "acceptedExplanation": "答对了！凸六边形从B连接非邻顶点有3条对角线，分4个三角形，内角和720度。"
+    }
+  ],
+  "source": [
+    {
+      "libraryFileId": "libfile_ad3308f9c420819181743216e3106323",
+      "sha256": "9ea8ae55388d96b74d0c08a35f8223255aa3d34764605834eb89cddcba33536a",
+      "kind": "complete native initial controls, exact visible transition, SVG line paths and native operation receipt"
+    },
+    {
+      "libraryFileId": "libfile_5c824f57270c819192faa0179253a830",
+      "sha256": "b3c5cb4f0e4daefb5fd700f185b06162983ff743456c212918c694a1d070d2ab",
+      "kind": "actual UI image with all three rendered B-origin diagonals"
+    }
+  ],
+  "boundaries": [
+    "No unassisted first-attempt grade asserted: first original guided attempt wrongly assembled despite correct counts.",
+    "No full six stages, no new 24h execution, no new whole contract, no product change."
+  ],
+  "wholeContractDelta": 0
+}
