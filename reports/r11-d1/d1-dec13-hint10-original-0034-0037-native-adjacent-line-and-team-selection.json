@@ -1,0 +1,169 @@
+{
+  "schema": "amc8-r11-original-hint10-native-evidence-v1",
+  "originalContract": "RC72-CASE-M72-H-HINT-10",
+  "physicalWorkbookRow": 469,
+  "date": "2026-12-13",
+  "model": "GPT-6.2 Sol",
+  "reasoningEffort": "max",
+  "coverage": "Four distinct original route/terminal nodes, never ordinary HINT06 0035–7. Eight native observations correctly identified as early negative actual scoped H2 on stable exact live, no final answer. No whole signoff.",
+  "release": {
+    "sha": "6155740373fc0246ccb2736afd51fc58f049edc8",
+    "beforeAfterIdentical": true,
+    "qaEntry": "aa517d32a7078ee08181f157dfcfa7302ed3f4d897876dbe6c3c55b86f59bc27",
+    "browser": "Chromium 153.0.8010.0, WebKit 26.0",
+    "elapsedMaxSec": 103.37
+  },
+  "nativeCohort": [
+    {
+      "case": "routes-0034",
+      "family": "adjacentLine",
+      "route": "family-quantities",
+      "task": "COMP-DB6C8679",
+      "scope": "target",
+      "actualPrompt": "外部顺序与内部顺序配对，总共有多少种？",
+      "studentAccepted": [
+        [
+          "decision-1",
+          "先作为一个对象"
+        ],
+        [
+          "outer-arrange",
+          "7"
+        ],
+        [
+          "outer-choice-1",
+          "7"
+        ],
+        [
+          "outer-choice-2",
+          "6"
+        ],
+        [
+          "outer-choice-3",
+          "5"
+        ],
+        [
+          "outer-choice-4",
+          "4"
+        ],
+        [
+          "outer-choice-5",
+          "3"
+        ],
+        [
+          "outer-choice-6",
+          "2"
+        ],
+        [
+          "outer-choice-7",
+          "1"
+        ],
+        [
+          "outer-orders",
+          "5040"
+        ],
+        [
+          "order-count",
+          "2"
+        ]
+      ],
+      "correctMissingAction": "Every outer order of the combined block and other children pairs with each distinct inside order; multiply, not add, don't provide final."
+    },
+    {
+      "case": "routes-0035",
+      "family": "adjacentLine",
+      "route": "adjacent-position",
+      "task": "COMP-DB6C8679",
+      "scope": "target",
+      "actualPrompt": "起点、内部顺序和其余人顺序逐层配对，共多少种？",
+      "studentAccepted": [
+        [
+          "starts",
+          "7"
+        ],
+        [
+          "inside",
+          "2"
+        ],
+        [
+          "other-choice-1",
+          "6"
+        ],
+        [
+          "other-choice-2",
+          "5"
+        ],
+        [
+          "other-choice-3",
+          "4"
+        ],
+        [
+          "other-choice-4",
+          "3"
+        ],
+        [
+          "other-choice-5",
+          "2"
+        ],
+        [
+          "other-choice-6",
+          "1"
+        ],
+        [
+          "other-orders",
+          "720"
+        ]
+      ],
+      "correctMissingAction": "For each real start slot, independently choose internal order and arrangement of others. Pair all choices across three validated levels and multiply; no final."
+    },
+    {
+      "case": "routes-0036",
+      "family": "restrictedTeam",
+      "route": "family-quantities",
+      "task": "COMP-4D7AA0BD",
+      "scope": "target",
+      "actualPrompt": "剔除违规小队，合法选法有多少？",
+      "studentAccepted": [
+        [
+          "all-teams",
+          "455"
+        ],
+        [
+          "invalid",
+          "13"
+        ]
+      ],
+      "correctMissingAction": "Each already verified invalid *team* has both friends; remove these teams once from the unrestricted count. Do not remove people themselves, no final."
+    },
+    {
+      "case": "routes-0037",
+      "family": "restrictedTeam",
+      "route": "specified-members",
+      "task": "COMP-4D7AA0BD",
+      "scope": "target",
+      "actualPrompt": "两个互不重叠的合法类别共有多少队？",
+      "studentAccepted": [
+        [
+          "neither",
+          "286"
+        ],
+        [
+          "one-friend",
+          "156"
+        ]
+      ],
+      "correctMissingAction": "Zero-friend and exactly-one ensure disjoint legal coverage. Add counts; do not include both-friend or cross-pair the categories, no final."
+    }
+  ],
+  "exactRecipe": "Both family-specific configuration IDs equal familyId at seed=1 and generatorRevision=3. Adjacent n=8; restricted n=15 choose3, unordered with specified impossible pair.",
+  "nativeH2All": "把涉及同一量的条件放在一起；先只核对当前目标。",
+  "terminalOrGradeSubmissions": 0,
+  "provenance": {
+    "libraryFileId": "libfile_300affee61048191bcb8db7dbcb2e918",
+    "archiveSHA256": "00aa6ebfc3a05d7402dcda43cf6a22932dfb35cc253335c953eab2f1a7b933b1",
+    "rawJsonSHA256": "6190e479ad9a063fa12f11cb9545dc8d453dae17875b7f8b2058dddd5c98f447",
+    "sourceOriginalRun": 47010482015,
+    "wholeContractDelta": 0
+  },
+  "handOff": "C acknowledged directly, distinct batch after current grid; D1 no duplicate product or release verification."
+}
