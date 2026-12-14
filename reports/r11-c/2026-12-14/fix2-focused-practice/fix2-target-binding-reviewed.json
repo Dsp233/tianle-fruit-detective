@@ -1,0 +1,705 @@
+{
+  "base": "2be0937bd807c5428dfaea2771b06169252485aa",
+  "program": {
+    "mappingBuildId": "ebb52ecd62da3e3ed4c5a27e56dba840e925828650729c7282a85001578118c5"
+  },
+  "sourceId": "AMC8",
+  "records": {
+    "A03": [
+      {
+        "examId": "AMC8-2012-04",
+        "routeId": "AMC8-2012-04:facts-to-goal",
+        "taskIds": [
+          "RTM-2012-04-DECISION",
+          "RTM-2012-04-CONTRAST",
+          "RTM-2012-04-INTEGRATION"
+        ],
+        "items": [
+          {
+            "id": "RTM-2012-04-DECISION",
+            "kind": "training",
+            "stage": "decision",
+            "prompt": "披萨等分12片，半片占整个披萨几分之几？",
+            "mathKey": "rtm:{\"fractionSlice\":\"1/2\",\"goal\":\"nested_whole\",\"totalSlices\":12}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong2",
+                "text": "1/12"
+              },
+              {
+                "id": "valid",
+                "text": "1/24"
+              },
+              {
+                "id": "wrong1",
+                "text": "1/2"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.01",
+              "A03.04"
+            ]
+          },
+          {
+            "id": "RTM-2012-04-CONTRAST",
+            "kind": "training",
+            "stage": "contrast",
+            "prompt": "一个披萨等分12片，吃1片再吃半片，就答吃了整个披萨的3/2，漏了哪个整体？",
+            "mathKey": "rtm:{\"eatenSlices\":\"3/2\",\"goal\":\"target_whole\",\"totalSlices\":12}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong1",
+                "text": "没有漏"
+              },
+              {
+                "id": "wrong2",
+                "text": "必须乘12"
+              },
+              {
+                "id": "valid",
+                "text": "还需除整披萨12片"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.01",
+              "A03.04"
+            ]
+          },
+          {
+            "id": "RTM-2012-04-INTEGRATION",
+            "kind": "training",
+            "stage": "integration",
+            "prompt": "披萨16等片，吃2片，再和3位朋友平分另一片。吃了整披萨几分之几？",
+            "mathKey": "rtm:{\"goal\":\"fraction_whole_pizza_eaten\",\"peopleSharing\":4,\"sharedSliceCount\":1,\"totalSlices\":16,\"wholeSlicesEaten\":2}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "rational",
+              "expected": "9/64"
+            },
+            "options": [],
+            "targetDirectSkills": [
+              "A03.01",
+              "A03.04"
+            ]
+          },
+          {
+            "id": "AMC8-2012-04",
+            "kind": "exam",
+            "stage": "application",
+            "prompt": "一个披萨等分12片，Peter吃1整片，再与Paul平分另一片。Peter吃了整个披萨的几分之几？",
+            "mathKey": "rtm:{\"goal\":\"fraction_whole_pizza_eaten\",\"peopleSharing\":2,\"sharedSliceCount\":1,\"totalSlices\":12,\"wholeSlicesEaten\":1}",
+            "answer": {
+              "kind": "rational",
+              "expected": "1/8"
+            },
+            "options": [],
+            "targetDirectSkills": [
+              "A03.01",
+              "A03.04"
+            ]
+          }
+        ]
+      },
+      {
+        "examId": "AMC8-2012-20",
+        "routeId": "AMC8-2012-20:facts-to-goal",
+        "taskIds": [
+          "RTM-2012-20-DECISION",
+          "RTM-2012-20-CONTRAST",
+          "RTM-2012-20-INTEGRATION"
+        ],
+        "items": [
+          {
+            "id": "RTM-2012-20-DECISION",
+            "kind": "training",
+            "stage": "decision",
+            "prompt": "7/21与1/3的关系？",
+            "mathKey": "rtm:{\"benchmark\":\"1/3\",\"fraction\":\"7/21\",\"goal\":\"fraction_benchmark\"}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong1",
+                "text": "较大"
+              },
+              {
+                "id": "wrong2",
+                "text": "较小"
+              },
+              {
+                "id": "valid",
+                "text": "相等"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.04",
+              "A03.05"
+            ]
+          },
+          {
+            "id": "RTM-2012-20-CONTRAST",
+            "kind": "training",
+            "stage": "contrast",
+            "prompt": "比较5/19、7/21、9/23。5/19分母最小，就说它最大，成立吗？",
+            "mathKey": "rtm:{\"fractions\":[\"5/19\",\"7/21\",\"9/23\"],\"goal\":\"unequal_numerators\"}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "valid",
+                "text": "不成立，分子也不同"
+              },
+              {
+                "id": "wrong1",
+                "text": "成立"
+              },
+              {
+                "id": "wrong2",
+                "text": "分母与大小永远同向"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.04",
+              "A03.05"
+            ]
+          },
+          {
+            "id": "RTM-2012-20-INTEGRATION",
+            "kind": "training",
+            "stage": "integration",
+            "prompt": "4/13、1/3、3/8从小到大的顺序是哪项？",
+            "mathKey": "rtm:{\"fractions\":[\"4/13\",\"1/3\",\"3/8\"],\"goal\":\"increasing_fraction_order\"}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "A"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": "4/13,1/3,3/8"
+              },
+              {
+                "id": "B",
+                "text": "3/8,1/3,4/13"
+              },
+              {
+                "id": "C",
+                "text": "4/13,3/8,1/3"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.04",
+              "A03.05"
+            ]
+          },
+          {
+            "id": "AMC8-2012-20",
+            "kind": "exam",
+            "stage": "application",
+            "prompt": "将5/19、7/21、9/23从小到大排列，哪项正确？",
+            "mathKey": "rtm:{\"fractions\":[\"5/19\",\"7/21\",\"9/23\"],\"goal\":\"increasing_fraction_order\"}",
+            "answer": {
+              "kind": "choice",
+              "expected": "B"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": "9/23<7/21<5/19"
+              },
+              {
+                "id": "B",
+                "text": "5/19<7/21<9/23"
+              },
+              {
+                "id": "C",
+                "text": "9/23<5/19<7/21"
+              },
+              {
+                "id": "D",
+                "text": "5/19<9/23<7/21"
+              },
+              {
+                "id": "E",
+                "text": "7/21<9/23<5/19"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.04",
+              "A03.05"
+            ]
+          }
+        ]
+      },
+      {
+        "examId": "AMC8-2019-03",
+        "routeId": "AMC8-2019-03:facts-to-goal",
+        "taskIds": [
+          "RTM-2019-03-DECISION",
+          "RTM-2019-03-CONTRAST",
+          "RTM-2019-03-INTEGRATION"
+        ],
+        "items": [
+          {
+            "id": "RTM-2019-03-DECISION",
+            "kind": "training",
+            "stage": "decision",
+            "prompt": "1+4/15与1+4/11哪个小？",
+            "mathKey": "rtm:{\"goal\":\"same_numerator_compare\",\"remainders\":[\"4/15\",\"4/11\"]}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong2",
+                "text": "相等"
+              },
+              {
+                "id": "valid",
+                "text": "1+4/15"
+              },
+              {
+                "id": "wrong1",
+                "text": "1+4/11"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.04",
+              "A03.05"
+            ]
+          },
+          {
+            "id": "RTM-2019-03-CONTRAST",
+            "kind": "training",
+            "stage": "contrast",
+            "prompt": "比较19/15与15/11，因为分子19较大，就说19/15较大，成立吗？",
+            "mathKey": "rtm:{\"fractions\":[\"19/15\",\"15/11\"],\"goal\":\"fraction_not_numerator_only\"}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong1",
+                "text": "成立"
+              },
+              {
+                "id": "wrong2",
+                "text": "所有假分数都相等"
+              },
+              {
+                "id": "valid",
+                "text": "不，分母也改变"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.04",
+              "A03.05"
+            ]
+          },
+          {
+            "id": "RTM-2019-03-INTEGRATION",
+            "kind": "training",
+            "stage": "integration",
+            "prompt": "13/9、17/13、15/11从小到大是哪项？",
+            "mathKey": "rtm:{\"fractions\":[\"13/9\",\"17/13\",\"15/11\"],\"goal\":\"increasing_fraction_order\"}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "A"
+            },
+            "options": [
+              {
+                "id": "B",
+                "text": "13/9,15/11,17/13"
+              },
+              {
+                "id": "C",
+                "text": "15/11,17/13,13/9"
+              },
+              {
+                "id": "A",
+                "text": "17/13,15/11,13/9"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.04",
+              "A03.05"
+            ]
+          },
+          {
+            "id": "AMC8-2019-03",
+            "kind": "exam",
+            "stage": "application",
+            "prompt": "15/11、19/15、17/13从小到大排列是哪项？",
+            "mathKey": "rtm:{\"fractions\":[\"15/11\",\"19/15\",\"17/13\"],\"goal\":\"increasing_fraction_order\"}",
+            "answer": {
+              "kind": "choice",
+              "expected": "E"
+            },
+            "options": [
+              {
+                "id": "A",
+                "text": "15/11,17/13,19/15"
+              },
+              {
+                "id": "B",
+                "text": "15/11,19/15,17/13"
+              },
+              {
+                "id": "C",
+                "text": "17/13,19/15,15/11"
+              },
+              {
+                "id": "D",
+                "text": "19/15,15/11,17/13"
+              },
+              {
+                "id": "E",
+                "text": "19/15,17/13,15/11"
+              }
+            ],
+            "targetDirectSkills": [
+              "A03.04",
+              "A03.05"
+            ]
+          }
+        ]
+      }
+    ],
+    "R01": [
+      {
+        "examId": "AMC8-2009-02",
+        "routeId": "AMC8-2009-02:facts-to-goal",
+        "taskIds": [
+          "RTM-2009-02-DECISION",
+          "RTM-2009-02-CONTRAST",
+          "RTM-2009-02-INTEGRATION"
+        ],
+        "items": [
+          {
+            "id": "RTM-2009-02-DECISION",
+            "kind": "training",
+            "stage": "decision",
+            "prompt": "甲乙比3∶5，甲有18个。乙怎样求？",
+            "mathKey": "rtm:{\"decisionConcept\":\"保持比的对象和同一倍数\",\"first\":18,\"goal\":\"choose_valid_relation\",\"localRole\":\"decision\",\"ratio\":[3,5]}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "valid",
+                "text": "18÷3×5"
+              },
+              {
+                "id": "wrong1",
+                "text": "18÷5×3"
+              },
+              {
+                "id": "wrong2",
+                "text": "18+5"
+              }
+            ],
+            "targetDirectSkills": [
+              "R01.02",
+              "R01.04"
+            ]
+          },
+          {
+            "id": "RTM-2009-02-CONTRAST",
+            "kind": "training",
+            "stage": "contrast",
+            "prompt": "跑车∶轿车=4∶7，28辆跑车直接除7，错在何处？",
+            "mathKey": "rtm:{\"decisionConcept\":\"保持比的对象和同一倍数\",\"first\":28,\"goal\":\"choose_valid_relation\",\"localRole\":\"contrast\",\"ratio\":[4,7]}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong2",
+                "text": "应该直接加7"
+              },
+              {
+                "id": "valid",
+                "text": "28对应4份"
+              },
+              {
+                "id": "wrong1",
+                "text": "比不能缩放"
+              }
+            ],
+            "targetDirectSkills": [
+              "R01.02",
+              "R01.04"
+            ]
+          },
+          {
+            "id": "RTM-2009-02-INTEGRATION",
+            "kind": "training",
+            "stage": "integration",
+            "prompt": "甲乙数量比3∶5，甲21个，乙多少个？",
+            "mathKey": "rtm:{\"decisionConcept\":\"保持比的对象和同一倍数\",\"first\":21,\"goal\":\"changed_condition_application\",\"ratio\":[3,5]}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "rational",
+              "expected": "35"
+            },
+            "options": [],
+            "targetDirectSkills": [
+              "R01.02",
+              "R01.04"
+            ]
+          },
+          {
+            "id": "AMC8-2009-02",
+            "kind": "exam",
+            "stage": "application",
+            "prompt": "一处停车场跑车与轿车数量的比为4∶7，有28辆跑车。轿车有多少辆？",
+            "mathKey": "rtm:{\"goal\":\"保持比的对象和同一倍数\",\"ratio\":[4,7],\"sports\":28}",
+            "answer": {
+              "kind": "rational",
+              "expected": "49"
+            },
+            "options": [],
+            "targetDirectSkills": [
+              "R01.02",
+              "R01.04"
+            ]
+          }
+        ]
+      },
+      {
+        "examId": "AMC8-2010-11",
+        "routeId": "AMC8-2010-11:facts-to-goal",
+        "taskIds": [
+          "RTM-2010-11-DECISION",
+          "RTM-2010-11-CONTRAST",
+          "RTM-2010-11-INTEGRATION"
+        ],
+        "items": [
+          {
+            "id": "RTM-2010-11-DECISION",
+            "kind": "training",
+            "stage": "decision",
+            "prompt": "3份和4份之差对应16，1份多少？",
+            "mathKey": "rtm:{\"difference\":16,\"goal\":\"unit_part_from_difference\",\"parts\":[3,4]}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong2",
+                "text": "4"
+              },
+              {
+                "id": "valid",
+                "text": "16"
+              },
+              {
+                "id": "wrong1",
+                "text": "16/7"
+              }
+            ],
+            "targetDirectSkills": [
+              "R01.02",
+              "R01.05"
+            ]
+          },
+          {
+            "id": "RTM-2010-11-CONTRAST",
+            "kind": "training",
+            "stage": "contrast",
+            "prompt": "两树高比3:4，高树比矮树高16英尺。把16除以3+4求一份的高度，错把哪种已知关系用了？",
+            "mathKey": "rtm:{\"goal\":\"sum_difference_reference\",\"knownKind\":\"difference\",\"parts\":[3,4]}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong2",
+                "text": "份数不能相加"
+              },
+              {
+                "id": "valid",
+                "text": "把差量当总量"
+              },
+              {
+                "id": "wrong1",
+                "text": "没有错"
+              }
+            ],
+            "targetDirectSkills": [
+              "R01.02",
+              "R01.05"
+            ]
+          },
+          {
+            "id": "RTM-2010-11-INTEGRATION",
+            "kind": "training",
+            "stage": "integration",
+            "prompt": "两树高比2:5，相差18，高树多高？",
+            "mathKey": "rtm:{\"difference\":18,\"goal\":\"taller_height\",\"heightRatio\":[2,5]}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "rational",
+              "expected": "30"
+            },
+            "options": [],
+            "targetDirectSkills": [
+              "R01.02",
+              "R01.05"
+            ]
+          },
+          {
+            "id": "AMC8-2010-11",
+            "kind": "exam",
+            "stage": "application",
+            "prompt": "两树高度比3:4，高树比矮树高16英尺。高树几英尺？",
+            "mathKey": "rtm:{\"difference\":16,\"goal\":\"taller_height\",\"heightRatio\":[3,4]}",
+            "answer": {
+              "kind": "rational",
+              "expected": "64"
+            },
+            "options": [],
+            "targetDirectSkills": [
+              "R01.02",
+              "R01.05"
+            ]
+          }
+        ]
+      },
+      {
+        "examId": "AMC8-2012-01",
+        "routeId": "AMC8-2012-01:facts-to-goal",
+        "taskIds": [
+          "RTM-2012-01-DECISION",
+          "RTM-2012-01-CONTRAST",
+          "RTM-2012-01-INTEGRATION"
+        ],
+        "items": [
+          {
+            "id": "RTM-2012-01-DECISION",
+            "kind": "training",
+            "stage": "decision",
+            "prompt": "2千克材料可做6份点心，做18份同样点心，材料应怎样变化？",
+            "mathKey": "rtm:{\"goal\":\"choose_constant_recipe_scale\",\"initialItems\":6,\"initialMaterial\":2,\"itemUnit\":\"pastry\",\"materialUnit\":\"kg\",\"targetItems\":18}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "wrong2",
+                "text": "18÷2直接作答案"
+              },
+              {
+                "id": "valid",
+                "text": "份数3倍，材料也3倍"
+              },
+              {
+                "id": "wrong1",
+                "text": "多12份，所以多12千克"
+              }
+            ],
+            "targetDirectSkills": [
+              "R01.01",
+              "R01.04"
+            ]
+          },
+          {
+            "id": "RTM-2012-01-CONTRAST",
+            "kind": "training",
+            "stage": "contrast",
+            "prompt": "只说3磅肉做一批汉堡，没说这批几个，能唯一算出24个汉堡用肉吗？",
+            "mathKey": "rtm:{\"goal\":\"check_missing_recipe_condition\",\"initialItems\":null,\"initialMaterial\":3,\"itemUnit\":\"hamburger\",\"materialUnit\":\"lb\",\"targetItems\":24}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "choice",
+              "expected": "valid"
+            },
+            "options": [
+              {
+                "id": "valid",
+                "text": "不能，缺少每批个数或单个用量"
+              },
+              {
+                "id": "wrong1",
+                "text": "可以，固定都是9磅"
+              },
+              {
+                "id": "wrong2",
+                "text": "可以，把24减3即可"
+              }
+            ],
+            "targetDirectSkills": [
+              "R01.01",
+              "R01.04"
+            ]
+          },
+          {
+            "id": "RTM-2012-01-INTEGRATION",
+            "kind": "training",
+            "stage": "integration",
+            "prompt": "4千克面粉做10个同样的面包，做25个需要多少千克面粉？",
+            "mathKey": "rtm:{\"goal\":\"required_material\",\"initialItems\":10,\"initialMaterial\":4,\"itemUnit\":\"bread\",\"materialUnit\":\"kg\",\"sameRecipe\":true,\"targetItems\":25}",
+            "contentRevision": 1,
+            "answer": {
+              "kind": "rational",
+              "expected": "10"
+            },
+            "options": [],
+            "targetDirectSkills": [
+              "R01.01",
+              "R01.04"
+            ]
+          },
+          {
+            "id": "AMC8-2012-01",
+            "kind": "exam",
+            "stage": "application",
+            "prompt": "Rachelle用3磅肉做8个同样大小的汉堡。按相同比例做24个汉堡，需要多少磅肉？",
+            "mathKey": "rtm:{\"goal\":\"required_material\",\"initialItems\":8,\"initialMaterial\":3,\"itemUnit\":\"hamburger\",\"materialUnit\":\"lb\",\"sameRecipe\":true,\"targetItems\":24}",
+            "answer": {
+              "kind": "rational",
+              "expected": "9"
+            },
+            "options": [],
+            "targetDirectSkills": [
+              "R01.01",
+              "R01.04"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

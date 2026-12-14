@@ -1,0 +1,74 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {data,ctx,run,setTime} from './c_load_exact_release_vm.mjs';
+ctx.STORE=data.entryDeclaredStoreKey;ctx.SKILL_DATA=ctx.__AMC8_SKILLS;
+const now=Date.parse('2026-12-14T05:24:00Z'),rows=[];
+Object.assign(ctx,{canPersist:true,progressStore:{getStatus:()=> 'ready'},open:v=>{ctx.view=v},render:()=>{},scrollTo:()=>{},esc:x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')});
+let writes=0;
+ctx.persist=()=>{++writes;return {ok:true,pending:false}};
+const oracle=JSON.parse(fs.readFileSync('fix2-target-binding-reviewed.json','utf8')).records;
+const snap=()=>JSON.parse(JSON.stringify(run('ExamMappingUI.exportDraft().record')));
+const active=()=>snap().sessions.active??null;
+const scope=()=>JSON.parse(JSON.stringify(run('SourceCatalog.profile({...saved.topicPractice,topicIds:saved.topicPractice.selectedTopicIds})')));
+const row=(label,r)=>rows.push({label,...r});
+function reset(topics=['A01','A02','A03','R01','G02'],sources=['AMC8'],extra={}){
+ setTime(now);writes=0;Object.assign(ctx,{view:'home',homePortal:null,parentMathEdit:false,feedback:null,storageMessage:null});
+ ctx.saved=run('({topicPractice:{...'+JSON.stringify({selectedTopicIds:topics,sourceIds:sources,examIds:[],excludedSkillIds:[],nextSeed:1,...extra})+',session:null,legacySession:null},competition:competitionRestoreRecords(null),rtm1:TransferEvidenceStore.fresh(),attempts:[],skillStage:{},pendingFormal:{},jointProgress:{},periodicPractice:{}})');
+ let i=0;ctx.Math_seed=()=>0.015+((++i*19%97)/100);run('Math.random=Math_seed');
+}
+const act=(a,code)=>run('topicHandleAction('+JSON.stringify(a)+','+JSON.stringify(code===undefined?{}:{code})+')');
+const rtm=(a,d={})=>run('ExamMappingUI.handle('+JSON.stringify(a)+','+JSON.stringify(d)+')');
+const pref=()=>run('topicPracticeTarget()');
+const choose=id=>{if(!ctx.parentMathEdit)act('topicParentUnlock');act('topicPracticeTarget',id);assert.equal(pref(),id==="all"?null:id);};
+const known="SourceCatalog.profile({...saved.topicPractice,topicIds:saved.topicPractice.selectedTopicIds})";
+for(const id of ['A03','R01']){
+  reset();
+  act('topicPracticeTarget',id);assert.equal(pref(),null);assert.equal(writes,0);
+  const knowledge=scope();choose(id);assert.deepEqual(scope(),knowledge);
+  assert.equal(run('ExamMappingUI.connectedAvailability()'),3);
+  const p=run('(()=>{const known='+known+', all=ExamMappingUI.supplyPlans(known), ok=FocusedTopicPractice.matchingPlans(all,known,topicPracticeTarget());return {total:all.length,okay:ok.map(p=>p.examId),items:ok.flatMap(x=>[...x.training,x.candidate].map((c,i)=>({id:c.id,eligible:FocusedTopicPractice.itemAllowed(topicPracticeTarget(),x,c,i===3?"application":c.definition.role,known),changedIdentity:FocusedTopicPractice.itemAllowed(topicPracticeTarget(),x,{...c,mathKey:c.mathKey+"-drift"},i===3?"application":c.definition.role,known),changedPrompt:FocusedTopicPractice.itemAllowed(topicPracticeTarget(),x,{...c,definition:{...c.definition,prompt:c.definition.prompt+"?"}},i===3?"application":c.definition.role,known),wrongStage:FocusedTopicPractice.itemAllowed(topicPracticeTarget(),x,c,"remediation",known)}))),alienAllowed:all.filter(p=>!ok.includes(p)).some(x=>[...x.training,x.candidate].some((t,i)=>FocusedTopicPractice.itemAllowed(topicPracticeTarget(),x,t,i===3?"application":t.definition.role,known)))};})()');
+  assert.deepEqual([...p.okay].sort(),oracle[id].map(p=>p.examId).sort());
+  assert.equal(p.items.length,12);assert(p.items.every(x=>x.eligible&&!x.changedIdentity&&!x.changedPrompt&&!x.wrongStage));
+  assert.equal(p.alienAllowed,false);assert(p.total>3);
+  const render=run('topicFocusControls(topicPracticeTarget())');assert(render.includes('data-code="'+id+'" aria-pressed="true"')&&render.includes('data-code="all" aria-pressed="false"'));
+  const prior=run('JSON.parse(JSON.stringify(saved.topicPractice))');ctx.restorePremise=prior;
+  assert.equal(run('topicRestoreState(restorePremise).practiceTargetTopicId'),id);
+  choose('all');assert.deepEqual(scope(),knowledge);assert.equal(run('Object.hasOwn(saved.topicPractice,"practiceTargetTopicId")'),false);
+  row('exact-bound-item-admissibility-and-default-restoration',{topic:id,totalPool:p.total,allowed:12,exactlyThreeChains:true,foreignAndChangedAllowed:0,declaredUnchanged:true});
+  for(const [topics,sources,code] of [[['A01','A02'],['AMC8'],'FOCUS_TARGET_NOT_DECLARED'],[[id],['AMC8'],'FOCUS_PREREQUISITES_MISSING'],[['A02',id],['AMC8'],'FOCUS_PREREQUISITES_MISSING'],[['A01','A02',id],['original'],'FOCUS_SOURCE_REQUIRED']]){
+    reset(topics,sources);choose(id);
+    assert.equal(run('ExamMappingUI.connectedAvailability()'),0);
+    assert.equal(run('FocusedTopicPractice.availability('+known+',topicPracticeTarget(),0).code'),code);
+    act('topicStart');assert.equal(active(),null);assert.equal(run('topicSession()'),null);assert.equal(Object.keys(snap().eventsById).length,0);
+    assert.equal(ctx.feedback.status,'awaiting_focused_supply');row('truthful-empty-never-fallback',{topic:id,topics,sources,status:code,offers:0});
+  }
+  reset(['A01','A02','A03','R01'],['AMC8'],{examIds:[oracle[id][0].examId]});
+  choose(id);act('topicStart');
+  const gp=snap().sessions.connected,a=active();
+  assert.equal(a.practiceTargetTopicId,id);assert.equal(gp.practiceTargetTopicId,id);assert.deepEqual(gp.supplyFocusTopics,[id]);assert.equal(gp.attemptIds.length,1);
+  assert.equal(a.connectedTarget.examId,oracle[id][0].examId);const expectedLabel='data-practice-target="'+id+'"';
+  assert.equal(run('ExamMappingUI.page()').includes(expectedLabel),true);
+  const before=snap();rtm('rtmBack');choose(id==='A03'?'R01':'A03');rtm('rtmConnectedResume');
+  assert.equal(run('ExamMappingUI.page()').includes('data-rtm-scope-paused'),true);
+  rtm('rtmNext');rtm('rtmSubmit');assert.deepEqual(snap(),before);
+  rtm('rtmBack');choose(id);rtm('rtmConnectedResume');assert(run('ExamMappingUI.page()').includes(expectedLabel));
+  const snapshot=JSON.parse(JSON.stringify(ctx.saved));ctx.saved=JSON.parse(JSON.stringify(snapshot));ctx.saved.topicPractice=run('topicRestoreState(saved.topicPractice)');
+  assert.equal(run('ExamMappingUI.connectedStatus().practiceTargetTopicId'),id);assert(run('ExamMappingUI.page()').includes(expectedLabel));
+  setTime(now+1111);rtm('rtmNext');
+  const final=snap();assert.equal(final.sessions.connected.status,'exhausted');assert.equal(final.sessions.connected.attemptIds.length,1);
+  assert.equal(Object.values(final.eventsById).filter(e=>e.type==='response_submitted').length,0);
+  assert.equal(Object.values(final.eventsById).filter(e=>e.type==='problem_presented').length,1);
+  assert(run('ExamMappingUI.page()').includes('data-focused-exhausted'));
+  row('old-target-pause-resume-and-exhaustion-after-one-retained-ungraded',{topic:id,projectedDeclared:scope().topicIds,oneLiveControllerOffer:a.id,noFurtherFallback:true,stableDraftAndZeroSubmissions:true});
+}
+reset(['A01','A02','A03','R01','G02'],['AMC8'],{examIds:['AMC8-2000-24']});
+rtm('rtmStart',{mode:'training'});const old=snap();assert.equal(old.sessions.active.originProblemGroupId,'AMC8-2000-24');assert.equal(old.sessions.active.connectedGroupId,null);
+rtm('rtmBack');choose('A03');rtm('rtmOpen');assert(run('ExamMappingUI.page()').includes('data-rtm-scope-paused'));
+rtm('rtmNext');rtm('rtmStart',{mode:'training'});rtm('rtmSubmit');assert.deepEqual(snap(),old);assert.equal(run('ExamMappingUI.resumeMonthly("not-a-real-record")'),false);
+ctx.view='home';choose('all');rtm('rtmOpen');assert(run('ExamMappingUI.page()').includes('data-rtm-task'));assert.deepEqual(snap(),old);
+row('legacy-ungrouped-no-advance-while-explicit-and-instant-reopen-after-clear',{oldTask:old.sessions.active.id,recordsUnchanged:true,focusFallback:false});
+assert.equal(rows.length,13);
+const out={status:'PASS',method:'Isolated exact shipped JS; authored fixture selection, controlled negative and skip/exhaustion only. No native learner grade or 10+10 replay.',candidateNormalSHA256:data.entrySHA256,rows,mathSubmissions:0};
+fs.writeFileSync('fix2-c-exact-scope-controls.json',JSON.stringify(out,null,2)+'\n');
+console.log(JSON.stringify({sha:crypto.createHash('sha256').update(fs.readFileSync('fix2-c-exact-scope-controls.json')).digest('hex'),scopeChecks:rows.length,mathSubmissions:out.mathSubmissions,normal:data.entrySHA256}));
