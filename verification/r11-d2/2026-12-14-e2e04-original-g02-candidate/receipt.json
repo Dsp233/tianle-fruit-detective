@@ -1,0 +1,313 @@
+{
+  "status": "E2E04_EXACT_INDEPENDENT_NATIVE_CANDIDATE_PASS_PENDING_PUBLIC_BIND",
+  "contract": "E2E-04 / RC72-CASE-M72-H-E2E-04",
+  "sourceId": "original",
+  "topics": [
+    "G02"
+  ],
+  "roles": [
+    "G02.01",
+    "G02.02",
+    "G02.03",
+    "G02.04",
+    "G02.05"
+  ],
+  "candidate": "2450bb09135192a0c488f51fa5620772c8e114a5",
+  "normalRootSHA256": "08ef662ca57836305d48c3c8d7087d9cfbad79d5a4aeb2428b61e8953bf7eb6c",
+  "candidateGitTree": "a2a911eff0f7a4b6f9f190064a7e0bb8885c0251",
+  "declaredAuthorSHA256": "046a508aeef9b939fbbb91dd6b27c9bef8edd861658f69e16a42ac45be1295ea",
+  "originalContractSourceSHA256": "de537020cd75078c5ecdfbe442d70fc719c6cf40faee4995e926204b978b7f1b",
+  "originalContractMember": "02-追踪与执行/RC72_56历史用例_待复验.csv",
+  "originalContractMemberSHA256": "1ea690f27ab0b8702b18dfdf8530ab613764f206be202a5c1b30e3ca84adfe02",
+  "originalScope": "正常入口，独立合成测试档案，P-C单主题连续10题，记录结构/参数签名；如实统计不同模板，同构换数不冒充新增策略。",
+  "model": "GPT-6.2 Sol Max (D2 native)",
+  "browser": "153.0.8010.0",
+  "actualInBrowserSeconds": 7.681,
+  "candidateAssetsFetchedAndBound": 51,
+  "rawNativeEvidenceSHA256": "2c18fe53bd66c1a977293854a2348802915d11f86af5e404f65829a2a2bbef78",
+  "rawNativeEvidenceBytes": 60802,
+  "rawNativeEvidenceGzipSHA256": "5a874bf1a65dbde991ca8abb908be6945d7a6f3b73682793186b3b4b875f4b80",
+  "rawNativeEvidenceGzipBytes": 8577,
+  "independentMathReceipt": "9899119c89ea9731c8ec3c28d64afe7447c9cfba:reports/r11-d1/d1-dec14-original-supply-contracts-and-g02-author-math-review.json",
+  "independentMathOracleSHA256": "24daac7da3d7ebb95313a2e649d29b141d3252628b5236ed03169a7e9dcb57d3",
+  "actualNormalSession": {
+    "view": "topicSummary",
+    "heading": "这组挑战完成了",
+    "summary": "✓\n这组挑战完成了\n\n角、三角形与多边形\n\n完成 10 道题，跳过 0 道，10 道未用提示首答正确。\n\n再来一组 →\n换主题\n回看上一题\n家长查看学习记录",
+    "id": "1797222444434-mhuv03",
+    "count": 10,
+    "passed": 10,
+    "exhausted": false,
+    "deleteOrSkip": false,
+    "uniqueStoredCorrect": 10,
+    "allStoreAttempts": 10,
+    "storedSession": "1797222444434-mhuv03"
+  },
+  "caseClasses": {
+    "flat-triangle-interior-partition": [
+      "G02S-05",
+      "G02S-06"
+    ],
+    "cumulative-turn-not-ending-direction": [
+      "G02S-03",
+      "G02S-04"
+    ],
+    "unchanged-angle-opening-despite-ray-length": [
+      "G02S-01",
+      "G02S-02"
+    ],
+    "convex-single-vertex-fan-regions": [
+      "G02S-07",
+      "G02S-08"
+    ],
+    "sufficient-marked-conditions-not-appearance": [
+      "G02S-09",
+      "G02S-10"
+    ]
+  },
+  "orderedActual": [
+    {
+      "position": 1,
+      "id": "COMP-17A66819",
+      "author": "G02S-05",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02TriangleInterior",
+        "seed": 1,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-triangle-interior-sum",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02TriangleInterior\",\"math\":{\"planar\":true,\"angleA\":53,\"angleB\":62,\"asked\":\"angleC\"}}",
+      "visibleExpectedStimulusFromIndependentReview": "65",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01",
+          "G02.02",
+          "G02.03"
+        ]
+      ]
+    },
+    {
+      "position": 2,
+      "id": "COMP-1A2A55DC",
+      "author": "G02S-03",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02TurnPath",
+        "seed": 13,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-actual-turn-accumulation",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02TurnPath\",\"math\":{\"direction\":\"clockwise\",\"fullTurns\":1,\"extra\":38,\"asked\":\"accumulated-turn\"}}",
+      "visibleExpectedStimulusFromIndependentReview": "398",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01",
+          "G02.02"
+        ]
+      ]
+    },
+    {
+      "position": 3,
+      "id": "COMP-11FC9D76",
+      "author": "G02S-01",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02RayOpening",
+        "seed": 25,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-ray-opening-invariant",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02RayOpening\",\"math\":{\"originalOpening\":43,\"oldDrawnLengths\":[3,7],\"newDrawnLengths\":[8,4],\"directionsUnchanged\":true}}",
+      "visibleExpectedStimulusFromIndependentReview": "43",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01"
+        ]
+      ]
+    },
+    {
+      "position": 4,
+      "id": "COMP-1E7FFB28",
+      "author": "G02S-07",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02ConvexFan",
+        "seed": 37,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-convex-fan-partition",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02ConvexFan\",\"math\":{\"convex\":true,\"sides\":8,\"vertex\":\"A\",\"drawAllFanDiagonals\":true}}",
+      "visibleExpectedStimulusFromIndependentReview": "6",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01",
+          "G02.02",
+          "G02.03",
+          "G02.04"
+        ]
+      ]
+    },
+    {
+      "position": 5,
+      "id": "COMP-FA3CD643",
+      "author": "G02S-09",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02MarkedEvidence",
+        "seed": 49,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-declared-condition-sufficiency",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02MarkedEvidence\",\"math\":{\"goal\":\"∠AOB是直角\",\"candidateFacts\":[\"OA和OB画出的长度一样\",\"∠AOB看起来像直角\",\"∠AOB的角边之间有直角小方框\",\"∠BOC的角边之间有直角小方框\",\"只知道A、O、B是三个不同的点\"]}}",
+      "visibleExpectedStimulusFromIndependentReview": "3",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01",
+          "G02.02",
+          "G02.03",
+          "G02.05"
+        ]
+      ]
+    },
+    {
+      "position": 6,
+      "id": "COMP-BDFB4537",
+      "author": "G02S-04",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02TurnPath",
+        "seed": 62,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-actual-turn-accumulation",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02TurnPath\",\"math\":{\"direction\":\"clockwise\",\"fullTurns\":1,\"extra\":64,\"asked\":\"accumulated-turn\"}}",
+      "visibleExpectedStimulusFromIndependentReview": "424",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01",
+          "G02.02"
+        ]
+      ]
+    },
+    {
+      "position": 7,
+      "id": "COMP-40F6116A",
+      "author": "G02S-02",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02RayOpening",
+        "seed": 86,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-ray-opening-invariant",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02RayOpening\",\"math\":{\"originalOpening\":67,\"oldDrawnLengths\":[9,3],\"newDrawnLengths\":[2,6],\"directionsUnchanged\":true}}",
+      "visibleExpectedStimulusFromIndependentReview": "67",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01"
+        ]
+      ]
+    },
+    {
+      "position": 8,
+      "id": "COMP-8F4726B7",
+      "author": "G02S-08",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02ConvexFan",
+        "seed": 110,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-convex-fan-partition",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02ConvexFan\",\"math\":{\"convex\":true,\"sides\":9,\"vertex\":\"A\",\"drawAllFanDiagonals\":true}}",
+      "visibleExpectedStimulusFromIndependentReview": "7",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01",
+          "G02.02",
+          "G02.03",
+          "G02.04"
+        ]
+      ]
+    },
+    {
+      "position": 9,
+      "id": "COMP-E0577403",
+      "author": "G02S-06",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02TriangleInterior",
+        "seed": 134,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-triangle-interior-sum",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02TriangleInterior\",\"math\":{\"planar\":true,\"angleA\":37,\"angleB\":79,\"asked\":\"angleC\"}}",
+      "visibleExpectedStimulusFromIndependentReview": "64",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01",
+          "G02.02",
+          "G02.03"
+        ]
+      ]
+    },
+    {
+      "position": 10,
+      "id": "COMP-4B2E5BDA",
+      "author": "G02S-10",
+      "recipe": {
+        "engine": 3,
+        "familyId": "originalG02MarkedEvidence",
+        "seed": 158,
+        "generatorRevision": 3
+      },
+      "productionStructureKey": "g02-declared-condition-sufficiency",
+      "actualNormalizedMathKey": "signature:{\"engine\":1,\"topicIds\":[\"G02\"],\"family\":\"originalG02MarkedEvidence\",\"math\":{\"goal\":\"∠ACB和∠BDC相等\",\"candidateFacts\":[\"两个角看起来一样尖\",\"这两个角标了同一组表示相等的弧线\",\"两个角的角边画出的长短一样\",\"只知道∠BDC是锐角\",\"∠ACB的两条角边之间有直角小方框\"]}}",
+      "visibleExpectedStimulusFromIndependentReview": "2",
+      "actualMainOutcome": "correct",
+      "actualCompletedFirstCorrectWithoutHelp": true,
+      "locallyPersistedSameSession": true,
+      "eligibleProductionRoutePrerequisites": [
+        [
+          "G02.01",
+          "G02.02",
+          "G02.03",
+          "G02.05"
+        ]
+      ]
+    }
+  ],
+  "retainedPriorOldExactLimitedEvidence": "99e90348f01ae6820e288cd0ea7dda1c4fd1014b; old AMC8 G02 4/10 not a pass and not added to this session",
+  "unclaimed": "No FIX2-P1-04 whole, no A03/R01 full supply, no claim of ten strategies or live learner mastery, no re-use of charts/hints/variants. Candidate only, no signed increment.",
+  "countsTowardOriginal604": 0,
+  "rawNativeEvidenceRelativePath": "verification/r11-d2/2026-12-14-e2e04-original-g02-candidate/native-single-session.json.gz",
+  "rawNativeEvidenceGitBlob": "fe9478c5230d6ddfffc6b4cbcb25afb3c49927a9"
+}
